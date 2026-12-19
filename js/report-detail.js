@@ -66,9 +66,9 @@
     $("#rdPointsSection").hidden = false;
   }
 
-  // 산업 분석: sources, the investment notice and how to ask for corrections
+  // 산업 분석: a correction (if any), sources, the investment notice and how to ask for corrections
   function fillNotice() {
-    const rows = [["자료", report.sources], ["알려 드립니다", report.notice], ["이용 안내", report.contact]].filter((x) => x[1]);
+    const rows = [["정정 안내", report.correction], ["자료", report.sources], ["알려 드립니다", report.notice], ["이용 안내", report.contact]].filter((x) => x[1]);
     if (!rows.length) return;
     $("#rdNotice").innerHTML = rows.map((x) => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("");
     $("#rdNoticeSection").hidden = false;
