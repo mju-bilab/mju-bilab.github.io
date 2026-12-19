@@ -33,14 +33,14 @@
     cards.forEach((c) => io.observe(c));
   }
 
-  function featuredHTML(r) {
+  function featuredHTML(r, badge) {
     const B = window.BlueSpot;
     const tags = (r.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
     return `
       <article class="rp-feature">
         <a class="rp-feature-cover" href="${B.detailURL(r)}" tabindex="-1" aria-hidden="true">${B.coverHTML(r, true)}</a>
         <div class="rp-feature-body">
-          <span class="rp-meta"><em class="tag news">Latest</em><time>${esc(r.date)}</time></span>
+          <span class="rp-meta"><em class="tag news">${badge || "Latest"}</em><time>${esc(r.date)}</time></span>
           <h3><a href="${B.detailURL(r)}">${esc(r.title)}</a></h3>
           ${B.bylineHTML(r)}
           ${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
@@ -111,6 +111,21 @@
       draw();
     });
     draw();
+  }
+
+  /* ---------- 산업 분석: the newest one up top, earlier ones in a grid ---------- */
+  function renderIndustry() {
+    const el = document.getElementById("industryList");
+    if (!el || typeof INDUSTRY_DATA === "undefined" || !window.BlueSpot) return;
+    if (!INDUSTRY_DATA.length) {
+      el.innerHTML = emptyHTML("첫 산업 분석을 준비하고 있습니다", "산업 분석 리포트가 이곳에 차례로 게시됩니다");
+      return;
+    }
+    const rest = INDUSTRY_DATA.slice(1);
+    el.innerHTML = `
+      <div class="rp-feature-slot">${featuredHTML(INDUSTRY_DATA[0], "산업 분석")}</div>
+      ${rest.length ? `<div class="rp-toolbar"><h3 class="rp-toolbar-title">지난 산업 분석</h3></div>
+      <div class="rp-grid">${rest.map(window.BlueSpot.cardHTML).join("")}</div>` : ""}`;
   }
 
   /* ---------- Card News ---------- */
@@ -235,7 +250,7 @@
     track.focus();
   }
 
-  // Report / Card News tabs on one page. The hash (#report, #cardnews)
+  // Report / Card News / 산업 분석 tabs on one page. The hash (#report, #cardnews, #industry)
   // selects the tab so the footer and home links can open either directly.
   function initTabs() {
     const tabs = document.querySelectorAll(".insight-tabs .pub-tab");
@@ -269,6 +284,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initTabs();
     renderReports();
+    renderIndustry();
     renderCardNews();
     openFromURL();
   });

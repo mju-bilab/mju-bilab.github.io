@@ -1309,3 +1309,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   .menu{gap:12px}
   .menu a{font-size:.82rem}
 }
+
+/* Blue Spot 산업 분석: sources and investment notice */
+.rd-notice{margin:0;display:grid;gap:18px;max-width:860px}
+.rd-notice>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 24px;padding-top:18px;border-top:1px solid var(--line)}
+.rd-notice dt{font-weight:700;color:var(--ink)}
+.rd-notice dd{margin:0;color:var(--muted);line-height:1.75}
+.rv-notice{margin-top:18px;max-width:820px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.82)}
+@media (max-width:640px){.rd-notice>div{grid-template-columns:minmax(0,1fr)}}

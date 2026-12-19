@@ -41,6 +41,7 @@ bilab/
 ├── files/publications/index.json   논문별 PDF 파일명 + DOI
 ├── files/reports/        주간 트렌드 리포트 PDF와 표지 (예: 2026-W44.pdf, 2026-W44.jpg)
 ├── tools/report-cover.py  PDF 첫 쪽으로 리포트 표지 .jpg 만들기 (pip install pymupdf)
+├── files/industry/       산업 분석 PDF와 표지 (예: industry-01.pdf, industry-01.jpg)
 ├── files/cardnews/       주간 카드뉴스 이미지 (예: 2026-W44/01.png, 02.png …)
 ├── media/lumenizer/      Lumenizer 기능 영상(MP4·WebM)과 포스터 이미지
 │                         (paper-reader 저장소의 scripts/demo로 다시 녹화)
@@ -88,6 +89,10 @@ git push -u origin main
 - **주간 트렌드 리포트 올리기**: PDF를 `files/reports/2026-W44.pdf`처럼 넣고,
   `js/insights-data.js`의 `REPORT_DATA` 배열 **맨 위**에 항목 추가
   (`week`, `date`, `title`, `author`, `summary`, `tags`, `pdf`). 맨 위 항목이 LATEST로 표시됩니다
+- **산업 분석 올리기**: PDF를 `files/industry/industry-02.pdf`처럼 넣고
+  `python tools/report-cover.py files/industry/industry-02.pdf`로 표지를 만든 뒤,
+  `js/insights-data.js`의 `INDUSTRY_DATA` 배열 **맨 위**에 항목 추가. 회사 이름이 나오는 글에는 `notice`(투자 유의 문구)를 꼭 넣습니다.
+  목록 주소는 `bluespot.html#industry`
 - **주간 카드뉴스 올리기**: 이미지를 `files/cardnews/2026-W44/01.png, 02.png …`로 넣고,
   `CARDNEWS_DATA` 배열 **맨 위**에 항목 추가 (`date`, `title`, `author`, `summary`, `slides`).
   `slides`의 첫 장이 목록 커버가 됩니다. 4:5(1080×1350) 이미지 권장

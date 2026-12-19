@@ -7,10 +7,8 @@
   const $ = (sel) => document.querySelector(sel);
   const esc = B.esc;
 
-  const list = typeof REPORT_DATA !== "undefined" ? REPORT_DATA : [];
-  const want = new URLSearchParams(location.search).get("w");
-  const index = want ? list.findIndex((r) => r.week === want) : 0;
-  const report = list[index];
+  const { list, index, report, isIndustry, home } = B.findReport(new URLSearchParams(location.search).get("w"));
+  const label = isIndustry ? "산업 분석" : "Blue Spot Magazine";
 
   function notFound() {
     $("#rdWeek").textContent = "Blue Spot Magazine";
@@ -28,7 +26,10 @@
     $("#rdCover").innerHTML = report.pdf
       ? `<a href="${B.viewerURL(report)}" aria-label="리포트 읽기">${B.coverHTML(report, true)}</a>`
       : B.coverHTML(report, true);
-    $("#rdWeek").textContent = "Blue Spot Magazine";
+    $("#rdWeek").textContent = label;
+    const back = document.querySelector(".rv-back");
+    back.href = home;
+    if (isIndustry) back.textContent = "← 산업 분석 목록";
     $("#rdTitle").textContent = report.title;
 
     const facts = [["작성", B.authorOf(report)], ["발행일", report.date], ["분량", report.pages ? `${report.pages}쪽` : ""], ["읽는 시간", report.minutes ? `약 ${report.minutes}분` : ""], ["형식", report.pdf ? "PDF" : ""]];
@@ -63,6 +64,14 @@
     if (report.pdf)
       $("#rdPointsCta").innerHTML = `<a href="${B.viewerURL(report)}" class="btn btn-primary btn-sm">전체 리포트 읽기 →</a>`;
     $("#rdPointsSection").hidden = false;
+  }
+
+  // 산업 분석: sources, the investment notice and how to ask for corrections
+  function fillNotice() {
+    const rows = [["자료", report.sources], ["알려 드립니다", report.notice], ["이용 안내", report.contact]].filter((x) => x[1]);
+    if (!rows.length) return;
+    $("#rdNotice").innerHTML = rows.map((x) => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("");
+    $("#rdNoticeSection").hidden = false;
   }
 
   // up to four others: most keywords in common, then the most recent
@@ -111,6 +120,7 @@
     if (!report) return notFound();
     fillHead();
     fillPoints();
+    fillNotice();
     fillRelated();
   });
 })();

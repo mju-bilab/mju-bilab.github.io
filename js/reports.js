@@ -23,6 +23,17 @@
   const detailURL = (r) => `report.html?w=${encodeURIComponent(r.week)}`;
   const viewerURL = (r) => `report-view.html?w=${encodeURIComponent(r.week)}`;
 
+  // The address key finds its list: weekly reports, or the 산업 분석 tab.
+  // home is where "목록" links go back to.
+  function findReport(want) {
+    const weekly = typeof REPORT_DATA !== "undefined" ? REPORT_DATA : [];
+    const industry = typeof INDUSTRY_DATA !== "undefined" ? INDUSTRY_DATA : [];
+    const isIndustry = !!want && industry.some((r) => r.week === want);
+    const list = isIndustry ? industry : weekly;
+    const index = want ? list.findIndex((r) => r.week === want) : 0;
+    return { list, index, report: list[index], isIndustry, home: isIndustry ? "bluespot.html#industry" : "bluespot.html" };
+  }
+
   // download name from the title, minus characters file systems reject
   const fileName = (r) => (r.title || "report").replace(/[\\/:*?"<>|]/g, "").trim() + ".pdf";
 
@@ -63,5 +74,5 @@
       </a>`;
   }
 
-  window.BlueSpot = { esc, authorOf, bylineHTML, detailURL, viewerURL, fileName, coverOf, coverHTML, cardHTML };
+  window.BlueSpot = { findReport, esc, authorOf, bylineHTML, detailURL, viewerURL, fileName, coverOf, coverHTML, cardHTML };
 })();

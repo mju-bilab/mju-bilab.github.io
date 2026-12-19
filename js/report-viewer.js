@@ -15,10 +15,7 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  const list = typeof REPORT_DATA !== "undefined" ? REPORT_DATA : [];
-  const want = new URLSearchParams(location.search).get("w");
-  const index = want ? list.findIndex((r) => r.week === want) : 0;
-  const report = list[index];
+  const { list, index, report, isIndustry, home } = window.BlueSpot.findReport(new URLSearchParams(location.search).get("w"));
 
   let doc, pages = [], zoom = 1, current = 1;
   let stage, pagesEl, counter;
@@ -34,8 +31,10 @@
   }
 
   function fillHeader() {
-    $("#rvWeek").textContent = "Blue Spot Magazine";
+    $("#rvWeek").textContent = isIndustry ? "산업 분석" : "Blue Spot Magazine";
     $("#rvTitle").textContent = report.title;
+    $("#rvNotice").textContent = report.notice || "";
+    $("#rvNotice").hidden = !report.notice;
     $("#rvDate").textContent = report.date || "";
     const author = [].concat(report.author || []).filter(Boolean).join(", ");
     $("#rvAuthor").textContent = author ? " · " + author : "";
@@ -58,7 +57,7 @@
   function showError(title, text, withFile) {
     $("#rvPages").innerHTML = `<div class="insight-empty rv-error"><b>${title}</b><p>${text}</p>${
       withFile && report ? `<a class="btn btn-primary btn-sm" href="${esc(report.pdf)}" target="_blank" rel="noopener">PDF 파일 바로 열기</a>` : ""
-    }<a class="btn btn-outline btn-sm" href="bluespot.html">리포트 목록으로</a></div>`;
+    }<a class="btn btn-outline btn-sm" href="${home}">리포트 목록으로</a></div>`;
     $("#rvBar").hidden = true;
   }
 
