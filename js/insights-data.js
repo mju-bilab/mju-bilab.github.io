@@ -670,7 +670,7 @@ const INDUSTRY_DATA = [
     ],
     "pdf": "files/industry/industry-02.pdf",
     "pages": 39,
-    "minutes": 72,
+    "minutes": 71,
     "highlights": [
       "2025년 반도체 수출액은 1,734.1억 달러로 전체 수출의 24.4%였다(통관기준 잠정)",
       "사업보고서를 읽은 40곳 가운데 34곳이 2025 사업연도 단계 이익률을 냈고, 나머지 6곳은 회사 전체 이익률만 적었다",
@@ -695,7 +695,7 @@ const INDUSTRY_DATA = [
     ],
     "pdf": "files/industry/industry-01.pdf",
     "pages": 37,
-    "minutes": 68,
+    "minutes": 63,
     "highlights": [
       "2025년 국내 생산은 4,101,992대, 내수 판매는 1,680,110대, 수출은 2,736,308대였다(잠정)",
       "사업보고서를 읽은 26곳 가운데 그 단계 사업만의 영업이익률을 낼 수 있었던 곳은 14곳이다",
