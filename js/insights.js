@@ -114,7 +114,7 @@
     draw();
   }
 
-  /* ---------- 산업 분석: the newest one up top, earlier ones in a grid ---------- */
+  /* ---------- 산업 분석: 전체(쌍) · 보고서 · 산업 지도 세부 탭 ---------- */
   function renderIndustry() {
     const el = document.getElementById("industryList");
     if (!el || typeof INDUSTRY_DATA === "undefined" || !window.BlueSpot) return;
@@ -122,11 +122,52 @@
       el.innerHTML = emptyHTML("첫 산업 분석을 준비하고 있습니다", "산업 분석 리포트가 이곳에 차례로 게시됩니다");
       return;
     }
-    const rest = INDUSTRY_DATA.slice(1);
+
+    const reports = INDUSTRY_DATA.filter((r) => Boolean(r.pdf));
+    const maps = INDUSTRY_DATA.filter((r) => Boolean(r.page));
+
     el.innerHTML = `
-      <div class="rp-feature-slot">${featuredHTML(INDUSTRY_DATA[0], "산업 분석")}</div>
-      ${rest.length ? `<div class="rp-toolbar"><h3 class="rp-toolbar-title">지난 산업 분석</h3></div>
-      <div class="rp-grid">${rest.map(window.BlueSpot.cardHTML).join("")}</div>` : ""}`;
+      <div class="rp-toolbar" style="margin-top:0;margin-bottom:20px;">
+        <h3 class="rp-toolbar-title"></h3>
+        <div class="rp-filter" role="group" aria-label="산업 분석 유형으로 거르기">
+          <button type="button" aria-pressed="true" data-kind="all">전체 (${INDUSTRY_DATA.length})</button>
+          <button type="button" aria-pressed="false" data-kind="report">보고서 (${reports.length})</button>
+          <button type="button" aria-pressed="false" data-kind="map">산업 지도 (${maps.length})</button>
+        </div>
+      </div>
+      <div class="rp-feature-slot"></div>
+      <div class="rp-grid"></div>`;
+
+    const title = el.querySelector(".rp-toolbar-title");
+    const slot = el.querySelector(".rp-feature-slot");
+    const grid = el.querySelector(".rp-grid");
+    let kind = "all";
+
+    function draw() {
+      if (kind === "report") {
+        title.textContent = `산업 보고서 ${reports.length}편`;
+        slot.innerHTML = reports.length ? featuredHTML(reports[0], "산업 보고서") : "";
+        grid.innerHTML = reports.slice(1).map(window.BlueSpot.cardHTML).join("");
+      } else if (kind === "map") {
+        title.textContent = `인터랙티브 산업 지도 ${maps.length}편`;
+        slot.innerHTML = maps.length ? featuredHTML(maps[0], "산업 지도") : "";
+        grid.innerHTML = maps.slice(1).map(window.BlueSpot.cardHTML).join("");
+      } else {
+        title.textContent = `산업별 보고서 · 지도 전체 (${INDUSTRY_DATA.length}편)`;
+        slot.innerHTML = "";
+        grid.innerHTML = INDUSTRY_DATA.map(window.BlueSpot.cardHTML).join("");
+      }
+      revealCards(grid);
+    }
+
+    el.querySelectorAll(".rp-filter button").forEach((b) =>
+      b.addEventListener("click", () => {
+        kind = b.dataset.kind;
+        el.querySelectorAll(".rp-filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        draw();
+      })
+    );
+    draw();
   }
 
   /* ---------- Card News ---------- */
