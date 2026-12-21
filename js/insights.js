@@ -41,13 +41,14 @@
         <a class="rp-feature-cover" href="${B.detailURL(r)}" tabindex="-1" aria-hidden="true">${B.coverHTML(r, true)}</a>
         <div class="rp-feature-body">
           <span class="rp-meta"><em class="tag news">${badge || "Latest"}</em><time>${esc(r.date)}</time></span>
-          <h3><a href="${B.detailURL(r)}">${esc(r.title)}</a></h3>
+          <h3><a href="${B.detailURL(r)}">${esc(B.listTitle(r))}</a></h3>
           ${B.bylineHTML(r)}
           ${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
           ${tags ? `<div class="rp-tags">${tags}</div>` : ""}
           <div class="report-actions">
-            <a href="${B.detailURL(r)}" class="btn btn-primary btn-sm">리포트 소개 →</a>
+            <a href="${B.detailURL(r)}" class="btn btn-primary btn-sm">${r.page ? "지도 소개 →" : "리포트 소개 →"}</a>
             ${r.pdf ? `<a href="${B.viewerURL(r)}" class="btn btn-outline btn-sm">바로 읽기</a>` : ""}
+            ${r.page ? `<a href="${esc(r.page)}" class="btn btn-outline btn-sm">지도 열기</a>` : ""}
           </div>
         </div>
       </article>`;
@@ -264,6 +265,7 @@
         t.setAttribute("aria-selected", String(on));
       });
       panels.forEach((p) => (p.hidden = p.dataset.insightGroup !== tab.dataset.target));
+      if (window.BlueSpot) window.BlueSpot.hideChat(tab.dataset.target === "industry"); // 산업 분석 탭에서만 챗봇 단추를 숨긴다
       if (push) history.replaceState(null, "", "#" + tab.dataset.target);
     }
     tabs.forEach((t) => t.addEventListener("click", () => activate(t.dataset.target, true)));

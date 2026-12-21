@@ -16,6 +16,7 @@
     String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   const { list, index, report, isIndustry, home } = window.BlueSpot.findReport(new URLSearchParams(location.search).get("w"));
+  window.BlueSpot.hideChat(isIndustry); // 산업 분석 PDF를 볼 때는 챗봇 단추를 숨긴다
 
   let doc, pages = [], zoom = 1, current = 1;
   let stage, pagesEl, counter;

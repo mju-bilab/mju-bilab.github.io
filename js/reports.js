@@ -23,6 +23,14 @@
   const detailURL = (r) => `report.html?w=${encodeURIComponent(r.week)}`;
   const viewerURL = (r) => `report-view.html?w=${encodeURIComponent(r.week)}`;
 
+  // 산업 분석 made as one web page (page) instead of a PDF: the list shows its
+  // short name (tab), and pair links two items about the same industry both ways
+  const listTitle = (r) => r.tab || r.title;
+  function pairOf(r, list) {
+    if (!r || !list) return null;
+    return list.find((x) => x !== r && (x.week === r.pair || x.pair === r.week)) || null;
+  }
+
   // The address key finds its list: weekly reports, or the 산업 분석 tab.
   // home is where "목록" links go back to.
   function findReport(want) {
@@ -66,7 +74,7 @@
         ${coverHTML(r)}
         <span class="rp-card-body">
           <span class="rp-meta"><time>${esc(r.date)}</time></span>
-          <strong>${esc(r.title)}</strong>
+          <strong>${esc(listTitle(r))}</strong>
           ${bylineHTML(r)}
           ${r.summary ? `<span class="rp-sum">${esc(r.summary)}</span>` : ""}
           ${tags ? `<span class="rp-tags">${tags}</span>` : ""}
@@ -74,5 +82,10 @@
       </a>`;
   }
 
-  window.BlueSpot = { findReport, esc, authorOf, bylineHTML, detailURL, viewerURL, fileName, coverOf, coverHTML, cardHTML };
+  // 산업 분석 페이지에서는 챗봇 단추(js/bilab-chat.js, [data-bilab-chat])를 숨긴다. css/style.css 의 html.no-chat 규칙
+  function hideChat(on) {
+    document.documentElement.classList.toggle("no-chat", !!on);
+  }
+
+  window.BlueSpot = { findReport, hideChat, esc, authorOf, bylineHTML, detailURL, viewerURL, listTitle, pairOf, fileName, coverOf, coverHTML, cardHTML };
 })();

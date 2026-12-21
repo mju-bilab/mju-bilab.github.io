@@ -9,6 +9,7 @@
 
   const { list, index, report, isIndustry, home } = B.findReport(new URLSearchParams(location.search).get("w"));
   const label = isIndustry ? "산업 분석" : "Blue Spot Magazine";
+  B.hideChat(isIndustry); // 산업 분석 페이지에는 챗봇 단추를 두지 않는다(고지의 "개별 질의응답을 하지 않습니다"와 맞춤)
 
   function notFound() {
     $("#rdWeek").textContent = "Blue Spot Magazine";
@@ -25,6 +26,8 @@
     document.title = `${report.title} | Blue Spot | BILAB`;
     $("#rdCover").innerHTML = report.pdf
       ? `<a href="${B.viewerURL(report)}" aria-label="리포트 읽기">${B.coverHTML(report, true)}</a>`
+      : report.page
+      ? `<a href="${esc(report.page)}" aria-label="지도 열기">${B.coverHTML(report, true)}</a>`
       : B.coverHTML(report, true);
     $("#rdWeek").textContent = label;
     const back = document.querySelector(".rv-back");
@@ -32,7 +35,7 @@
     if (isIndustry) back.textContent = "← 산업 분석 목록";
     $("#rdTitle").textContent = report.title;
 
-    const facts = [["작성", B.authorOf(report)], ["발행일", report.date], ["분량", report.pages ? `${report.pages}쪽` : ""], ["읽는 시간", report.minutes ? `약 ${report.minutes}분` : ""], ["형식", report.pdf ? "PDF" : ""]];
+    const facts = [["작성", B.authorOf(report)], ["발행일", report.date], ["분량", report.pages ? `${report.pages}쪽` : ""], ["읽는 시간", report.minutes ? `약 ${report.minutes}분` : ""], ["기준 지도 자료 기준일", report.as_of], ["형식", report.pdf ? "PDF" : report.page ? "웹 페이지" : ""]];
     $("#rdFacts").innerHTML = facts
       .filter((f) => f[1])
       .map((f) => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`)
@@ -43,10 +46,24 @@
     $("#rdActions").innerHTML = report.pdf
       ? `<a href="${B.viewerURL(report)}" class="btn btn-primary">리포트 읽기 →</a>
          <a href="${esc(report.pdf)}" download="${esc(B.fileName(report))}" class="btn btn-outline">PDF 다운로드</a>
+         ${pairButton()}
          ${cardnewsButton()}
+         <button type="button" class="btn btn-outline" id="rdShare">공유</button>`
+      : report.page
+      ? `<a href="${esc(report.page)}" class="btn btn-primary">지도 열기 →</a>
+         ${pairButton()}
          <button type="button" class="btn btn-outline" id="rdShare">공유</button>`
       : `${cardnewsButton()}<button type="button" class="btn btn-outline" id="rdShare">공유</button>`;
     $("#rdShare").addEventListener("click", share);
+  }
+
+  // the other item about the same industry (pair): the map and the PDF report point at each other
+  function pairButton() {
+    const other = B.pairOf(report, list);
+    if (!other) return "";
+    // on the item that names the pair, pair_label names the other one; the other side shows this item's list name
+    const label = report.pair === other.week ? report.pair_label || B.listTitle(other) : B.listTitle(other);
+    return `<a href="${B.detailURL(other)}" class="btn btn-outline">${esc(label)} →</a>`;
   }
 
   // the same week's card news, opened in the Blue Spot slide viewer
