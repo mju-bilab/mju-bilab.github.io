@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <title>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</title>
-<meta name="description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·규제·환율 변수 및 시나리오 방향성 지도 (v1)">
+<meta name="description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 방향성 지도 (v1.1)">
 <meta property="og:title" content="AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
-<meta property="og:description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·규제·환율 변수 및 시나리오 방향성 지도 (v1)">
+<meta property="og:description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 방향성 지도 (v1.1)">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -222,14 +222,14 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
     </div>
     <h1>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</h1>
-    <p class="lead">전력기기·냉각·네트워크에서 데이터센터(IDC)·클라우드 인프라(IaaS)·AI 플랫폼(MSP)·보안 SW까지 일곱 단계로 나눠 그린 지도입니다. 국가 AI 컴퓨팅센터, 전력계통영향평가, CSAP·망분리, AI 기본법, 수출통제, 환율 변수가 어느 단계에 어떤 방향으로 작용하는지 1차 자료 범위에서 표시했습니다.</p>
+    <p class="lead">전력기기·냉각·네트워크에서 데이터센터(IDC)·클라우드 인프라(IaaS)·AI 플랫폼(MSP)·보안 SW까지 일곱 단계로 나눠 그린 지도입니다. 국가 AI 컴퓨팅센터, 전력계통영향평가, CSAP·망분리, AI 기본법, 수출통제, 환율, CAPEX·수주잔고, PUE·액침/수랭 냉각 변수가 어느 단계에 어떤 방향으로 작용하는지 1차 자료 범위에서 표시했습니다.</p>
     <p class="lead-sub">반도체 칩 설계·제조는 2호(반도체 편) 영역으로 분리해 상호 연결했으며, 해외 칩사(NVIDIA·AMD 등)와 글로벌 하이퍼스케일러(AWS·Azure·GCP 등)는 외부 노드로 구분했습니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
     <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
 
     <ol class="steps3">
       <li>지도에서 단계를 누르면 하는 일, 사 오는 것·파는 것, 연도별 단계 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
       <li>'시나리오 보기'에서 변수를 고르면 전 단계 회사 목록이 접히고, 갈림길별 우호·부담·양면 방향이 색과 선종으로 구분됩니다.</li>
-      <li>표본이 3곳 이하인 단계(4단계 IDC · 5단계 IaaS)는 중앙값을 비워 두고 범위만 표기하며, CAPEX·PUE 규제는 v1.1 분기 갱신에서 보강합니다.</li>
+      <li>표본이 3곳 이하인 단계(4단계 IDC · 5단계 IaaS)는 중앙값을 비워 두고 범위만 표기하며, v1.1에서 CAPEX·수주잔고와 PUE·액침/수랭 규제를 추가했습니다.</li>
     </ol>
 
     <details class="more">
@@ -238,14 +238,14 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     </details>
 
     <div class="meta">
-      <span>기준 지도 자료 <b>2026-12-21</b> 기준 (v1)</span>
+      <span>기준 지도 자료 <b>2026-12-21</b> 기준 (v1.1)</span>
       <span>Open DART 2025 사업보고서 실조회 <b>34곳</b> 확정</span>
       <span>무료 · 광고 없음</span>
     </div>
 
     <nav class="pagenav" aria-label="페이지 안 이동">
       <a href="#map-sec">산업 지도</a>
-      <a href="#schedule">변수 일정표 (8건)</a>
+      <a href="#schedule">변수 일정표 (10건)</a>
       <a href="#glossary">용어 풀이</a>
       <a href="#notice">고지와 출처</a>
     </nav>
@@ -291,7 +291,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
 
   <section id="schedule">
     <h2>변수 일정표</h2>
-    <p class="sec-lead">1차 자료(법령·정부 발표·한국은행 ECOS)로 확인한 AI 인프라·클라우드 변수 8건입니다. CAPEX·수주잔고(AI-DR-09)와 PUE·액침냉각 규제(AI-DR-10)는 v1.1 분기 갱신으로 분리했습니다.</p>
+    <p class="sec-lead">1차 자료(법령·정부 발표·Open DART 2025 사업보고서·한국은행 ECOS)로 확인한 AI 인프라·클라우드 변수 10건(v1.1)입니다. CAPEX·수주잔고(AI-DR-09)와 PUE·액침/수랭 규제(AI-DR-10)까지 반영했습니다.</p>
     <div class="fbar" id="driverFilters"></div>
     <div class="card" style="padding:0;overflow-x:auto;"><table class="tbl" id="driverTbl"></table></div>
   </section>
@@ -304,6 +304,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="gloss-item"><dt>IaaS · GPUaaS</dt><dd>서버·스토리지·네트워크(IaaS) 또는 고성능 GPU 연산 자원(GPUaaS)을 클라우드 형태로 빌려 쓰는 인프라 서비스입니다.</dd></div>
       <div class="gloss-item"><dt>MSP · MLOps</dt><dd>기업의 클라우드 이관·최적화·운영을 대행하는 관리 서비스(MSP)와 AI 모델의 학습·배포·모니터링 체계(MLOps)입니다.</dd></div>
       <div class="gloss-item"><dt>CSAP · N2SF</dt><dd>공공기관에 클라우드를 공급하기 위한 보안인증(CSAP)과 국가망보안체계(N2SF) 등급 기반 망분리 개편 프레임워크입니다.</dd></div>
+      <div class="gloss-item"><dt>PUE · 액침/수랭 냉각</dt><dd>PUE는 데이터센터 전체 전력 소비를 IT 장비 전력으로 나눈 효율 지표(1.0에 가까울수록 고효율)이며, 고발열 AI 랙 대응을 위해 직접칩냉각(DLC)·액침냉각 전환이 진행 중입니다.</dd></div>
       <div class="gloss-item"><dt>표본 3곳 이하 중앙값 제외</dt><dd>4단계(IDC 3곳)·5단계(IaaS 3곳)처럼 확정 표본이 3곳 이하이면 대표 결정에 따라 중앙값을 싣지 않고 최소~최대 범위만 표기합니다.</dd></div>
     </dl>
   </section>
@@ -1250,30 +1251,7 @@ const DRIVERS_DATA = {
   "schema_version": "1.2",
   "industry": "ai-infra",
   "as_of": "2026-12-21",
-  "deferred_to_v1_1": [
-    {
-      "id": "AI-DR-09",
-      "area": "설비·수주",
-      "name": "국내 주요 상장사 AI 인프라 CAPEX 및 전력기기·IDC 수주잔고",
-      "reason": "CEO G1 결정(A3)에 따라 v1.1 분기 갱신으로 분리(2026 사업보고서 및 분기보고서 원문 기반 추적 예정)",
-      "touches": [
-        "ST1",
-        "ST2",
-        "ST3",
-        "ST4"
-      ]
-    },
-    {
-      "id": "AI-DR-10",
-      "area": "에너지·효율",
-      "name": "데이터센터 에너지효율(PUE)·액침/수랭 전환 및 탄소 규제",
-      "reason": "CEO G1 결정(A3)에 따라 v1.1로 분리(법적 의무 기준과 권고·인증 기준 분리 확인 후 편입 예정)",
-      "touches": [
-        "ST2",
-        "ST4"
-      ]
-    }
-  ],
+  "deferred_to_v1_1": [],
   "excluded_by_policy": [
     "민간 리서치 기관의 AI 시장 규모 추정치, GPU 가격 추정치, 애널리스트 실적 컨센서스는 이용 조건 및 서비스 원칙상 배제 유지"
   ],
@@ -1434,6 +1412,39 @@ const DRIVERS_DATA = {
           "display": "1,331.5원"
         }
       ]
+    },
+    {
+      "id": "AI-DR-09",
+      "area": "설비·수주",
+      "name": "국내 AI 인프라 CAPEX 및 전력기기·IDC 수주잔고",
+      "status": "v1.1 승격 반영 (34개 상장사 2025 사업보고서 실조회 · 관세청·산업부 초고압 변압기 수출·수주잔고 추이)",
+      "summary": "확정 34개 상장사의 2025 사업보고서(Open DART 실조회)와 관세청·산업통상자원부·한국무역협회 공식 통계 기준으로, 북미 노후 전력망 교체와 글로벌 AI 데이터센터 증설이 맞물려 초고압 변압기 수출·수주잔고와 국내 IDC·클라우드 설비투자(CAPEX) 집행 속도가 전 단계 가동률과 납기 가시성을 좌우하고 있다.",
+      "next_event": "2026년 4분기·2026 사업보고서 설비투자·수주잔고 공시 및 관세청 월별 전력기기 수출 통계 갱신 (분기)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-007)",
+      "primary_source": "금융감독원 Open DART 2025 사업보고서(확정 34개 상장사 공시 원문), 산업통상자원부·관세청·한국무역협회 전력기기·초고압 변압기 수출 통계(2025~2026)"
+    },
+    {
+      "id": "AI-DR-10",
+      "area": "에너지·효율",
+      "name": "데이터센터 에너지효율(PUE)·액침/수랭 전환 및 탄소 규제",
+      "status": "v1.1 승격 반영 (K-택소노미 신축 PUE<1.4·기축<1.5 · AIDC 특별법 2027-03 시행 · 산업부 냉각 R&D 1,480억 원)",
+      "summary": "국내 데이터센터 PUE 기준은 법적 일률 강제(독일 에너지효율법 신규 PUE 1.2 이하 의무화와 대조)가 아니라, 「녹색건축물 조성 지원법」·한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2 기준 신축 PUE 1.4 미만·기축 1.5 미만)의 녹색금융·인증 요건과 「에너지이용 합리화법」 에너지사용계획·온실가스 배출권거래제(BAT·PUE 검증) 연계 체계로 작동 중이다. 산업통상자원부는 차세대 냉각(칠러·수랭·액침냉각) 핵심 기술 1,300억 원·실증 180억 원 지원을 병행하고 있다.",
+      "next_event": "AIDC 특별법(2027-03 시행) 하위 시행령·PUE 보완 입법 논의 및 산업부·과기정통부 차세대 냉각 실증·국산화 과제 점검 (반기)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST4",
+        "ST5"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-008)",
+      "primary_source": "기후에너지환경부·환경부 한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2), 녹색건축물 조성 지원법, 에너지이용 합리화법, 온실가스 배출권거래제(KDCC PUE 검증), 산업통상자원부·과학기술정보통신부 AI 데이터센터 냉각시스템 기술개발·실증 발표(2025~2026)"
     }
   ]
 }
@@ -1961,6 +1972,181 @@ const SCENARIOS_DATA = {
         "개별 기업의 환헤지 비율과 결제 통화별 순노출 규모는 공개 화면의 회사별 값 비노출 원칙상 개별 산정하지 않는다."
       ],
       "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율(2026-12-01~14)"
+    },
+    {
+      "id": "SC-007",
+      "driver_id": "AI-DR-09",
+      "title": "국내 AI 인프라 CAPEX 및 전력기기·IDC 수주잔고 집행 속도",
+      "status": "v1.1 승격 반영 (34개 상장사 2025 사업보고서 확인 · 전력기기 수출·수주잔고 확대 국면)",
+      "decision_due": "분기별 사업·분기보고서 수주잔고·설비투자 공시 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST4",
+        "L-ST3-ST4",
+        "L-ST3-ST5",
+        "L-ST4-ST5"
+      ],
+      "mechanism": "글로벌 빅테크와 국내 데이터센터 사업자의 설비투자(CAPEX) 집행 속도는 전력기기·냉각·서버·네트워크 단계의 수주잔고 매출 전환 시점과 공장 가동률, 그리고 IDC·클라우드 단계의 상면 증설과 감가상각 부담을 동시에 결정한다.",
+      "branches": [
+        {
+          "id": "SC-007-A",
+          "label": "갈림길 A · 전력기기·IDC 수주잔고 적기 매출화 및 증설 CAPEX 지속",
+          "condition": "글로벌 전력망 교체와 국내외 AI 데이터센터 설비투자가 계획대로 이어져 기존 수주잔고가 지연 없이 납품·매출로 전환되는 경우",
+          "path_effect": "전력기기·냉각·서버→IDC 공급선의 가동률과 납품 가시성이 유지되며, 클라우드 인프라 단계는 상면 확충과 감가상각 부담이 병존.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "초고압 변압기·배전반 수주잔고의 적기 납품 전환 및 증설 라인 가동률 유지"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "신규 AI 데이터센터 착공 지속에 따른 칠러·항온항습·열관리 설비 발주 연결"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "데이터센터 증설과 맞물린 AI 서버·고속 광트랜시버·네트워크 장비 출하 확대"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "대형 IDC EPC 공정 진행 및 임차 상면 인도 일정 가시화"
+            },
+            "ST5": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "AI 연산 인프라·상면 확충(+)과 대규모 GPU·설비 투자에 따른 초기 감가상각 부담(-) 병존"
+            }
+          }
+        },
+        {
+          "id": "SC-007-B",
+          "label": "갈림길 B · 글로벌 CAPEX 속도 조절 및 수주·발주 이연",
+          "condition": "글로벌 하이퍼스케일러나 국내 발주처가 투자 집행 속도를 늦추면서 신규 수주와 기존 수주잔고의 인도 일정이 순연되는 경우",
+          "path_effect": "전력기기·냉각·서버·IDC 4개 단계의 신규 발주와 납품 일정이 동반 이연되며, 클라우드 단계는 투자 부담 완화와 수요 둔화 우려가 혼재.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "negative",
+              "label": "발주 이연 부담",
+              "reason": "신규 변압기·배전반 수주 둔화 및 증설 공장 가동률 하락 압력"
+            },
+            "ST2": {
+              "dir": "negative",
+              "label": "발주 이연 부담",
+              "reason": "데이터센터 착공 순연으로 공조·열관리 설비 납품 일정 이연"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "수요 둔화 부담",
+              "reason": "서버·광트랜시버·네트워크 장비 증설 물량 축소 및 재고 조정 부담"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "일정 순연 부담",
+              "reason": "신규 IDC 착공 보류 및 공실·상면 가동률 상승 지연 부담"
+            },
+            "ST5": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "단기 설비투자 현금 유출 부담 완화(+)와 AI 연산 수요 성장 둔화 우려(-) 동시 작용"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "개별 상장사의 세부 수주잔고 금액과 연도별 설비투자 집행 계획은 공개 화면의 회사별 값 비노출 원칙상 개별 수치를 싣지 않으며 분기별 공시로 추적한다."
+      ],
+      "primary_source": "금융감독원 Open DART 2025 사업보고서(확정 34개 상장사), 산업통상자원부·관세청·한국무역협회 전력기기 수출 통계(2025~2026)"
+    },
+    {
+      "id": "SC-008",
+      "driver_id": "AI-DR-10",
+      "title": "데이터센터 PUE 효율 기준 강화 및 액침·수랭 냉각 전환",
+      "status": "v1.1 승격 반영 (K-택소노미 신축 PUE<1.4·기축<1.5 · AIDC 특별법 2027-03 시행)",
+      "decision_due": "AIDC 특별법 하위 시행령·PUE 보완 입법 및 배출권거래제·K-택소노미 개정 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST4",
+        "ST5"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST4",
+        "L-ST4-ST5"
+      ],
+      "mechanism": "고발열 AI GPU 랙 확산과 함께 한국형 녹색분류체계(신축 PUE 1.4 미만·기축 1.5 미만) 및 온실가스 배출권거래제·에너지사용계획 규율이 맞물려, 기존 공랭 중심 데이터센터가 수랭(DLC·CDU)·액침냉각과 고효율 전력 설비로 얼마나 빠르게 전환되는지가 4개 단계의 비용과 수요를 가른다.",
+      "branches": [
+        {
+          "id": "SC-008-A",
+          "label": "갈림길 A · PUE·탄소 감축 요건 강화 및 수랭·액침 전환 가속",
+          "condition": "K-택소노미·배출권거래제·하위 시행령에서 PUE 관리 및 효율 기준이 실질적 인허가·금융 요건으로 강화되고 정부 R&D·실증과 맞물려 수랭·액침냉각 도입이 빨라지는 경우",
+          "path_effect": "차세대 냉각 설비 수요가 확대되고 클라우드 운영 전력 효율은 개선되나, IDC 단계는 초기 냉각 개조·인증 설비투자 부담과 녹색금융 우대가 병존.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "고효율 변압기·UPS·전력변환 설비 교체 수요(+)와 전체 전력 손실 절감 구조(-) 병존"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "직접칩냉각(DLC)·냉각수분배장치(CDU)·액침냉각·고효율 칠러 설비 도입 확대"
+            },
+            "ST4": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "K-택소노미 녹색금융·배출권 BAT 우대(+)와 초기 냉각 설비 개조·PUE 검증 CAPEX(-) 동시 작용"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "운영 효율 개선",
+              "reason": "고발열 차세대 GPU 랙 집적 수용력 확보 및 장기 단위 연산당 전력비(OPEX) 절감"
+            }
+          }
+        },
+        {
+          "id": "SC-008-B",
+          "label": "갈림길 B · 권고·자율 인증 유지 및 공랭 중심 점진 전환",
+          "condition": "PUE 기준이 법적 강제 없이 자율·권고 인증 수준에 머물고 고가 액침·수랭 설비의 상용 도입이 보수적으로 진행되는 경우",
+          "path_effect": "IDC의 단기 설비 개조 부담은 완화되나, 차세대 냉각 장비 교체 속도는 둔화되고 고밀도 GPU 랙 수용 및 장기 전력비·배출권 부담은 지속.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "기존 공랭 기반 배전·전력 설비 납품 유지(+)와 고효율 차세대 설비 전환 지연(-) 혼재"
+            },
+            "ST2": {
+              "dir": "negative",
+              "label": "전환 지연 부담",
+              "reason": "수랭·액침냉각 등 고부가 차세대 열관리 설비의 국내 상용 발주 속도 둔화"
+            },
+            "ST4": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "단기 냉각 개조 CAPEX 부담 완화(+)와 장기 전력비·온실가스 배출권·녹색금융 불이익(-) 병존"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "운영 제약 부담",
+              "reason": "고발열 GPU 랙 집적 한계 및 높은 PUE에 따른 장기 전력 운영비(OPEX) 부담 지속"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "2027년 3월 시행 예정인 AIDC 특별법 하위 시행령에 PUE 보고·효율 기준이 추가될지 여부와 국내 데이터센터 평균 PUE의 공식 전수 통계는 2026-12-21 기준 확정 전이다."
+      ],
+      "primary_source": "기후에너지환경부·환경부 한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2), 녹색건축물 조성 지원법, 에너지이용 합리화법, 온실가스 배출권거래제(KDCC PUE 검증), 산업통상자원부·과학기술정보통신부 차세대 냉각 R&D·실증 발표(2025~2026)"
     }
   ]
 }
