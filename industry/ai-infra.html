@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<title>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</title>
+<meta name="description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·규제·환율 변수 및 시나리오 방향성 지도 (v1)">
+<meta property="og:title" content="AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
+<meta property="og:description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·규제·환율 변수 및 시나리오 방향성 지도 (v1)">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg-canvas:#FFFFFF;--bg-subtle:#F8FAFC;--bg-muted:#F1F5F9;--bg-inverse:#0F172A;--surface:#FFFFFF;
+  --text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--text-inv:#FFFFFF;--link:#1D4ED8;--on-primary:#FFFFFF;
+  --border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#2563EB;--primary-hover:#1D4ED8;--primary-subtle:#EFF6FF;
+  --secondary-subtle:#F0FDFA;--warn-bg:#FFFBEB;--warn-border:#FCD34D;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;
+  --dir-pos:#15803D;--dir-pos-bg:#F0FDF4;--dir-pos-txt:#166534;
+  --dir-neg:#B91C1C;--dir-neg-bg:#FEF2F2;--dir-neg-txt:#991B1B;
+  --dir-mix:#B45309;--dir-mix-bg:#FFFBEB;--dir-mix-txt:#92400E;
+  --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-full:9999px;
+  --dur-fast:120ms;--ease:cubic-bezier(.2,0,0,1);--touch:44px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--bg-inverse:#F8FAFC;--surface:#1E293B;
+  --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--text-inv:#0F172A;--link:#93C5FD;--on-primary:#020617;
+  --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
+  --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+  --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
+  --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
+  --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--bg-inverse:#F8FAFC;--surface:#1E293B;
+    --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--text-inv:#0F172A;--link:#93C5FD;--on-primary:#020617;
+    --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
+    --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+    --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
+    --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
+    --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{margin:0;background:var(--bg-canvas);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+
+.top{padding:var(--s6) 0 var(--s3)}
+.back{margin:0 0 var(--s2);font-size:var(--fs-sm);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.back-links{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+h1{font-size:var(--fs-4xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.lead{margin-top:var(--s2);max-width:840px;color:var(--text-2);font-size:var(--fs-lg);line-height:1.5}
+.lead-sub{margin-top:var(--s1);max-width:840px;color:var(--text-2);font-size:var(--fs-sm);line-height:1.5}
+.lead2{margin-top:var(--s2);font-weight:700;font-size:var(--fs-md)}
+.steps3{margin-top:var(--s3);padding-left:var(--s5);list-style:decimal;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2) var(--s8);max-width:1080px;font-size:var(--fs-sm);line-height:1.55}
+.steps3 li::marker{font-weight:700}
+details.more{margin-top:var(--s3);max-width:840px;font-size:var(--fs-sm)}
+details.more summary{cursor:pointer;color:var(--link);font-weight:600}
+details.more p{margin-top:var(--s2);color:var(--text-2)}
+.meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-xs);color:var(--text-2)}
+.meta b{font-weight:600;color:var(--text)}
+.pagenav{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-sm)}
+.pagenav a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.theme-btn{flex:none;min-height:var(--touch);padding:0 var(--s3);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xs);font-weight:600;color:var(--text-2);cursor:pointer}
+.theme-btn:hover{border-color:var(--border-strong);color:var(--text)}
+
+.viewbar{position:sticky;top:0;z-index:100;background:var(--bg-canvas);border-bottom:1px solid var(--border)}
+.viewbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding-top:var(--s2);padding-bottom:var(--s2)}
+.seg{display:inline-flex;gap:var(--s1);padding:var(--s1);border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted)}
+.seg button{min-height:var(--touch);padding:0 var(--s4);border:0;border-radius:var(--r-sm);background:transparent;font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);border-radius:var(--r-full);background:var(--primary);vertical-align:1px}
+.now{flex:1 1 260px;min-width:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text-2)}
+.now b{color:var(--text);font-weight:600}
+
+.lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
+.lab-pub{background:var(--info-bg);border-color:var(--pub-border)}
+.lab-calc{background:var(--bg-muted)}
+.lab-scn{background:var(--surface);border:2px dashed var(--border-strong);padding:0 6px}
+.chip{display:inline-block;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2);white-space:nowrap}
+
+.picker{margin:0 0 var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s3) var(--s5)}
+.pk-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.picker h3{font-size:var(--fs-md);font-weight:700}
+.picker .hint{margin-top:2px;font-size:var(--fs-xs);color:var(--text-2)}
+.pk-grid{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--s2);align-items:stretch}
+.opt{position:relative;display:flex;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:block;width:100%;height:100%;min-height:var(--touch);padding:var(--s2) var(--s3) var(--s2) 38px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg-canvas);font-size:var(--fs-sm);line-height:1.45}
+.opt .box::before{content:"";position:absolute;left:13px;top:14px;width:15px;height:15px;border:1.5px solid var(--border-strong);border-radius:var(--r-full);background:var(--surface)}
+.opt input:checked+.box{border-color:var(--primary);background:var(--primary-subtle);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:checked+.box::before{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 4px,var(--surface) 5px)}
+.opt .t{display:block;font-weight:600;color:var(--text)}
+.opt .m{display:block;margin-top:2px;color:var(--text-2);font-size:var(--fs-xs)}
+.br-row{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--border)}
+.br-list{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+
+main section{padding:var(--s10) 0 0}
+#map-sec{padding-top:var(--s5)}
+h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.sec-lead{margin-top:var(--s2);max-width:760px;color:var(--text-2);font-size:var(--fs-sm)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+
+.map-card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg-subtle);padding:var(--s4) var(--s5)}
+.map-note{font-size:var(--fs-xs);color:var(--text-2);line-height:1.55;margin-bottom:var(--s3)}
+.legend-bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--s3);align-items:center}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line i{display:inline-block;width:24px;height:0;border-top:1.5px solid var(--border-strong)}
+.lg-line.dash i{border-top-style:dashed}
+.lg-line.accent i{border-top:2px solid var(--primary)}
+.svg-scroll{width:100%;overflow-x:auto}
+svg.ind-map{width:100%;min-width:720px;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g.static{cursor:default}
+.node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
+.node-g:not(.static):hover .box-rect{stroke:var(--primary);stroke-width:2}
+.node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.node-g.dir-pos .box-rect{fill:var(--dir-pos-bg);stroke:var(--dir-pos);stroke-width:2.2}
+.node-g.dir-neg .box-rect{fill:var(--dir-neg-bg);stroke:var(--dir-neg);stroke-width:3}
+.node-g.dir-mix .box-rect{fill:var(--dir-mix-bg);stroke:var(--dir-mix);stroke-width:2.2;stroke-dasharray:6 3}
+.node-g.dim{opacity:.32}
+.dir-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1px solid transparent}
+.dir-pill.pos{background:var(--dir-pos-bg);border-color:var(--dir-pos);color:var(--dir-pos-txt)}
+.dir-pill.neg{background:var(--dir-neg-bg);border-color:var(--dir-neg);color:var(--dir-neg-txt)}
+.dir-pill.mix{background:var(--dir-mix-bg);border-color:var(--dir-mix);color:var(--dir-mix-txt)}
+.dir-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
+.dir-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.45}
+.dir-row.pos{border-left:3px solid var(--dir-pos)}
+.dir-row.neg{border-left:3px solid var(--dir-neg)}
+.dir-row.mix{border-left:3px solid var(--dir-mix)}
+.dir-row b{display:inline-block;margin-right:6px;font-size:var(--fs-xs)}
+.out-rect{fill:var(--bg-canvas);stroke:var(--border);stroke-width:1;stroke-dasharray:4 3}
+.e-path{fill:none;stroke:var(--border-strong);stroke-width:1.25}
+.e-path.dash{stroke-dasharray:4 3;opacity:.75}
+.e-path.hi{stroke:var(--primary);stroke-width:2.2}
+.e-path.dim{opacity:.16}
+.e-lbl{font-size:10.5px;fill:var(--text-2);font-weight:500}
+
+.detail-card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5);position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto}
+.detail-card h3{font-size:var(--fs-xl);font-weight:700;line-height:1.3}
+.detail-sub{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--text-2)}
+.guide-list{margin-top:var(--s3);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm)}
+.guide-sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+.guide-sec h4{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.guide-sec p{font-size:var(--fs-sm);color:var(--text-2)}
+
+.yr-bar{display:flex;gap:var(--s1);margin-top:var(--s3)}
+.yr-btn{border:1px solid var(--border);background:var(--bg-canvas);color:var(--text-2);border-radius:var(--r-sm);min-height:var(--touch);padding:0 var(--s3);font-size:var(--fs-xs);font-weight:700;cursor:pointer}
+.yr-btn.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s2)}
+.stat-box{background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s2);text-align:center}
+.stat-box small{display:block;font-size:var(--fs-xs);color:var(--text-2)}
+.stat-box strong{display:block;font-size:var(--fs-lg);font-weight:700;margin-top:2px}
+.stat-box strong.neg{color:var(--neg)}
+.warn-strip{margin-top:var(--s2);padding:var(--s2) var(--s3);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-md);font-size:var(--fs-xs);color:var(--text)}
+
+.comp-ul{margin-top:var(--s2);border-top:1px solid var(--border)}
+.comp-ul li{padding:var(--s2) 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--fs-sm)}
+.comp-ul .r{text-align:right;font-size:var(--fs-xs);color:var(--text-2);white-space:nowrap}
+.edge-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.edge-ul li{padding:var(--s2) var(--s3);background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--r-md);font-size:var(--fs-xs)}
+.edge-ul b{color:var(--primary);display:block;margin-bottom:2px}
+
+.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+table.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+table.tbl th,table.tbl td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;background:var(--bg-muted)}
+.fbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.fchip{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:var(--r-full);min-height:var(--touch);padding:0 var(--s4);font-size:var(--fs-xs);font-weight:600;cursor:pointer}
+.fchip.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ecos-strip{margin-top:var(--s2);display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s1)}
+.ecos-item{background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--r-sm);padding:4px 6px;text-align:center;font-size:var(--fs-xs)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.gloss-item{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4)}
+.gloss-item dt{font-weight:700;font-size:var(--fs-sm)}
+.gloss-item dd{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--text-2)}
+.notice-ul{margin-top:var(--s2);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
+
+@media (max-width:1024px){
+  .map-grid{grid-template-columns:1fr}
+  .detail-card{position:static;max-height:none;overflow-y:visible}
+  .steps3,.br-list{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .wrap{padding:0 var(--s4)}
+  .top{padding:var(--s4) 0 var(--s2)}
+  h1{font-size:var(--fs-2xl)}
+  .lead{font-size:var(--fs-sm)}
+  .steps3{display:none}
+  .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="back">
+      <div class="back-links">
+        <a href="../bluespot.html#industry">산업 분석 목록</a>
+        <a href="./semiconductor.html">2호 반도체 산업 지도 보기 ↗</a>
+        <a href="./automotive.html">1호 자동차 산업 지도 보기 ↗</a>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
+    </div>
+    <h1>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</h1>
+    <p class="lead">전력기기·냉각·네트워크에서 데이터센터(IDC)·클라우드 인프라(IaaS)·AI 플랫폼(MSP)·보안 SW까지 일곱 단계로 나눠 그린 지도입니다. 국가 AI 컴퓨팅센터, 전력계통영향평가, CSAP·망분리, AI 기본법, 수출통제, 환율 변수가 어느 단계에 어떤 방향으로 작용하는지 1차 자료 범위에서 표시했습니다.</p>
+    <p class="lead-sub">반도체 칩 설계·제조는 2호(반도체 편) 영역으로 분리해 상호 연결했으며, 해외 칩사(NVIDIA·AMD 등)와 글로벌 하이퍼스케일러(AWS·Azure·GCP 등)는 외부 노드로 구분했습니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
+    <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
+
+    <ol class="steps3">
+      <li>지도에서 단계를 누르면 하는 일, 사 오는 것·파는 것, 연도별 단계 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
+      <li>'시나리오 보기'에서 변수를 고르면 전 단계 회사 목록이 접히고, 갈림길별 우호·부담·양면 방향이 색과 선종으로 구분됩니다.</li>
+      <li>표본이 3곳 이하인 단계(4단계 IDC · 5단계 IaaS)는 중앙값을 비워 두고 범위만 표기하며, CAPEX·PUE 규제는 v1.1 분기 갱신에서 보강합니다.</li>
+    </ol>
+
+    <details class="more">
+      <summary>이 페이지 소개 더 읽기</summary>
+      <p>유가증권·코스닥 후보 77개사의 Open DART 2025 사업보고서를 직접 조회해 2025 매출 500억 원 이상·단계 핵심 사업 기준을 충족한 34개 상장사를 확정했습니다. 1·2호와 동일한 비투자자문 공개 원칙과 회사 디자인 토큰 0.4.0을 적용했습니다.</p>
+    </details>
+
+    <div class="meta">
+      <span>기준 지도 자료 <b>2026-12-21</b> 기준 (v1)</span>
+      <span>Open DART 2025 사업보고서 실조회 <b>34곳</b> 확정</span>
+      <span>무료 · 광고 없음</span>
+    </div>
+
+    <nav class="pagenav" aria-label="페이지 안 이동">
+      <a href="#map-sec">산업 지도</a>
+      <a href="#schedule">변수 일정표 (8건)</a>
+      <a href="#glossary">용어 풀이</a>
+      <a href="#notice">고지와 출처</a>
+    </nav>
+  </div>
+</header>
+
+<div class="viewbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="지도 보기 전환">
+      <button type="button" id="btnBase" aria-pressed="true">기준 지도 보기</button>
+      <button type="button" id="btnScen" aria-pressed="false">시나리오 보기</button>
+    </div>
+    <div class="now" id="nowLine">지금: <b>기준 지도 보기</b>. 고른 변수가 없습니다.</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map-sec">
+    <div class="picker" id="scenPicker" hidden>
+      <div class="pk-head">
+        <div>
+          <h3>정책·전력·규제·환율 시나리오 고르기</h3>
+          <p class="hint">변수와 갈림길을 고르면 지도의 7개 단계가 우호·부담·양면 색과 선종으로 구분됩니다.</p>
+        </div>
+        <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
+      </div>
+      <div id="pkBody"><div class="pk-grid" id="scenOptions"></div></div>
+      <div class="br-row">
+        <div style="font-size:var(--fs-xs);font-weight:700;color:var(--text-2);">갈림길 고르기 (조건에 따라 달라지는 경로)</div>
+        <div class="br-list" id="branchOptions"></div>
+      </div>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-card">
+        <div class="map-note" id="mapNote"></div>
+        <div class="legend-bar" id="legendBar"></div>
+        <div class="svg-scroll" id="svgMount"></div>
+      </div>
+      <aside class="detail-card" id="detailCard" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>변수 일정표</h2>
+    <p class="sec-lead">1차 자료(법령·정부 발표·한국은행 ECOS)로 확인한 AI 인프라·클라우드 변수 8건입니다. CAPEX·수주잔고(AI-DR-09)와 PUE·액침냉각 규제(AI-DR-10)는 v1.1 분기 갱신으로 분리했습니다.</p>
+    <div class="fbar" id="driverFilters"></div>
+    <div class="card" style="padding:0;overflow-x:auto;"><table class="tbl" id="driverTbl"></table></div>
+  </section>
+
+  <section id="glossary">
+    <h2>용어 풀이</h2>
+    <dl class="gloss-grid">
+      <div class="gloss-item"><dt>AIDC (AI 데이터센터)</dt><dd>일반 서버보다 전력 밀도와 발열이 훨씬 높은 AI 학습·추론용 GPU 클러스터를 수용하는 전용 데이터센터입니다.</dd></div>
+      <div class="gloss-item"><dt>전력계통영향평가</dt><dd>분산에너지 특별법에 따라 10MW 이상 대규모 전력 사용 시설이 전력망에 미치는 영향을 사전에 심사하는 제도입니다.</dd></div>
+      <div class="gloss-item"><dt>IaaS · GPUaaS</dt><dd>서버·스토리지·네트워크(IaaS) 또는 고성능 GPU 연산 자원(GPUaaS)을 클라우드 형태로 빌려 쓰는 인프라 서비스입니다.</dd></div>
+      <div class="gloss-item"><dt>MSP · MLOps</dt><dd>기업의 클라우드 이관·최적화·운영을 대행하는 관리 서비스(MSP)와 AI 모델의 학습·배포·모니터링 체계(MLOps)입니다.</dd></div>
+      <div class="gloss-item"><dt>CSAP · N2SF</dt><dd>공공기관에 클라우드를 공급하기 위한 보안인증(CSAP)과 국가망보안체계(N2SF) 등급 기반 망분리 개편 프레임워크입니다.</dd></div>
+      <div class="gloss-item"><dt>표본 3곳 이하 중앙값 제외</dt><dd>4단계(IDC 3곳)·5단계(IaaS 3곳)처럼 확정 표본이 3곳 이하이면 대표 결정에 따라 중앙값을 싣지 않고 최소~최대 범위만 표기합니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="notice">
+    <h2>고지와 출처</h2>
+    <div class="card" style="margin-top:var(--s3);">
+      <h3 style="font-size:var(--fs-lg);font-weight:700;margin-bottom:var(--s2);">선정 기준 · 공개 원칙 · 범위 한계</h3>
+      <ul class="notice-ul" id="noticeList"></ul>
+    </div>
+  </section>
+
+  <footer><div id="footerLine"></div></footer>
+</main>
+
+<script>
+const BASE_DATA = {
+  "schema_version": "1.2",
+  "industry": "ai-infra",
+  "industry_name": "AI 인프라·클라우드",
+  "as_of": "2026-12-21",
+  "criteria_line": "회사 선정 기준: 유가증권·코스닥 상장사 중 2025 사업보고서 기준 해당 단계 핵심 사업을 영위하고 매출 500억 원 이상인 회사, 단계당 6곳 이하(가나다순·순서에 뜻 없음).",
+  "source_line": "출처: 금융감독원 전자공시(Open DART) 각 사 2025 사업보고서(텍스트 표기), 과학기술정보통신부·산업통상부·금융위원회 1차 발표, 한국은행 ECOS. 자료 기준일 2026-12-21.",
+  "governance": {
+    "public_only": true,
+    "company_values_exposed": false,
+    "stock_codes_exposed": false,
+    "dart_external_links_exposed": false,
+    "median_hide_max_n": 3,
+    "customer_real_names_exposed": false,
+    "cross_industry_margin_compare_allowed": false,
+    "semiconductor_cross_link": "./semiconductor.html",
+    "deferred_v1_1_drivers": [
+      "AI-DR-09",
+      "AI-DR-10"
+    ]
+  },
+  "stages": [
+    {
+      "id": "ST1",
+      "order": 1,
+      "name": "전력기기·배전·변압",
+      "short": "변압기·배전반·전력설비를 만든다",
+      "does": "AI 데이터센터 수전·배전에 필수인 초고압 변압기, 배전반, 차단기, 비상발전기 등 전력 인프라 설비를 제조·공급한다.",
+      "buys": "전기강판·동선·절연재 등 전력 원재료 (조사 범위 밖)",
+      "sells": "초고압 변압기, 배전반, 전력 제어·비상전원 설비",
+      "sample_count_2025": 6,
+      "year_discontinuity": false,
+      "discontinuity_note": null
+    },
+    {
+      "id": "ST2",
+      "order": 2,
+      "name": "냉각·공조·열관리",
+      "short": "데이터센터 공조·열관리를 맡는다",
+      "does": "고발열 AI 서버실과 클린룸·데이터센터의 항온항습, 냉동기, 공조·열관리 설비를 설계·공급한다.",
+      "buys": "압축기·열교환기·배관·냉매 부품",
+      "sells": "산업용 냉동기·공조기·클린룸/데이터센터 열관리 설비",
+      "sample_count_2025": 4,
+      "year_discontinuity": false,
+      "discontinuity_note": null
+    },
+    {
+      "id": "ST3",
+      "order": 3,
+      "name": "서버·광트랜시버·네트워크",
+      "short": "AI 서버 기판·네트워크 장비를 만든다",
+      "does": "AI 가속기용 초다층 기판(MLB), 광트랜시버, 스위치·라우터 등 고속 데이터 전송·네트워크 하드웨어를 공급한다. (반도체 칩 제조는 2호 영역)",
+      "buys": "AI 칩·반도체(2호 연계), 동박적층판·광소자",
+      "sells": "AI 서버용 고다층 기판, 광통신·네트워크 장비",
+      "sample_count_2025": 6,
+      "year_discontinuity": false,
+      "discontinuity_note": null
+    },
+    {
+      "id": "ST4",
+      "order": 4,
+      "name": "데이터센터 구축·운영(IDC)",
+      "short": "데이터센터 상면·전력·회선을 운영한다",
+      "does": "데이터센터(IDC) 상면 임대, 인터넷 연동(IX), 데이터센터 구축·IT 인프라 운영 서비스를 제공한다.",
+      "buys": "전력기기(1단계), 냉각·공조(2단계), 네트워크 장비(3단계)",
+      "sells": "데이터센터 코로케이션 상면, IX 회선, IDC 구축·운영",
+      "sample_count_2025": 3,
+      "year_discontinuity": false,
+      "discontinuity_note": "4단계(데이터센터 구축·운영(IDC))는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 대표 결정(A2)에 따라 중앙값은 비워 두고 범위만 표기한다."
+    },
+    {
+      "id": "ST5",
+      "order": 5,
+      "name": "클라우드 인프라(IaaS)·GPUaaS",
+      "short": "클라우드 서버·호스팅 인프라를 제공한다",
+      "does": "가상서버, 클라우드 인프라(IaaS), 호스팅 및 GPU 컴퓨팅 인프라 자원을 기업·기관에 제공한다.",
+      "buys": "IDC 상면·회선(4단계), 서버·네트워크(3단계), 해외 AI 칩",
+      "sells": "클라우드 컴퓨팅(IaaS), 호스팅·GPUaaS 인프라",
+      "sample_count_2025": 3,
+      "year_discontinuity": false,
+      "discontinuity_note": "5단계(클라우드 인프라(IaaS)·GPUaaS)는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 대표 결정(A2)에 따라 중앙값은 비워 두고 범위만 표기한다."
+    },
+    {
+      "id": "ST6",
+      "order": 6,
+      "name": "클라우드 관리(MSP)·AI 플랫폼",
+      "short": "클라우드 전환·AI 플랫폼을 구축한다",
+      "does": "기업·공공기관의 클라우드 전환·운영(MSP), 생성형 AI 플랫폼, 시스템 통합(SI) 및 데이터·MLOps 구축을 수행한다.",
+      "buys": "클라우드 인프라(5단계), 글로벌 하이퍼스케일러 자원",
+      "sells": "클라우드 MSP, 기업용 AI 플랫폼, 시스템 통합·운영",
+      "sample_count_2025": 6,
+      "year_discontinuity": false,
+      "discontinuity_note": null
+    },
+    {
+      "id": "ST7",
+      "order": 7,
+      "name": "AI 보안·관제·운영 SW",
+      "short": "클라우드·AI 보안과 관제를 맡는다",
+      "does": "클라우드·네트워크 보안, AI 기반 보안관제, 접근통제·인증 및 인프라 운영 소프트웨어를 공급한다.",
+      "buys": "개발·보안 인력 및 클라우드 실행 환경",
+      "sells": "클라우드·네트워크 보안 솔루션, 관제·인증 SW",
+      "sample_count_2025": 6,
+      "year_discontinuity": false,
+      "discontinuity_note": null
+    }
+  ],
+  "outside_nodes": [
+    {
+      "id": "UP_chip",
+      "kind": "upstream",
+      "name": "해외 AI 칩·가속기 (NVIDIA·AMD 등) · 2호 반도체 편 연계"
+    },
+    {
+      "id": "UP_global_cloud",
+      "kind": "upstream",
+      "name": "글로벌 하이퍼스케일러 (AWS·Azure·GCP 등)"
+    },
+    {
+      "id": "END_ax",
+      "kind": "demand",
+      "name": "최종 수요 (공공·금융·기업 AX)"
+    }
+  ],
+  "links": [
+    {
+      "id": "L-ST1-ST4",
+      "from": "ST1",
+      "to": "ST4",
+      "what": "데이터센터 수전용 초고압 변압기·배전반·비상전원 공급"
+    },
+    {
+      "id": "L-ST2-ST4",
+      "from": "ST2",
+      "to": "ST4",
+      "what": "서버실 고발열 대응 항온항습·냉동기·공조 설비 공급"
+    },
+    {
+      "id": "L-ST3-ST4",
+      "from": "ST3",
+      "to": "ST4",
+      "what": "데이터센터 내부 고속 스위치·광트랜시버·네트워크 장비 납품"
+    },
+    {
+      "id": "L-ST3-ST5",
+      "from": "ST3",
+      "to": "ST5",
+      "what": "클라우드·GPUaaS용 서버 기판·네트워크 인프라 공급"
+    },
+    {
+      "id": "L-ST4-ST5",
+      "from": "ST4",
+      "to": "ST5",
+      "what": "IDC 상면·전력·초고속 회선(IX) 코로케이션 제공"
+    },
+    {
+      "id": "L-ST4-ST6",
+      "from": "ST4",
+      "to": "ST6",
+      "what": "기업·공공 전용 데이터센터 인프라 및 운영 기반 제공"
+    },
+    {
+      "id": "L-ST5-ST6",
+      "from": "ST5",
+      "to": "ST6",
+      "what": "클라우드 IaaS·GPU 컴퓨팅 자원 공급"
+    },
+    {
+      "id": "L-ST5-ST7",
+      "from": "ST5",
+      "to": "ST7",
+      "what": "클라우드 워크로드·보안 관제 대상 인프라 연계"
+    },
+    {
+      "id": "L-ST7-ST4",
+      "from": "ST7",
+      "to": "ST4",
+      "what": "데이터센터 네트워크 보안·트래픽 제어 장비·관제 공급"
+    },
+    {
+      "id": "L-ST7-ST5",
+      "from": "ST7",
+      "to": "ST5",
+      "what": "클라우드 보안(CSAP 대응)·인증·접근통제 솔루션 공급"
+    },
+    {
+      "id": "L-ST7-ST6",
+      "from": "ST7",
+      "to": "ST6",
+      "what": "기업용 AI 플랫폼·MSP 보안 검증·운영 관제 연계"
+    }
+  ],
+  "companies": [
+    {
+      "id": "C-01",
+      "name": "산일전기",
+      "stage_id": "ST1",
+      "segment": "특수변압기·전력변압기",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260403003697"
+    },
+    {
+      "id": "C-02",
+      "name": "엘에스일렉트릭",
+      "stage_id": "ST1",
+      "segment": "전력기기·전력인프라·자동화",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260318001243"
+    },
+    {
+      "id": "C-03",
+      "name": "일진전기",
+      "stage_id": "ST1",
+      "segment": "중전기(변압기·차단기)·전선",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260311004216"
+    },
+    {
+      "id": "C-04",
+      "name": "제룡전기",
+      "stage_id": "ST1",
+      "segment": "변압기·개폐기 등 전력기기",
+      "basis": "별도",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260602000220"
+    },
+    {
+      "id": "C-05",
+      "name": "효성중공업",
+      "stage_id": "ST1",
+      "segment": "중공업(초고압 변압기·차단기)",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260323001004"
+    },
+    {
+      "id": "C-06",
+      "name": "HD현대일렉트릭",
+      "stage_id": "ST1",
+      "segment": "전력기기·배전기기·회전기기",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260316000940"
+    },
+    {
+      "id": "C-07",
+      "name": "성도이엔지",
+      "stage_id": "ST2",
+      "segment": "하이테크 설비·클린룸/공조 엔지니어링",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260319001406"
+    },
+    {
+      "id": "C-08",
+      "name": "신성이엔지",
+      "stage_id": "ST2",
+      "segment": "클린환경(클린룸·공조·열관리)",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260318000940"
+    },
+    {
+      "id": "C-09",
+      "name": "오텍",
+      "stage_id": "ST2",
+      "segment": "냉난방 공조(캐리어)·특수냉동",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260319001411"
+    },
+    {
+      "id": "C-10",
+      "name": "케이엔솔",
+      "stage_id": "ST2",
+      "segment": "클린룸·드라이룸·데이터센터 공조",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260616000254"
+    },
+    {
+      "id": "C-11",
+      "name": "다산네트웍스",
+      "stage_id": "ST3",
+      "segment": "네트워크 통신장비·스위치/라우터",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260323001163"
+    },
+    {
+      "id": "C-12",
+      "name": "링네트",
+      "stage_id": "ST3",
+      "segment": "네트워크 통합(NI)·서버/스토리지",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260311003176"
+    },
+    {
+      "id": "C-13",
+      "name": "쏠리드",
+      "stage_id": "ST3",
+      "segment": "무선·유선 통신 네트워크 장비",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260324000935"
+    },
+    {
+      "id": "C-14",
+      "name": "에스넷",
+      "stage_id": "ST3",
+      "segment": "네트워크·AI 인프라 통합 구축",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260317000794"
+    },
+    {
+      "id": "C-15",
+      "name": "유비쿼스",
+      "stage_id": "ST3",
+      "segment": "초고속 유선 네트워크 스위치·장비",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260310002770"
+    },
+    {
+      "id": "C-16",
+      "name": "이수페타시스",
+      "stage_id": "ST3",
+      "segment": "AI 서버·네트워크용 고다층 인쇄회로기판(MLB)",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260323000847"
+    },
+    {
+      "id": "C-17",
+      "name": "데이타솔루션",
+      "stage_id": "ST4",
+      "segment": "데이터센터 인프라·스토리지 구축",
+      "basis": "별도",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260316001182"
+    },
+    {
+      "id": "C-18",
+      "name": "롯데이노베이트",
+      "stage_id": "ST4",
+      "segment": "데이터센터(IDC)·IT 인프라 운영",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260313000002"
+    },
+    {
+      "id": "C-19",
+      "name": "케이아이엔엑스",
+      "stage_id": "ST4",
+      "segment": "인터넷 연동(IX)·데이터센터(IDC) 상면 운영",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260318001005"
+    },
+    {
+      "id": "C-20",
+      "name": "가비아",
+      "stage_id": "ST5",
+      "segment": "클라우드 인프라(IaaS)·호스팅·IDC",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260318001522"
+    },
+    {
+      "id": "C-21",
+      "name": "나무AX",
+      "stage_id": "ST5",
+      "segment": "클라우드·AI 가상화 인프라 구축·운영",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260727000316"
+    },
+    {
+      "id": "C-22",
+      "name": "카페24",
+      "stage_id": "ST5",
+      "segment": "클라우드 기반 커머스 인프라·호스팅",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260317000899"
+    },
+    {
+      "id": "C-23",
+      "name": "삼성에스디에스",
+      "stage_id": "ST6",
+      "segment": "클라우드(CSP/MSP)·IT서비스·생성형 AI 플랫폼",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260310002989"
+    },
+    {
+      "id": "C-24",
+      "name": "셀바스AI",
+      "stage_id": "ST6",
+      "segment": "음성·자연어 AI 플랫폼 및 솔루션",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260319001250"
+    },
+    {
+      "id": "C-25",
+      "name": "아이티센엔텍",
+      "stage_id": "ST6",
+      "segment": "공공·금융 클라우드 전환·시스템 통합",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260318001626"
+    },
+    {
+      "id": "C-26",
+      "name": "포스코DX",
+      "stage_id": "ST6",
+      "segment": "산업 AI·스마트팩토리·IT/클라우드 운영",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260417000431"
+    },
+    {
+      "id": "C-27",
+      "name": "현대오토에버",
+      "stage_id": "ST6",
+      "segment": "엔터프라이즈 IT·클라우드·모빌리티 SW",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260318001324"
+    },
+    {
+      "id": "C-28",
+      "name": "LG씨엔에스",
+      "stage_id": "ST6",
+      "segment": "클라우드(MSP)·AI 전환(AX)·데이터센터 IT",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260316000832"
+    },
+    {
+      "id": "C-29",
+      "name": "드림시큐리티",
+      "stage_id": "ST7",
+      "segment": "인증·암호·클라우드 보안 솔루션",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260318001615"
+    },
+    {
+      "id": "C-30",
+      "name": "라온시큐어",
+      "stage_id": "ST7",
+      "segment": "모바일·인증·제로트러스트 보안 SW",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260320000835"
+    },
+    {
+      "id": "C-31",
+      "name": "아톤",
+      "stage_id": "ST7",
+      "segment": "핀테크 인증·보안 솔루션",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260320001370"
+    },
+    {
+      "id": "C-32",
+      "name": "안랩",
+      "stage_id": "ST7",
+      "segment": "엔드포인트·네트워크·클라우드 보안 및 관제",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260320000868"
+    },
+    {
+      "id": "C-33",
+      "name": "윈스테크넷",
+      "stage_id": "ST7",
+      "segment": "네트워크 침입방지(IPS)·보안관제",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260312000862"
+    },
+    {
+      "id": "C-34",
+      "name": "파이오링크",
+      "stage_id": "ST7",
+      "segment": "애플리케이션 전송(ADC)·클라우드 보안 스위치",
+      "basis": "연결",
+      "report": "2025 사업보고서",
+      "rcept_no": "20260320000730"
+    }
+  ],
+  "stage_summaries": [
+    {
+      "stage_id": "ST1",
+      "period": "2023",
+      "sample_n": 6,
+      "min": {
+        "display": "4.9%",
+        "value": 4.8733,
+        "is_negative": false
+      },
+      "max": {
+        "display": "38.1%",
+        "value": 38.1382,
+        "is_negative": false
+      },
+      "median": {
+        "display": "9.7%",
+        "value": 9.671,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST1",
+      "period": "2024",
+      "sample_n": 6,
+      "min": {
+        "display": "5.1%",
+        "value": 5.0558,
+        "is_negative": false
+      },
+      "max": {
+        "display": "37.2%",
+        "value": 37.2408,
+        "is_negative": false
+      },
+      "median": {
+        "display": "14.3%",
+        "value": 14.3486,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST1",
+      "period": "2025",
+      "sample_n": 6,
+      "min": {
+        "display": "7.4%",
+        "value": 7.3966,
+        "is_negative": false
+      },
+      "max": {
+        "display": "35.6%",
+        "value": 35.5883,
+        "is_negative": false
+      },
+      "median": {
+        "display": "18.5%",
+        "value": 18.4566,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST2",
+      "period": "2023",
+      "sample_n": 4,
+      "min": {
+        "display": "-1.0%",
+        "value": -1.0175,
+        "is_negative": true
+      },
+      "max": {
+        "display": "4.4%",
+        "value": 4.4241,
+        "is_negative": false
+      },
+      "median": {
+        "display": "1.5%",
+        "value": 1.5454,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST2",
+      "period": "2024",
+      "sample_n": 4,
+      "min": {
+        "display": "-1.6%",
+        "value": -1.6362,
+        "is_negative": true
+      },
+      "max": {
+        "display": "4.6%",
+        "value": 4.5627,
+        "is_negative": false
+      },
+      "median": {
+        "display": "1.8%",
+        "value": 1.794,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST2",
+      "period": "2025",
+      "sample_n": 4,
+      "min": {
+        "display": "-13.4%",
+        "value": -13.3779,
+        "is_negative": true
+      },
+      "max": {
+        "display": "7.8%",
+        "value": 7.7613,
+        "is_negative": false
+      },
+      "median": {
+        "display": "0.0%",
+        "value": -0.0199,
+        "is_negative": true
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST3",
+      "period": "2023",
+      "sample_n": 6,
+      "min": {
+        "display": "-1.4%",
+        "value": -1.3565,
+        "is_negative": true
+      },
+      "max": {
+        "display": "19.3%",
+        "value": 19.3235,
+        "is_negative": false
+      },
+      "median": {
+        "display": "8.4%",
+        "value": 8.3575,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST3",
+      "period": "2024",
+      "sample_n": 6,
+      "min": {
+        "display": "-2.4%",
+        "value": -2.4054,
+        "is_negative": true
+      },
+      "max": {
+        "display": "12.2%",
+        "value": 12.1738,
+        "is_negative": false
+      },
+      "median": {
+        "display": "9.5%",
+        "value": 9.4836,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST3",
+      "period": "2025",
+      "sample_n": 6,
+      "min": {
+        "display": "2.3%",
+        "value": 2.3306,
+        "is_negative": false
+      },
+      "max": {
+        "display": "19.8%",
+        "value": 19.8427,
+        "is_negative": false
+      },
+      "median": {
+        "display": "9.6%",
+        "value": 9.5535,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST4",
+      "period": "2023",
+      "sample_n": 3,
+      "min": {
+        "display": "1.3%",
+        "value": 1.2729,
+        "is_negative": false
+      },
+      "max": {
+        "display": "21.7%",
+        "value": 21.6534,
+        "is_negative": false
+      },
+      "median": null,
+      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+    },
+    {
+      "stage_id": "ST4",
+      "period": "2024",
+      "sample_n": 3,
+      "min": {
+        "display": "0.1%",
+        "value": 0.0531,
+        "is_negative": false
+      },
+      "max": {
+        "display": "17.1%",
+        "value": 17.0855,
+        "is_negative": false
+      },
+      "median": null,
+      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+    },
+    {
+      "stage_id": "ST4",
+      "period": "2025",
+      "sample_n": 3,
+      "min": {
+        "display": "1.2%",
+        "value": 1.1725,
+        "is_negative": false
+      },
+      "max": {
+        "display": "15.0%",
+        "value": 14.9979,
+        "is_negative": false
+      },
+      "median": null,
+      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+    },
+    {
+      "stage_id": "ST5",
+      "period": "2023",
+      "sample_n": 3,
+      "min": {
+        "display": "-0.8%",
+        "value": -0.828,
+        "is_negative": true
+      },
+      "max": {
+        "display": "16.3%",
+        "value": 16.286,
+        "is_negative": false
+      },
+      "median": null,
+      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+    },
+    {
+      "stage_id": "ST5",
+      "period": "2024",
+      "sample_n": 3,
+      "min": {
+        "display": "-2.4%",
+        "value": -2.4365,
+        "is_negative": true
+      },
+      "max": {
+        "display": "12.4%",
+        "value": 12.4319,
+        "is_negative": false
+      },
+      "median": null,
+      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+    },
+    {
+      "stage_id": "ST5",
+      "period": "2025",
+      "sample_n": 3,
+      "min": {
+        "display": "2.2%",
+        "value": 2.2012,
+        "is_negative": false
+      },
+      "max": {
+        "display": "12.8%",
+        "value": 12.78,
+        "is_negative": false
+      },
+      "median": null,
+      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+    },
+    {
+      "stage_id": "ST6",
+      "period": "2023",
+      "sample_n": 6,
+      "min": {
+        "display": "2.1%",
+        "value": 2.1427,
+        "is_negative": false
+      },
+      "max": {
+        "display": "8.3%",
+        "value": 8.2787,
+        "is_negative": false
+      },
+      "median": {
+        "display": "6.8%",
+        "value": 6.7643,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST6",
+      "period": "2024",
+      "sample_n": 6,
+      "min": {
+        "display": "0.7%",
+        "value": 0.7114,
+        "is_negative": false
+      },
+      "max": {
+        "display": "8.6%",
+        "value": 8.5726,
+        "is_negative": false
+      },
+      "median": {
+        "display": "6.3%",
+        "value": 6.3161,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST6",
+      "period": "2025",
+      "sample_n": 6,
+      "min": {
+        "display": "1.3%",
+        "value": 1.2913,
+        "is_negative": false
+      },
+      "max": {
+        "display": "9.0%",
+        "value": 9.0028,
+        "is_negative": false
+      },
+      "median": {
+        "display": "5.8%",
+        "value": 5.8104,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST7",
+      "period": "2023",
+      "sample_n": 6,
+      "min": {
+        "display": "-3.2%",
+        "value": -3.1887,
+        "is_negative": true
+      },
+      "max": {
+        "display": "21.6%",
+        "value": 21.6087,
+        "is_negative": false
+      },
+      "median": {
+        "display": "14.8%",
+        "value": 14.7778,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST7",
+      "period": "2024",
+      "sample_n": 6,
+      "min": {
+        "display": "3.1%",
+        "value": 3.1482,
+        "is_negative": false
+      },
+      "max": {
+        "display": "22.1%",
+        "value": 22.0668,
+        "is_negative": false
+      },
+      "median": {
+        "display": "10.1%",
+        "value": 10.0816,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    },
+    {
+      "stage_id": "ST7",
+      "period": "2025",
+      "sample_n": 6,
+      "min": {
+        "display": "4.4%",
+        "value": 4.3643,
+        "is_negative": false
+      },
+      "max": {
+        "display": "21.5%",
+        "value": 21.4598,
+        "is_negative": false
+      },
+      "median": {
+        "display": "10.3%",
+        "value": 10.3319,
+        "is_negative": false
+      },
+      "median_hidden_reason": null
+    }
+  ],
+  "limitations": [
+    "해외 AI 칩 공급사(NVIDIA·AMD 등), 글로벌 하이퍼스케일러(AWS·Azure·GCP 등), 국내 비상장 IDC·클라우드 사업자 및 2025 매출 500억 원 미만 기업은 국내 상장사 본편 범위 밖이다.",
+    "회사별 이익률·매출액·해외 비중 및 종목코드는 공개 화면에 싣지 않는다(대표 결정 A1 승계).",
+    "표본이 3곳 이하인 단계(4단계 IDC 3곳 · 5단계 클라우드 IaaS 3곳)는 중앙값을 비워 두고 범위만 표기한다(대표 결정 A2).",
+    "본 지도는 무료 공개 연구·정보 서비스이며 투자 자문·주가 전망·회사 서열 평가가 아니다."
+  ]
+};
+const DRIVERS_DATA = {
+  "schema_version": "1.2",
+  "industry": "ai-infra",
+  "as_of": "2026-12-21",
+  "deferred_to_v1_1": [
+    {
+      "id": "AI-DR-09",
+      "area": "설비·수주",
+      "name": "국내 주요 상장사 AI 인프라 CAPEX 및 전력기기·IDC 수주잔고",
+      "reason": "CEO G1 결정(A3)에 따라 v1.1 분기 갱신으로 분리(2026 사업보고서 및 분기보고서 원문 기반 추적 예정)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4"
+      ]
+    },
+    {
+      "id": "AI-DR-10",
+      "area": "에너지·효율",
+      "name": "데이터센터 에너지효율(PUE)·액침/수랭 전환 및 탄소 규제",
+      "reason": "CEO G1 결정(A3)에 따라 v1.1로 분리(법적 의무 기준과 권고·인증 기준 분리 확인 후 편입 예정)",
+      "touches": [
+        "ST2",
+        "ST4"
+      ]
+    }
+  ],
+  "excluded_by_policy": [
+    "민간 리서치 기관의 AI 시장 규모 추정치, GPU 가격 추정치, 애널리스트 실적 컨센서스는 이용 조건 및 서비스 원칙상 배제 유지"
+  ],
+  "drivers": [
+    {
+      "id": "AI-DR-01",
+      "area": "정책·인프라",
+      "name": "국가 AI 컴퓨팅센터 구축 및 정부 GPU 확보 정책",
+      "status": "착공 진행 중 (SPC '코아크(KOACC)' 설립 2026-06 · 전남 해남 솔라시도 착공 2026-08-03)",
+      "summary": "민관합작 특수목적법인(SPC)을 통해 전남 해남 솔라시도에 국가 AI 컴퓨팅센터를 착공했으며, 2028년 첨단 GPU 1.5만 장 이상·2030년 5만 장 이상 확보 목표와 2027년 조기 서비스·첨단 GPU 활용 지원 사업을 병행 추진 중이다.",
+      "next_event": "2027년 조기 서비스 개시 일정 및 첨단 GPU 조달·예산 집행 공고 확인 (연·반기)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-001)",
+      "primary_source": "과학기술정보통신부 보도자료·정책브리핑(국가 AI 컴퓨팅센터 추진방안 개편 2025-09, SPC '코아크(KOACC)' 설립 2026-06, 전남 해남 착공 2026-08-03)"
+    },
+    {
+      "id": "AI-DR-02",
+      "area": "전력·입지",
+      "name": "분산에너지 특별법·전력계통영향평가 및 AIDC 특례",
+      "status": "고시 본격 시행 중 (분산에너지법 2024-06-14 · 계통영향평가 운영규정 2026-11 시행)",
+      "summary": "수도권 데이터센터 전력계통영향평가 통과 기준이 70점에서 75점으로 상향되고 결과서 양도 금지 및 유효기간 1년이 적용됐다. 비수도권 50MW 이하 AI 데이터센터 평가 면제 등 비수도권 분산 및 AIDC 특례 트랙이 병행 작동 중이다.",
+      "next_event": "계통영향평가 고시 운영 점검 및 AIDC 특별법 입법·시행령 제정 현황 확인 (수시)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST4",
+        "ST5"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-002)",
+      "primary_source": "분산에너지 활성화 특별법(2024-06-14 시행), 기후에너지환경부·산업통상자원부 전력계통영향평가 제도 운영에 관한 규정 고시(2026-11 시행)"
+    },
+    {
+      "id": "AI-DR-03",
+      "area": "전력·요금",
+      "name": "제11차 전력수급기본계획 및 송배전망·산업용 전기요금",
+      "status": "계획 확정 시행 중 (제11차 전력수급기본계획 2024~2038)",
+      "summary": "제11차 전력수급기본계획에 2038년 데이터센터 전력수요 약 6.2GW(모형 1.8GW+추가 4.4GW)가 반영됐으며, 제11차 장기 송·변전 설비계획과 지역별 차등요금·산업용 전기요금 현실화 논의가 병행되고 있다.",
+      "next_event": "분기별 연료비조정단가·산업용(을) 전기요금 고시 및 지역별 차등요금 시행 일정 확인 (분기)",
+      "touches": [
+        "ST1",
+        "ST4",
+        "ST5"
+      ],
+      "scenario_scope": "일정표 전용 (분기별 전기요금·송변전 설비계획 이행 추적)",
+      "primary_source": "산업통상자원부 제11차 전력수급기본계획(2024~2038) 및 제11차 장기 송·변전 설비계획, KDI·국회도서관 자료"
+    },
+    {
+      "id": "AI-DR-04",
+      "area": "보안·규제",
+      "name": "공공 클라우드 보안인증(CSAP)·N2SF 개편 및 금융권 망분리 개선",
+      "status": "개편 추진 중 (국가 망 보안체계 N2SF 전환 · 2026년 금융보안원 평가체계 869항목 적용)",
+      "summary": "공공 CSAP와 보안검증의 단일화 및 국가 망 보안체계(N2SF)·CSO 등급 전환이 추진 중이며, 금융권은 망분리 개선 로드맵과 전자금융감독규정 개정, 클라우드 관리체계 73개 항목이 신설된 2026년 평가체계(총 869항목)를 적용하고 있다.",
+      "next_event": "N2SF 확정 지침 공표 및 전자금융감독규정·디지털금융보안법(가칭) 입법 점검 (수시·반기)",
+      "touches": [
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-003)",
+      "primary_source": "금융위원회 망분리 개선 로드맵·전자금융감독규정 개정 자료, 금융보안원 2026년 평가체계 안내, 과학기술정보통신부 CSAP·N2SF 자료"
+    },
+    {
+      "id": "AI-DR-05",
+      "area": "정책·법령",
+      "name": "인공지능 기본법(AI 기본법) 시행 및 하위 법령",
+      "status": "본시행 중 (2026-01-22 시행 · 일부 조항 2026-01-24 시행)",
+      "summary": "「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」이 시행되어 고영향 AI 위험관리·사람 감독 의무, 생성형 AI 사전 고지·식별 표시 의무, 국가인공지능위원회 법정화가 발효됐으며 하위 고시·가이드라인 정비 및 계도 점검이 진행 중이다.",
+      "next_event": "고영향 AI 세부 기준 고시 개정 및 계도기간 종료·과태료 적용 범위 점검 (수시)",
+      "touches": [
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-004)",
+      "primary_source": "법제처 국가법령정보센터 인공지능 발전과 신뢰 기반 조성 등에 관한 기본법(2026-01-22 시행), 과학기술정보통신부 하위 법령·가이드라인 발표"
+    },
+    {
+      "id": "AI-DR-06",
+      "area": "수출통제",
+      "name": "미국 BIS 대중 AI 칩·클라우드 원격접속 수출통제(EAR §744.24)",
+      "status": "발효 중 (AI Diffusion Rule 2026-11 공식 폐지 · EAR §744.24 2026-11-19 발효)",
+      "summary": "미 상무부 BIS가 기존 AI Diffusion Rule을 공식 폐지하고 「첨단 반도체 원격접속 규제(EAR §744.24)」를 발효했다. 제3국 데이터센터 총처리성능(TPP) 1,200만 초과 시 중국·마카오·D:5 그룹 기업 대상 원격 연산 제공을 통제하고 중계국 목적지 통제를 강화했다.",
+      "next_event": "미 BIS 추가 가이드라인·허가 기준 개정 및 국내 CSP·IDC 실사 지침 확인 (수시)",
+      "touches": [
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-005)",
+      "primary_source": "미국 상무부 산업안보국(BIS)·Federal Register EAR §744.24(2026-11-19 발효)"
+    },
+    {
+      "id": "AI-DR-07",
+      "area": "정책·세제",
+      "name": "조세특례제한법 AI 국가전략기술 R&D 및 AIDC 세액공제",
+      "status": "R&D 세액공제 시행 중 · 코로케이션 AIDC 통합투자세액공제 개정안 심사 중",
+      "summary": "2025년 조세특례제한법 시행령 개정으로 생성형·에이전트 AI 등 5대 분야가 국가전략기술에 편입되어 GPU 임차비·학습데이터 비용 R&D 공제가 적용 중이며, 코로케이션(임대형) AIDC 건축물·전력·냉각 설비를 통합투자세액공제 대상에 포함하는 개정안이 국회 심사 중이다.",
+      "next_event": "정기국회 조세특례제한법 개정안 본회의 최종 처리 및 시행령 공포 확인 (연 1회, 연말~연초)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST4",
+        "ST5",
+        "ST6"
+      ],
+      "scenario_scope": "일정표 전용 (정기국회 세법 개정안 최종 처리 추적)",
+      "primary_source": "기획재정부·정책브리핑 조세특례제한법 시행령(2025년 개정), 국회 의안정보시스템 조세특례제한법 개정안"
+    },
+    {
+      "id": "AI-DR-08",
+      "area": "거시·환율",
+      "name": "원/미국달러 환율 (한국은행 ECOS 매매기준율)",
+      "status": "실측 반영 (2026-12-01~14: 1,315.2~1,333.7원)",
+      "summary": "AI 인프라·클라우드 밸류체인은 전력기기·냉각 설비의 해외 달러 수출과 해외 AI 가속기·서버·네트워크 장비 조달 및 글로벌 클라우드 정산이 공존해, 원/달러 환율 변동이 단계별로 상반된 방향으로 작용한다.",
+      "next_event": "매월 말·분기 말 한국은행 ECOS 공식 시계열 갱신",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-006)",
+      "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율 (2026-12-01 1,333.7원 · 12-04 1,321.0원 · 12-08 1,315.2원 · 12-11 1,319.6원 · 12-14 1,331.5원, 조회일 2026-12-21)",
+      "ecos_series": [
+        {
+          "date": "2026-12-01",
+          "value": 1333.7,
+          "display": "1,333.7원"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 1321.0,
+          "display": "1,321.0원"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 1315.2,
+          "display": "1,315.2원"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 1319.6,
+          "display": "1,319.6원"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 1331.5,
+          "display": "1,331.5원"
+        }
+      ]
+    }
+  ]
+}
+;
+const SCENARIOS_DATA = {
+  "schema_version": "1.2",
+  "industry": "ai-infra",
+  "as_of": "2026-12-21",
+  "display_rule": "시나리오 선택 시 전 단계의 회사 이름 목록은 접는다(CEO G1 결정 A1 승계). 시나리오는 단계와 연결선에만 닿으며 개별 기업명 및 투자 권유·향후 시세·특정 종목 유불리 표현을 쓰지 않는다.",
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "driver_id": "AI-DR-01",
+      "title": "국가 AI 컴퓨팅센터 구축 및 정부 GPU 확보 속도",
+      "status": "전남 해남 솔라시도 착공 진행 중 (2027년 조기 서비스·2028년 1.5만 장+ 목표)",
+      "decision_due": "2027년 조기 서비스 개시 및 연·반기 예산 집행 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST4",
+        "L-ST3-ST4",
+        "L-ST3-ST5",
+        "L-ST4-ST5"
+      ],
+      "mechanism": "국가 AI 컴퓨팅센터 착공과 정부 첨단 GPU 확보 사업은 초대규모 AI 데이터센터 상면 구축과 연산 클러스터 가동 일정을 결정한다. 전력·냉각·서버 납품에서 IDC 건설과 국내 GPUaaS 운영까지 물리·클라우드 인프라 5개 단계에 연쇄적으로 닿는다.",
+      "branches": [
+        {
+          "id": "SC-001-A",
+          "label": "갈림길 A · 계획대로 적기 조달·착공",
+          "condition": "민관합작 SPC의 전남 해남 센터 공정과 2027년 조기 서비스·첨단 GPU 조달 예산이 계획 일정대로 집행되는 경우",
+          "path_effect": "전력기기·냉각·서버→IDC 공급선과 IDC→클라우드(IaaS/GPUaaS) 상면·연산 가동 일정의 가시성 확보.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "초대규모 AI 데이터센터 인입용 초고압 변압기·배전반·UPS 설비 발주 일정 가시화"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "고발열 GPU 랙 대응 수랭·액침 및 대형 칠러 공조 설비 도입 확대"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "AI 서버 조립·고속 광트랜시버·네트워크 스위치 적기 납품 수요 연결"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "국가 AI 컴퓨팅센터 건축·MEP EPC 공정 및 대규모 상면 운영 물량 확보"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "공공·산학연 대상 GPUaaS 조기 서비스 및 국가 클라우드 연산 자원 운용 기반 확대"
+            }
+          }
+        },
+        {
+          "id": "SC-001-B",
+          "label": "갈림길 B · GPU 조달·예산 집행 지연",
+          "condition": "해외 첨단 GPU 수급 병목이나 정부 예산·민간 출자 집행 지연으로 구축·조기 서비스 일정이 순연되는 경우",
+          "path_effect": "IDC 착공·준공 일정과 서버·전력·냉각 설비 입고 시점이 동반 이연되며 클라우드 GPUaaS 개시 시점도 지연.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "negative",
+              "label": "일정 순연 부담",
+              "reason": "대형 데이터센터 전력 설비 발주 및 납품 검수 시점 이연"
+            },
+            "ST2": {
+              "dir": "negative",
+              "label": "일정 순연 부담",
+              "reason": "고밀도 GPU 랙 반입 지연에 따른 냉각·열관리 설비 납기 순연"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "조달·납품 부담",
+              "reason": "GPU 확보 지연으로 AI 서버·광트랜시버·네트워크 장비 통합 출하 지연"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "일정 순연 부담",
+              "reason": "EPC 공정 지연 및 상면 가동률 상승 시점 이연에 따른 고정비 부담"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "가동 지연 부담",
+              "reason": "2027년 조기 서비스 및 GPUaaS 연산 자원 공급 개시 지연"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "2027년 최종 확정 예산 규모와 연도별 GPU 세부 조달 물량·단가는 2026-12-21 기준 개별 공고 확정 전이다."
+      ],
+      "primary_source": "과학기술정보통신부 보도자료·정책브리핑(2025-09 추진방안 개편, 2026-06 SPC 설립, 2026-08-03 착공)"
+    },
+    {
+      "id": "SC-002",
+      "driver_id": "AI-DR-02",
+      "title": "분산에너지·전력계통영향평가(수도권 강화·비수도권 특례)",
+      "status": "2026-11 계통영향평가 운영규정 고시 시행 · AIDC 특별법 병행 추진",
+      "decision_due": "고시 운영 점검 및 AIDC 특별법 입법·시행령 확정 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST4",
+        "ST5"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST4",
+        "L-ST4-ST5"
+      ],
+      "mechanism": "수도권 전력계통영향평가 통과 기준 상향(70→75점), 결과서 양도 금지, 유효기간 1년 적용은 수도권 신규 데이터센터 인허가 문턱을 높이는 반면, 비수도권 50MW 이하 평가 면제 등 분산 특례는 지방 신규 부지 개발 경로를 열어준다.",
+      "branches": [
+        {
+          "id": "SC-002-A",
+          "label": "갈림길 A · 비수도권 분산 및 전력 인허가 신속화",
+          "condition": "비수도권 50MW 이하 AIDC 평가 면제와 분산에너지 특화지역·AIDC 특별법 특례가 안착해 지방 신규 데이터센터 인허가가 신속히 진행되는 경우",
+          "path_effect": "비수도권 중심의 신규 IDC 착공이 전력기기·냉각 설비 발주로 이어지며, 국내 클라우드 사업자의 대규모 AI 학습용 상면 확보 여건 개선.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "비수도권 신규 데이터센터 및 분산전원 계통 연계용 변압기·배전 설비 수요 확대"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "신규 비수도권 AIDC 증설에 따른 고효율 냉각·공조 설비 발주 연결"
+            },
+            "ST4": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "비수도권 특례로 신규 부지·EPC 물량(+) 확보되나 수도권 입지 규제 강화(-) 및 회선·운영 분산 부담 병존"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "부담 완화",
+              "reason": "대규모 AI 학습 클러스터용 비수도권 상면·전력 확보 가시성 개선"
+            }
+          }
+        },
+        {
+          "id": "SC-002-B",
+          "label": "갈림길 B · 수도권 계통 심사 탈락·신규 DC 지연",
+          "condition": "수도권 75점 기준 미달·유효기간 1년 만료로 인허가 탈락이 늘고 비수도권 특례 입법·계통 보강도 지연되는 경우",
+          "path_effect": "신규 IDC 착공 자체가 병목에 걸리며 전력기기·냉각→IDC 납품 일정과 IDC→클라우드 상면 공급이 연쇄적으로 지연.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "negative",
+              "label": "비용·절차 부담",
+              "reason": "신규 데이터센터 착공 지연으로 국내 IDC향 배전·변압 설비 발주 이연"
+            },
+            "ST2": {
+              "dir": "negative",
+              "label": "비용·절차 부담",
+              "reason": "신규 상면 구축 지연에 따른 냉각·항온항습 설비 납품 시점 순연"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "인허가 병목",
+              "reason": "수도권 계통영향평가 탈락·결과서 양도 금지로 프로젝트 무산 및 개발 기간 장기화"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "공급 제약 부담",
+              "reason": "저지연 추론·기업용 수도권 상면 확보 난항 및 상면 임차 비용 상승 압력"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "AIDC 특별법의 최종 국회 통과 시점과 비수도권 분산 특례의 세부 세제·전력요금 연계 조건은 2026-12-21 기준 확정 전이다."
+      ],
+      "primary_source": "분산에너지 활성화 특별법(2024-06-14 시행), 기후에너지환경부·산업통상자원부 전력계통영향평가 제도 운영에 관한 규정 고시(2026-11)"
+    },
+    {
+      "id": "SC-003",
+      "driver_id": "AI-DR-04",
+      "title": "공공 CSAP·N2SF 개편 및 금융권 망분리 완화",
+      "status": "N2SF·CSO 등급 전환 및 금융권 망분리 개선 로드맵 추진 중",
+      "decision_due": "N2SF 확정 지침 및 전자금융감독규정·관련 법령 개정 시점",
+      "reach_stages": [
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST5-ST6",
+        "L-ST5-ST7",
+        "L-ST6-ST7",
+        "L-ST7-ST5",
+        "L-ST7-ST6"
+      ],
+      "mechanism": "공공 부문의 CSAP·보안검증 단일화 및 N2SF 전환과 금융권의 물리적 망분리 완화·자율보안 체계 이행은 공공·금융기관의 클라우드·생성형 AI 도입 범위를 결정한다. 클라우드 인프라(IaaS), 전환·운영(MSP/AI 플랫폼), 보안·관제 SW 3단계가 직접 맞물린다.",
+      "branches": [
+        {
+          "id": "SC-003-A",
+          "label": "갈림길 A · 공공·금융 클라우드·생성형 AI 도입 본격화",
+          "condition": "N2SF 등급별 보안 기준과 금융권 망분리 완화·자율보안 규정이 명확히 정착해 공공·금융기관의 SaaS·생성형 AI·클라우드 전환 발주가 확대되는 경우",
+          "path_effect": "클라우드 인프라→MSP·AI 플랫폼 구축과 보안·관제 SW 연동 수요가 3단계 전반으로 확산.",
+          "stage_directions": {
+            "ST5": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "공공·금융권 민간 클라우드 및 전용 AI 인프라(IaaS/GPUaaS) 이용 범위 확대"
+            },
+            "ST6": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "멀티·하이브리드 클라우드 전환(MSP) 및 공공·금융 맞춤형 AI 플랫폼 구축 수요 증가"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "제로트러스트·클라우드 보안(CSPM/CWPP)·데이터 보안관제 신규 도입 확대"
+            }
+          }
+        },
+        {
+          "id": "SC-003-B",
+          "label": "갈림길 B · 보안 검증 강화로 전환 속도 조절",
+          "condition": "신설된 클라우드 관리체계 평가 항목(73개 포함 총 869항목) 및 N2SF 보안 검증 요건 충족에 시간이 걸려 공공·금융 전환이 보수적으로 진행되는 경우",
+          "path_effect": "클라우드 인프라와 MSP·AI 플랫폼 신규 도입 속도는 완만해지나, 보안·관제 단계는 평가 대응과 망연계 유지 수요가 병존.",
+          "stage_directions": {
+            "ST5": {
+              "dir": "negative",
+              "label": "전환 지연 부담",
+              "reason": "보안인증·관리체계 검증 리드타임 장기화로 공공·금융 인프라 이관 속도 둔화"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "전환 지연 부담",
+              "reason": "규제기관 사전 심의 및 내부 보안 검토 장기화로 MSP·AI 플랫폼 프로젝트 발주 지연"
+            },
+            "ST7": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "신규 클라우드 전환 물량 둔화(-)와 강화된 보안 평가·망연계·통제 솔루션 수요(+) 동시 작용"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "N2SF 최종 세부 지침의 기관별 적용 일정과 디지털금융보안법(가칭) 입법 확정 시기는 2026-12-21 기준 확인이 필요하다."
+      ],
+      "primary_source": "금융위원회 망분리 개선 로드맵·전자금융감독규정 개정 자료, 금융보안원 2026년 평가체계(869항목), 과학기술정보통신부 CSAP·N2SF 자료"
+    },
+    {
+      "id": "SC-004",
+      "driver_id": "AI-DR-05",
+      "title": "AI 기본법(2026-01-22 시행) 고영향·생성형 AI 의무 집행",
+      "status": "본시행 중 (하위 고시·가이드라인 정비 및 계도 점검 병행)",
+      "decision_due": "하위 고시 개정 및 계도기간 운영·집행 점검 시점",
+      "reach_stages": [
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST5-ST6",
+        "L-ST5-ST7",
+        "L-ST6-ST7",
+        "L-ST7-ST6"
+      ],
+      "mechanism": "AI 기본법 시행으로 고영향 AI의 위험관리·사람 감독 의무와 생성형 AI의 사전 고지·식별 표시 의무가 법제화됐다. 하위 가이드라인의 명확성과 집행 강도에 따라 AI 플랫폼·보안·관제 SW의 규제 대응 수요와 수요처의 AI 도입 속도가 갈린다.",
+      "branches": [
+        {
+          "id": "SC-004-A",
+          "label": "갈림길 A · 가이드라인 안착·보안/관제 수요 확대",
+          "condition": "고영향 AI 판별 기준과 생성형 AI 표시 가이드라인이 명확히 안착해 기업·기관이 규제 준수 체계를 갖추며 AI 서비스를 정상 도입하는 경우",
+          "path_effect": "AI 거버넌스·모니터링·보안관제 SW 도입이 표준 절차로 자리 잡으며 클라우드 인프라 및 플랫폼 운영과 결합.",
+          "stage_directions": {
+            "ST5": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "법적 불확실성 해소로 기업·공공의 합법적 AI 연산 인프라 이용 지속"
+            },
+            "ST6": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "위험관리·식별 표시 기능 탑재 비용(-)과 AI 거버넌스·MLOps 구축 수요(+) 동시 작용"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "AI 모델 감사·데이터 유출 방지·관제 및 규제 준수(컴플라이언스) SW 수요 확대"
+            }
+          }
+        },
+        {
+          "id": "SC-004-B",
+          "label": "갈림길 B · 규제 준수 비용 부담으로 도입 지연",
+          "condition": "고영향 AI 해당 범위 해석이 모호하거나 과태료·감사 대응 비용 부담이 커져 수요처가 생성형·고영향 AI 도입을 보류·축소하는 경우",
+          "path_effect": "수요처의 AI 프로젝트 지연이 AI 플랫폼 구축과 클라우드 GPUaaS 이용량 둔화로 이어지며, 보안·관제 단계는 신규 물량 위축과 점검 수요가 혼재.",
+          "stage_directions": {
+            "ST5": {
+              "dir": "negative",
+              "label": "수요 둔화 부담",
+              "reason": "기업의 생성형·고영향 AI 서비스 출시 보류로 클라우드 연산 자원 수요 둔화"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "비용·수요 부담",
+              "reason": "규제 대응 개발·문서화 비용 증가 및 고객사 AI 플랫폼 구축 발주 지연"
+            },
+            "ST7": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "신규 AI 프로젝트 위축(-)과 기존 시스템 대상 법령 준수 점검·보안 감사 수요(+) 혼재"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "고영향 AI 세부 적용 업종 고시 개정 여부와 계도기간 종료 후 실제 과태료 부과 집행 기준은 2026-12-21 기준 추후 확인이 필요하다."
+      ],
+      "primary_source": "법제처 인공지능 발전과 신뢰 기반 조성 등에 관한 기본법(2026-01-22 시행), 과학기술정보통신부 하위 법령·가이드라인"
+    },
+    {
+      "id": "SC-005",
+      "driver_id": "AI-DR-06",
+      "title": "미 BIS 대중 AI 칩·클라우드 수출통제(EAR §744.24)",
+      "status": "2026-11-19 EAR §744.24 발효 (제3국 DC 원격접속 통제)",
+      "decision_due": "미 BIS 추가 지침·허가 기준 개정 시점 (수시)",
+      "reach_stages": [
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST3-ST4",
+        "L-ST3-ST5",
+        "L-ST4-ST5",
+        "L-ST5-ST7",
+        "L-ST7-ST5"
+      ],
+      "mechanism": "미 BIS가 제3국 데이터센터 총처리성능(TPP) 1,200만 초과 시 특정 우려국 기업 대상 원격 연산 제공을 통제함에 따라, 국내 서버·광트랜시버 조달, 대형 IDC 고객 실사, 국내 클라우드(GPUaaS) 원격접속 통제 및 보안·접근관리 체계에 직접 닿는다.",
+      "branches": [
+        {
+          "id": "SC-005-A",
+          "label": "갈림길 A · 현행 통제 유지·동맹국 조달 안정",
+          "condition": "EAR §744.24가 현행 원격접속·우려국 대상 범위 내에서 운영되고 동맹국 데이터센터의 첨단 GPU·장비 조달 경로가 안정적으로 유지되는 경우",
+          "path_effect": "서버·네트워크 조달 불확실성은 완화되며, IDC·클라우드 단계는 고객 실사와 접근통제 절차 정례화로 대응.",
+          "stage_directions": {
+            "ST3": {
+              "dir": "positive",
+              "label": "부담 완화",
+              "reason": "동맹국 대상 AI 서버·광트랜시버·네트워크 장비 조달 및 공급 경로 안정"
+            },
+            "ST4": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "추가 입지·장비 반입 제한은 회피(+)하나 대형 상면 입주 고객 실사 관리 비용(-) 지속"
+            },
+            "ST5": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "첨단 GPU 조달 경로는 유지(+)되나 원격접속 고객 확인(KYC) 및 통제 준수 의무(-) 상시화"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "클라우드 원격접속 통제·계정 관리·접속 로그 감사 보안 솔루션 수요 유지"
+            }
+          }
+        },
+        {
+          "id": "SC-005-B",
+          "label": "갈림길 B · GPU·광트랜시버·클라우드 원격접속 규제 추가 확대",
+          "condition": "미 BIS가 TPP 임계치를 하향하거나 광트랜시버·네트워크 장비·클라우드 원격접속 허가 요건을 추가 확대하는 경우",
+          "path_effect": "서버·광통신 조달 리드타임이 길어지고, 대형 IDC와 클라우드 인프라의 해외 고객 유치 및 연산 자원 조달에 허가·컴플라이언스 부담 가중.",
+          "stage_directions": {
+            "ST3": {
+              "dir": "negative",
+              "label": "비용·절차 부담",
+              "reason": "첨단 GPU 탑재 서버·고속 광트랜시버 수출입 허가 범위 확대 및 조달 리드타임 증가"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "비용·절차 부담",
+              "reason": "TPP 기준 강화 시 대형 데이터센터 해외 고객 유치 제약 및 설비 반입 심사 부담 확대"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "비용·절차 부담",
+              "reason": "클라우드 원격접속 차단·허가 절차 강화로 글로벌 GPUaaS 영업 범위 제약 및 조달 비용 상승"
+            },
+            "ST7": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "클라우드 인프라 확장 둔화(-)와 강화된 원격접속 통제·수출통제 준수 감사 SW 수요(+) 동시 작용"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "미 BIS의 EAR §744.24 후속 질의응답(FAQ), 개별 허가 심사 기준 및 TPP 임계치 조정 여부는 2026-12-21 기준 미확인이다."
+      ],
+      "primary_source": "미국 상무부 산업안보국(BIS)·Federal Register EAR §744.24(2026-11-19 발효)"
+    },
+    {
+      "id": "SC-006",
+      "driver_id": "AI-DR-08",
+      "title": "원/미국달러 환율 변동 (한국은행 ECOS 공식 기준)",
+      "status": "2026년 12월 1,315.2~1,333.7원 구간 관측",
+      "decision_due": "상시 (매월 한국은행 ECOS 공식 갱신)",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST4",
+        "L-ST3-ST4",
+        "L-ST3-ST5",
+        "L-ST4-ST5",
+        "L-ST5-ST6"
+      ],
+      "mechanism": "AI 인프라·클라우드 산업은 전력기기 등의 달러 표시 해외 수출 구조와 해외 AI 가속기·서버·네트워크 장비 및 글로벌 클라우드 정산의 달러 매입 구조가 공존한다. 따라서 환율 방향에 따라 수출 비중이 높은 단계와 외화 장비 조달 비중이 높은 단계에 상반된 영향이 동시에 작용한다.",
+      "branches": [
+        {
+          "id": "SC-006-A",
+          "label": "갈림길 A · 원/달러 환율 상승(원화 약세) 국면",
+          "condition": "원/달러 매매기준율이 최근 관측 구간(1,315.2~1,333.7원) 위로 올라가는 경우",
+          "path_effect": "전력기기 해외 수출의 원화 환산 매출에는 우호적이나, 해외 GPU·서버·IDC 핵심 장비 도입 원가와 외화 클라우드 정산 부담은 동반 상승.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "우호 요인",
+              "reason": "초고압 변압기·배전 설비·전력 케이블 등 달러 표시 해외 수출 매출의 원화 환산 우호"
+            },
+            "ST2": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "공조·열관리 설비 해외 수출 환산(+)과 수입 핵심 부품·냉매 매입 원가(-) 동시 작용"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "비용 부담",
+              "reason": "해외 AI 가속기·서버 칩셋·광통신 부품 달러 조달 원가 상승 압박"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "비용 부담",
+              "reason": "데이터센터 구축용 외산 핵심 전력·냉각·네트워크 설비 도입 CAPEX 상승"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "비용 부담",
+              "reason": "해외 GPU 클러스터 조달 원가 및 글로벌 상용 SW 라이선스 달러 정산 비용 증가"
+            },
+            "ST6": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "글로벌 클라우드 리셀링·라이선스 달러 정산 부담(-)과 국내 구축·운영 원화 계약(+) 혼재"
+            },
+            "ST7": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "외산 보안 연동·구독 비용(-)과 보안·관제 SW 해외 수출 환산(+) 혼재"
+            }
+          }
+        },
+        {
+          "id": "SC-006-B",
+          "label": "갈림길 B · 원/달러 환율 하락(원화 강세) 국면",
+          "condition": "원/달러 매매기준율이 최근 관측 구간 아래로 내려가는 경우",
+          "path_effect": "해외 GPU·서버·IDC 장비 도입 원가와 외화 클라우드 정산 부담은 완화되나, 전력기기 등 달러 표시 해외 수출의 원화 환산 매출은 축소.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "negative",
+              "label": "환산 부담",
+              "reason": "달러 표시 전력기기·변압기 해외 수출 매출의 원화 환산액 축소"
+            },
+            "ST2": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "수입 핵심 부품·냉매 매입 원가(+) 완화와 해외 공조 설비 수출 환산(-) 축소 동시 작용"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "비용 완화",
+              "reason": "해외 AI 가속기·서버 칩셋·광통신 부품 달러 조달 원가 부담 완화"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "비용 완화",
+              "reason": "데이터센터 구축용 외산 핵심 설비 도입 CAPEX 부담 완화"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "비용 완화",
+              "reason": "해외 GPU 클러스터 도입 원가 및 글로벌 SW 라이선스 달러 정산 부담 완화"
+            },
+            "ST6": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "글로벌 클라우드·라이선스 달러 정산 부담(+) 완화와 외화 서비스 매출 환산(-) 축소 혼재"
+            },
+            "ST7": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "외산 보안 연동 비용(+) 완화와 보안·관제 SW 해외 수출 환산(-) 축소 혼재"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "개별 기업의 환헤지 비율과 결제 통화별 순노출 규모는 공개 화면의 회사별 값 비노출 원칙상 개별 산정하지 않는다."
+      ],
+      "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율(2026-12-01~14)"
+    }
+  ]
+}
+;
+
+const state = {
+  mode: "base",
+  selectedStage: null,
+  selectedYear: "2025",
+  selectedScen: SCENARIOS_DATA.scenarios[0].id,
+  selectedBranchIdx: 0,
+  pickerOpen: true,
+  driverArea: "전체",
+};
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", (cur ? cur === "dark" : prefersDark) ? "light" : "dark");
+});
+
+const CIRC = {1:"①",2:"②",3:"③",4:"④",5:"⑤",6:"⑥",7:"⑦"};
+
+// 3열 직교 흐름도: 열1(전력·냉각·네트워크) → 열2(IDC·IaaS·MSP) → 열3(보안·최종수요)
+const POS_BASE = {
+  ST1: { x: 18,  y: 70,  w: 184, h: 174 },
+  ST2: { x: 18,  y: 272, w: 184, h: 146 },
+  ST3: { x: 18,  y: 446, w: 184, h: 174 },
+  ST4: { x: 292, y: 70,  w: 184, h: 132 },
+  ST5: { x: 292, y: 244, w: 184, h: 132 },
+  ST6: { x: 292, y: 422, w: 184, h: 174 },
+  ST7: { x: 562, y: 70,  w: 184, h: 174 },
+};
+const POS_SCEN = {
+  ST1: { x: 18,  y: 70,  w: 184, h: 88 },
+  ST2: { x: 18,  y: 190, w: 184, h: 88 },
+  ST3: { x: 18,  y: 310, w: 184, h: 88 },
+  ST4: { x: 292, y: 70,  w: 184, h: 88 },
+  ST5: { x: 292, y: 190, w: 184, h: 88 },
+  ST6: { x: 292, y: 310, w: 184, h: 88 },
+  ST7: { x: 562, y: 70,  w: 184, h: 88 },
+};
+
+function stageTitle(id){
+  const s = BASE_DATA.stages.find(x => x.id === id);
+  return s ? `${s.order}단계 ${s.name}` : id;
+}
+
+const CH_OFF = {
+  "L-ST1-ST4": -14, "L-ST2-ST4": 0, "L-ST3-ST4": 14, "L-ST3-ST5": 24,
+  "L-ST5-ST7": -14, "L-ST7-ST4": -6, "L-ST7-ST5": 6, "L-ST7-ST6": 18,
+};
+
+function orthoPath(lk, P){
+  const a = P[lk.from], b = P[lk.to];
+  const ar = a.x + a.w, bl = b.x;
+  const amx = a.x + a.w/2, amy = a.y + a.h/2;
+  const bmx = b.x + b.w/2, bmy = b.y + b.h/2;
+  if (Math.abs(a.x - b.x) < 10) {
+    if (lk.from === "ST4" && lk.to === "ST6") {
+      const lx = a.x - 18;
+      return `M ${a.x} ${amy+18} L ${lx} ${amy+18} L ${lx} ${bmy-16} L ${b.x} ${bmy-16}`;
+    }
+    return a.y < b.y ? `M ${amx} ${a.y+a.h} L ${bmx} ${b.y}` : `M ${amx} ${a.y} L ${bmx} ${b.y+b.h}`;
+  }
+  if (a.x < b.x) {
+    const midX = (ar + bl)/2 + (CH_OFF[lk.id] || 0);
+    return `M ${ar} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${bl} ${bmy}`;
+  }
+  const midX = (a.x + b.x + b.w)/2 + (CH_OFF[lk.id] || 0);
+  return `M ${a.x} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${b.x+b.w} ${bmy}`;
+}
+
+function renderSvg(){
+  const isScen = state.mode === "scenario";
+  const P = isScen ? POS_SCEN : POS_BASE;
+  const vbH = isScen ? 430 : 650;
+  const sc = isScen ? SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen) : null;
+  const br = sc ? (sc.branches[state.selectedBranchIdx] || sc.branches[0]) : null;
+  const dirMap = (br && br.stage_directions) ? br.stage_directions : {};
+  const hitL = new Set(sc ? sc.reach_links : []);
+
+  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="AI 인프라·클라우드 7단계 가치사슬 지도">`;
+  svg += `<defs>
+    <marker id="m-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--border-strong)"></path></marker>
+    <marker id="m-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--primary)"></path></marker>
+  </defs>`;
+
+  // 상단 외부 노드 (CEO A4: 해외 AI 칩 NVIDIA·AMD + 2호 반도체 편 상호 링크 / 글로벌 하이퍼스케일러 AWS·Azure·GCP)
+  svg += `<a href="./semiconductor.html"><rect class="out-rect" x="18" y="8" width="248" height="40" rx="6"></rect>
+    <text x="142" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--link)">해외 AI 칩 (NVIDIA·AMD 등) · 2호 반도체 편 ↗</text>
+    <text x="142" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">칩 설계·제조는 2호 연계 (단계 밖)</text></a>
+    <path class="e-path dash" d="M 110 48 L 110 ${P.ST1.y}" marker-end="url(#m-def)"></path>`;
+
+  svg += `<rect class="out-rect" x="292" y="8" width="246" height="40" rx="6"></rect>
+    <text x="415" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">글로벌 하이퍼스케일러 (AWS·Azure·GCP 등)</text>
+    <text x="415" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">해외 클라우드 원천 · 국내 MSP·IDC 연계</text>
+    <path class="e-path dash" d="M 384 48 L 384 ${P.ST4.y}" marker-end="url(#m-def)"></path>`;
+
+  // 우측 하단 최종 수요
+  const demY = isScen ? 260 : 340;
+  svg += `<rect class="out-rect" x="562" y="${demY}" width="184" height="72" rx="18"></rect>
+    <text x="654" y="${demY+28}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">공공 · 금융 · 기업 AX</text>
+    <text x="654" y="${demY+46}" text-anchor="middle" font-size="10.5" fill="var(--text-2)">최종 수요 (단계 밖)</text>
+    <text x="654" y="${demY+60}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">생성형 AI·클라우드 도입처</text>
+    <path class="e-path dash" d="M ${P.ST6.x+P.ST6.w} ${P.ST6.y+44} L 562 ${demY+36}" marker-end="url(#m-def)"></path>`;
+
+  BASE_DATA.links.forEach(lk => {
+    const hi = isScen ? hitL.has(lk.id) : (state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
+    const cls = isScen ? (hi ? "e-path hi" : "e-path dim") : (hi ? "e-path hi" : "e-path");
+    svg += `<path class="${cls}" d="${orthoPath(lk, P)}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.what}</title></path>`;
+  });
+
+  svg += `<text class="e-lbl" x="210" y="${P.ST1.y+72}">전력</text>`;
+  svg += `<text class="e-lbl" x="210" y="${P.ST2.y+56}">냉각</text>`;
+  svg += `<text class="e-lbl" x="210" y="${P.ST3.y+66}">네트워크</text>`;
+  svg += `<text class="e-lbl" x="484" y="${P.ST7.y+56}">보안·관제</text>`;
+
+  BASE_DATA.stages.forEach(st => {
+    const p = P[st.id];
+    const dInfo = isScen ? dirMap[st.id] : null;
+    let cls = isScen ? "node-g static" : "node-g";
+    if (!isScen && state.selectedStage === st.id) cls += " selected";
+    if (isScen) {
+      if (dInfo && dInfo.dir === "positive") cls += " dir-pos";
+      else if (dInfo && dInfo.dir === "negative") cls += " dir-neg";
+      else if (dInfo && dInfo.dir === "mixed") cls += " dir-mix";
+      else cls += " dim";
+    }
+    const comps = BASE_DATA.companies.filter(c => c.stage_id === st.id);
+    let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>`;
+    inner += `<text x="${p.x+12}" y="${p.y+23}" font-size="12.8" font-weight="700" fill="var(--text)">${CIRC[st.order]} ${st.name}</text>`;
+    inner += `<text x="${p.x+12}" y="${p.y+40}" font-size="10.2" fill="var(--text-2)">${st.short}</text>`;
+    if (!isScen) {
+      inner += `<line x1="${p.x+12}" y1="${p.y+50}" x2="${p.x+p.w-12}" y2="${p.y+50}" stroke="var(--border)" stroke-width="1"></line>`;
+      comps.forEach((c, idx) => {
+        inner += `<text x="${p.x+12}" y="${p.y+67 + idx*17}" font-size="11" fill="var(--text)">${c.name}</text>`;
+      });
+    } else {
+      let tag = "— 직접 경로 외", col = "var(--text-2)";
+      if (dInfo) {
+        if (dInfo.dir === "positive") { tag = `▲ ${dInfo.label}`; col = "var(--dir-pos-txt)"; }
+        else if (dInfo.dir === "negative") { tag = `▼ ${dInfo.label}`; col = "var(--dir-neg-txt)"; }
+        else { tag = `⇅ ${dInfo.label}`; col = "var(--dir-mix-txt)"; }
+      }
+      inner += `<text x="${p.x+12}" y="${p.y+68}" font-size="11" font-weight="700" fill="${col}">${tag}</text>`;
+    }
+    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.order}단계 ${st.name}"`;
+    svg += `<g class="${cls}" data-stage="${st.id}"${a11y}>${inner}</g>`;
+  });
+
+  svg += `</svg>`;
+  const mount = document.getElementById("svgMount");
+  mount.innerHTML = svg;
+  if (!isScen) {
+    mount.querySelectorAll(".node-g").forEach(g => {
+      const pick = () => { state.selectedStage = g.dataset.stage; renderAll(); };
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
+    });
+  }
+}
+
+function renderDetail(){
+  const card = document.getElementById("detailCard");
+  if (state.mode === "scenario") {
+    const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
+    const br = sc.branches[state.selectedBranchIdx] || sc.branches[0];
+    const dMap = br.stage_directions || {};
+    const pos=[], neg=[], mix=[];
+    BASE_DATA.stages.forEach(st => {
+      const d = dMap[st.id]; if (!d) return;
+      const it = { name: `${CIRC[st.order]} ${st.name}`, ...d };
+      if (d.dir === "positive") pos.push(it); else if (d.dir === "negative") neg.push(it); else mix.push(it);
+    });
+    const grp = (title, cls, icon, arr) => arr.length ? `<div style="margin-top:var(--s3);"><span class="dir-pill ${cls}">${icon} ${title} (${arr.length}개 단계)</span><div class="dir-list">${arr.map(x=>`<div class="dir-row ${cls}"><b>${x.name}</b>${x.reason}</div>`).join("")}</div></div>` : "";
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="lab lab-scn">시나리오 · ${sc.id}</span><span class="chip">${sc.driver_id}</span></div>
+      <h3 style="margin-top:var(--s2);">${sc.title}</h3>
+      <p class="detail-sub">${sc.status} · 확인 시점: ${sc.decision_due}</p>
+      <div class="guide-sec">
+        <h4>고른 갈림길: ${br.label}</h4>
+        <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
+        ${grp("우호 · 부담 완화 영역", "pos", "▲", pos)}
+        ${grp("비용 · 절차 부담 영역", "neg", "▼", neg)}
+        ${grp("양면 작용 영역 (매출·원가 혼재)", "mix", "⇅", mix)}
+      </div>
+      <div class="guide-sec"><h4>작동 경로 <span class="lab lab-pub">1차 자료</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (단계별 구조 방향이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="guide-sec"><h4>1차 출처</h4><p>${sc.primary_source}</p></div>
+    `;
+    return;
+  }
+
+  if (!state.selectedStage) {
+    card.innerHTML = `
+      <h3>지도 읽는 법</h3>
+      <ul class="guide-list">
+        <li>왼쪽 물리 인프라(전력기기·냉각·네트워크)가 가운데 데이터센터(IDC)·클라우드(IaaS)·AI 플랫폼(MSP)으로 공급되고, 오른쪽 보안·관제 SW가 전 층을 감싸 최종 수요(공공·금융·기업 AX)로 이어집니다.</li>
+        <li>단계를 누르면 하는 일, 연도별 단계 영업이익률 범위, Open DART 2025 사업보고서 검증 상장사, 연결선이 이 칸에 나옵니다.</li>
+        <li>위의 '시나리오 보기'에서 정책·전력·규제·환율 변수를 고르면 전 단계 회사 목록이 접히고 갈림길별 우호·부담·양면 방향이 색과 선종으로 구분됩니다.</li>
+      </ul>
+      <div class="guide-sec"><h4>2호 반도체 편 연계 안내</h4><p>상단 '해외 AI 칩 · 2호 반도체 편 ↗' 카드를 누르면 칩 설계·제조·소부장 영역을 다룬 2호 반도체 산업 지도로 바로 이동합니다.</p></div>
+      <div class="guide-sec"><h4>표본 3곳 이하 단계 안내</h4><p>4단계(IDC 3곳)·5단계(IaaS 3곳)는 통신·포털 등 타 사업 비중이 큰 복합기업을 제외해 표본이 3곳 이하이며, 대표 결정에 따라 중앙값을 비워 두고 범위만 표기합니다.</p></div>
+    `;
+    return;
+  }
+
+  const st = BASE_DATA.stages.find(x => x.id === state.selectedStage);
+  const sum = BASE_DATA.stage_summaries.find(x => x.stage_id === state.selectedStage && x.period === state.selectedYear);
+  const comps = BASE_DATA.companies.filter(c => c.stage_id === state.selectedStage);
+  const links = BASE_DATA.links.filter(l => l.from === state.selectedStage || l.to === state.selectedStage);
+  const medVal = sum && sum.median ? `<strong class="${sum.median.is_negative?"neg":""}">${sum.median.display}</strong>` : `<strong style="font-size:var(--fs-xs);color:var(--text-2);">미노출(n≤3)</strong>`;
+
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h3>${CIRC[st.order]} ${st.name}</h3>
+      <button type="button" class="theme-btn" id="resetStage">지도 읽는 법</button>
+    </div>
+    <p class="detail-sub">${st.does}</p>
+    <div class="guide-sec" style="margin-top:var(--s3);padding-top:var(--s3);">
+      <p><b>사 오는 것:</b> ${st.buys}</p>
+      <p style="margin-top:4px;"><b>파는 것:</b> ${st.sells}</p>
+    </div>
+    <div class="guide-sec">
+      <h4>단계 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
+      <div class="yr-bar">${["2025","2024","2023"].map(y=>`<button type="button" class="yr-btn ${y===state.selectedYear?"active":""}" data-yr="${y}">${y}</button>`).join("")}</div>
+      <div class="stat3">
+        <div class="stat-box"><small>최소</small><strong class="${sum&&sum.min.is_negative?"neg":""}">${sum?sum.min.display:"-"}</strong></div>
+        <div class="stat-box"><small>중앙값</small>${medVal}</div>
+        <div class="stat-box"><small>최대</small><strong class="${sum&&sum.max.is_negative?"neg":""}">${sum?sum.max.display:"-"}</strong></div>
+      </div>
+      ${sum&&sum.median_hidden_reason?`<div class="warn-strip">${sum.median_hidden_reason}</div>`:""}
+    </div>
+    <div class="guide-sec">
+      <h4>확정 상장사 (${comps.length}곳 · 가나다순) <span class="lab lab-pub">공시</span></h4>
+      <ul class="comp-ul">${comps.map(c=>`<li><div><b>${c.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${c.segment}</div></div><div class="r">${c.basis}<br>접수 ${c.rcept_no}</div></li>`).join("")}</ul>
+    </div>
+    <div class="guide-sec">
+      <h4>단계 연결선 (${links.length}건 · 일반화)</h4>
+      <ul class="edge-ul">${links.map(l=>`<li><b>${stageTitle(l.from)} → ${stageTitle(l.to)}</b><div>${l.what}</div></li>`).join("")}</ul>
+    </div>
+  `;
+  document.getElementById("resetStage").onclick = () => { state.selectedStage = null; renderAll(); };
+  card.querySelectorAll(".yr-btn").forEach(b => { b.onclick = () => { state.selectedYear = b.dataset.yr; renderDetail(); }; });
+}
+
+function renderScenarioPicker(){
+  const pk = document.getElementById("scenPicker");
+  pk.hidden = state.mode !== "scenario";
+  if (pk.hidden) return;
+  const body = document.getElementById("pkBody"), tBtn = document.getElementById("togglePicker");
+  body.hidden = !state.pickerOpen;
+  tBtn.setAttribute("aria-expanded", String(state.pickerOpen));
+  tBtn.textContent = state.pickerOpen ? "변수 목록 접기" : "다른 변수 고르기";
+  tBtn.onclick = () => { state.pickerOpen = !state.pickerOpen; renderScenarioPicker(); };
+
+  const sMount = document.getElementById("scenOptions");
+  sMount.innerHTML = SCENARIOS_DATA.scenarios.map(s => `<label class="opt"><input type="radio" name="scen" value="${s.id}" ${s.id===state.selectedScen?"checked":""}><span class="box"><span class="t">${s.title}</span><span class="m">${s.id} · ${s.status}</span></span></label>`).join("");
+  sMount.querySelectorAll("input").forEach(inp => { inp.onchange = () => { state.selectedScen = inp.value; state.selectedBranchIdx = 0; state.pickerOpen = false; renderAll(); }; });
+
+  const cur = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
+  const bMount = document.getElementById("branchOptions");
+  bMount.innerHTML = cur.branches.map((b, i) => `<label class="opt"><input type="radio" name="branch" value="${i}" ${i===state.selectedBranchIdx?"checked":""}><span class="box"><span class="t">${b.label}</span><span class="m">${b.condition}</span></span></label>`).join("");
+  bMount.querySelectorAll("input").forEach(inp => { inp.onchange = () => { state.selectedBranchIdx = Number(inp.value); renderAll(); }; });
+}
+
+function renderStatic(){
+  const areas = ["전체", ...Array.from(new Set(DRIVERS_DATA.drivers.map(d => d.area)))];
+  const fb = document.getElementById("driverFilters");
+  fb.innerHTML = areas.map(a => `<button type="button" class="fchip ${a===state.driverArea?"active":""}" data-a="${a}">${a}</button>`).join("");
+  fb.querySelectorAll("button").forEach(b => { b.onclick = () => { state.driverArea = b.dataset.a; renderStatic(); }; });
+
+  const rows = state.driverArea === "전체" ? DRIVERS_DATA.drivers : DRIVERS_DATA.drivers.filter(d => d.area === state.driverArea);
+  document.getElementById("driverTbl").innerHTML = `
+    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 단계</th></tr></thead>
+    <tbody>${rows.map(d => {
+      const ecos = d.ecos_series ? `<div class="ecos-strip">${d.ecos_series.map(p=>`<div class="ecos-item"><div>${p.date.slice(5)}</div><b>${p.display}</b></div>`).join("")}</div>` : "";
+      return `<tr><td><b>${d.id}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${d.area}</div></td><td><b>${d.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);margin-top:2px;">${d.status} — ${d.summary}</div>${ecos}<div style="font-size:var(--fs-xs);color:var(--text-m);margin-top:4px;">출처: ${d.primary_source}</div></td><td style="font-size:var(--fs-xs);">${d.next_event}</td><td><div style="display:flex;flex-wrap:wrap;gap:4px;">${d.touches.map(t=>`<span class="chip">${stageTitle(t)}</span>`).join("")}</div></td></tr>`;
+    }).join("")}</tbody>
+  `;
+
+  const defs = (DRIVERS_DATA.deferred_to_v1_1 || []).map(x => `v1.1 분기 갱신 분리: ${x.id} ${x.name} — ${x.reason}`);
+  document.getElementById("noticeList").innerHTML = [
+    BASE_DATA.criteria_line, BASE_DATA.source_line, ...defs, ...(DRIVERS_DATA.excluded_by_policy || []), ...BASE_DATA.limitations,
+  ].map(x => `<li>${x}</li>`).join("");
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · AI 인프라·클라우드 산업 지도 3호(v1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+}
+
+function renderAll(){
+  const isScen = state.mode === "scenario";
+  document.getElementById("btnBase").setAttribute("aria-pressed", String(!isScen));
+  document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
+  const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
+  document.getElementById("nowLine").innerHTML = isScen
+    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
+    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
+  document.getElementById("mapNote").innerHTML = isScen
+    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 갈림길에서 어느 단계에 우호·부담·양면 요인이 작용하는지 색과 선종으로 구분합니다."
+    : "화살표는 설비·인프라·서비스가 공급되는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
+  document.getElementById("legendBar").innerHTML = isScen
+    ? `<span class="dir-pill pos">▲ 우호 · 부담 완화</span><span class="dir-pill neg">▼ 비용 · 절차 부담</span><span class="dir-pill mix">⇅ 양면 작용 (매출·원가 혼재)</span><span class="chip">— 직접 경로 외</span>`
+    : `<span class="lg-line"><i></i>공급·연계 방향 (11개)</span><span class="lg-line dash"><i></i>외부 노드·최종 수요 연결</span><span class="lg-line accent"><i></i>선택 단계 연결선</span>`;
+  renderScenarioPicker();
+  renderSvg();
+  renderDetail();
+}
+
+document.getElementById("btnBase").onclick = () => { state.mode = "base"; renderAll(); };
+document.getElementById("btnScen").onclick = () => { state.mode = "scenario"; renderAll(); };
+renderStatic();
+renderAll();
+</script>
+</body>
+</html>
