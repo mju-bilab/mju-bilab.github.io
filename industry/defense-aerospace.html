@@ -197,7 +197,7 @@ table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;backgrou
 footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
 
 @media (max-width:1024px){
-  .map-grid{grid-template-columns:1fr}
+  .map-grid{grid-template-columns:minmax(0,1fr)}
   .detail-card{position:static;max-height:none;overflow-y:visible}
   .steps3,.br-list{grid-template-columns:1fr}
 }
@@ -208,6 +208,19 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
   .lead{font-size:var(--fs-sm)}
   .steps3{display:none}
   .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+}
+.tbl-hint{display:none;margin:0 0 var(--s2);font-size:var(--fs-xs);color:var(--text-2)}
+.tbl-scroll{overflow-x:auto}
+@media (max-width:1023px){
+  /* 번호+변수명 두 열은 옆으로 밀지 않고도 한 화면에 들어오게 둘째 열 폭을 화면에 맞춘다 */
+  #driverTbl{--c2:clamp(188px,calc(100vw - 138px),330px);table-layout:fixed;width:calc(482px + var(--c2));overflow-wrap:break-word}
+  #driverTbl th:nth-child(1){width:96px}
+  #driverTbl th:nth-child(2){width:var(--c2)}
+  #driverTbl th:nth-child(3){width:140px}
+  #driverTbl th:nth-child(4){width:246px}
+  #driverTbl td:first-child b{white-space:nowrap}
+  .tbl-hint{display:block}
+  .tbl-hint.tbl-hint-xs{display:none}
 }
 </style>
 </head>
@@ -226,7 +239,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
     </div>
     <h1>방산·우주항공 산업 지도: 가치사슬과 정책 변수</h1>
-    <p class="lead">특수소재·파워팩·항공전자·기체/탄약에서 지상/함정·항공/우주 체계종합과 MRO·위성활용 서비스까지 일곱 단계로 나눠 그린 지도입니다. 국방중기계획, 수출입은행법 25조 증액, 우주항공청(KASA) 1.12조 예산, 미국 ITAR·NDAA, 미 해군 함정 MRO(MSRA), EU EDIS 50%, 방산 원가보상·절충교역, 독일 BAFA, 환율 변수가 어느 단계에 어떤 방향으로 작용하는지 1차 자료 범위에서 표시했습니다.</p>
+    <p class="lead">특수소재·파워팩·항공전자·기체/탄약에서 지상/함정·항공/우주 체계종합과 MRO·위성활용 서비스까지 일곱 단계로 나눠 그린 지도입니다. 국방중기계획, 수출입은행법 25조 증액, 우주항공청(KASA) 1.12조 예산, 미국 ITAR·NDAA, 미 해군 함정 MRO(MSRA), EU EDIS 50%, 방산 원가보상·절충교역, 독일 BAFA, 환율 변수가 어느 단계에 어떤 방향으로 작용하는지 1차 자료와 일부 언론 보도 범위에서 표시했습니다.</p>
     <p class="lead-sub">연계 발행된 「눈길의 질문 #5 (방산·우주항공)」 보고서(industry-05.pdf)와 동일한 7단계·52개 상장사 분류 및 8개 시나리오(16개 갈림길) 구조를 사용합니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
     <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
 
@@ -296,9 +309,10 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
 
   <section id="schedule">
     <h2>변수 일정표</h2>
-    <p class="sec-lead">1차 자료(국방부·방위사업청·우주항공청·수출입은행법·EU EDIS·미 국무부/해군·독일 BAFA·Open DART·한국은행 ECOS)로 확인한 방산·우주항공 핵심 변수 9건입니다.</p>
+    <p class="sec-lead">1차 자료(국방부·방위사업청·우주항공청·수출입은행법·EU EDIS·미 국무부/해군·독일 BAFA·Open DART·한국은행 ECOS)와 일부 언론 보도(2027년 예산 확정액 등)로 확인한 방산·우주항공 핵심 변수 9건입니다.</p>
     <div class="fbar" id="driverFilters"></div>
-    <div class="card" style="padding:0;overflow-x:auto;"><table class="tbl" id="driverTbl"></table></div>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" style="padding:0;overflow-x:auto;" tabindex="0" role="region" aria-label="변수 일정표, 좌우로 스크롤"><table class="tbl" id="driverTbl"></table></div>
   </section>
 
   <section id="glossary">
@@ -338,7 +352,7 @@ const BASE_DATA = {
   "as_of": "2026-12-22",
   "version": "v1",
   "selection_rule": "유가증권·코스닥 후보 71개사의 Open DART 2025 사업보고서를 직접 조회해, 2025년 매출액 100억 원 이상·방산·우주항공 핵심 사업 기준을 충족한 52개 상장사(유가증권 17·코스닥 35, 연결 35·별도 17)를 확정했다. 민수 편중 복합기업·모자회사 중복 지주사·매출 100억 원 미만 초기 기업은 제외했으며, 표본이 3곳 이하인 단계는 중앙값을 비워 두고 범위만 표기한다.",
-  "consolidation_note": "한화에어로스페이스(ST5, 2025 연결 매출 267,029.0억 원)의 2025 연결재무제표에 종속회사 한화오션(ST5, 127,835.1억 원)·한화시스템(ST3, 36,641.5억 원) 실적이 포함되어 있으므로, 전 단계 단순 합산 매출 해석 시 모자회사 연결 중복을 반드시 병기한다.",
+  "consolidation_note": "한화에어로스페이스(⑤)의 2025 연결재무제표에는 종속회사 한화오션(⑤)·한화시스템(③) 실적이 들어 있어, 단계 매출을 단순히 더하면 겹칩니다.",
   "external_nodes": [
     {
       "id": "EXT-MAT",
@@ -675,7 +689,7 @@ const BASE_DATA = {
       "fs_basis": "별도",
       "rcept_no": "20260317000533",
       "report_nm": "사업보고서 (2025.12)",
-      "role": "국내 유일 방산용 GaN RF 반도체 칩"
+      "role": "방산용 GaN RF 반도체 칩"
     },
     {
       "stage_id": "ST3",
@@ -1092,7 +1106,7 @@ const BASE_DATA = {
       "sample_n": 12,
       "min": -8.8,
       "max": 23.3,
-      "median": 8.0,
+      "median": 7.9,
       "weighted_opm": 4.2,
       "total_rev_2025_eok": 45562.2,
       "total_op_2025_eok": 1897.6,
@@ -1127,13 +1141,13 @@ const BASE_DATA = {
           "sample_n": 12,
           "min": -8.8,
           "max": 23.3,
-          "median": 8.0,
+          "median": 7.9,
           "weighted_opm": 4.2,
           "total_rev_eok": 45562.2,
           "total_op_eok": 1897.6,
           "min_display": "-8.8%",
           "max_display": "23.3%",
-          "median_display": "8.0%",
+          "median_display": "7.9%",
           "weighted_opm_display": "4.2%"
         }
       }
@@ -1317,13 +1331,13 @@ const BASE_DATA = {
         "2024": {
           "sample_n": 10,
           "min": -53.6,
-          "max": 12.4,
+          "max": 12.5,
           "median": -4.5,
           "weighted_opm": -3.8,
           "total_rev_eok": 8206.6,
           "total_op_eok": -308.4,
           "min_display": "-53.6%",
-          "max_display": "12.4%",
+          "max_display": "12.5%",
           "median_display": "-4.5%",
           "weighted_opm_display": "-3.8%"
         },
@@ -1344,11 +1358,12 @@ const BASE_DATA = {
     }
   ],
   "notices": [
-    "이 페이지는 공개된 1차 자료(Open DART 2025 사업보고서·방위사업청·방진회·우주항공청·SIPRI·법령·한국은행 ECOS)를 바탕으로 방산·우주항공 산업의 가치사슬과 정책·통상·환율 변수를 설명하기 위한 자료입니다.",
+    "이 페이지는 공개된 1차 자료(Open DART 2025 사업보고서·방위사업청·방진회·우주항공청·SIPRI·법령·한국은행 ECOS)와 일부 언론 보도를 바탕으로 방산·우주항공 산업의 가치사슬과 정책·통상·환율 변수를 설명하기 위한 자료입니다.",
     "특정 금융투자상품의 매수·매도를 권유하거나 투자 판단에 관한 조언을 제공하지 않습니다. 앞날을 말하는 자료가 아닙니다.",
     "지도에 실린 52개 상장사는 2025 매출 100억 원 이상·핵심 사업 기준에 든 회사를 산업 구조의 예시로 가나다순 나열한 것이며 추천이 아닙니다. 회사별 이익률·매출액·종목코드·외부 공시 링크는 싣지 않았습니다.",
-    "모자회사 연결 중복 주의: 한화에어로스페이스(ST5, 2025 연결 매출 267,029.0억 원)의 2025 연결재무제표에 종속회사 한화오션(ST5, 127,835.1억 원)·한화시스템(ST3, 36,641.5억 원) 실적이 포함되어 있으므로, 전 단계 단순 합산 매출 해석 시 모자회사 연결 중복을 반드시 병기한다.",
-    "시나리오 보기에서는 전 단계 회사 목록을 접으며, 조건별 방향성 표시는 공개 자료에 근거한 단계 단위 구조 해석이지 특정 회사의 실적이나 주가에 관한 내용이 아닙니다."
+    "모자회사 연결 중복 주의: 한화에어로스페이스(⑤)의 2025 연결재무제표에는 종속회사 한화오션(⑤)·한화시스템(③) 실적이 들어 있어, 단계 매출을 단순히 더하면 겹칩니다.",
+    "시나리오 보기에서는 전 단계 회사 목록을 접으며, 조건별 방향성 표시는 공개 자료에 근거한 단계 단위 구조 해석이지 특정 회사의 실적이나 주가에 관한 내용이 아닙니다.",
+    "2026년 12월 22일 정정: ③ 2025년 중앙값 8.0%→7.9%, ⑦ 2024년 최댓값 12.4%→12.5%(반올림 잘못). 위성활용 비중 72.2%는 1차 자료에서 확인하지 못해 2022년 활동금액의 65.1%로 바꿨습니다. 2025~2029년 '방위력개선비 연평균 12.1%'는 뒷받침할 1차 자료를 찾지 못해 '국방비 연평균 약 7.3%'로 바꾸고 시나리오 조건의 '연평균 12% 이상'을 뺐습니다. 수은 한도 소진율 98.5%는 근거가 언론 기사 1건뿐이어서 뺐습니다. 2027년 우주항공청 예산은 1.65조 원(안)에서 확정액 1조 6,251억 원으로, 국방중기계획 총액은 349조 원에서 348.7조 원으로 고쳤습니다. 2026·2027년 국방예산 확정액을 더하고 독일 BAFA 간소화의 적용 범위를 밝혔습니다. 두 해 국방예산은 산정 기준이 달라, 2027년부터 병무행정을 포함한 총지출 기준이며 같은 기준의 2026년 본예산은 67조 7,040억 원입니다(+7.3%). EU EDIP 규정 (EU) 2025/2643의 시행을 반영했고, 근거를 확인하지 못한 '국내 유일' 표현과 연결 중복 안내의 회사 매출액을 뺐습니다."
   ]
 };
 const DRIVERS_DATA = {
@@ -1364,8 +1379,8 @@ const DRIVERS_DATA = {
       "id": "DA-DR-01",
       "area": "국방·예산",
       "name": "국방중기계획 (방위력개선비 확대)",
-      "status": "2024~2028년 349조 원 · 2025~2029년 방위력개선비 연평균 약 12.1% 증가 계획",
-      "summary": "2024~2028년 국방중기계획은 총 349조 원(방위력개선비 113.9조·전력운영비 234.8조) 규모이며, 2025~2029년 계획은 연평균 약 7.3% 확대(2026년 66.7조→2029년 84.7조)와 3축체계·AI 유무인 복합체계 중심 방위력개선비 확대가 핵심이다.",
+      "status": "2024~2028년 348.7조 원 · 2025~2029년 국방비 연평균 약 7.3% 증가 계획",
+      "summary": "2024~2028년 국방중기계획은 총 348.7조 원(방위력개선비 113.9조·전력운영비 234.8조) 규모다. 2025~2029년 국방중기계획은 국방비를 연평균 약 7.3% 늘리는 계획(계획액 2026년 66.7조 원, 2029년 84.7조 원)이며, 3축체계·AI 유무인 복합체계 중심 방위력개선비 확대가 핵심이다. 국회 확정 예산은 2026년 65조 8,642억 원, 2027년 72조 6,559억 원이다. 2027년부터 병무행정을 포함한 총지출 기준으로 바뀌었으며, 같은 기준의 2026년 본예산은 67조 7,040억 원이다(+7.3%).",
       "next_event": "매년 8~12월 국방부 예산안 편성·국회 확정 및 차기 국방중기계획 발표",
       "touches": [
         "ST1",
@@ -1377,14 +1392,14 @@ const DRIVERS_DATA = {
         "ST7"
       ],
       "scenario_scope": "시나리오 포함 (SC-001)",
-      "primary_source": "국방부 국방중기계획(2024~2028 · 2025~2029), 방위사업청(DAPA) 주요 사업 공고"
+      "primary_source": "국방부 국방중기계획(2024~2028 · 2025~2029), 방위사업청(DAPA) 주요 사업 공고. 2025~2029년 계획 수치는 한국경제 2025-08-29·SBS 2025-09-03 보도, 2026년 예산은 정책브리핑(국방부 보도자료), 2027년 예산과 67조 7,040억 원은 파이낸셜뉴스 2026-12-03 보도"
     },
     {
       "id": "DA-DR-02",
       "area": "정책금융",
       "name": "수출입은행법 개정 (법정자본금 15조→25조 원 증액)",
       "status": "2024-02 국회 통과·시행 · 대형 G2G 방산 수출 금융 여력 확충",
-      "summary": "2024년 2월 수출입은행법 개정으로 법정자본금이 15조 원에서 25조 원으로 증액됐다. 폴란드 1차 계약 당시 소진율 98.5%에 달했던 동일차주 신용공여 한도(자기자본 40%) 병목을 완화해 2차 이행계약 등 대형 G2G 수출 금융 기반을 마련했다.",
+      "summary": "2024년 2월 수출입은행법 개정으로 법정자본금이 15조 원에서 25조 원으로 증액됐다. 폴란드 1차 계약 당시 대부분 소진됐던 동일차주 신용공여 한도(자기자본 40%) 병목을 완화해 2차 이행계약 등 대형 G2G 수출 금융 기반을 마련했다.",
       "next_event": "폴란드·중동·유럽 후속 대형 이행계약별 수은·무보 정책금융 집행 공시 (수시)",
       "touches": [
         "ST1",
@@ -1395,13 +1410,13 @@ const DRIVERS_DATA = {
         "ST6"
       ],
       "scenario_scope": "시나리오 포함 (SC-002)",
-      "primary_source": "법제처 한국수출입은행법(2024-02 개정), 방위사업청 방산 수출 집계(2025년 154억 달러)"
+      "primary_source": "법제처 한국수출입은행법(2024-02 개정), 방위사업청 방산 수출 집계(2025년 154억 달러). 수출입은행 한도 소진 상황은 경남신문 2024-02-21 보도"
     },
     {
       "id": "DA-DR-03",
       "area": "우주·KASA",
       "name": "우주항공청(KASA) 뉴스페이스 로드맵 (2026년 예산 1조 1,201억 원)",
-      "status": "2026년 예산 1조 1,201억 원(+16.1%, 개청 후 첫 1조 돌파) · 2027년안 1.65조",
+      "status": "2026년 예산 1조 1,201억 원(+16.1%, 개청 후 첫 1조 돌파) · 2027년 1조 6,251억 원 확정(2026-12-02)",
       "summary": "2024년 5월 개청한 우주항공청(KASA) 예산이 2024년 7,598억→2025년 9,649억→2026년 1조 1,201억 원으로 확대됐다. 차세대·재사용 발사체, 한국형 위성항법(KPS), 6G 저궤도(LEO) 위성통신, 민간 위탁 앵커 발주가 핵심이다.",
       "next_event": "매년 하반기 KASA 차년도 예산안·우주항공 실태조사 및 민간 발사·위성 과제 공고",
       "touches": [
@@ -1412,7 +1427,7 @@ const DRIVERS_DATA = {
         "ST7"
       ],
       "scenario_scope": "시나리오 포함 (SC-006)",
-      "primary_source": "우주항공청(KASA) 2026년 예산 확정 자료, KASA·KASP 우주산업 실태조사(총 활동금액 4조 651억 원 · 위성활용 72.2%)"
+      "primary_source": "우주항공청(KASA) 2026년 예산 확정 자료, KASA·KASP 우주산업 실태조사(총 활동금액 4조 651억 원(2023년 기준) · 위성활용 2022년 활동금액의 65.1%). 2027년 예산은 이투데이 2026-12-03 보도"
     },
     {
       "id": "DA-DR-04",
@@ -1453,8 +1468,8 @@ const DRIVERS_DATA = {
       "area": "유럽·통상",
       "name": "EU 유럽방위산업전략(EDIS) 역내 조달 50% 목표",
       "status": "2030년 역내(EDTIB) 조달 50% · 2035년 60% · 공동조달 40% 목표 추진",
-      "summary": "유럽연합의 EDIS·EDIP 전략은 2030년까지 회원국 방산 조달의 50% 이상을 유럽 역내(EDTIB)에서 조달하도록 유도한다. 한국 방산 기업에 유럽 현지 합작법인·현지생산·기술이전 비용을 높이는 동시에, 현지 거점 안착 시 장기 후속 물량 확보 기회를 제공한다.",
-      "next_event": "EU EDIP 입법 세부 규정 확정 및 유럽 현지 생산 거점·합작 계약 공시 (반기·수시)",
+      "summary": "유럽연합의 EDIS 전략은 2030년까지 회원국 방산 조달의 50% 이상을 유럽 역내(EDTIB)에서 조달한다는 목표를 제시했다(목표이며 규정이 아니다). 시행 중인 EDIP 규정은 EU 지원 사업에서 역외 부품 비용을 35% 이하로 둔다. 한국 방산 기업에 유럽 현지 합작법인·현지생산·기술이전 비용을 높이는 동시에, 현지 거점 안착 시 장기 후속 물량 확보 기회를 제공한다.",
+      "next_event": "EDIP 시행·공모 및 유럽 현지 생산 거점·합작 계약 공시 (반기·수시)",
       "touches": [
         "ST1",
         "ST2",
@@ -1465,7 +1480,7 @@ const DRIVERS_DATA = {
         "ST7"
       ],
       "scenario_scope": "시나리오 포함 (SC-003)",
-      "primary_source": "유럽연합 집행위원회(EC) European Defence Industrial Strategy(EDIS, 2024) 및 EDIP 제안서"
+      "primary_source": "EDIP 규정 (EU) 2025/2643(2025-12-29 관보, 2025-12-30 시행), 유럽연합 집행위원회(EC) European Defence Industrial Strategy(EDIS, 2024)"
     },
     {
       "id": "DA-DR-07",
@@ -1490,8 +1505,8 @@ const DRIVERS_DATA = {
       "id": "DA-DR-08",
       "area": "공급망·소재",
       "name": "독일 BAFA 수출통제 완화 및 핵심 소재·엔진 공급망",
-      "status": "독일 BAFA 한국향 절차 간소화(수출 후 신고 전환) · 티타늄/초합금·군용칩 수급 상존",
-      "summary": "독일 연방경제수출감독청(BAFA)의 한국향 방산·이중용도 물자 수출 절차 간소화로 지상화력 파워팩·부품 조달 리드타임이 단축됐다. 반면 항공·발사체용 티타늄·니켈 초합금과 군용 반도체 등 해외 의존 소재의 수급 병목 위험은 상존한다.",
+      "status": "독일 BAFA 한국향 절차 간소화(2023년 9월부터, 민감 품목이 아닌 특정 물자는 수출 후 신고) · 티타늄/초합금·군용칩 수급 상존",
+      "summary": "2023년 9월부터 독일 업체가 민감 품목이 아닌 특정 방산·이중용도 물자를 한국에 수출할 때는 연방경제수출감독청(BAFA)의 별도 승인 없이 수출한 뒤 신고하면 된다. 지상화력 파워팩·부품 조달 리드타임을 줄이는 요인이다. 반면 항공·발사체용 티타늄·니켈 초합금과 군용 반도체 등 해외 의존 소재의 수급 병목 위험은 상존한다.",
       "next_event": "독일 BAFA 수출통제 지침 갱신 및 글로벌 초합금·군용 반도체 리드타임 점검 (분기·수시)",
       "touches": [
         "ST1",
@@ -1562,7 +1577,7 @@ const SCENARIOS_DATA = {
       "id": "SC-001",
       "driver_id": "DA-DR-01",
       "title": "국방중기계획 방위력개선비 집행 속도",
-      "status": "2024~2028년 349조 원 · 2025~2029년 방위력개선비 연평균 12.1% 증가 계획",
+      "status": "2024~2028년 348.7조 원 · 2025~2029년 국방비 연평균 약 7.3% 증가 계획",
       "decision_due": "매년 8~12월 국방예산안 편성 및 국회 본회의 확정 시점",
       "reach_stages": [
         "ST1",
@@ -1586,8 +1601,8 @@ const SCENARIOS_DATA = {
       "branches": [
         {
           "id": "SC-001-A",
-          "label": "갈림길 A · 방위력개선비 연평균 12%+ 집행·3축체계 가속",
-          "condition": "국방중기계획상 방위력개선비가 계획대로 연평균 12% 이상 증액되고 3축체계·AI 유무인 복합체계 전력화가 일정대로 집행되는 경우",
+          "label": "갈림길 A · 계획대로 증액 집행·3축체계 가속",
+          "condition": "국방중기계획상 방위력개선비가 계획대로 증액 집행되고 3축체계·AI 유무인 복합체계 전력화가 일정대로 집행되는 경우",
           "path_effect": "내수 군납 발주가 3~6단계 체계종합에서 1~2단계 소재·파워팩과 7단계 MRO·훈련체계까지 전 단계로 고르게 확산.",
           "stage_directions": {
             "ST1": {
@@ -1662,9 +1677,9 @@ const SCENARIOS_DATA = {
         }
       ],
       "unknowns": [
-        "2027년 이후 연도별 국방예산 최종 편성액과 개별 무기체계 사업별 배분 규모는 2026-12-22 기준 확정 전이다."
+        "2028년 이후 연도별 국방예산 최종 편성액과 개별 무기체계 사업별 배분 규모는 2026-12-22 기준 확정 전이다. 2027년 국방예산은 2026-12-02 국회에서 72조 6,559억 원(병무행정을 포함한 총지출 기준)으로 확정됐다."
       ],
-      "primary_source": "국방부 국방중기계획(2024~2028 · 2025~2029), 방위사업청(DAPA)"
+      "primary_source": "국방부 국방중기계획(2024~2028 · 2025~2029), 방위사업청(DAPA). 2025~2029년 계획 증가율은 한국경제 2025-08-29 보도, 2026년 예산은 정책브리핑(국방부 보도자료), 2027년 예산과 67조 7,040억 원은 파이낸셜뉴스 2026-12-03 보도"
     },
     {
       "id": "SC-002",
@@ -1766,8 +1781,8 @@ const SCENARIOS_DATA = {
       "id": "SC-003",
       "driver_id": "DA-DR-06",
       "title": "EU 유럽방위산업전략(EDIS) 역내 조달 50% 목표",
-      "status": "2030년 역내 50% · 2035년 60% 조달 목표(EDIS/EDIP) 추진 중",
-      "decision_due": "EU EDIP 최종 입법 및 회원국 공동조달 규정 시행 시점",
+      "status": "EDIS 조달 목표 2030년 역내 50% · 2035년 60% · EDIP 규정 시행 중",
+      "decision_due": "EDIP 시행·공모",
       "reach_stages": [
         "ST1",
         "ST2",
@@ -1834,7 +1849,7 @@ const SCENARIOS_DATA = {
           "id": "SC-003-B",
           "label": "갈림길 B · 역내 조달 장벽 강화 및 유럽 직수출 축소",
           "condition": "EU EDIP 보조금·공동조달에서 비EU 역외 무기체계 배제가 엄격해져 한국산 직수출 물량이 축소되는 경우",
-          "path_effect": "유럽향 직수출 비중이 큰 1~6단계 전반의 신규 수주 모멘텀이 둔화하고 중동·아시아 다변화 압력이 커짐.",
+          "path_effect": "유럽향 직수출 비중이 큰 1~6단계 전반의 신규 수주가 줄고 중동·아시아 다변화 압력이 커짐.",
           "stage_directions": {
             "ST1": {
               "dir": "negative",
@@ -1870,9 +1885,9 @@ const SCENARIOS_DATA = {
         }
       ],
       "unknowns": [
-        "EU EDIP 최종 규정에서 한국 등 안보파트너십 체결국에 부여될 역내 조달 예외 비율은 2026-12-22 기준 확정 전이다."
+        "EDIP 지원 사업에서 한국산 부품·하도급이 실제로 얼마나 인정될지는 공개 자료로 확인하지 못했다."
       ],
-      "primary_source": "유럽연합 집행위원회(EC) EDIS(2024) 및 EDIP 입법 자료"
+      "primary_source": "EDIP 규정 (EU) 2025/2643(2025-12-29 관보, 2025-12-30 시행), 유럽연합 집행위원회(EC) EDIS(2024)"
     },
     {
       "id": "SC-004",
@@ -2055,7 +2070,7 @@ const SCENARIOS_DATA = {
         "L-ST6-ST7",
         "L-ST7-ST3"
       ],
-      "mechanism": "국내 우주산업 매출의 72.2%가 위성활용 서비스에 편중된 가운데, KASA의 1.12조 원+ 예산이 민간 중심 발사체·초소형군집위성·KPS·LEO 앵커 발주로 안착하느냐, 발사 지연·고정가 원가 초과에 직면하느냐에 따라 우주 밸류체인 수익화가 갈린다.",
+      "mechanism": "국내 우주분야 활동금액의 65.1%(2022년 기준)가 위성활용 서비스·장비에 몰린 가운데, KASA의 1.12조 원+ 예산이 민간 중심 발사체·초소형군집위성·KPS·LEO 앵커 발주로 안착하느냐, 발사 지연·고정가 원가 초과에 직면하느냐에 따라 우주 밸류체인 수익화가 갈린다.",
       "branches": [
         {
           "id": "SC-006-A",
@@ -2115,7 +2130,7 @@ const SCENARIOS_DATA = {
         }
       ],
       "unknowns": [
-        "2027년 KASA 예산안(1조 6,491억 원)의 최종 국회 확정액과 민간 발사체 상업 발사 성공 일정은 2026-12-22 기준 확정 전이다."
+        "2027년 KASA 예산은 1조 6,251억 원으로 확정됐고(2026-12-02), 민간 발사체 상업 발사 성공 일정은 2026-12-22 기준 확정 전이다."
       ],
       "primary_source": "우주항공청(KASA) 예산 자료, KASA·KASP 우주산업 실태조사, Space Policy(Melamed et al., 2024)"
     },
@@ -2258,7 +2273,7 @@ const SCENARIOS_DATA = {
             "ST2": {
               "dir": "mixed",
               "label": "양면 작용",
-              "reason": "수출형 파워팩 간접 수혜(+)와 해외 원천 엔진·부품 외화 매입 원가(-) 병존"
+              "reason": "수출형 파워팩 간접 수요(+)와 해외 원천 엔진·부품 외화 매입 원가(-) 병존"
             },
             "ST3": {
               "dir": "mixed",
@@ -2519,7 +2534,7 @@ function renderDetail(){
       </div>
       <div class="guide-sec"><h4>작동 경로 <span class="lab lab-pub">1차 자료</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
       <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (단계별 구조 방향이며 회사별 주가·실적 판정이 아닙니다.)</div>
-      <div class="guide-sec"><h4>1차 출처</h4><p>${sc.primary_source}</p></div>
+      <div class="guide-sec"><h4>출처</h4><p>${sc.primary_source}</p></div>
     `;
     return;
   }
@@ -2633,7 +2648,7 @@ function renderAll(){
     : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
   document.getElementById("mapNote").innerHTML = isScen
     ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 갈림길에서 어느 단계에 우호·부담·양면 요인이 작용하는지 색과 선종으로 구분합니다."
-    : "화살표는 소재·파워팩·항전이 체계종합을 거쳐 MRO·위성활용으로 이어지고 운용 데이터가 환류되는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
+    : "화살표는 소재·파워팩·항전이 체계종합을 거쳐 MRO·위성활용으로 이어지고 운용 데이터가 환류되는 방향입니다. 단계를 누르면 아래 또는 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
   document.getElementById("legendBar").innerHTML = isScen
     ? `<span class="dir-pill pos">▲ 우호 · 부담 완화</span><span class="dir-pill neg">▼ 비용 · 절차 부담</span><span class="dir-pill mix">⇅ 양면 작용 (매출·원가 혼재)</span><span class="chip">— 직접 경로 외</span>`
     : `<span class="lg-line"><i></i>공급·환류 방향 (11개)</span><span class="lg-line dash"><i></i>외부 원천·정책·조달처</span><span class="lg-line accent"><i></i>선택 단계 연결선</span>`;

@@ -196,7 +196,7 @@ table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;backgrou
 footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
 
 @media (max-width:1024px){
-  .map-grid{grid-template-columns:1fr}
+  .map-grid{grid-template-columns:minmax(0,1fr)}
   .detail-card{position:static;max-height:none;overflow-y:visible}
   .steps3,.br-list{grid-template-columns:1fr}
 }
@@ -207,6 +207,19 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
   .lead{font-size:var(--fs-sm)}
   .steps3{display:none}
   .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+}
+.tbl-hint{display:none;margin:0 0 var(--s2);font-size:var(--fs-xs);color:var(--text-2)}
+.tbl-scroll{overflow-x:auto}
+@media (max-width:1023px){
+  /* 번호+변수명 두 열은 옆으로 밀지 않고도 한 화면에 들어오게 둘째 열 폭을 화면에 맞춘다 */
+  #driverTbl{--c2:clamp(188px,calc(100vw - 138px),330px);table-layout:fixed;width:calc(482px + var(--c2));overflow-wrap:break-word}
+  #driverTbl th:nth-child(1){width:96px}
+  #driverTbl th:nth-child(2){width:var(--c2)}
+  #driverTbl th:nth-child(3){width:140px}
+  #driverTbl th:nth-child(4){width:246px}
+  #driverTbl td:first-child b{white-space:nowrap}
+  .tbl-hint{display:block}
+  .tbl-hint.tbl-hint-xs{display:none}
 }
 </style>
 </head>
@@ -294,7 +307,8 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     <h2>변수 일정표</h2>
     <p class="sec-lead">1차 자료(법령·정부 발표·ISO 국제표준·EU 관보·Open DART·한국은행 ECOS)로 확인한 휴머노이드 로봇 변수 8건입니다.</p>
     <div class="fbar" id="driverFilters"></div>
-    <div class="card" style="padding:0;overflow-x:auto;"><table class="tbl" id="driverTbl"></table></div>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" style="padding:0;overflow-x:auto;" tabindex="0" role="region" aria-label="변수 일정표, 좌우로 스크롤"><table class="tbl" id="driverTbl"></table></div>
   </section>
 
   <section id="glossary">
