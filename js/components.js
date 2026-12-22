@@ -1,7 +1,6 @@
 /* Shared header / footer / nav behavior for all BILAB pages */
 (function () {
   const NAV = [
-    { href: "index.html", label: "Home", key: "home" },
     { href: "members.html", label: "People", key: "members" },
     {
       label: "Research",
@@ -10,9 +9,15 @@
         { href: "publications.html", label: "Publications", key: "publications" },
       ],
     },
-    { href: "lumenizer.html", label: "Lumenizer", key: "lumenizer", cls: "nav-lumen" },
-    { href: "kaeda.html", label: "KAEDA", key: "kaeda", cls: "nav-kaeda" },
-    { href: "bluespot.html", label: "Blue Spot", key: "bluespot", cls: "nav-blue" },
+    {
+      label: "Projects",
+      children: [
+        { href: "lumenizer.html", label: "Lumenizer", key: "lumenizer", cls: "nav-lumen" },
+        { href: "kaeda.html", label: "KAEDA", key: "kaeda", cls: "nav-kaeda" },
+        { href: "bluespot.html", label: "Blue Spot", key: "bluespot", cls: "nav-blue" },
+        { href: "https://mju-bilab.github.io/bi-enterprise-office/", label: "BI Enterprise ↗", key: "aioffice", cls: "nav-blue", external: true },
+      ],
+    },
     { href: "lectures.html", label: "Lectures", key: "lectures" },
     { href: "activity.html", label: "Our Lab", key: "activity" },
     { href: "contact.html", label: "Contact", key: "contact" },
@@ -25,8 +30,13 @@
   const url = (href) => (ABS ? "/" + href : href);
 
   function headerHTML(activeKey) {
-    const linkHTML = (item) =>
-      `<a href="${url(item.href)}" class="${[item.key === activeKey ? "active" : "", item.cls || ""].join(" ").trim()}"${item.key === activeKey ? ' aria-current="page"' : ""}>${item.label}</a>`;
+    const linkHTML = (item) => {
+      const href = item.external ? item.href : url(item.href);
+      const cls = [item.key === activeKey ? "active" : "", item.cls || ""].join(" ").trim();
+      const cur = item.key === activeKey ? ' aria-current="page"' : "";
+      const ext = item.external ? ' target="_blank" rel="noopener"' : "";
+      return `<a href="${href}" class="${cls}"${cur}${ext}>${item.label}</a>`;
+    };
     // An item with `children` becomes a dropdown: a button that toggles
     // its .sub list (see initDropdowns), marked active when one of its
     // pages is the current one.
@@ -169,7 +179,7 @@
     targets.forEach((t) => io.observe(t));
   }
 
-  function initBackToTop() {
+  function createBackToTop() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.id = "backToTop";
@@ -178,15 +188,10 @@
     btn.textContent = "↑";
     document.body.appendChild(btn);
 
-    const onScroll = () => {
-      btn.classList.toggle("show", window.scrollY > 700);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
     btn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
+    return btn;
   }
 
   // Recursively wraps the text inside a node in per-word <span>s (skipping
@@ -296,15 +301,25 @@
 
   // Subtle cursor-driven 3D tilt on people/activity cards.
   function initTilt() {
-    if (reduceMotion) return;
+    if (reduceMotion || !window.matchMedia("(hover: hover)").matches) return;
     document.querySelectorAll(".person-card, .gallery-card").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
+      let rafId = 0;
+      let lastX = 0;
+      let lastY = 0;
+      const update = () => {
+        rafId = 0;
         const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
+        const px = (lastX - r.left) / r.width - 0.5;
+        const py = (lastY - r.top) / r.height - 0.5;
         card.style.transform = `perspective(700px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg) translateY(-2px)`;
+      };
+      card.addEventListener("mousemove", (e) => {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!rafId) rafId = requestAnimationFrame(update);
       });
       card.addEventListener("mouseleave", () => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         card.style.transform = "";
       });
     });
@@ -357,12 +372,13 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     const header = document.getElementById("siteHeader");
+    const backToTopBtn = createBackToTop();
     const onScroll = () => {
-      if (!header) return;
-      if (window.scrollY > 20) header.classList.add("scrolled");
-      else header.classList.remove("scrolled");
+      const y = window.scrollY;
+      if (header) header.classList.toggle("scrolled", y > 20);
+      if (backToTopBtn) backToTopBtn.classList.toggle("show", y > 700);
     };
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
     const burger = document.getElementById("burger");
@@ -433,7 +449,6 @@
     initScrollReveal();
     initSplitReveal();
     initSectionRail();
-    initBackToTop();
     initTilt();
   }
 

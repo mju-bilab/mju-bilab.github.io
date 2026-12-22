@@ -340,10 +340,9 @@
     renderAlumniTable("alumniTableBody");
     renderAlumniCount("alumniCount");
     renderMemberCount();
-    await renderProjectCount();
     initTabGroups(".pub-tabs", "data-pub-group");
     initTabGroups(".member-tabs", "data-member-group");
-    await initPubStats();
+    await Promise.all([renderProjectCount(), initPubStats()]);
     initCountUp();
   });
 })();
