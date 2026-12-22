@@ -44,6 +44,8 @@
       <div class="wrap">
         <span>Dept. of Industrial &amp; Management Engineering, Myongji University</span>
         <span class="tb-links">
+          <a href="https://mju-bilab.github.io/bi-enterprise-office/" target="_blank" rel="noopener">BI Enterprise</a>
+          <span class="sep">|</span>
           <a href="https://ideamyongji.github.io" target="_blank" rel="noopener">IDEA 사업단</a>
           <span class="sep">|</span>
           <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크 모드로 전환">Dark</button>
@@ -82,6 +84,7 @@
           <a href="${url("lumenizer.html")}" class="nav-lumen">Lumenizer</a>
           <a href="${url("kaeda.html")}" class="nav-kaeda">KAEDA</a>
           <a href="${url("bluespot.html")}" class="nav-blue">Blue Spot</a>
+          <a href="https://mju-bilab.github.io/bi-enterprise-office/" target="_blank" rel="noopener" class="nav-blue">BI Enterprise (AI Office) ↗</a>
           <a href="${url("lectures.html")}">Lectures</a>
           <a href="${url("activity.html")}">Our Lab</a>
         </div>
