@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<title>방산·우주항공 산업 지도: 가치사슬과 정책 변수</title>
+<meta name="description" content="방산·우주항공 7단계·52개 상장사 가치사슬과 국방중기계획·수은법 25조·KASA 1.12조·미국 ITAR·미 해군 MSRA·EU EDIS 50%·독일 BAFA·환율 변수 및 8개 시나리오 방향성 지도 (v1)">
+<meta property="og:title" content="방산·우주항공 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
+<meta property="og:description" content="방산·우주항공 7단계·52개 상장사 가치사슬과 9대 정책·통상·환율 변수 및 8개 시나리오(16개 갈림길) 방향성 지도 (v1)">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg-canvas:#FFFFFF;--bg-subtle:#F8FAFC;--bg-muted:#F1F5F9;--bg-inverse:#0F172A;--surface:#FFFFFF;
+  --text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--text-inv:#FFFFFF;--link:#1D4ED8;--on-primary:#FFFFFF;
+  --border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#1E3A8A;--primary-hover:#1D4ED8;--primary-subtle:#EFF6FF;
+  --secondary-subtle:#F0FDFA;--warn-bg:#FFFBEB;--warn-border:#FCD34D;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;
+  --dir-pos:#15803D;--dir-pos-bg:#F0FDF4;--dir-pos-txt:#166534;
+  --dir-neg:#B91C1C;--dir-neg-bg:#FEF2F2;--dir-neg-txt:#991B1B;
+  --dir-mix:#B45309;--dir-mix-bg:#FFFBEB;--dir-mix-txt:#92400E;
+  --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-full:9999px;
+  --dur-fast:120ms;--ease:cubic-bezier(.2,0,0,1);--touch:44px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--bg-inverse:#F8FAFC;--surface:#1E293B;
+  --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--text-inv:#0F172A;--link:#93C5FD;--on-primary:#020617;
+  --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
+  --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+  --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
+  --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
+  --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--bg-inverse:#F8FAFC;--surface:#1E293B;
+    --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--text-inv:#0F172A;--link:#93C5FD;--on-primary:#020617;
+    --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
+    --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+    --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
+    --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
+    --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{margin:0;background:var(--bg-canvas);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+
+.top{padding:var(--s6) 0 var(--s3)}
+.back{margin:0 0 var(--s2);font-size:var(--fs-sm);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.back-links{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+.pdf-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-full);background:var(--primary-subtle);border:1px solid var(--primary);color:var(--primary);font-weight:700;font-size:var(--fs-xs);text-decoration:none}
+.pdf-pill:hover{background:var(--primary);color:var(--on-primary)}
+h1{font-size:var(--fs-4xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.lead{margin-top:var(--s2);max-width:860px;color:var(--text-2);font-size:var(--fs-lg);line-height:1.5}
+.lead-sub{margin-top:var(--s1);max-width:860px;color:var(--text-2);font-size:var(--fs-sm);line-height:1.5}
+.lead2{margin-top:var(--s2);font-weight:700;font-size:var(--fs-md)}
+.steps3{margin-top:var(--s3);padding-left:var(--s5);list-style:decimal;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2) var(--s8);max-width:1080px;font-size:var(--fs-sm);line-height:1.55}
+.steps3 li::marker{font-weight:700}
+details.more{margin-top:var(--s3);max-width:860px;font-size:var(--fs-sm)}
+details.more summary{cursor:pointer;color:var(--link);font-weight:600}
+details.more p{margin-top:var(--s2);color:var(--text-2)}
+.meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-xs);color:var(--text-2)}
+.meta b{font-weight:600;color:var(--text)}
+.pagenav{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-sm)}
+.pagenav a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.theme-btn{flex:none;min-height:var(--touch);padding:0 var(--s3);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xs);font-weight:600;color:var(--text-2);cursor:pointer}
+.theme-btn:hover{border-color:var(--border-strong);color:var(--text)}
+
+.viewbar{position:sticky;top:0;z-index:100;background:var(--bg-canvas);border-bottom:1px solid var(--border)}
+.viewbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding-top:var(--s2);padding-bottom:var(--s2)}
+.seg{display:inline-flex;gap:var(--s1);padding:var(--s1);border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted)}
+.seg button{min-height:var(--touch);padding:0 var(--s4);border:0;border-radius:var(--r-sm);background:transparent;font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);border-radius:var(--r-full);background:var(--primary);vertical-align:1px}
+.now{flex:1 1 260px;min-width:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text-2)}
+.now b{color:var(--text);font-weight:600}
+
+.lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
+.lab-pub{background:var(--info-bg);border-color:var(--pub-border)}
+.lab-calc{background:var(--bg-muted)}
+.lab-scn{background:var(--surface);border:2px dashed var(--border-strong);padding:0 6px}
+.chip{display:inline-block;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2);white-space:nowrap}
+
+.picker{margin:0 0 var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s3) var(--s5)}
+.pk-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.picker h3{font-size:var(--fs-md);font-weight:700}
+.picker .hint{margin-top:2px;font-size:var(--fs-xs);color:var(--text-2)}
+.pk-grid{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--s2);align-items:stretch}
+.opt{position:relative;display:flex;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:block;width:100%;height:100%;min-height:var(--touch);padding:var(--s2) var(--s3) var(--s2) 38px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg-canvas);font-size:var(--fs-sm);line-height:1.45}
+.opt .box::before{content:"";position:absolute;left:13px;top:14px;width:15px;height:15px;border:1.5px solid var(--border-strong);border-radius:var(--r-full);background:var(--surface)}
+.opt input:checked+.box{border-color:var(--primary);background:var(--primary-subtle);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:checked+.box::before{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 4px,var(--surface) 5px)}
+.opt .t{display:block;font-weight:600;color:var(--text)}
+.opt .m{display:block;margin-top:2px;color:var(--text-2);font-size:var(--fs-xs)}
+.br-row{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--border)}
+.br-list{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+
+main section{padding:var(--s10) 0 0}
+#map-sec{padding-top:var(--s5)}
+h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.sec-lead{margin-top:var(--s2);max-width:760px;color:var(--text-2);font-size:var(--fs-sm)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+
+.map-card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg-subtle);padding:var(--s4) var(--s5)}
+.map-note{font-size:var(--fs-xs);color:var(--text-2);line-height:1.55;margin-bottom:var(--s3)}
+.legend-bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--s3);align-items:center}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line i{display:inline-block;width:24px;height:0;border-top:1.5px solid var(--border-strong)}
+.lg-line.dash i{border-top-style:dashed}
+.lg-line.accent i{border-top:2px solid var(--primary)}
+.svg-scroll{width:100%;overflow-x:auto}
+svg.ind-map{width:100%;min-width:720px;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g.static{cursor:default}
+.node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
+.node-g:not(.static):hover .box-rect{stroke:var(--primary);stroke-width:2}
+.node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.node-g.dir-pos .box-rect{fill:var(--dir-pos-bg);stroke:var(--dir-pos);stroke-width:2.2}
+.node-g.dir-neg .box-rect{fill:var(--dir-neg-bg);stroke:var(--dir-neg);stroke-width:3}
+.node-g.dir-mix .box-rect{fill:var(--dir-mix-bg);stroke:var(--dir-mix);stroke-width:2.2;stroke-dasharray:6 3}
+.node-g.dim{opacity:.32}
+.dir-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1px solid transparent}
+.dir-pill.pos{background:var(--dir-pos-bg);border-color:var(--dir-pos);color:var(--dir-pos-txt)}
+.dir-pill.neg{background:var(--dir-neg-bg);border-color:var(--dir-neg);color:var(--dir-neg-txt)}
+.dir-pill.mix{background:var(--dir-mix-bg);border-color:var(--dir-mix);color:var(--dir-mix-txt)}
+.dir-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
+.dir-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.45}
+.dir-row.pos{border-left:3px solid var(--dir-pos)}
+.dir-row.neg{border-left:3px solid var(--dir-neg)}
+.dir-row.mix{border-left:3px solid var(--dir-mix)}
+.dir-row b{display:inline-block;margin-right:6px;font-size:var(--fs-xs)}
+.out-rect{fill:var(--bg-canvas);stroke:var(--border);stroke-width:1;stroke-dasharray:4 3}
+.e-path{fill:none;stroke:var(--border-strong);stroke-width:1.25}
+.e-path.dash{stroke-dasharray:4 3;opacity:.75}
+.e-path.hi{stroke:var(--primary);stroke-width:2.2}
+.e-path.dim{opacity:.16}
+
+.detail-card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5);position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto}
+.detail-card h3{font-size:var(--fs-xl);font-weight:700;line-height:1.3}
+.detail-sub{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--text-2)}
+.guide-list{margin-top:var(--s3);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm)}
+.guide-sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+.guide-sec h4{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.guide-sec p{font-size:var(--fs-sm);color:var(--text-2)}
+
+.yr-bar{display:flex;gap:var(--s1);margin-top:var(--s3)}
+.yr-btn{border:1px solid var(--border);background:var(--bg-canvas);color:var(--text-2);border-radius:var(--r-sm);min-height:var(--touch);padding:0 var(--s3);font-size:var(--fs-xs);font-weight:700;cursor:pointer}
+.yr-btn.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s2)}
+.stat-box{background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s2);text-align:center}
+.stat-box small{display:block;font-size:var(--fs-xs);color:var(--text-2)}
+.stat-box strong{display:block;font-size:var(--fs-lg);font-weight:700;margin-top:2px}
+.stat-box strong.neg{color:var(--neg)}
+.warn-strip{margin-top:var(--s2);padding:var(--s2) var(--s3);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-md);font-size:var(--fs-xs);color:var(--text)}
+
+.comp-ul{margin-top:var(--s2);border-top:1px solid var(--border)}
+.comp-ul li{padding:var(--s2) 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--fs-sm)}
+.comp-ul .r{text-align:right;font-size:var(--fs-xs);color:var(--text-2);white-space:nowrap}
+.edge-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.edge-ul li{padding:var(--s2) var(--s3);background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--r-md);font-size:var(--fs-xs)}
+.edge-ul b{color:var(--primary);display:block;margin-bottom:2px}
+
+.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+table.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+table.tbl th,table.tbl td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;background:var(--bg-muted)}
+.fbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.fchip{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:var(--r-full);min-height:var(--touch);padding:0 var(--s4);font-size:var(--fs-xs);font-weight:600;cursor:pointer}
+.fchip.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ecos-strip{margin-top:var(--s2);display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s1)}
+.ecos-item{background:var(--bg-muted);border:1px solid var(--border);border-radius:var(--r-sm);padding:4px 6px;text-align:center;font-size:var(--fs-xs)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.gloss-item{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4)}
+.gloss-item dt{font-weight:700;font-size:var(--fs-sm)}
+.gloss-item dd{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--text-2)}
+.notice-ul{margin-top:var(--s2);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
+
+@media (max-width:1024px){
+  .map-grid{grid-template-columns:1fr}
+  .detail-card{position:static;max-height:none;overflow-y:visible}
+  .steps3,.br-list{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .wrap{padding:0 var(--s4)}
+  .top{padding:var(--s4) 0 var(--s2)}
+  h1{font-size:var(--fs-2xl)}
+  .lead{font-size:var(--fs-sm)}
+  .steps3{display:none}
+  .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="back">
+      <div class="back-links">
+        <a href="../bluespot.html#industry">← BI Enterprise 산업 분석 목록</a>
+        <a class="pdf-pill" href="https://mju-bilab.github.io/files/industry/industry-05.pdf" target="_blank" rel="noopener">5호 방산·우주항공 보고서 (PDF) ↗</a>
+        <a href="./humanoid-robot.html">4호 휴머노이드 편 ↗</a>
+        <a href="./ai-infra.html">3호 AI 인프라 편 ↗</a>
+        <a href="./semiconductor.html">2호 반도체 편 ↗</a>
+        <a href="./automotive.html">1호 자동차 편 ↗</a>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
+    </div>
+    <h1>방산·우주항공 산업 지도: 가치사슬과 정책 변수</h1>
+    <p class="lead">특수소재·파워팩·항공전자·기체/탄약에서 지상/함정·항공/우주 체계종합과 MRO·위성활용 서비스까지 일곱 단계로 나눠 그린 지도입니다. 국방중기계획, 수출입은행법 25조 증액, 우주항공청(KASA) 1.12조 예산, 미국 ITAR·NDAA, 미 해군 함정 MRO(MSRA), EU EDIS 50%, 방산 원가보상·절충교역, 독일 BAFA, 환율 변수가 어느 단계에 어떤 방향으로 작용하는지 1차 자료 범위에서 표시했습니다.</p>
+    <p class="lead-sub">연계 발행된 「눈길의 질문 #5 (방산·우주항공)」 보고서(industry-05.pdf)와 동일한 7단계·52개 상장사 분류 및 8개 시나리오(16개 갈림길) 구조를 사용합니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
+    <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
+
+    <ol class="steps3">
+      <li>지도에서 단계를 누르면 하는 일, 사 오는 것·파는 것, 연도별 단계 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
+      <li>'시나리오 보기'에서 8개 정책·통상·환율 변수를 고르면 전 단계 회사 목록이 접히고, 갈림길별 우호·부담·양면 방향이 색과 선종으로 구분됩니다.</li>
+      <li>후보 71개사를 직접 조회해 2025 매출 100억 원 이상·핵심 사업 충족 52개 상장사를 확정했으며, 모자회사 연결 중복 주의사항을 병기했습니다.</li>
+    </ol>
+
+    <details class="more">
+      <summary>이 페이지 소개 더 읽기</summary>
+      <p>유가증권·코스닥 후보 71개사의 Open DART 2025 사업보고서를 직접 조회해 2025 매출 100억 원 이상·방산·우주항공 핵심 사업 기준을 충족한 52개 상장사(유가증권 17·코스닥 35)를 확정했습니다. 1~4호와 동일한 비투자자문 공개 원칙과 회사 디자인 토큰을 적용했습니다.</p>
+    </details>
+
+    <div class="meta">
+      <span>기준 지도 자료 <b>2026-12-22</b> 기준 (v1)</span>
+      <span>Open DART 2025 사업보고서 실조회 <b>52곳</b> 확정</span>
+      <span>연계 보고서 <b>눈길의 질문 #5</b></span>
+      <span>무료 · 광고 없음</span>
+    </div>
+
+    <nav class="pagenav" aria-label="페이지 안 이동">
+      <a href="#map-sec">산업 지도</a>
+      <a href="#schedule">변수 일정표 (9건)</a>
+      <a href="#glossary">용어 풀이</a>
+      <a href="#notice">고지와 출처</a>
+    </nav>
+  </div>
+</header>
+
+<div class="viewbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="지도 보기 전환">
+      <button type="button" id="btnBase" aria-pressed="true">기준 지도 보기</button>
+      <button type="button" id="btnScen" aria-pressed="false">시나리오 보기</button>
+    </div>
+    <div class="now" id="nowLine">지금: <b>기준 지도 보기</b>. 고른 변수가 없습니다.</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map-sec">
+    <div class="picker" id="scenPicker" hidden>
+      <div class="pk-head">
+        <div>
+          <h3>정책금융·수출통제·우주·MRO·환율 시나리오 고르기</h3>
+          <p class="hint">변수와 갈림길을 고르면 지도의 7개 단계가 우호·부담·양면 색과 선종으로 구분됩니다.</p>
+        </div>
+        <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
+      </div>
+      <div id="pkBody"><div class="pk-grid" id="scenOptions"></div></div>
+      <div class="br-row">
+        <div style="font-size:var(--fs-xs);font-weight:700;color:var(--text-2);">갈림길 고르기 (조건에 따라 달라지는 경로)</div>
+        <div class="br-list" id="branchOptions"></div>
+      </div>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-card">
+        <div class="map-note" id="mapNote"></div>
+        <div class="legend-bar" id="legendBar"></div>
+        <div class="svg-scroll" id="svgMount"></div>
+      </div>
+      <aside class="detail-card" id="detailCard" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>변수 일정표</h2>
+    <p class="sec-lead">1차 자료(국방부·방위사업청·우주항공청·수출입은행법·EU EDIS·미 국무부/해군·독일 BAFA·Open DART·한국은행 ECOS)로 확인한 방산·우주항공 핵심 변수 9건입니다.</p>
+    <div class="fbar" id="driverFilters"></div>
+    <div class="card" style="padding:0;overflow-x:auto;"><table class="tbl" id="driverTbl"></table></div>
+  </section>
+
+  <section id="glossary">
+    <h2>용어 풀이</h2>
+    <p class="sec-lead">방산·우주항공 공시와 정책 문서를 읽을 때 자주 만나는 10개 핵심 용어입니다.</p>
+    <dl class="gloss-grid">
+      <div class="gloss-item"><dt>방산 원가보상·적정이윤</dt><dd>국내 군납 사업에서 실제 발생한 원가를 보상하고 R&D 위험·국산화·수출 실적에 따라 차등 이윤을 붙이는 방위사업 가격 체계입니다.</dd></div>
+      <div class="gloss-item"><dt>성실수행인정제도</dt><dd>고위험 국방 R&D 과제에서 성실히 수행했으나 목표에 미달한 경우 제재 처분과 지체상금을 경감해 주는 안전판입니다.</dd></div>
+      <div class="gloss-item"><dt>절충교역 (Offset)</dt><dd>무기 도입국이 수출국에 기술이전, 부품 역수출, 현지생산 등 반대급부를 요구하는 방산 교역 관행입니다.</dd></div>
+      <div class="gloss-item"><dt>ITAR (국제무기거래규정)</dt><dd>미국산 군사 기술·부품이 포함된 무기체계의 수출 및 제3국 재수출 시 미 국무부 사전 승인을 의무화한 미국 법규입니다.</dd></div>
+      <div class="gloss-item"><dt>MSRA (함정정비협약)</dt><dd>미 해군이 자국 함정의 유지·보수·정비(MRO)를 수행할 자격을 동맹국 조선소에 부여하는 공식 협약입니다.</dd></div>
+      <div class="gloss-item"><dt>EDIS (유럽방위산업전략)</dt><dd>2030년까지 EU 회원국 방산 조달의 50% 이상을 유럽 역내(EDTIB)에서 조달하도록 유도하는 유럽연합 전략입니다.</dd></div>
+      <div class="gloss-item"><dt>BAFA (독일 수출감독청)</dt><dd>독일 연방경제수출감독청으로, 한국향 방산·이중용도 물자 절차를 간소화해 파워팩·부품 리드타임 단축에 기여했습니다.</dd></div>
+      <div class="gloss-item"><dt>AESA · GaN RF</dt><dd>능동전자주사식 위상배열(AESA) 레이더와 그 송수신모듈에 쓰이는 고출력 질화갈륨(GaN) 화합물 반도체입니다.</dd></div>
+      <div class="gloss-item"><dt>GSaaS · LEO</dt><dd>위성 지상국을 구독형으로 제공하는 서비스(GSaaS)와 지상 300~2,000km 궤도를 도는 저궤도(LEO) 위성통신입니다.</dd></div>
+      <div class="gloss-item"><dt>진행률 인식 · 연결 중복</dt><dd>장기 제작 계약의 원가 투입 비율대로 매출을 나누어 잡는 회계 기준(진행률)과 지배·종속 상장사 합산 시 발생하는 매출 중복입니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="notice">
+    <h2>고지와 출처</h2>
+    <div class="card">
+      <ul class="notice-ul" id="noticeList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footerLine"></div>
+</footer>
+
+<script>
+const BASE_DATA = {
+  "schema_version": "1.2",
+  "industry": "defense-aerospace",
+  "title": "방산·우주항공 산업 지도: 가치사슬과 정책 변수",
+  "as_of": "2026-12-22",
+  "version": "v1",
+  "selection_rule": "유가증권·코스닥 후보 71개사의 Open DART 2025 사업보고서를 직접 조회해, 2025년 매출액 100억 원 이상·방산·우주항공 핵심 사업 기준을 충족한 52개 상장사(유가증권 17·코스닥 35, 연결 35·별도 17)를 확정했다. 민수 편중 복합기업·모자회사 중복 지주사·매출 100억 원 미만 초기 기업은 제외했으며, 표본이 3곳 이하인 단계는 중앙값을 비워 두고 범위만 표기한다.",
+  "consolidation_note": "한화에어로스페이스(ST5, 2025 연결 매출 267,029.0억 원)의 2025 연결재무제표에 종속회사 한화오션(ST5, 127,835.1억 원)·한화시스템(ST3, 36,641.5억 원) 실적이 포함되어 있으므로, 전 단계 단순 합산 매출 해석 시 모자회사 연결 중복을 반드시 병기한다.",
+  "external_nodes": [
+    {
+      "id": "EXT-MAT",
+      "label": "해외 원천 엔진·특수소재 (미·독)",
+      "sub": "GE F404/F414 · MTU · 티타늄·군용칩"
+    },
+    {
+      "id": "EXT-POL",
+      "label": "국방부·방사청·KASA · 수은",
+      "sub": "국방중기계획 · 수은 25조 · KASA 1.12조"
+    },
+    {
+      "id": "EXT-EXP",
+      "label": "글로벌 수출·동맹 조달처",
+      "sub": "NATO/EU EDIS · 중동 · 미 해군 MSRA"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ST1",
+      "num": 1,
+      "name": "특수소재·초합금·복합재",
+      "short": "초합금·방탄복합재·열전지를 만든다",
+      "role": "항공·발사체용 니켈·티타늄 초합금, 탄소섬유 복합재(프리프레그), 전차·장갑차 방탄 세라믹, 유도무기·군용 열전지 소재를 공급한다.",
+      "buys": "니켈·티타늄 원소재, 탄소섬유 원사, 리튬·세라믹 분말",
+      "sells": "우주·항공 초합금, 방탄복합재, 항공용 복합재, 군용 리튬일차전지",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "ST2",
+      "num": 2,
+      "name": "엔진·추진·동력전달(파워팩)",
+      "short": "파워팩·변속기·로켓연소기를 만든다",
+      "role": "전차·자주포·함정용 방산 디젤엔진과 변속기(파워팩), 포탑 유압·스마트 구동장치, 우주발사체 액체로켓 연소기·추진기관을 제작한다.",
+      "buys": "초합금·특수주조품, 해외 원천 엔진·부품(독일 MTU·미국 GE 등)",
+      "sells": "지상·함정 파워팩·변속기, 포탑 유압구동장치, 발사체 액체로켓 연소기",
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "ST3",
+      "num": 3,
+      "name": "항공전자·센서·레이더·통신(C4ISR)",
+      "short": "AESA 레이더·IR센서·전술통신을 만든다",
+      "role": "능동전자주사식 위상배열(AESA) 레이더, 적외선(EO/IR) 영상센서, 전술통신체계(TICN), 전자전(EW), 방산용 GaN RF 반도체·관성항법센서(IMU)를 개발·공급한다.",
+      "buys": "군용 반도체 웨이퍼·광학소자·RF 부품·임베디드 기판",
+      "sells": "AESA 레이더, EO/IR 센서, 전술통신·전자전 장비, 함정 전투체계(CMS)",
+      "col": 0,
+      "row": 2
+    },
+    {
+      "id": "ST4",
+      "num": 4,
+      "name": "기체구조물·정밀구동·탄약",
+      "short": "항공 기체부품·155mm 탄약을 만든다",
+      "role": "항공기 동체·날개·착륙장치 등 Tier-1/2 기체구조물, 함정 전장품·정밀구동기, 155mm 포탄·신관·소화기 등 탄약·군수품을 생산한다.",
+      "buys": "알루미늄·티타늄 압연재, 구리·황동(신동), 탄소복합재, 정밀 베어링",
+      "sells": "민항기·군용기 기체구조물, 155mm 포탄·탄약, 소화기·함정 전장품",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "ST5",
+      "num": 5,
+      "name": "지상·함정·유도무기 체계종합",
+      "short": "전차·자주포·방공·특수선을 총괄한다",
+      "role": "K2 전차·K9 자주포·장갑차 등 지상화력, 천궁-II 등 유도무기·방공체계, 수상함·잠수함 특수선을 체계종합해 국내 군납 및 G2G 수출을 수행한다.",
+      "buys": "파워팩·변속기, AESA 레이더·탐색기, 탄약·구동부품, 특수강·선체소재",
+      "sells": "전차·자주포·다연장로켓, 유도무기·방공체계, 구축함·잠수함 특수선",
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "ST6",
+      "num": 6,
+      "name": "항공기·무인기·위성·발사체 체계종합",
+      "short": "전투기·초소형위성·발사체를 조립한다",
+      "role": "KF-21 전투기·FA-50 경공격기·헬기 완제기, 무인기(UAV), 지구관측·초소형 군집위성 및 우주발사체 체계종합을 담당한다.",
+      "buys": "항공 가스터빈 엔진(GE 등), 항공전자·위성탑재체, 기체구조물, 복합재",
+      "sells": "전투기·훈련기·헬기 완제기, 무인기, 초소형·중대형 인공위성·발사체",
+      "col": 1,
+      "row": 2
+    },
+    {
+      "id": "ST7",
+      "num": 7,
+      "name": "MRO·군수지원·위성활용 서비스",
+      "short": "창정비·시뮬레이터·위성통신을 운영한다",
+      "role": "항공기·함정 창정비(MRO)와 미 해군 MSRA 정비, 훈련 시뮬레이터·시험인증, 위성안테나·지상국(GSaaS)·저궤도(LEO) 통신·국방 AI·안전장비 서비스를 제공한다.",
+      "buys": "체계종합 인도 장비·예비부품, 위성 영상·통신 링크, 시험계측 장비",
+      "sells": "함정·항공 MRO, 시뮬레이터·시험인증, 위성안테나·GSaaS·국방 AI SW",
+      "col": 2,
+      "row": 1
+    }
+  ],
+  "links": [
+    {
+      "id": "L-ST1-ST2",
+      "from": "ST1",
+      "to": "ST2",
+      "label": "초합금·추진소재",
+      "desc": "니켈·티타늄 초합금과 특수소재가 엔진·파워팩·발사체 추진기관 제작에 공급된다."
+    },
+    {
+      "id": "L-ST1-ST4",
+      "from": "ST1",
+      "to": "ST4",
+      "label": "복합재·방탄재",
+      "desc": "탄소섬유 복합재·방탄 세라믹·군용 열전지가 기체구조물·탄약·장갑 부품으로 납품된다."
+    },
+    {
+      "id": "L-ST2-ST5",
+      "from": "ST2",
+      "to": "ST5",
+      "label": "파워팩·구동",
+      "desc": "전차·자주포·함정용 엔진·변속기·유압구동장치가 지상·함정 체계종합에 탑재된다."
+    },
+    {
+      "id": "L-ST2-ST6",
+      "from": "ST2",
+      "to": "ST6",
+      "label": "항공·로켓추진",
+      "desc": "항공 추진부품과 발사체 액체로켓 연소기가 완제기·우주발사체 체계종합으로 이어진다."
+    },
+    {
+      "id": "L-ST3-ST5",
+      "from": "ST3",
+      "to": "ST5",
+      "label": "레이더·전투체계",
+      "desc": "AESA 레이더·EO/IR 센서·전자전·전술통신(TICN)·함정 전투체계가 지상·함정·유도무기에 통합된다."
+    },
+    {
+      "id": "L-ST3-ST6",
+      "from": "ST3",
+      "to": "ST6",
+      "label": "항전·위성탑재체",
+      "desc": "항공전자·관성항법센서(IMU)·위성 RF 탑재체가 전투기·무인기·위성 체계에 탑재된다."
+    },
+    {
+      "id": "L-ST4-ST5",
+      "from": "ST4",
+      "to": "ST5",
+      "label": "탄약·정밀부품",
+      "desc": "155mm 포탄·구동부품·함정 전장품이 지상·함정·유도무기 체계와 군수 패키지로 결합된다."
+    },
+    {
+      "id": "L-ST4-ST6",
+      "from": "ST4",
+      "to": "ST6",
+      "label": "기체구조물",
+      "desc": "항공기 동체·날개·착륙장치 구조물이 군용 완제기·무인기·민항기 체계로 납품된다."
+    },
+    {
+      "id": "L-ST5-ST7",
+      "from": "ST5",
+      "to": "ST7",
+      "label": "창정비·군수지원",
+      "desc": "인도된 지상·함정·유도무기가 수명주기(30년+) 동안 MRO·미 해군 MSRA·훈련체계로 이어진다."
+    },
+    {
+      "id": "L-ST6-ST7",
+      "from": "ST6",
+      "to": "ST7",
+      "label": "항공MRO·위성활용",
+      "desc": "완제기·위성·발사체가 항공 MRO·시뮬레이터·위성지상국(GSaaS)·LEO 통신 서비스로 확장된다."
+    },
+    {
+      "id": "L-ST7-ST3",
+      "from": "ST7",
+      "to": "ST3",
+      "label": "운용·정비 환류",
+      "desc": "창정비·위성관제·훈련 현장의 운용 데이터가 항전·센서·성능개량(PIP) 수요로 환류된다."
+    }
+  ],
+  "companies": [
+    {
+      "stage_id": "ST1",
+      "name": "비츠로셀",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260317000858",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "유도무기·군용 무전기용 리튬일차전지·열전지"
+    },
+    {
+      "stage_id": "ST1",
+      "name": "삼양컴텍",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260326001251",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "K2 전차·장갑차 방탄복합재 세라믹 장갑"
+    },
+    {
+      "stage_id": "ST1",
+      "name": "스피어",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260318000877",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "우주·항공용 특수합금 소재"
+    },
+    {
+      "stage_id": "ST1",
+      "name": "에이치브이엠",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260320001188",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "우주·항공·방산용 니켈·티타늄 첨단금속(초합금)"
+    },
+    {
+      "stage_id": "ST1",
+      "name": "한국카본",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260319001272",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "항공우주·방산 탄소섬유 복합재(프리프레그)"
+    },
+    {
+      "stage_id": "ST2",
+      "name": "SNT다이내믹스",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260219002133",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "K2 전차·K9 자주포 변속기(파워팩)·중화기"
+    },
+    {
+      "stage_id": "ST2",
+      "name": "STX엔진",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260323000690",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "K9 자주포·함정용 방산 디젤엔진·전자통신"
+    },
+    {
+      "stage_id": "ST2",
+      "name": "비츠로넥스텍",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260714000375",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "우주발사체(누리호) 액체로켓 연소기·가스발생기"
+    },
+    {
+      "stage_id": "ST2",
+      "name": "삼현",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260319000680",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "방산 포탑·유도무기용 스마트 파워팩·액추에이터"
+    },
+    {
+      "stage_id": "ST2",
+      "name": "엠앤씨솔루션",
+      "market": "유가증권",
+      "fs_basis": "별도",
+      "rcept_no": "20260318000447",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "K9·K2·천무 포탑·유압 구동장치(구 모트롤 방산)"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "RFHIC",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260331004907",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "방산 레이더용 GaN 전력증폭기·송수신모듈"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "RF머트리얼즈",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260318001224",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "방산·레이더용 GaN 화합물 반도체 패키지"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "RF시스템즈",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260317000729",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "방산 레이더 안테나·환경제어시스템"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "빅텍",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260318000629",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "전자전(EW) 시스템·방향탐지·군용 전원공급장치"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "솔디펜스",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260323001185",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "유도무기·항공전자·지상무기 제어장치"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "아이쓰리시스템",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260313000025",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "유도무기·감시정찰용 적외선(IR) 영상센서"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "웨이브일렉트로",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260814001743",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "방산 유도무기 탐색기·안테나 부품"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "웨이비스",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260317000533",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "국내 유일 방산용 GaN RF 반도체 칩"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "코츠테크놀로지",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260318000671",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "무기체계용 임베디드 싱글보드컴퓨터(SBC)·군용 전시기"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "파이버프로",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260318000249",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "광섬유 자이로스코프(FOG)·유도무기 관성항법센서(IMU)"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "한화시스템",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260513000644",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "AESA 레이더·TICN 전술통신·함정 전투체계(CMS)"
+    },
+    {
+      "stage_id": "ST3",
+      "name": "휴니드테크놀러지스",
+      "market": "유가증권",
+      "fs_basis": "별도",
+      "rcept_no": "20260319001066",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "전술통신체계(TICN)·항공전자장비"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "SNT모티브",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260219002256",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "소구경 화기(소총·기관총) 및 정밀 구동부품"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "대양전기공업",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260323001662",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "함정용 배전반·조명·무인잠수정(ROV)"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "아스트",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260318001569",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "항공기 동체·미익 기체구조물(보잉·KAI)"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "오르비텍",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260323001736",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "항공기 정밀 기체부품"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "케이피항공산업",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260330000734",
+      "report_nm": "[첨부정정]사업보고서 (2025.12)",
+      "role": "항공기 기체구조물(KAI·대한항공·보잉)"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "켄코아에어로스페이스",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260323001536",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "항공우주 기체부품·발사체 구조물·특수소재"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "퍼스텍",
+      "market": "유가증권",
+      "fs_basis": "별도",
+      "rcept_no": "20260312000931",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "유도무기·항공·기동장비 구동장치·발사대"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "풍산",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260312001327",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "155mm 포탄·소구경 탄약·추진제 및 신동"
+    },
+    {
+      "stage_id": "ST4",
+      "name": "하이즈항공",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260318000947",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "항공기 주익·동체 기체구조물 조립"
+    },
+    {
+      "stage_id": "ST5",
+      "name": "HD현대중공업",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260320000859",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "이지스 구축함·호위함·잠수함 특수선 체계종합"
+    },
+    {
+      "stage_id": "ST5",
+      "name": "HJ중공업",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260319001333",
+      "report_nm": "[첨부정정]사업보고서 (2025.12)",
+      "role": "대형수송함(독도함)·고속정·공기부양정 특수선"
+    },
+    {
+      "stage_id": "ST5",
+      "name": "LIG디펜스앤에어로스페이스",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260323001211",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "구 LIG넥스원, 천궁-II·L-SAM·비궁 유도무기 체계종합"
+    },
+    {
+      "stage_id": "ST5",
+      "name": "한화에어로스페이스",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260319000633",
+      "report_nm": "[첨부정정]사업보고서 (2025.12)",
+      "role": "K9 자주포·천무·레드백·항공엔진·우주발사체 체계종합"
+    },
+    {
+      "stage_id": "ST5",
+      "name": "한화오션",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260317000644",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "장보고-III 잠수함·구축함 특수선 및 미 해군 MRO"
+    },
+    {
+      "stage_id": "ST5",
+      "name": "현대로템",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260319001275",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "K2 전차·차륜형장갑차·무인지상차량 체계종합"
+    },
+    {
+      "stage_id": "ST6",
+      "name": "나라스페이스테크놀로지",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260319000778",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "초소형 큐브위성(옵저버) 체계종합·위성영상"
+    },
+    {
+      "stage_id": "ST6",
+      "name": "루미르",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260323000575",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "초소형 SAR 위성·위성 전장품"
+    },
+    {
+      "stage_id": "ST6",
+      "name": "베셀",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20261217000328",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "무인기(UAV)·경항공기(KLA-100) 체계(자회사 베셀에어로)"
+    },
+    {
+      "stage_id": "ST6",
+      "name": "쎄트렉아이",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260406004277",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "중·소형 지구관측 위성체·탑재체 체계종합"
+    },
+    {
+      "stage_id": "ST6",
+      "name": "한국항공우주",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260318001461",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "KF-21·FA-50·수리온·LAH 완제기 및 위성 체계종합"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "AP위성",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260312000696",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "위성통신 단말기·다목적실용위성 탑재컴퓨터"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "디티앤씨",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260513000805",
+      "report_nm": "[기재정정]사업보고서 (2025.12)",
+      "role": "방산·우주항공 전자파(EMC)·환경신뢰성 시험인증"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "에이치시티",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260316001261",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "방산·우주항공 무기체계 시험인증·교정(MRO/신뢰성)"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "이노시뮬레이션",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260323000851",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "국방 가상훈련 시뮬레이터(전차·장갑차·함정·항공기)"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "인텔리안테크",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260320001337",
+      "report_nm": "[첨부추가]사업보고서 (2025.12)",
+      "role": "저궤도(LEO)·중궤도 위성통신 안테나·게이트웨이"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "제노코",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260318000775",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "위성지상국·위성탑재체·항공전자 점검장비(EGSE)"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "카티스",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260323000561",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "군사시설·핵심기반시설 물리보안·안티드론 플랫폼"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "컨텍",
+      "market": "코스닥",
+      "fs_basis": "연결",
+      "rcept_no": "20260323000959",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "우주 지상국(GSaaS)·위성영상 수신·처리 서비스"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "코난테크놀로지",
+      "market": "코스닥",
+      "fs_basis": "별도",
+      "rcept_no": "20260323000784",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "국방 AI·전장상황인식·AI 파일럿·화력운용 SW"
+    },
+    {
+      "stage_id": "ST7",
+      "name": "한컴라이프케어",
+      "market": "유가증권",
+      "fs_basis": "연결",
+      "rcept_no": "20260317000861",
+      "report_nm": "사업보고서 (2025.12)",
+      "role": "K5 방독면·화생방 보호장비·개인전투체계 군수지원"
+    }
+  ],
+  "stage_summaries": [
+    {
+      "stage_id": "ST1",
+      "sample_n": 5,
+      "min": 8.8,
+      "max": 28.5,
+      "median": 14.4,
+      "weighted_opm": 16.5,
+      "total_rev_2025_eok": 14686.7,
+      "total_op_2025_eok": 2417.4,
+      "years": {
+        "2023": {
+          "sample_n": 4,
+          "min": 2.8,
+          "max": 21.4,
+          "median": 8.7,
+          "weighted_opm": 7.2,
+          "total_rev_eok": 8951.3,
+          "total_op_eok": 648.0,
+          "min_display": "2.8%",
+          "max_display": "21.4%",
+          "median_display": "8.7%",
+          "weighted_opm_display": "7.2%"
+        },
+        "2024": {
+          "sample_n": 5,
+          "min": -15.0,
+          "max": 24.6,
+          "median": 12.8,
+          "weighted_opm": 10.1,
+          "total_rev_eok": 12246.8,
+          "total_op_eok": 1238.0,
+          "min_display": "-15.0%",
+          "max_display": "24.6%",
+          "median_display": "12.8%",
+          "weighted_opm_display": "10.1%"
+        },
+        "2025": {
+          "sample_n": 5,
+          "min": 8.8,
+          "max": 28.5,
+          "median": 14.4,
+          "weighted_opm": 16.5,
+          "total_rev_eok": 14686.7,
+          "total_op_eok": 2417.4,
+          "min_display": "8.8%",
+          "max_display": "28.5%",
+          "median_display": "14.4%",
+          "weighted_opm_display": "16.5%"
+        }
+      }
+    },
+    {
+      "stage_id": "ST2",
+      "sample_n": 5,
+      "min": -20.0,
+      "max": 13.9,
+      "median": 8.8,
+      "weighted_opm": 10.0,
+      "total_rev_2025_eok": 20365.4,
+      "total_op_2025_eok": 2045.6,
+      "years": {
+        "2023": {
+          "sample_n": 5,
+          "min": -17.4,
+          "max": 11.3,
+          "median": 8.6,
+          "weighted_opm": 5.7,
+          "total_rev_eok": 14451.5,
+          "total_op_eok": 830.1,
+          "min_display": "-17.4%",
+          "max_display": "11.3%",
+          "median_display": "8.6%",
+          "weighted_opm_display": "5.7%"
+        },
+        "2024": {
+          "sample_n": 5,
+          "min": -46.3,
+          "max": 18.0,
+          "median": 5.8,
+          "weighted_opm": 10.2,
+          "total_rev_eok": 17526.8,
+          "total_op_eok": 1790.2,
+          "min_display": "-46.3%",
+          "max_display": "18.0%",
+          "median_display": "5.8%",
+          "weighted_opm_display": "10.2%"
+        },
+        "2025": {
+          "sample_n": 5,
+          "min": -20.0,
+          "max": 13.9,
+          "median": 8.8,
+          "weighted_opm": 10.0,
+          "total_rev_eok": 20365.4,
+          "total_op_eok": 2045.6,
+          "min_display": "-20.0%",
+          "max_display": "13.9%",
+          "median_display": "8.8%",
+          "weighted_opm_display": "10.0%"
+        }
+      }
+    },
+    {
+      "stage_id": "ST3",
+      "sample_n": 12,
+      "min": -8.8,
+      "max": 23.3,
+      "median": 8.0,
+      "weighted_opm": 4.2,
+      "total_rev_2025_eok": 45562.2,
+      "total_op_2025_eok": 1897.6,
+      "years": {
+        "2023": {
+          "sample_n": 12,
+          "min": -56.4,
+          "max": 17.2,
+          "median": 4.0,
+          "weighted_opm": 4.7,
+          "total_rev_eok": 32317.5,
+          "total_op_eok": 1517.4,
+          "min_display": "-56.4%",
+          "max_display": "17.2%",
+          "median_display": "4.0%",
+          "weighted_opm_display": "4.7%"
+        },
+        "2024": {
+          "sample_n": 12,
+          "min": -16.5,
+          "max": 21.9,
+          "median": 4.6,
+          "weighted_opm": 7.2,
+          "total_rev_eok": 36458.4,
+          "total_op_eok": 2635.3,
+          "min_display": "-16.5%",
+          "max_display": "21.9%",
+          "median_display": "4.6%",
+          "weighted_opm_display": "7.2%"
+        },
+        "2025": {
+          "sample_n": 12,
+          "min": -8.8,
+          "max": 23.3,
+          "median": 8.0,
+          "weighted_opm": 4.2,
+          "total_rev_eok": 45562.2,
+          "total_op_eok": 1897.6,
+          "min_display": "-8.8%",
+          "max_display": "23.3%",
+          "median_display": "8.0%",
+          "weighted_opm_display": "4.2%"
+        }
+      }
+    },
+    {
+      "stage_id": "ST4",
+      "sample_n": 9,
+      "min": -24.2,
+      "max": 11.8,
+      "median": 4.9,
+      "weighted_opm": 6.0,
+      "total_rev_2025_eok": 71071.1,
+      "total_op_2025_eok": 4290.6,
+      "years": {
+        "2023": {
+          "sample_n": 9,
+          "min": -21.6,
+          "max": 10.3,
+          "median": 1.4,
+          "weighted_opm": 5.1,
+          "total_rev_eok": 60279.7,
+          "total_op_eok": 3079.9,
+          "min_display": "-21.6%",
+          "max_display": "10.3%",
+          "median_display": "1.4%",
+          "weighted_opm_display": "5.1%"
+        },
+        "2024": {
+          "sample_n": 9,
+          "min": -6.2,
+          "max": 10.1,
+          "median": 2.1,
+          "weighted_opm": 6.8,
+          "total_rev_eok": 63871.1,
+          "total_op_eok": 4321.3,
+          "min_display": "-6.2%",
+          "max_display": "10.1%",
+          "median_display": "2.1%",
+          "weighted_opm_display": "6.8%"
+        },
+        "2025": {
+          "sample_n": 9,
+          "min": -24.2,
+          "max": 11.8,
+          "median": 4.9,
+          "weighted_opm": 6.0,
+          "total_rev_eok": 71071.1,
+          "total_op_eok": 4290.6,
+          "min_display": "-24.2%",
+          "max_display": "11.8%",
+          "median_display": "4.9%",
+          "weighted_opm_display": "6.0%"
+        }
+      }
+    },
+    {
+      "stage_id": "ST5",
+      "sample_n": 6,
+      "min": 3.4,
+      "max": 17.2,
+      "median": 10.4,
+      "weighted_opm": 11.1,
+      "total_rev_2025_eok": 692127.2,
+      "total_op_2025_eok": 76865.8,
+      "years": {
+        "2023": {
+          "sample_n": 6,
+          "min": -5.0,
+          "max": 8.1,
+          "median": 3.7,
+          "weighted_opm": 2.4,
+          "total_rev_eok": 353199.5,
+          "total_op_eok": 8640.9,
+          "min_display": "-5.0%",
+          "max_display": "8.1%",
+          "median_display": "3.7%",
+          "weighted_opm_display": "2.4%"
+        },
+        "2024": {
+          "sample_n": 6,
+          "min": 0.4,
+          "max": 15.4,
+          "median": 5.8,
+          "weighted_opm": 7.3,
+          "total_rev_eok": 460414.8,
+          "total_op_eok": 33621.9,
+          "min_display": "0.4%",
+          "max_display": "15.4%",
+          "median_display": "5.8%",
+          "weighted_opm_display": "7.3%"
+        },
+        "2025": {
+          "sample_n": 6,
+          "min": 3.4,
+          "max": 17.2,
+          "median": 10.4,
+          "weighted_opm": 11.1,
+          "total_rev_eok": 692127.2,
+          "total_op_eok": 76865.8,
+          "min_display": "3.4%",
+          "max_display": "17.2%",
+          "median_display": "10.4%",
+          "weighted_opm_display": "11.1%"
+        }
+      }
+    },
+    {
+      "stage_id": "ST6",
+      "sample_n": 5,
+      "min": -41.3,
+      "max": 7.3,
+      "median": -5.6,
+      "weighted_opm": 6.9,
+      "total_rev_2025_eok": 39436.7,
+      "total_op_2025_eok": 2707.0,
+      "years": {
+        "2023": {
+          "sample_n": 5,
+          "min": -184.4,
+          "max": 6.5,
+          "median": -24.9,
+          "weighted_opm": 5.6,
+          "total_rev_eok": 39846.7,
+          "total_op_eok": 2240.0,
+          "min_display": "-184.4%",
+          "max_display": "6.5%",
+          "median_display": "-24.9%",
+          "weighted_opm_display": "5.6%"
+        },
+        "2024": {
+          "sample_n": 5,
+          "min": -103.1,
+          "max": 6.6,
+          "median": -8.4,
+          "weighted_opm": 5.7,
+          "total_rev_eok": 38493.1,
+          "total_op_eok": 2202.9,
+          "min_display": "-103.1%",
+          "max_display": "6.6%",
+          "median_display": "-8.4%",
+          "weighted_opm_display": "5.7%"
+        },
+        "2025": {
+          "sample_n": 5,
+          "min": -41.3,
+          "max": 7.3,
+          "median": -5.6,
+          "weighted_opm": 6.9,
+          "total_rev_eok": 39436.7,
+          "total_op_eok": 2707.0,
+          "min_display": "-41.3%",
+          "max_display": "7.3%",
+          "median_display": "-5.6%",
+          "weighted_opm_display": "6.9%"
+        }
+      }
+    },
+    {
+      "stage_id": "ST7",
+      "sample_n": 10,
+      "min": -29.0,
+      "max": 7.7,
+      "median": -2.7,
+      "weighted_opm": -1.8,
+      "total_rev_2025_eok": 9155.5,
+      "total_op_2025_eok": -160.5,
+      "years": {
+        "2023": {
+          "sample_n": 10,
+          "min": -63.1,
+          "max": 20.4,
+          "median": 1.9,
+          "weighted_opm": -1.0,
+          "total_rev_eok": 7829.6,
+          "total_op_eok": -81.1,
+          "min_display": "-63.1%",
+          "max_display": "20.4%",
+          "median_display": "1.9%",
+          "weighted_opm_display": "-1.0%"
+        },
+        "2024": {
+          "sample_n": 10,
+          "min": -53.6,
+          "max": 12.4,
+          "median": -4.5,
+          "weighted_opm": -3.8,
+          "total_rev_eok": 8206.6,
+          "total_op_eok": -308.4,
+          "min_display": "-53.6%",
+          "max_display": "12.4%",
+          "median_display": "-4.5%",
+          "weighted_opm_display": "-3.8%"
+        },
+        "2025": {
+          "sample_n": 10,
+          "min": -29.0,
+          "max": 7.7,
+          "median": -2.7,
+          "weighted_opm": -1.8,
+          "total_rev_eok": 9155.5,
+          "total_op_eok": -160.5,
+          "min_display": "-29.0%",
+          "max_display": "7.7%",
+          "median_display": "-2.7%",
+          "weighted_opm_display": "-1.8%"
+        }
+      }
+    }
+  ],
+  "notices": [
+    "이 페이지는 공개된 1차 자료(Open DART 2025 사업보고서·방위사업청·방진회·우주항공청·SIPRI·법령·한국은행 ECOS)를 바탕으로 방산·우주항공 산업의 가치사슬과 정책·통상·환율 변수를 설명하기 위한 자료입니다.",
+    "특정 금융투자상품의 매수·매도를 권유하거나 투자 판단에 관한 조언을 제공하지 않습니다. 앞날을 말하는 자료가 아닙니다.",
+    "지도에 실린 52개 상장사는 2025 매출 100억 원 이상·핵심 사업 기준에 든 회사를 산업 구조의 예시로 가나다순 나열한 것이며 추천이 아닙니다. 회사별 이익률·매출액·종목코드·외부 공시 링크는 싣지 않았습니다.",
+    "모자회사 연결 중복 주의: 한화에어로스페이스(ST5, 2025 연결 매출 267,029.0억 원)의 2025 연결재무제표에 종속회사 한화오션(ST5, 127,835.1억 원)·한화시스템(ST3, 36,641.5억 원) 실적이 포함되어 있으므로, 전 단계 단순 합산 매출 해석 시 모자회사 연결 중복을 반드시 병기한다.",
+    "시나리오 보기에서는 전 단계 회사 목록을 접으며, 조건별 방향성 표시는 공개 자료에 근거한 단계 단위 구조 해석이지 특정 회사의 실적이나 주가에 관한 내용이 아닙니다."
+  ]
+};
+const DRIVERS_DATA = {
+  "schema_version": "1.2",
+  "industry": "defense-aerospace",
+  "as_of": "2026-12-22",
+  "deferred_to_v1_1": [],
+  "excluded_by_policy": [
+    "개별 상장사의 선물환 환헤지 세부 비율, 미체결 해외 수주 파이프라인 추정치, 애널리스트 실적 컨센서스는 이용 조건 및 서비스 원칙상 배제 유지"
+  ],
+  "drivers": [
+    {
+      "id": "DA-DR-01",
+      "area": "국방·예산",
+      "name": "국방중기계획 (방위력개선비 확대)",
+      "status": "2024~2028년 349조 원 · 2025~2029년 방위력개선비 연평균 약 12.1% 증가 계획",
+      "summary": "2024~2028년 국방중기계획은 총 349조 원(방위력개선비 113.9조·전력운영비 234.8조) 규모이며, 2025~2029년 계획은 연평균 약 7.3% 확대(2026년 66.7조→2029년 84.7조)와 3축체계·AI 유무인 복합체계 중심 방위력개선비 확대가 핵심이다.",
+      "next_event": "매년 8~12월 국방부 예산안 편성·국회 확정 및 차기 국방중기계획 발표",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-001)",
+      "primary_source": "국방부 국방중기계획(2024~2028 · 2025~2029), 방위사업청(DAPA) 주요 사업 공고"
+    },
+    {
+      "id": "DA-DR-02",
+      "area": "정책금융",
+      "name": "수출입은행법 개정 (법정자본금 15조→25조 원 증액)",
+      "status": "2024-02 국회 통과·시행 · 대형 G2G 방산 수출 금융 여력 확충",
+      "summary": "2024년 2월 수출입은행법 개정으로 법정자본금이 15조 원에서 25조 원으로 증액됐다. 폴란드 1차 계약 당시 소진율 98.5%에 달했던 동일차주 신용공여 한도(자기자본 40%) 병목을 완화해 2차 이행계약 등 대형 G2G 수출 금융 기반을 마련했다.",
+      "next_event": "폴란드·중동·유럽 후속 대형 이행계약별 수은·무보 정책금융 집행 공시 (수시)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-002)",
+      "primary_source": "법제처 한국수출입은행법(2024-02 개정), 방위사업청 방산 수출 집계(2025년 154억 달러)"
+    },
+    {
+      "id": "DA-DR-03",
+      "area": "우주·KASA",
+      "name": "우주항공청(KASA) 뉴스페이스 로드맵 (2026년 예산 1조 1,201억 원)",
+      "status": "2026년 예산 1조 1,201억 원(+16.1%, 개청 후 첫 1조 돌파) · 2027년안 1.65조",
+      "summary": "2024년 5월 개청한 우주항공청(KASA) 예산이 2024년 7,598억→2025년 9,649억→2026년 1조 1,201억 원으로 확대됐다. 차세대·재사용 발사체, 한국형 위성항법(KPS), 6G 저궤도(LEO) 위성통신, 민간 위탁 앵커 발주가 핵심이다.",
+      "next_event": "매년 하반기 KASA 차년도 예산안·우주항공 실태조사 및 민간 발사·위성 과제 공고",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-006)",
+      "primary_source": "우주항공청(KASA) 2026년 예산 확정 자료, KASA·KASP 우주산업 실태조사(총 활동금액 4조 651억 원 · 위성활용 72.2%)"
+    },
+    {
+      "id": "DA-DR-04",
+      "area": "수출통제",
+      "name": "미국 ITAR(국제무기거래규정) 및 국방수권법(NDAA)",
+      "status": "상시 적용 · 미국산 항공엔진·항전 부품 탑재 기종 제3국 재수출 승인 필수",
+      "summary": "미국산 핵심 부품·기술(GE F404/F414 엔진·항전장비 등)이 포함된 무기체계를 제3국에 수출할 때 미 국무부 사전 승인이 필요하다. 수출 지연 리스크와 동시에 독자 첨단항공엔진·항전 국산화 투자의 직접 배경으로 작용한다.",
+      "next_event": "제3국 항공기·유도무기 수출 계약별 미 국무부 ITAR 승인 및 국산화 R&D 진척 점검 (수시)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST6"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-004)",
+      "primary_source": "미국 국무부 ITAR(22 CFR Parts 120–130), 미국 국방수권법(NDAA)"
+    },
+    {
+      "id": "DA-DR-05",
+      "area": "동맹·MRO",
+      "name": "미 해군 함정 MRO 동맹국 개방 (MSRA 체결)",
+      "status": "국내 주요 특수선 조선소 MSRA 자격 획득 · 미 7함대 군수지원함 정비 수주 개시",
+      "summary": "미 해군 자국 조선소의 정비 적체 해소를 위해 동맹국 조선소에 함정 유지·보수·정비(MRO)를 개방했다. MSRA(함정정비협약) 자격을 확보한 국내 조선·정비 생태계에 비전투함에서 향후 전투함 정비로 확장될 수 있는 반복 매출 시장이 열렸다.",
+      "next_event": "미 해군 7함대 함정 MRO 추가 발주 및 미 의회 함정 정비 관련 법령 동향 (수시)",
+      "touches": [
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-005)",
+      "primary_source": "미 해군 해상체계사령부(NAVSEA) MSRA 협약 체계, Open DART 2025 사업보고서(특수선·MRO 상장사)"
+    },
+    {
+      "id": "DA-DR-06",
+      "area": "유럽·통상",
+      "name": "EU 유럽방위산업전략(EDIS) 역내 조달 50% 목표",
+      "status": "2030년 역내(EDTIB) 조달 50% · 2035년 60% · 공동조달 40% 목표 추진",
+      "summary": "유럽연합의 EDIS·EDIP 전략은 2030년까지 회원국 방산 조달의 50% 이상을 유럽 역내(EDTIB)에서 조달하도록 유도한다. 한국 방산 기업에 유럽 현지 합작법인·현지생산·기술이전 비용을 높이는 동시에, 현지 거점 안착 시 장기 후속 물량 확보 기회를 제공한다.",
+      "next_event": "EU EDIP 입법 세부 규정 확정 및 유럽 현지 생산 거점·합작 계약 공시 (반기·수시)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-003)",
+      "primary_source": "유럽연합 집행위원회(EC) European Defence Industrial Strategy(EDIS, 2024) 및 EDIP 제안서"
+    },
+    {
+      "id": "DA-DR-07",
+      "area": "국내·제도",
+      "name": "방산 원가보상·적정이윤·성실수행인정·절충교역(Offset)",
+      "status": "현행 법령 시행 중 · 내수 수익성 하한 및 고위험 R&D 안전판 역할",
+      "summary": "「방위사업법 시행규칙」과 「방산원가계산규칙」은 국내 군납에 실제발생원가 보상과 R&D 위험·국산화·수출 실적에 따른 차등 적정이윤을 적용한다. 성실수행인정제도는 고위험 R&D 실패 시 지체상금을 경감하며, 절충교역(Offset)은 해외 도입 시 국내 부품 역수출을 연계한다.",
+      "next_event": "방위사업청 방산원가계산규칙·절충교역 지침 개정 및 방진회 연례 경영분석 공표 (연례)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "전 단계 기초 제도 (SC-001·SC-006 연계)",
+      "primary_source": "법제처 방위사업법 시행규칙·방산원가계산규칙, 한국방위산업진흥회(KDIA) 방산지정업체 경영분석(2024년 매출 26.8조 · OPM 13.4%)"
+    },
+    {
+      "id": "DA-DR-08",
+      "area": "공급망·소재",
+      "name": "독일 BAFA 수출통제 완화 및 핵심 소재·엔진 공급망",
+      "status": "독일 BAFA 한국향 절차 간소화(수출 후 신고 전환) · 티타늄/초합금·군용칩 수급 상존",
+      "summary": "독일 연방경제수출감독청(BAFA)의 한국향 방산·이중용도 물자 수출 절차 간소화로 지상화력 파워팩·부품 조달 리드타임이 단축됐다. 반면 항공·발사체용 티타늄·니켈 초합금과 군용 반도체 등 해외 의존 소재의 수급 병목 위험은 상존한다.",
+      "next_event": "독일 BAFA 수출통제 지침 갱신 및 글로벌 초합금·군용 반도체 리드타임 점검 (분기·수시)",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-007)",
+      "primary_source": "독일 연방경제수출감독청(BAFA) 수출통제 공지, SIPRI 글로벌 무기교역·공급망 보고서"
+    },
+    {
+      "id": "DA-DR-09",
+      "area": "거시·환율",
+      "name": "원/달러·원/유로 환율 변동 (한국은행 ECOS 매매기준율)",
+      "status": "실측 반영 (원/달러 2026-12-01~14: 1,315.2~1,333.7원)",
+      "summary": "대규모 방산 수출 계약은 달러·유로로 체결돼 원화 약세가 수출 체계·탄약·위성안테나 매출 환산에 우호적이지만, 해외 직도입 항공엔진·초합금·군용 반도체 매입 원가를 동시에 높이는 양면 구조다. 선물환 환헤지에 따른 영업외 파생상품 평가손익도 별도 확인이 필요하다.",
+      "next_event": "매월 말·분기 말 한국은행 ECOS 공식 시계열 갱신 및 상장사 환헤지 주석 확인",
+      "touches": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "scenario_scope": "시나리오 포함 (SC-008)",
+      "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율 (2026-12-01 1,333.7원 · 12-04 1,321.0원 · 12-08 1,315.2원 · 12-11 1,319.6원 · 12-14 1,331.5원, 조회일 2026-12-21)",
+      "ecos_series": [
+        {
+          "date": "2026-12-01",
+          "value": 1333.7,
+          "display": "1,333.7원"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 1321.0,
+          "display": "1,321.0원"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 1315.2,
+          "display": "1,315.2원"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 1319.6,
+          "display": "1,319.6원"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 1331.5,
+          "display": "1,331.5원"
+        }
+      ]
+    }
+  ]
+};
+const SCENARIOS_DATA = {
+  "schema_version": "1.2",
+  "industry": "defense-aerospace",
+  "as_of": "2026-12-22",
+  "display_rule": "시나리오 선택 시 전 단계의 회사 이름 목록은 접는다. 시나리오는 단계와 연결선에만 닿으며 개별 기업명 및 투자 권유·향후 시세·특정 종목 유불리 표현을 쓰지 않는다.",
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "driver_id": "DA-DR-01",
+      "title": "국방중기계획 방위력개선비 집행 속도",
+      "status": "2024~2028년 349조 원 · 2025~2029년 방위력개선비 연평균 12.1% 증가 계획",
+      "decision_due": "매년 8~12월 국방예산안 편성 및 국회 본회의 확정 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST1-ST2",
+        "L-ST2-ST5",
+        "L-ST3-ST5",
+        "L-ST3-ST6",
+        "L-ST4-ST5",
+        "L-ST5-ST7",
+        "L-ST6-ST7"
+      ],
+      "mechanism": "국방중기계획의 방위력개선비는 3축체계(킬체인·KAMD·KMPR), AI 유무인 복합체계, 위성 감시정찰 등 국내 군납 물량의 기초 체력을 결정하며 원가보상 체계 아래 전 단계 수주잔고에 파급된다.",
+      "branches": [
+        {
+          "id": "SC-001-A",
+          "label": "갈림길 A · 방위력개선비 연평균 12%+ 집행·3축체계 가속",
+          "condition": "국방중기계획상 방위력개선비가 계획대로 연평균 12% 이상 증액되고 3축체계·AI 유무인 복합체계 전력화가 일정대로 집행되는 경우",
+          "path_effect": "내수 군납 발주가 3~6단계 체계종합에서 1~2단계 소재·파워팩과 7단계 MRO·훈련체계까지 전 단계로 고르게 확산.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "국내 양산 물량 확대에 따른 방탄복합재·초합금·열전지 군납 수요 증가"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "지상화력·함정·추진기관 국산화 과제 및 양산용 파워팩 발주 확대"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "3축체계 핵심인 AESA 레이더·EO/IR·전자전·전술통신 개발 및 양산 가속"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "군용기 기체부품·정밀구동·비축 탄약 발주 안정성 제고"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "방공·유도무기·지상화력·특수선 내수 수주잔고 기초 체력 보강"
+            },
+            "ST6": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "전투기·무인기·군 정찰위성 양산 및 체계개발 예산 적기 반영"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "신규 전력화 장비 확대에 따른 시뮬레이터·시험인증·후속 군수지원 증가"
+            }
+          }
+        },
+        {
+          "id": "SC-001-B",
+          "label": "갈림길 B · 재정 제약으로 방위력개선비 전력화 순연",
+          "condition": "국가 재정 여건이나 사업 타당성 재검토로 방위력개선비 증가율이 둔화되고 주요 무기체계 전력화 일정이 순연되는 경우",
+          "path_effect": "내수 군납 의존도가 높은 2~6단계의 양산 전환 시점이 늦어지며 고정비·개발비 회수 기간이 길어짐.",
+          "stage_directions": {
+            "ST2": {
+              "dir": "negative",
+              "label": "발주 순연 부담",
+              "reason": "차기 지상·함정 추진기관 및 동력전달 양산 착수 지연"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "발주 순연 부담",
+              "reason": "레이더·전술통신·전자전 성능개량(PIP) 및 양산 일정 이연"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "가동률 부담",
+              "reason": "군용 기체부품·탄약 내수 발주 이연에 따른 공장 가동률 변동"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "내수 둔화 부담",
+              "reason": "내수 원가보상 물량 축소 시 수출 공백기 완충 여력 약화"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "개발·양산 지연",
+              "reason": "완제기·무인기·군 위성 후속 양산 물량 확보 시점 순연"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "2027년 이후 연도별 국방예산 최종 편성액과 개별 무기체계 사업별 배분 규모는 2026-12-22 기준 확정 전이다."
+      ],
+      "primary_source": "국방부 국방중기계획(2024~2028 · 2025~2029), 방위사업청(DAPA)"
+    },
+    {
+      "id": "SC-002",
+      "driver_id": "DA-DR-02",
+      "title": "수출입은행 정책금융 여력 (법정자본금 25조 원)",
+      "status": "수은법 개정 통과(15조→25조 원) · 대형 G2G 후속 금융 집행 국면",
+      "decision_due": "유럽·중동 대규모 2차 이행계약 금융 약정 체결 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST5",
+        "L-ST3-ST5",
+        "L-ST3-ST6",
+        "L-ST4-ST5",
+        "L-ST4-ST6"
+      ],
+      "mechanism": "조 단위 정부 간(G2G) 방산 수출은 수입국의 장기 분할 상환을 뒷받침하는 정책금융 한도가 계약 발효의 핵심 관문이다. 수은 자본금 증액으로 확보된 금융 여력의 집행 속도가 체계종합에서 부품·소재 협력사까지 낙수 효과를 좌우한다.",
+      "branches": [
+        {
+          "id": "SC-002-A",
+          "label": "갈림길 A · 25조 증액 기반 2차 대형 수출 금융 적기 집행",
+          "condition": "수출입은행·무역보험공사의 정책금융 패키지가 원활히 집행되어 유럽·중동·동남아 대규모 후속 이행계약이 잇달아 발효되는 경우",
+          "path_effect": "5~6단계 체계종합의 고수익 수출 고정가 인도 물량이 늘어나고 1~4단계 협력사 납품이 동반 확대.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "수출용 장갑 방탄복합재·초합금·유도무기 열전지 후속 물량 확보"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "수출형 지상화력 파워팩·변속기·유압구동장치 장기 납품 가시성 확대"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "수출용 레이더·탐색기·전술통신·항전 모듈 패키지 동반 수출"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "155mm 탄약·구동부품·훈련기/경공격기 기체부품 수출 물량 증가"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "수주·인도 가속",
+              "reason": "대형 지상화력·방공유도무기 2차 이행계약 발효 및 선수금 유입 원활"
+            },
+            "ST6": {
+              "dir": "positive",
+              "label": "수주·인도 가속",
+              "reason": "경공격기·훈련기·무인기 해외 패키지 수출 금융 조달 여건 개선"
+            }
+          }
+        },
+        {
+          "id": "SC-002-B",
+          "label": "갈림길 B · 동일차주 한도 재도달 및 수출 금융 집행 지연",
+          "condition": "대형 계약 집중으로 특정 수입국 대상 동일차주 신용공여 한도가 다시 임계치에 근접하거나 금리·보증 조건 협상이 지연되는 경우",
+          "path_effect": "체계종합의 본계약 발효와 선수금 수취가 순연되며 상위 파워팩·항전·체계 운전자본 부담이 증가.",
+          "stage_directions": {
+            "ST2": {
+              "dir": "negative",
+              "label": "납기 순연 부담",
+              "reason": "체계종합 본계약 발효 지연에 따른 파워팩·구동장치 발주 이연"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "납기 순연 부담",
+              "reason": "수출 패키지용 레이더·전술통신·전자전 납품 시점 순연"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "금융·운전자본 부담",
+              "reason": "대형 G2G 계약 발효 지연 및 자체 금융 조달·운전자본 부담 확대"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "계약 이연 부담",
+              "reason": "항공기·무인기 해외 대규모 패키지 수출 계약 체결 시점 이연"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "개별 수입국별 수은 동일차주 신용공여 잔여 한도와 후속 이행계약의 최종 금융 금리·만기 조건은 2026-12-22 기준 비공개다."
+      ],
+      "primary_source": "한국수출입은행법(2024-02 개정), 방위사업청 방산 수출 수주 집계"
+    },
+    {
+      "id": "SC-003",
+      "driver_id": "DA-DR-06",
+      "title": "EU 유럽방위산업전략(EDIS) 역내 조달 50% 목표",
+      "status": "2030년 역내 50% · 2035년 60% 조달 목표(EDIS/EDIP) 추진 중",
+      "decision_due": "EU EDIP 최종 입법 및 회원국 공동조달 규정 시행 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST5",
+        "L-ST3-ST5",
+        "L-ST4-ST5",
+        "L-ST5-ST7",
+        "L-ST6-ST7"
+      ],
+      "mechanism": "EU가 'Buy European' 기조 아래 역내 조달 비중 50%를 추진하면서, 한국 방산 기업은 유럽 직수출 축소 압력과 현지 합작법인·생산 거점 구축을 통한 장기 안착 기회라는 갈림길에 놓여 있다.",
+      "branches": [
+        {
+          "id": "SC-003-A",
+          "label": "갈림길 A · 유럽 현지 합작·부품 현지화 안착",
+          "condition": "한국 방산 체계 및 부품 생태계가 유럽 현지 합작법인(JV)·생산라인·정비 거점을 적기에 구축해 EU 역내 조달 요건을 충족하는 경우",
+          "path_effect": "초기 현지 투자·기술이전 비용과 장기 유럽 후속 물량·MRO 수익이 병존하는 양면 구조로 전환.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "유럽 현지 생산라인용 방탄복합재·초합금·특수소재 지속 공급"
+            },
+            "ST2": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "현지 조립용 파워팩 수출(+)과 유럽 현지 부품 의무 비중 확대(-) 병존"
+            },
+            "ST3": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "핵심 항전·레이더 모듈 공급(+)과 현지 체계 통합·기술이전 요구(-) 혼재"
+            },
+            "ST4": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "유럽 탄약·부품 현지 합작 수요(+)와 현지 설비투자·원가 부담(-) 병존"
+            },
+            "ST5": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "유럽 장기 후속 물량 확보(+)와 현지 공장 투자·기술이전 마진 희석(-) 혼재"
+            },
+            "ST6": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "유럽 NATO 훈련기·무인기 현지화 기회(+)와 현지 조립 원가 상승(-) 공존"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "유럽 배치 무기체계의 30년+ 현지 창정비·MRO·훈련 시뮬레이터 반복 매출 확보"
+            }
+          }
+        },
+        {
+          "id": "SC-003-B",
+          "label": "갈림길 B · 역내 조달 장벽 강화 및 유럽 직수출 축소",
+          "condition": "EU EDIP 보조금·공동조달에서 비EU 역외 무기체계 배제가 엄격해져 한국산 직수출 물량이 축소되는 경우",
+          "path_effect": "유럽향 직수출 비중이 큰 1~6단계 전반의 신규 수주 모멘텀이 둔화하고 중동·아시아 다변화 압력이 커짐.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "negative",
+              "label": "수출 둔화 부담",
+              "reason": "유럽향 무기체계 직수출 축소에 따른 특수소재·방탄재 간접 물량 감소"
+            },
+            "ST2": {
+              "dir": "negative",
+              "label": "수출 둔화 부담",
+              "reason": "유럽향 지상화력 파워팩·구동장치 후속 수출 물량 제약"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "수출 둔화 부담",
+              "reason": "유럽 공동조달 내 역내 항전·레이더 우선 채택으로 진입 장벽 상승"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "수출 둔화 부담",
+              "reason": "유럽향 포탄·탄약 및 군용 기체부품 직수출 물량 경쟁 심화"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "수주 제약 부담",
+              "reason": "EU 역내 50% 규정 강화로 유럽 신규 대형 체계 직수출 기회 축소"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "수주 제약 부담",
+              "reason": "유럽 방위기금 연계 항공·우주 조달 시장 내 비EU 체계 배제 부담"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "EU EDIP 최종 규정에서 한국 등 안보파트너십 체결국에 부여될 역내 조달 예외 비율은 2026-12-22 기준 확정 전이다."
+      ],
+      "primary_source": "유럽연합 집행위원회(EC) EDIS(2024) 및 EDIP 입법 자료"
+    },
+    {
+      "id": "SC-004",
+      "driver_id": "DA-DR-04",
+      "title": "미국 ITAR 수출통제 및 핵심 항공엔진·항전 국산화",
+      "status": "미국산 엔진·항전 탑재 기종 제3국 재수출 승인 필수 · 독자 항공엔진 국산화 추진",
+      "decision_due": "제3국 항공·유도무기 수출 허가 및 첨단항공엔진 개발 과제 분기점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST6"
+      ],
+      "reach_links": [
+        "L-ST1-ST2",
+        "L-ST2-ST6",
+        "L-ST3-ST6",
+        "L-ST4-ST6"
+      ],
+      "mechanism": "항공기·유도무기 핵심 추진기관과 항전장비에 미국산 원천 기술이 포함되면 제3국 재수출 시 ITAR 승인이 필요하다. 통제 강도와 국산화 진척도에 따라 1~4·6단계의 수출 자유도와 R&D 파급이 갈린다.",
+      "branches": [
+        {
+          "id": "SC-004-A",
+          "label": "갈림길 A · ITAR 재수출 승인 지연 및 통제 품목 확대",
+          "condition": "미국의 ITAR·기술보호 기조가 강화되어 제3국향 항공기·유도무기 재수출 승인이 지연되거나 핵심 부품 조달이 까다로워지는 경우",
+          "path_effect": "미국산 엔진·항전 의존도가 높은 2·3·6단계의 제3국 수출 일정과 납기가 지연.",
+          "stage_directions": {
+            "ST2": {
+              "dir": "negative",
+              "label": "조달·승인 부담",
+              "reason": "미국산 원천 엔진·터빈부품 라이선스 및 제3국 수출 승인 절차 지연"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "통제·인증 부담",
+              "reason": "미국산 군용 반도체·항전 핵심 부품 재수출 통제 및 대체 설계 비용 증가"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "수출 제약 부담",
+              "reason": "완제기·무인기 제3국 수출 협상 시 ITAR 승인 지연으로 계약 종결 순연"
+            }
+          }
+        },
+        {
+          "id": "SC-004-B",
+          "label": "갈림길 B · 핵심 항공엔진·항전·초합금 국산화 조기 진척",
+          "condition": "독자 첨단항공엔진, 국산 AESA 레이더, 군용 GaN 반도체 및 초합금 소재의 국산화 개발·인증이 계획보다 빠르게 진척되는 경우",
+          "path_effect": "해외 수출통제 의존도가 낮아지며 1~4단계 원천 부품과 6단계 항공·우주 체계의 수출 자율성과 부가가치가 동반 상승.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "국산 첨단항공엔진용 니켈·티타늄 초합금 및 고온 복합재 신규 수요 창출"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "부가가치 개선",
+              "reason": "독자 가스터빈·추진기관 국산화 R&D 및 장기 양산 원천 기술 내재화"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "국산 AESA 레이더·GaN RF 칩·항전장비 탑재 비중 확대 및 수출 제약 완화"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "국산화 기체·구동 부품의 수출형 기종 적용 확대"
+            },
+            "ST6": {
+              "dir": "positive",
+              "label": "수출 자율성 개선",
+              "reason": "ITAR 비대상 국산 핵심 체계 확대에 따른 제3국 수출 협상력 제고"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "독자 첨단항공엔진 개발 사업의 총 예산 확정 시점과 개별 수출 대상국별 미 국무부 ITAR 심사 기간은 2026-12-22 기준 미확정이다."
+      ],
+      "primary_source": "미국 국무부 ITAR, 미국 국방수권법(NDAA), 방위사업청 국산화 로드맵"
+    },
+    {
+      "id": "SC-005",
+      "driver_id": "DA-DR-05",
+      "title": "미 해군 함정 MRO 동맹국 개방 (MSRA 체결)",
+      "status": "국내 특수선 조선소 MSRA 자격 확보 및 미 7함대 군수지원함 정비 수주 진행",
+      "decision_due": "미 해군 함정 MRO 추가 입찰 및 미 의회 함정 정비 법령 개정 시점",
+      "reach_stages": [
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST2-ST5",
+        "L-ST3-ST5",
+        "L-ST4-ST5",
+        "L-ST5-ST7"
+      ],
+      "mechanism": "미 해군 조선소 정비 적체로 개방된 동맹국 MRO 시장은 초기 비전투 군수지원함에서 전투함 정비·성능개량으로 범위가 넓어지느냐에 따라 특수선 도크와 함정 엔진·전투체계·전장품·MRO 생태계의 중장기 반복 매출 규모가 갈린다.",
+      "branches": [
+        {
+          "id": "SC-005-A",
+          "label": "갈림길 A · 군수지원함→전투함 정비 범위 확대",
+          "condition": "미 해군 7함대 군수지원함 정비 실적 축적에 이어 미 의회·국방부 협의로 전투함 창정비 및 부품 조달까지 동맹국 개방 범위가 확대되는 경우",
+          "path_effect": "5단계 특수선과 7단계 MRO의 고부가 반복 매출이 커지고 2~4단계 함정 엔진·전투체계·전장품 교체 수요가 동반 유입.",
+          "stage_directions": {
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "함정 창정비 확대에 따른 선박·함정용 디젤엔진 및 추진계통 부품 교체 수요"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "함정 레이더·통신·전투체계(CMS) 정비 및 업그레이드 연계 기회"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "함정용 조명·배전·전장품 및 정밀구동 교체 부품 납품 확대"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "신규 시장 개화",
+              "reason": "특수선 조선소의 미 해군 MRO 장기 반복 매출 및 동맹국 신조 협력 레퍼런스 축적"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "창정비·시험인증·군수지원 패키지 서비스의 글로벌 MRO 비중 확대"
+            }
+          }
+        },
+        {
+          "id": "SC-005-B",
+          "label": "갈림길 B · 미 의회 자국 조선 보호 강화 및 범위 제한",
+          "condition": "미국 내 조선업 보호 법령과 의회 견제가 강화되어 해외 MRO가 제한적 비전투함·긴급 정비 수준에 머무는 경우",
+          "path_effect": "5단계 특수선과 7단계 MRO의 대미 신규 시장 확장 속도가 당초 기대 대비 완만해짐.",
+          "stage_directions": {
+            "ST5": {
+              "dir": "negative",
+              "label": "확장 제약 부담",
+              "reason": "미 해군 전투함 정비 개방 지연으로 특수선 MRO 매출 기여 폭 제한"
+            },
+            "ST7": {
+              "dir": "negative",
+              "label": "확장 제약 부담",
+              "reason": "대미 함정 MRO 생태계 물량 확대 속도 둔화"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "미 의회의 해외 함정 정비 제한 규정 완화 여부와 미 해군 7함대 연간 동맹국 배정 물량은 2026-12-22 기준 확정 전이다."
+      ],
+      "primary_source": "미 해군 해상체계사령부(NAVSEA) MSRA 협약 체계, Open DART 2025 사업보고서"
+    },
+    {
+      "id": "SC-006",
+      "driver_id": "DA-DR-03",
+      "title": "우주항공청(KASA) 뉴스페이스 예산 집행 및 민간 위탁",
+      "status": "2026년 KASA 예산 1조 1,201억 원 돌파 · 차세대발사체·KPS·LEO 추진 중",
+      "decision_due": "KASA 연도별 발사체·위성 민간 위탁 공고 및 발사 실증 시점",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST6",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST1-ST2",
+        "L-ST2-ST6",
+        "L-ST3-ST6",
+        "L-ST6-ST7",
+        "L-ST7-ST3"
+      ],
+      "mechanism": "국내 우주산업 매출의 72.2%가 위성활용 서비스에 편중된 가운데, KASA의 1.12조 원+ 예산이 민간 중심 발사체·초소형군집위성·KPS·LEO 앵커 발주로 안착하느냐, 발사 지연·고정가 원가 초과에 직면하느냐에 따라 우주 밸류체인 수익화가 갈린다.",
+      "branches": [
+        {
+          "id": "SC-006-A",
+          "label": "갈림길 A · 1.12조+ 예산 기반 민간 발사·위성 앵커 발주 확대",
+          "condition": "KASA 예산이 계획대로 증액 집행되고 차세대발사체·초소형군집위성·KPS·6G LEO 위성통신의 민간 앵커 발주가 본격화되는 경우",
+          "path_effect": "초합금·액체로켓 추진·위성탑재체·위성체 체계·지상국/LEO 서비스 5개 단계의 상업화 기반이 동반 확대.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "발사체·위성용 니켈·티타늄 초합금 및 우주용 복합재 납품 확대"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "누리호 고도화·차세대발사체 액체로켓 연소기·추진기관 반복 수주"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "초소형군집위성·KPS용 위성 RF 탑재체·영상센서·관성항법센서 수요 증가"
+            },
+            "ST6": {
+              "dir": "positive",
+              "label": "수주·규모 개선",
+              "reason": "공공 앵커 발주 기반 위성체·발사체 양산 전환 및 적자 폭 축소 기반 마련"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "수요 여건 개선",
+              "reason": "위성 증가에 따른 지상국(GSaaS)·저궤도(LEO) 안테나·위성영상 활용 매출 확대"
+            }
+          }
+        },
+        {
+          "id": "SC-006-B",
+          "label": "갈림길 B · 발사 지연 및 뉴스페이스 고정가 원가 초과 부담",
+          "condition": "발사체·위성 개발 일정이 순연되거나 민간 주도 고정가 계약에서 개발 원가 초과와 현금 소진이 장기화되는 경우",
+          "path_effect": "초기 상업화 단계인 2단계 추진기관, 6단계 위성·발사체, 7단계 지상국·활용 기업의 수익성 회복이 지연.",
+          "stage_directions": {
+            "ST2": {
+              "dir": "negative",
+              "label": "적자 지속 부담",
+              "reason": "발사 일정 순연 시 액체로켓 추진기관 매출 인식 이연 및 고정비 부담"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "원가·현금 부담",
+              "reason": "고정가 우주 과제 원가 초과·발사 지연으로 초기 적자 및 자금조달 부담 가중"
+            },
+            "ST7": {
+              "dir": "negative",
+              "label": "수익화 지연",
+              "reason": "위성 배치 지연에 따른 지상국(GSaaS)·위성영상 서비스 가동률 상승 지체"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "2027년 KASA 예산안(1조 6,491억 원)의 최종 국회 확정액과 민간 발사체 상업 발사 성공 일정은 2026-12-22 기준 확정 전이다."
+      ],
+      "primary_source": "우주항공청(KASA) 예산 자료, KASA·KASP 우주산업 실태조사, Space Policy(Melamed et al., 2024)"
+    },
+    {
+      "id": "SC-007",
+      "driver_id": "DA-DR-08",
+      "title": "독일 BAFA 수출통제 완화 및 특수소재·군용칩 수급",
+      "status": "독일 BAFA 한국향 절차 간소화 적용 · 글로벌 초합금·군용칩 수급 변수 상존",
+      "decision_due": "독일 BAFA 지침 갱신 및 글로벌 항공·방산 소재 리드타임 점검 (분기)",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6"
+      ],
+      "reach_links": [
+        "L-ST1-ST2",
+        "L-ST1-ST4",
+        "L-ST2-ST5",
+        "L-ST3-ST5",
+        "L-ST4-ST5"
+      ],
+      "mechanism": "방산·우주항공 공급망은 장납기·단일조달 부품 비중이 높아 독일 BAFA 절차 간소화처럼 조달 리드타임이 줄어드는 요인과 티타늄·초합금·군용 반도체 병목처럼 납기가 늘어지는 요인이 납품·가동률에 직결된다.",
+      "branches": [
+        {
+          "id": "SC-007-A",
+          "label": "갈림길 A · 독일 BAFA 절차 간소화 안착 및 부품 리드타임 단축",
+          "condition": "독일 BAFA 수출 후 신고 체계가 안정적으로 작동하고 핵심 파워팩·전장 부품·소재 조달 리드타임이 단축되는 경우",
+          "path_effect": "1~5단계의 생산 병목이 완화되어 수출 인도 일정 준수와 재고 회전율이 개선.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "positive",
+              "label": "공급망 안정",
+              "reason": "하위 가공·체계 생산 정상화에 따른 특수소재·방탄재 납품 리듬 안정"
+            },
+            "ST2": {
+              "dir": "positive",
+              "label": "리드타임 단축",
+              "reason": "독일산 파워팩·변속기 핵심 부품 통관·허가 기간 단축으로 조립 효율 개선"
+            },
+            "ST3": {
+              "dir": "positive",
+              "label": "조달 안정",
+              "reason": "유럽산 이중용도 전자·광학 부품 수급 원활화로 항전 납기 준수"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "가동률 개선",
+              "reason": "상위 소재·부품 조달 정상화로 탄약·기체구조물 라인 가동 안정"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "인도 일정 준수",
+              "reason": "지상화력·함정 체계의 적기 인도로 지체상금 위험 감소 및 수출 신뢰도 제고"
+            }
+          }
+        },
+        {
+          "id": "SC-007-B",
+          "label": "갈림길 B · 티타늄·초합금·군용 반도체 글로벌 공급 병목",
+          "condition": "글로벌 군비 확충과 민항기 증산이 겹쳐 티타늄·니켈 초합금과 군용 반도체 수급이 빠듯해지고 원재료 가격이 급등하는 경우",
+          "path_effect": "1단계 소재는 단가 상승과 원가 압박이 혼재하고, 2~6단계 제조·체계종합은 납기 지연과 원가 부담에 직면.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "국산 초합금·특수소재 대체 수요 및 판가 상승(+)과 원광석·원소재 조달 원가(-) 혼재"
+            },
+            "ST2": {
+              "dir": "negative",
+              "label": "원가·납기 부담",
+              "reason": "초합금·정밀 주조품 수급 지연으로 엔진·파워팩 제조 원가 및 납기 압박"
+            },
+            "ST3": {
+              "dir": "negative",
+              "label": "부품 병목 부담",
+              "reason": "군용 고신뢰성 반도체·RF 부품 리드타임 장기화로 항전 생산 차질 우려"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "원가·납기 부담",
+              "reason": "항공용 알루미늄·티타늄 압연재 단가 상승으로 기체구조물 마진 압박"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "인도 지연 부담",
+              "reason": "하위 부품 병목에 따른 고정가 수출 계약 원가 상승 및 납기 관리 부담"
+            },
+            "ST6": {
+              "dir": "negative",
+              "label": "인도 지연 부담",
+              "reason": "항공·위성용 특수소재·군용칩 납기 장기화로 완제기·위성 조립 순연"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "글로벌 지정학 변동에 따른 티타늄·니켈 초합금 현물 가격과 독일 BAFA 세부 품목 변경 시점은 2026-12-22 기준 수시 변동 가능하다."
+      ],
+      "primary_source": "독일 연방경제수출감독청(BAFA) 공지, IJPE(Ruiz-Benítez et al., 2018)"
+    },
+    {
+      "id": "SC-008",
+      "driver_id": "DA-DR-09",
+      "title": "원/달러·원/유로 환율 변동 (한국은행 ECOS 공식 기준)",
+      "status": "원/달러 2026년 12월 1,315.2~1,333.7원 구간 관측",
+      "decision_due": "상시 (매월 한국은행 ECOS 공식 갱신 및 분기 환헤지 주석)",
+      "reach_stages": [
+        "ST1",
+        "ST2",
+        "ST3",
+        "ST4",
+        "ST5",
+        "ST6",
+        "ST7"
+      ],
+      "reach_links": [
+        "L-ST1-ST4",
+        "L-ST2-ST5",
+        "L-ST3-ST5",
+        "L-ST4-ST5",
+        "L-ST5-ST7",
+        "L-ST6-ST7"
+      ],
+      "mechanism": "방산·우주항공 수출 계약은 달러·유로 표시 고정가가 많아 원화 약세 시 수출 체계·탄약·위성안테나의 원화 환산 매출이 커지지만, 해외 직도입 엔진·초합금·군용 반도체 원가도 함께 오르는 양면 구조다.",
+      "branches": [
+        {
+          "id": "SC-008-A",
+          "label": "갈림길 A · 원화 약세 (고환율 구간 지속)",
+          "condition": "원/달러 매매기준율이 최근 관측 구간(1,315.2~1,333.7원) 위로 올라가거나 원/유로 고환율이 지속되는 경우",
+          "path_effect": "수출 비중이 큰 4·5·7단계의 원화 환산 매출에는 우호적이나, 해외 직도입 부품 비중이 있는 1·2·3·6단계는 양면 작용.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "해외 초합금·복합재 수출 환산(+)과 수입 티타늄·니켈 원소재 원가(-) 혼재"
+            },
+            "ST2": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "수출형 파워팩 간접 수혜(+)와 해외 원천 엔진·부품 외화 매입 원가(-) 병존"
+            },
+            "ST3": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "레이더·RF·항전 수출 환산(+)과 수입 군용 반도체·광학부품 원가(-) 혼재"
+            },
+            "ST4": {
+              "dir": "positive",
+              "label": "환산 우호",
+              "reason": "달러 표시 155mm 탄약·민항기 기체구조물 수출 매출의 원화 환산 우호"
+            },
+            "ST5": {
+              "dir": "positive",
+              "label": "환산 우호",
+              "reason": "달러·유로 표시 대형 지상화력·방공·특수선 수출 인도액 원화 환산 확대"
+            },
+            "ST6": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "완제기·위성 수출 환산(+)과 해외 직도입 항공엔진·항전부품 원가(-) 공존"
+            },
+            "ST7": {
+              "dir": "positive",
+              "label": "환산 우호",
+              "reason": "달러 결제 위성안테나 수출 및 미 해군 MRO 외화 매출 원화 환산 우호"
+            }
+          }
+        },
+        {
+          "id": "SC-008-B",
+          "label": "갈림길 B · 원화 강세 (환율 하락 전환)",
+          "condition": "원/달러 및 원/유로 환율이 최근 관측 구간 아래로 뚜렷하게 하락하는 경우",
+          "path_effect": "해외 직도입 엔진·특수소재 조달 부담은 완화되나, 달러·유로 표시 수출 인도액과 수주잔고의 원화 환산액은 축소.",
+          "stage_directions": {
+            "ST1": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "수입 티타늄·니켈 원소재 조달 단가 완화(+)와 해외 수출 환산 축소(-) 혼재"
+            },
+            "ST2": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "외산 엔진·핵심 부품 매입 부담 완화(+)와 수출형 파워팩 환산 축소(-) 병존"
+            },
+            "ST3": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "해외 군용 반도체·부품 수입 원가 완화(+)와 수출 환산 축소(-) 혼재"
+            },
+            "ST4": {
+              "dir": "negative",
+              "label": "환산 부담",
+              "reason": "달러 표시 탄약·항공 기체구조물 수출 매출의 원화 환산액 축소"
+            },
+            "ST5": {
+              "dir": "negative",
+              "label": "환산 부담",
+              "reason": "대형 수출 고정가 계약의 원화 환산 매출 및 수주잔고 평가액 축소"
+            },
+            "ST6": {
+              "dir": "mixed",
+              "label": "양면 작용",
+              "reason": "직도입 항공엔진·부품 원가 완화(+)와 완제기·위성 수출 환산 축소(-) 공존"
+            },
+            "ST7": {
+              "dir": "negative",
+              "label": "환산 부담",
+              "reason": "위성안테나 수출·미 해군 MRO 달러 매출의 원화 환산액 축소"
+            }
+          }
+        }
+      ],
+      "unknowns": [
+        "개별 상장사의 선물환 환헤지 비율과 영업외 파생상품 평가손익 규모는 공개 화면의 회사별 값 비노출 원칙상 개별 산정하지 않는다."
+      ],
+      "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율(2026-12-01~14)"
+    }
+  ]
+};
+
+const state = {
+  mode: "base",
+  selectedStage: null,
+  selectedYear: "2025",
+  selectedScen: SCENARIOS_DATA.scenarios[0].id,
+  selectedBranchIdx: 0,
+  pickerOpen: true,
+  driverArea: "전체",
+};
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", (cur ? cur === "dark" : prefersDark) ? "light" : "dark");
+});
+
+const CIRC = {1:"①",2:"②",3:"③",4:"④",5:"⑤",6:"⑥",7:"⑦"};
+
+// 3열 직교 흐름도: 열1(소재·엔진·항전) → 열2(기체탄약·지상함정·항공우주) → 열3(MRO·위성활용)
+const POS_BASE = {
+  ST1: { x: 18,  y: 72,  w: 204, h: 156 },
+  ST2: { x: 18,  y: 248, w: 204, h: 156 },
+  ST3: { x: 18,  y: 424, w: 204, h: 270 },
+  ST4: { x: 282, y: 72,  w: 204, h: 222 },
+  ST5: { x: 282, y: 318, w: 204, h: 174 },
+  ST6: { x: 282, y: 516, w: 204, h: 158 },
+  ST7: { x: 546, y: 220, w: 204, h: 240 },
+};
+const POS_SCEN = {
+  ST1: { x: 18,  y: 70,  w: 204, h: 88 },
+  ST2: { x: 18,  y: 184, w: 204, h: 88 },
+  ST3: { x: 18,  y: 298, w: 204, h: 88 },
+  ST4: { x: 282, y: 70,  w: 204, h: 88 },
+  ST5: { x: 282, y: 184, w: 204, h: 88 },
+  ST6: { x: 282, y: 298, w: 204, h: 88 },
+  ST7: { x: 546, y: 184, w: 204, h: 88 },
+};
+
+function stageTitle(id){
+  const s = BASE_DATA.stages.find(x => x.id === id);
+  return s ? `${s.num}단계 ${s.name}` : id;
+}
+
+const CH_OFF = {
+  "L-ST1-ST4": -14, "L-ST2-ST5": -6, "L-ST2-ST6": 8,
+  "L-ST3-ST5": -12, "L-ST3-ST6": 6,
+  "L-ST5-ST7": -8,  "L-ST6-ST7": 10,
+};
+
+function orthoPath(lk, P){
+  const a = P[lk.from], b = P[lk.to];
+  const ar = a.x + a.w, bl = b.x;
+  const amx = a.x + a.w/2, amy = a.y + a.h/2;
+  const bmx = b.x + b.w/2, bmy = b.y + b.h/2;
+  if (lk.id === "L-ST7-ST3") {
+    const botY = Math.max(P.ST3.y + P.ST3.h, P.ST6.y + P.ST6.h) + 18;
+    return `M ${amx} ${a.y+a.h} L ${amx} ${botY} L ${bmx} ${botY} L ${bmx} ${b.y+b.h}`;
+  }
+  if (Math.abs(a.x - b.x) < 10) {
+    if (lk.id === "L-ST4-ST6") {
+      const rx = a.x + a.w + 18;
+      return `M ${ar} ${amy + 18} L ${rx} ${amy + 18} L ${rx} ${bmy - 18} L ${ar} ${bmy - 18}`;
+    }
+    return a.y < b.y ? `M ${amx} ${a.y+a.h} L ${bmx} ${b.y}` : `M ${amx} ${a.y} L ${bmx} ${b.y+b.h}`;
+  }
+  if (a.x < b.x) {
+    const midX = (ar + bl)/2 + (CH_OFF[lk.id] || 0);
+    return `M ${ar} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${bl} ${bmy}`;
+  }
+  const midX = (a.x + b.x + b.w)/2;
+  return `M ${a.x} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${b.x+b.w} ${bmy}`;
+}
+
+function renderSvg(){
+  const isScen = state.mode === "scenario";
+  const P = isScen ? POS_SCEN : POS_BASE;
+  const vbH = isScen ? 424 : 728;
+  const sc = isScen ? SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen) : null;
+  const br = sc ? (sc.branches[state.selectedBranchIdx] || sc.branches[0]) : null;
+  const dirMap = (br && br.stage_directions) ? br.stage_directions : {};
+  const hitL = new Set(sc ? sc.reach_links : []);
+
+  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="방산·우주항공 7단계 가치사슬 지도">`;
+  svg += `<defs>
+    <marker id="m-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--border-strong)"></path></marker>
+    <marker id="m-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--primary)"></path></marker>
+  </defs>`;
+
+  svg += `<rect class="out-rect" x="18" y="8" width="222" height="42" rx="6"></rect>
+    <text x="129" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">해외 원천 엔진·특수소재 (미·독)</text>
+    <text x="129" y="40" text-anchor="middle" font-size="9.1" fill="var(--text-2)">GE F404/F414 · MTU · 티타늄·군용칩</text>
+    <path class="e-path dash" d="M 120 50 L 120 ${P.ST1.y}" marker-end="url(#m-def)"></path>`;
+
+  svg += `<rect class="out-rect" x="266" y="8" width="236" height="42" rx="6"></rect>
+    <text x="384" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">국방부·방사청·KASA · 수은</text>
+    <text x="384" y="40" text-anchor="middle" font-size="9.1" fill="var(--text-2)">국방중기계획 · 수은 25조 · KASA 1.12조</text>
+    <path class="e-path dash" d="M 384 50 L 384 ${P.ST4.y}" marker-end="url(#m-def)"></path>`;
+
+  svg += `<rect class="out-rect" x="528" y="8" width="222" height="42" rx="6"></rect>
+    <text x="639" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">글로벌 수출·동맹 조달처</text>
+    <text x="639" y="40" text-anchor="middle" font-size="9.1" fill="var(--text-2)">NATO/EU EDIS · 중동 · 미 해군 MSRA</text>
+    <path class="e-path dash" d="M 648 50 L 648 ${P.ST7.y}" marker-end="url(#m-def)"></path>`;
+
+  BASE_DATA.links.forEach(lk => {
+    const hi = isScen ? hitL.has(lk.id) : (state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
+    const cls = isScen ? (hi ? "e-path hi" : "e-path dim") : (hi ? "e-path hi" : "e-path");
+    svg += `<path class="${cls}" d="${orthoPath(lk, P)}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.desc}</title></path>`;
+  });
+
+  BASE_DATA.stages.forEach(st => {
+    const p = P[st.id];
+    const dInfo = isScen ? dirMap[st.id] : null;
+    let cls = isScen ? "node-g static" : "node-g";
+    if (!isScen && state.selectedStage === st.id) cls += " selected";
+    if (isScen) {
+      if (dInfo && dInfo.dir === "positive") cls += " dir-pos";
+      else if (dInfo && dInfo.dir === "negative") cls += " dir-neg";
+      else if (dInfo && dInfo.dir === "mixed") cls += " dir-mix";
+      else cls += " dim";
+    }
+    const comps = BASE_DATA.companies.filter(c => c.stage_id === st.id);
+    let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>`;
+    inner += `<text x="${p.x+10}" y="${p.y+21}" font-size="11.6" font-weight="700" fill="var(--text)">${CIRC[st.num]} ${st.name}</text>`;
+    inner += `<text x="${p.x+10}" y="${p.y+37}" font-size="9.5" fill="var(--text-2)">${st.short}</text>`;
+    if (!isScen) {
+      inner += `<line x1="${p.x+10}" y1="${p.y+46}" x2="${p.x+p.w-10}" y2="${p.y+46}" stroke="var(--border)" stroke-width="1"></line>`;
+      comps.forEach((c, idx) => {
+        inner += `<text x="${p.x+10}" y="${p.y+62 + idx*16}" font-size="10.6" fill="var(--text)">${c.name}</text>`;
+      });
+    } else {
+      let tag = "— 직접 경로 외", col = "var(--text-2)";
+      if (dInfo) {
+        if (dInfo.dir === "positive") { tag = `▲ ${dInfo.label}`; col = "var(--dir-pos-txt)"; }
+        else if (dInfo.dir === "negative") { tag = `▼ ${dInfo.label}`; col = "var(--dir-neg-txt)"; }
+        else { tag = `⇅ ${dInfo.label}`; col = "var(--dir-mix-txt)"; }
+      }
+      inner += `<text x="${p.x+10}" y="${p.y+67}" font-size="11" font-weight="700" fill="${col}">${tag}</text>`;
+    }
+    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.num}단계 ${st.name}"`;
+    svg += `<g class="${cls}" data-stage="${st.id}"${a11y}>${inner}</g>`;
+  });
+
+  svg += `</svg>`;
+  const mount = document.getElementById("svgMount");
+  mount.innerHTML = svg;
+  if (!isScen) {
+    mount.querySelectorAll(".node-g").forEach(g => {
+      const pick = () => { state.selectedStage = g.dataset.stage; renderAll(); };
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
+    });
+  }
+}
+
+function renderDetail(){
+  const card = document.getElementById("detailCard");
+  if (state.mode === "scenario") {
+    const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
+    const br = sc.branches[state.selectedBranchIdx] || sc.branches[0];
+    const dMap = br.stage_directions || {};
+    const pos=[], neg=[], mix=[];
+    BASE_DATA.stages.forEach(st => {
+      const d = dMap[st.id]; if (!d) return;
+      const it = { name: `${CIRC[st.num]} ${st.name}`, ...d };
+      if (d.dir === "positive") pos.push(it); else if (d.dir === "negative") neg.push(it); else mix.push(it);
+    });
+    const grp = (title, cls, icon, arr) => arr.length ? `<div style="margin-top:var(--s3);"><span class="dir-pill ${cls}">${icon} ${title} (${arr.length}개 단계)</span><div class="dir-list">${arr.map(x=>`<div class="dir-row ${cls}"><b>${x.name}</b>${x.reason}</div>`).join("")}</div></div>` : "";
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="lab lab-scn">시나리오 · ${sc.id}</span><span class="chip">${sc.driver_id}</span></div>
+      <h3 style="margin-top:var(--s2);">${sc.title}</h3>
+      <p class="detail-sub">${sc.status} · 확인 시점: ${sc.decision_due}</p>
+      <div class="guide-sec">
+        <h4>고른 갈림길: ${br.label}</h4>
+        <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
+        ${grp("우호 · 부담 완화 영역", "pos", "▲", pos)}
+        ${grp("비용 · 절차 부담 영역", "neg", "▼", neg)}
+        ${grp("양면 작용 영역 (매출·원가 혼재)", "mix", "⇅", mix)}
+      </div>
+      <div class="guide-sec"><h4>작동 경로 <span class="lab lab-pub">1차 자료</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (단계별 구조 방향이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="guide-sec"><h4>1차 출처</h4><p>${sc.primary_source}</p></div>
+    `;
+    return;
+  }
+
+  if (!state.selectedStage) {
+    card.innerHTML = `
+      <h3>지도 읽는 법</h3>
+      <ul class="guide-list">
+        <li>왼쪽 핵심 소재·파워팩·항공전자(C4ISR)가 가운데 기체/탄약·지상/함정·항공/우주 체계종합으로 모이고, 오른쪽 MRO·군수지원·위성활용 서비스로 이어지며 운용 데이터가 다시 항전·성능개량으로 환류됩니다.</li>
+        <li>단계를 누르면 하는 일, 연도별 단계 영업이익률 범위·중앙값, Open DART 2025 사업보고서 검증 상장사(52곳), 연결선이 이 칸에 나옵니다.</li>
+        <li>위의 '시나리오 보기'에서 국방중기계획·수은법 25조·EU EDIS 50%·미국 ITAR·미 해군 MSRA·KASA 1.12조·독일 BAFA·환율 8개 변수를 고르면 전 단계 회사 목록이 접히고 갈림길별 방향이 표시됩니다.</li>
+      </ul>
+      <div class="warn-strip" style="margin-top:var(--s4);"><b>모자회사 연결 중복 주의:</b> ${BASE_DATA.consolidation_note}</div>
+      <div class="guide-sec"><h4>연계 보고서 안내</h4><p>상단 버튼으로 본 지도와 짝을 이루는 「눈길의 질문 #5 (방산·우주항공)」 전문 보고서(industry-05.pdf)를 함께 열람할 수 있습니다.</p></div>
+    `;
+    return;
+  }
+
+  const st = BASE_DATA.stages.find(x => x.id === state.selectedStage);
+  const stSum = BASE_DATA.stage_summaries.find(x => x.stage_id === state.selectedStage);
+  const sum = stSum ? stSum.years[state.selectedYear] : null;
+  const comps = BASE_DATA.companies.filter(c => c.stage_id === state.selectedStage);
+  const links = BASE_DATA.links.filter(l => l.from === state.selectedStage || l.to === state.selectedStage);
+  const isNeg = v => typeof v === "number" && v < 0;
+  const extraWarn = (st.id === "ST5" || st.id === "ST3")
+    ? `<div class="warn-strip"><b>연결 중복 주의:</b> ${BASE_DATA.consolidation_note}</div>`
+    : "";
+
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h3>${CIRC[st.num]} ${st.name}</h3>
+      <button type="button" class="theme-btn" id="resetStage">지도 읽는 법</button>
+    </div>
+    <p class="detail-sub">${st.role}</p>
+    <div class="guide-sec" style="margin-top:var(--s3);padding-top:var(--s3);">
+      <p><b>사 오는 것:</b> ${st.buys}</p>
+      <p style="margin-top:4px;"><b>파는 것:</b> ${st.sells}</p>
+    </div>
+    <div class="guide-sec">
+      <h4>단계 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
+      <div class="yr-bar">${["2025","2024","2023"].map(y=>`<button type="button" class="yr-btn ${y===state.selectedYear?"active":""}" data-yr="${y}">${y}</button>`).join("")}</div>
+      <div class="stat3">
+        <div class="stat-box"><small>최소</small><strong class="${sum&&isNeg(sum.min)?"neg":""}">${sum?sum.min_display:"-"}</strong></div>
+        <div class="stat-box"><small>중앙값</small><strong class="${sum&&isNeg(sum.median)?"neg":""}">${sum?sum.median_display:"-"}</strong></div>
+        <div class="stat-box"><small>최대</small><strong class="${sum&&isNeg(sum.max)?"neg":""}">${sum?sum.max_display:"-"}</strong></div>
+      </div>
+      <p style="margin-top:6px;font-size:var(--fs-xs);color:var(--text-2);">단계 합산 가중평균 영업이익률: <b>${sum?sum.weighted_opm_display:"-"}</b> (개별 회사 이익률·매출액 비노출)</p>
+      ${extraWarn}
+    </div>
+    <div class="guide-sec">
+      <h4>확정 상장사 (${comps.length}곳 · 가나다순) <span class="lab lab-pub">공시</span></h4>
+      <ul class="comp-ul">${comps.map(c=>`<li><div><b>${c.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${c.market} · ${c.report_nm}</div></div><div class="r">${c.fs_basis}<br>접수 ${c.rcept_no}</div></li>`).join("")}</ul>
+    </div>
+    <div class="guide-sec">
+      <h4>단계 연결선 (${links.length}건 · 일반화)</h4>
+      <ul class="edge-ul">${links.map(l=>`<li><b>${stageTitle(l.from)} → ${stageTitle(l.to)} (${l.label})</b><div>${l.desc}</div></li>`).join("")}</ul>
+    </div>
+  `;
+  document.getElementById("resetStage").onclick = () => { state.selectedStage = null; renderAll(); };
+  card.querySelectorAll(".yr-btn").forEach(b => { b.onclick = () => { state.selectedYear = b.dataset.yr; renderDetail(); }; });
+}
+
+function renderScenarioPicker(){
+  const pk = document.getElementById("scenPicker");
+  pk.hidden = state.mode !== "scenario";
+  if (pk.hidden) return;
+  const body = document.getElementById("pkBody"), tBtn = document.getElementById("togglePicker");
+  body.hidden = !state.pickerOpen;
+  tBtn.setAttribute("aria-expanded", String(state.pickerOpen));
+  tBtn.textContent = state.pickerOpen ? "변수 목록 접기" : "다른 변수 고르기";
+  tBtn.onclick = () => { state.pickerOpen = !state.pickerOpen; renderScenarioPicker(); };
+
+  const sMount = document.getElementById("scenOptions");
+  sMount.innerHTML = SCENARIOS_DATA.scenarios.map(s => `<label class="opt"><input type="radio" name="scen" value="${s.id}" ${s.id===state.selectedScen?"checked":""}><span class="box"><span class="t">${s.title}</span><span class="m">${s.id} · ${s.status}</span></span></label>`).join("");
+  sMount.querySelectorAll("input").forEach(inp => { inp.onchange = () => { state.selectedScen = inp.value; state.selectedBranchIdx = 0; state.pickerOpen = false; renderAll(); }; });
+
+  const cur = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
+  const bMount = document.getElementById("branchOptions");
+  bMount.innerHTML = cur.branches.map((b, i) => `<label class="opt"><input type="radio" name="branch" value="${i}" ${i===state.selectedBranchIdx?"checked":""}><span class="box"><span class="t">${b.label}</span><span class="m">${b.condition}</span></span></label>`).join("");
+  bMount.querySelectorAll("input").forEach(inp => { inp.onchange = () => { state.selectedBranchIdx = Number(inp.value); renderAll(); }; });
+}
+
+function renderStatic(){
+  const areas = ["전체", ...Array.from(new Set(DRIVERS_DATA.drivers.map(d => d.area)))];
+  const fb = document.getElementById("driverFilters");
+  fb.innerHTML = areas.map(a => `<button type="button" class="fchip ${a===state.driverArea?"active":""}" data-a="${a}">${a}</button>`).join("");
+  fb.querySelectorAll("button").forEach(b => { b.onclick = () => { state.driverArea = b.dataset.a; renderStatic(); }; });
+
+  const rows = state.driverArea === "전체" ? DRIVERS_DATA.drivers : DRIVERS_DATA.drivers.filter(d => d.area === state.driverArea);
+  document.getElementById("driverTbl").innerHTML = `
+    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 단계</th></tr></thead>
+    <tbody>${rows.map(d => {
+      const ecos = d.ecos_series ? `<div class="ecos-strip">${d.ecos_series.map(p=>`<div class="ecos-item"><div>${p.date.slice(5)}</div><b>${p.display}</b></div>`).join("")}</div>` : "";
+      return `<tr><td><b>${d.id}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${d.area}</div></td><td><b>${d.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);margin-top:2px;">${d.status} — ${d.summary}</div>${ecos}<div style="font-size:var(--fs-xs);color:var(--text-m);margin-top:4px;">출처: ${d.primary_source}</div></td><td style="font-size:var(--fs-xs);">${d.next_event}</td><td><div style="display:flex;flex-wrap:wrap;gap:4px;">${d.touches.map(t=>`<span class="chip">${stageTitle(t)}</span>`).join("")}</div></td></tr>`;
+    }).join("")}</tbody>
+  `;
+
+  document.getElementById("noticeList").innerHTML = [
+    BASE_DATA.selection_rule, ...(DRIVERS_DATA.excluded_by_policy || []), ...BASE_DATA.notices,
+  ].map(x => `<li>${x}</li>`).join("");
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 방산·우주항공 산업 지도 5호(v1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+}
+
+function renderAll(){
+  const isScen = state.mode === "scenario";
+  document.getElementById("btnBase").setAttribute("aria-pressed", String(!isScen));
+  document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
+  const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
+  document.getElementById("nowLine").innerHTML = isScen
+    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
+    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
+  document.getElementById("mapNote").innerHTML = isScen
+    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 갈림길에서 어느 단계에 우호·부담·양면 요인이 작용하는지 색과 선종으로 구분합니다."
+    : "화살표는 소재·파워팩·항전이 체계종합을 거쳐 MRO·위성활용으로 이어지고 운용 데이터가 환류되는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
+  document.getElementById("legendBar").innerHTML = isScen
+    ? `<span class="dir-pill pos">▲ 우호 · 부담 완화</span><span class="dir-pill neg">▼ 비용 · 절차 부담</span><span class="dir-pill mix">⇅ 양면 작용 (매출·원가 혼재)</span><span class="chip">— 직접 경로 외</span>`
+    : `<span class="lg-line"><i></i>공급·환류 방향 (11개)</span><span class="lg-line dash"><i></i>외부 원천·정책·조달처</span><span class="lg-line accent"><i></i>선택 단계 연결선</span>`;
+  renderScenarioPicker();
+  renderSvg();
+  renderDetail();
+}
+
+document.getElementById("btnBase").onclick = () => { state.mode = "base"; renderAll(); };
+document.getElementById("btnScen").onclick = () => { state.mode = "scenario"; renderAll(); };
+renderStatic();
+renderAll();
+</script>
+</body>
+</html>
