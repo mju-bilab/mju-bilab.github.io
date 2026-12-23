@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <title>반도체 산업 지도: 가치사슬과 정책 변수</title>
 <style>
-/* 회사 디자인 토큰 0.4.0 (company/industry-map/map_template.html 동일 기준) */
+/* 색과 글자 크기 */
 :root{
   --bg-canvas:#FFFFFF;
   --bg-subtle:#F8FAFC;
@@ -34,9 +34,6 @@
   --pub-border:#1E3A8A;
   --neg:#B91C1C;
   /* tokens.json v0.4.0 공식 semantic.success / danger / warning (light) */
-  --dir-pos:#15803D;--dir-pos-bg:#F0FDF4;--dir-pos-txt:#166534;
-  --dir-neg:#B91C1C;--dir-neg-bg:#FEF2F2;--dir-neg-txt:#991B1B;
-  --dir-mix:#B45309;--dir-mix-bg:#FFFBEB;--dir-mix-txt:#92400E;
   --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
   --shadow-md:0 4px 8px -2px rgba(15,23,42,.10),0 2px 4px -2px rgba(15,23,42,.06);
   --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
@@ -53,9 +50,6 @@
   --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
   --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
   /* tokens.json v0.4.0 공식 semantic.success / danger / warning (dark) */
-  --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
-  --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
-  --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
   --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);--shadow-md:0 4px 8px -2px rgba(0,0,0,.50),0 2px 4px -2px rgba(0,0,0,.40);
   color-scheme:dark;
 }
@@ -65,9 +59,6 @@
     --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--text-inv:#0F172A;--link:#93C5FD;--on-primary:#020617;
     --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
     --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
-    --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
-    --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
-    --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
     --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);--shadow-md:0 4px 8px -2px rgba(0,0,0,.50),0 2px 4px -2px rgba(0,0,0,.40);
     color-scheme:dark;
   }
@@ -119,6 +110,7 @@ details.more p{margin-top:var(--s2);color:var(--text-2)}
 .lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
 .lab-stat{background:var(--primary-subtle)}
 .lab-pub{background:var(--info-bg);border-color:var(--pub-border)}
+.lab-view{background:var(--warn-bg);border-color:var(--warn-border)}
 .lab-calc{background:var(--bg-muted)}
 .lab-scn{background:var(--surface);border:2px dashed var(--border-strong);padding:0 6px}
 .chip{display:inline-block;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2);white-space:nowrap}
@@ -165,20 +157,10 @@ svg.ind-map{width:100%;min-width:700px;height:auto;display:block}
 .node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
 .node-g.hit .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
 /* P1: 적록 색각 이상 대응 — 색상 + 선 굵기·선종 차별화 */
-.node-g.dir-pos .box-rect{fill:var(--dir-pos-bg);stroke:var(--dir-pos);stroke-width:2.2}
-.node-g.dir-neg .box-rect{fill:var(--dir-neg-bg);stroke:var(--dir-neg);stroke-width:3}
-.node-g.dir-mix .box-rect{fill:var(--dir-mix-bg);stroke:var(--dir-mix);stroke-width:2.2;stroke-dasharray:6 3}
 .node-g.dim{opacity:.32}
-.dir-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1px solid transparent}
-.dir-pill.pos{background:var(--dir-pos-bg);border-color:var(--dir-pos);color:var(--dir-pos-txt)}
-.dir-pill.neg{background:var(--dir-neg-bg);border-color:var(--dir-neg);color:var(--dir-neg-txt)}
-.dir-pill.mix{background:var(--dir-mix-bg);border-color:var(--dir-mix);color:var(--dir-mix-txt)}
-.dir-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
-.dir-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.45}
-.dir-row.pos{border-left:3px solid var(--dir-pos)}
-.dir-row.neg{border-left:3px solid var(--dir-neg)}
-.dir-row.mix{border-left:3px solid var(--dir-mix)}
-.dir-row b{display:inline-block;margin-right:6px;font-size:var(--fs-xs)}
+.reach-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
+.reach-list{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:6px}
+.scen .co-names{display:none}
 .out-rect{fill:var(--bg-canvas);stroke:var(--border);stroke-width:1;stroke-dasharray:4 3}
 .e-path{fill:none;stroke:var(--border-strong);stroke-width:1.25;transition:stroke var(--dur-fast),stroke-width var(--dur-fast),opacity var(--dur-fast)}
 .e-path.dash{stroke-dasharray:4 3;stroke:var(--border-strong);opacity:.7}
@@ -274,6 +256,13 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
   #ictTbl{min-width:320px;overflow-wrap:break-word}
   .tbl-hint.tbl-hint-xs{display:block}
 }
+/* 변수 일정표: 번호는 한 줄로, 낱말은 가운데에서 끊지 않는다 */
+#driverTbl{overflow-wrap:break-word}
+#driverTbl th:first-child,#driverTbl td:first-child b{white-space:nowrap}
+.ecos-item div{white-space:nowrap}
+@media (min-width:1024px){#driverTbl th:first-child{width:104px}}
+@media (max-width:1023px){#driverTbl .ecos-strip{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}}
+#mtiTbl td:first-child,#ictTbl td:nth-child(2){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -286,7 +275,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     <div class="top-row">
       <div>
         <h1>반도체 산업 지도: 가치사슬과 정책 변수</h1>
-        <p class="lead">반도체가 소재·부품·장비에서 설계·제조·후공정을 거쳐 유통과 최종 수요에 닿기까지를 일곱 단계로 나눠 그린 지도입니다. 그 위에 정책·관세·수출규제·환율 변수가 어느 단계에 닿는지 표시하고 자료에 적힌 것과 연결 경로를 구분해 적었습니다.</p>
+        <p class="lead">반도체가 소재·부품·장비에서 설계·제조·후공정을 거쳐 유통과 최종 수요에 닿기까지를 일곱 단계로 나눠 그린 지도입니다. 그 위에 정책·관세·수출규제·환율 변수가 어느 단계에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
         <p class="lead-sub">'눈길'은 이 연구실이 펴내는 산업 분석 시리즈의 이름입니다. 이 페이지의 수치는 모두 2025 사업보고서 공시와 공식 정부·중앙은행 통계를 원천으로 하며 회사별 이익률과 종목코드는 싣지 않았습니다.</p>
         <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
       </div>
@@ -294,13 +283,13 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
 
     <ol class="steps3">
       <li>지도에서 단계를 누르면 그 단계가 하는 일, 사 오는 것, 파는 것, 단계 이익률 범위와 확정 상장사가 나옵니다.</li>
-      <li>'시나리오 보기'에서 정책·관세·환율 변수 하나를 고르면 전 단계의 회사 목록이 접히고, 그 변수가 닿는 단계와 연결선만 지도에 표시됩니다.</li>
-      <li>갈림길에서는 결정이 어떻게 갈릴 수 있는지, 그때 닿는 단계와 연결선에 무엇이 더해지는지를 1차 자료 범위 안에서 봅니다.</li>
+      <li>'시나리오 보기'에서 정책·관세·환율 변수 하나를 고르면 전 단계의 회사 목록이 접히고, 그 변수가 닿는 단계와 연결선이 지도에 표시됩니다.</li>
+      <li>갈림길에서는 결정이 어떻게 갈릴 수 있는지 그 조건을 봅니다. 닿는 단계는 갈림길을 바꿔도 그대로입니다.</li>
     </ol>
 
     <details class="more">
       <summary>이 페이지 소개 더 읽기</summary>
-      <p>본 지도는 스페셜 리포트 '눈길의 질문 #2 반도체 편'(T-0076~T-0080)의 7단계·40개 상장사 데이터 팩(2,176행)과 한국은행 ECOS 원/달러 환율 실측값을 바탕으로, 1호(자동차 편)와 동일한 공개 원칙(회사별 수치 미노출, 표본 3곳 이하 중앙값 제외, 시나리오 시 회사명 접기, DART 링크 미노출·접수번호 텍스트 표기)을 승계해 구성했습니다. v1.1 분기 갱신으로 2025 사업보고서 원문 기반 설비투자(CAPEX)·가동률 변수(SC-DR-09)와 시나리오(SC-006)를 단계 단위 구조 요약으로 반영했습니다.</p>
+      <p>본 지도는 스페셜 리포트 '눈길의 질문 #2 반도체 편'의 7단계·40개 상장사 자료와 한국은행 ECOS 원/달러 환율 실측값을 바탕으로, 1호(자동차 편)와 같은 공개 원칙(회사별 수치 미노출, 표본 3곳 이하 중앙값 제외, 시나리오 시 회사명 접기, DART 링크 미노출·접수번호 텍스트 표기)에 따라 만들었습니다. 2025 사업보고서 원문의 설비투자(CAPEX)·가동률 변수(SC-DR-09)와 시나리오(SC-006)는 단계 단위로 요약해 실었습니다.</p>
     </details>
 
     <div class="meta">
@@ -336,7 +325,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="pk-head">
         <div>
           <h3>정책·관세·환율 시나리오 고르기</h3>
-          <p class="hint" id="pkHint">변수와 갈림길을 고르면 지도의 7개 단계가 우호·부담·양면 색으로 구분됩니다.</p>
+          <p class="hint" id="pkHint">변수를 고르면 닿는 단계와 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
         </div>
         <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
       </div>
@@ -344,7 +333,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
         <div class="pk-grid" id="scenOptions"></div>
       </div>
       <div class="br-row">
-        <div style="font-size:var(--fs-xs);font-weight:700;color:var(--text-2);">갈림길 고르기 (조건에 따라 달라지는 경로)</div>
+        <div style="font-size:var(--fs-xs);font-weight:700;color:var(--text-2);">갈림길 고르기 (조건)</div>
         <div class="br-list" id="branchOptions"></div>
       </div>
     </div>
@@ -372,11 +361,11 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     <p class="sec-lead">산업통상부 수출입 동향(MTI 15대 품목)과 ICT 수출입 동향은 품목 분류가 다르므로 같은 그래프나 비율 계산에 섞지 않고 따로 둡니다.</p>
     <div class="two-col">
       <div class="card">
-        <h3>① MTI 15대 품목 기준 <span class="lab lab-stat">통계 · SD-01</span></h3>
+        <h3>① MTI 15대 품목 기준 <span class="lab lab-stat">통계 · MTI 기준</span></h3>
         <table class="tbl" id="mtiTbl"></table>
       </div>
       <div class="card">
-        <h3>② ICT 품목·지역 기준 <span class="lab lab-stat">통계 · SD-04·05</span></h3>
+        <h3>② ICT 품목·지역 기준 <span class="lab lab-stat">통계 · ICT 기준</span></h3>
         <p class="tbl-hint tbl-hint-xs">표를 옆으로 밀면 더 보입니다.</p>
         <div class="tbl-scroll" tabindex="0" role="region" aria-label="ICT 수출입 표, 좌우로 스크롤"><table class="tbl" id="ictTbl"></table></div>
       </div>
@@ -385,7 +374,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
 
   <section id="schedule">
     <h2>변수 일정표</h2>
-    <p class="sec-lead">1차 자료(법령·정부 발표·한국은행 ECOS·DART 사업보고서 원문)로 확인한 반도체 산업 변수 12건입니다(v1.1 설비투자·가동률 SC-DR-09 반영). 민간 조사업체 고정가·전망치는 배제했습니다.</p>
+    <p class="sec-lead">1차 자료(법령·정부 발표·한국은행 ECOS·DART 사업보고서 원문)로 확인한 반도체 산업 변수 12건입니다. 민간 조사업체 고정가·전망치는 배제했습니다.</p>
     <div class="fbar" id="driverFilters"></div>
     <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
     <div class="card tbl-scroll" style="padding:0;overflow-x:auto;" tabindex="0" role="region" aria-label="변수 일정표, 좌우로 스크롤">
@@ -402,7 +391,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="gloss-item"><dt>후공정 (OSAT · 패키징 · 테스트)</dt><dd>가공이 끝난 웨이퍼를 칩 단위로 자르고 보호 포장(패키징)한 뒤 전기적 동작을 검사(테스트)하는 단계입니다.</dd></div>
       <div class="gloss-item"><dt>소부장 (소재 · 부품 · 장비)</dt><dd>공정에 투입·소모되는 화학·가스·기판(소재), 장비 안에서 교체·검사에 쓰이는 소모품(부품), 공정 설비 본체(장비)를 나눈 표현입니다.</dd></div>
       <div class="gloss-item"><dt>단계 이익률 표기 ((가)·(나)·(다))</dt><dd>(가) 단계 매출 100%, (나) 부문 영업이익 별도 공시, (다) 단계 비중 95% 이상 100% 미만 전사 이익률 대용을 뜻합니다. 표본 3곳 이하는 중앙값을 싣지 않습니다.</dd></div>
-      <div class="gloss-item"><dt>MTI 기준 vs ICT 기준 수출</dt><dd>관세청 통관 원자료는 같으나 품목 묶음 기준이 다릅니다. 총수출 비중은 MTI(SD-01), 메모리·시스템·지역별 세부 수치는 ICT(SD-04·05)로 분리해 봅니다.</dd></div>
+      <div class="gloss-item"><dt>MTI 기준 vs ICT 기준 수출</dt><dd>관세청 통관 원자료는 같으나 품목 묶음 기준이 다릅니다. 총수출 비중은 MTI 기준, 메모리·시스템·지역별 세부 수치는 ICT 기준으로 나눠 봅니다.</dd></div>
     </dl>
   </section>
 
@@ -427,20 +416,6 @@ const BASE_DATA = {
   "as_of": "2026-12-21",
   "criteria_line": "회사 선정 기준: 유가증권·코스닥 상장사 중 2025 사업보고서에 해당 단계 매출이 금액으로 분리 공시되고 비중 20% 이상·금액 500억 원 이상인 회사, 단계당 6곳 이하(가나다순·순서에 뜻 없음).",
   "source_line": "출처: 금융감독원 전자공시(DART) 각 사 2025 사업보고서(텍스트 표기), 산업통상부 수출입 동향(MTI·ICT 분리), 한국은행 ECOS. 자료 기준일 2026-12-21.",
-  "governance": {
-    "public_only": true,
-    "company_values_exposed": false,
-    "stock_codes_exposed": false,
-    "dart_external_links_exposed": false,
-    "median_hide_max_n": 3,
-    "customer_real_names_exposed": false,
-    "cross_industry_margin_compare_allowed": false,
-    "capex_scope": "v1.1 반영 완료 (단계 단위 구조 요약)"
-  },
-  "source_pack_ref": {
-    "data_pack_sha16": "f50815c45e035e24",
-    "figures_data_sha16": "a9853e76e2ae388c"
-  },
   "stages": [
     {
       "id": "ST1",
@@ -1042,20 +1017,17 @@ const BASE_DATA = {
       "min": {
         "display": "-17.4%",
         "value": -17.38,
-        "is_negative": true,
-        "row_id": "D-02-0150"
+        "is_negative": true
       },
       "max": {
         "display": "12.3%",
         "value": 12.27,
-        "is_negative": false,
-        "row_id": "D-02-0152"
+        "is_negative": false
       },
       "median": {
         "display": "7.4%",
         "value": 7.42,
         "is_negative": false,
-        "row_id": "D-02-0151",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1072,20 +1044,17 @@ const BASE_DATA = {
       "min": {
         "display": "-15.9%",
         "value": -15.91,
-        "is_negative": true,
-        "row_id": "D-02-0156"
+        "is_negative": true
       },
       "max": {
         "display": "11.4%",
         "value": 11.43,
-        "is_negative": false,
-        "row_id": "D-02-0158"
+        "is_negative": false
       },
       "median": {
         "display": "4.7%",
         "value": 4.69,
         "is_negative": false,
-        "row_id": "D-02-0157",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1102,20 +1071,17 @@ const BASE_DATA = {
       "min": {
         "display": "-3.2%",
         "value": -3.21,
-        "is_negative": true,
-        "row_id": "D-02-0162"
+        "is_negative": true
       },
       "max": {
         "display": "13.9%",
         "value": 13.91,
-        "is_negative": false,
-        "row_id": "D-02-0164"
+        "is_negative": false
       },
       "median": {
         "display": "4.2%",
         "value": 4.19,
         "is_negative": false,
-        "row_id": "D-02-0163",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1132,20 +1098,17 @@ const BASE_DATA = {
       "min": {
         "display": "-23.6%",
         "value": -23.59,
-        "is_negative": true,
-        "row_id": "D-02-0168"
+        "is_negative": true
       },
       "max": {
         "display": "23.0%",
         "value": 23.0,
-        "is_negative": false,
-        "row_id": "D-02-0170"
+        "is_negative": false
       },
       "median": {
         "display": "-19.1%",
         "value": -19.15,
         "is_negative": true,
-        "row_id": "D-02-0169",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1162,20 +1125,17 @@ const BASE_DATA = {
       "min": {
         "display": "-5.5%",
         "value": -5.46,
-        "is_negative": true,
-        "row_id": "D-02-0174"
+        "is_negative": true
       },
       "max": {
         "display": "35.5%",
         "value": 35.45,
-        "is_negative": false,
-        "row_id": "D-02-0176"
+        "is_negative": false
       },
       "median": {
         "display": "15.3%",
         "value": 15.31,
         "is_negative": false,
-        "row_id": "D-02-0175",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1192,20 +1152,17 @@ const BASE_DATA = {
       "min": {
         "display": "-9.5%",
         "value": -9.48,
-        "is_negative": true,
-        "row_id": "D-02-0180"
+        "is_negative": true
       },
       "max": {
         "display": "48.6%",
         "value": 48.59,
-        "is_negative": false,
-        "row_id": "D-02-0182"
+        "is_negative": false
       },
       "median": {
         "display": "20.2%",
         "value": 20.23,
         "is_negative": false,
-        "row_id": "D-02-0181",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1222,20 +1179,17 @@ const BASE_DATA = {
       "min": {
         "display": "-24.4%",
         "value": -24.41,
-        "is_negative": true,
-        "row_id": "D-02-0186"
+        "is_negative": true
       },
       "max": {
         "display": "17.9%",
         "value": 17.95,
-        "is_negative": false,
-        "row_id": "D-02-0188"
+        "is_negative": false
       },
       "median": {
         "display": "-1.8%",
         "value": -1.8,
         "is_negative": true,
-        "row_id": "D-02-0187",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1252,20 +1206,17 @@ const BASE_DATA = {
       "min": {
         "display": "-4.2%",
         "value": -4.17,
-        "is_negative": true,
-        "row_id": "D-02-0192"
+        "is_negative": true
       },
       "max": {
         "display": "10.2%",
         "value": 10.16,
-        "is_negative": false,
-        "row_id": "D-02-0194"
+        "is_negative": false
       },
       "median": {
         "display": "0.0%",
         "value": -0.01,
         "is_negative": true,
-        "row_id": "D-02-0193",
         "zero_negative_note": "표시 값은 0.0%이나 원 계산값(-0.0077%)은 음수(소폭 적자)이다."
       },
       "median_hidden_reason": null
@@ -1282,20 +1233,17 @@ const BASE_DATA = {
       "min": {
         "display": "-8.3%",
         "value": -8.3,
-        "is_negative": true,
-        "row_id": "D-02-0198"
+        "is_negative": true
       },
       "max": {
         "display": "4.7%",
         "value": 4.75,
-        "is_negative": false,
-        "row_id": "D-02-0200"
+        "is_negative": false
       },
       "median": {
         "display": "1.5%",
         "value": 1.52,
         "is_negative": false,
-        "row_id": "D-02-0199",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1312,14 +1260,12 @@ const BASE_DATA = {
       "min": {
         "display": "1.8%",
         "value": 1.8,
-        "is_negative": false,
-        "row_id": "D-02-0204"
+        "is_negative": false
       },
       "max": {
         "display": "10.3%",
         "value": 10.28,
-        "is_negative": false,
-        "row_id": "D-02-0206"
+        "is_negative": false
       },
       "median": null,
       "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
@@ -1336,14 +1282,12 @@ const BASE_DATA = {
       "min": {
         "display": "3.0%",
         "value": 2.97,
-        "is_negative": false,
-        "row_id": "D-02-0210"
+        "is_negative": false
       },
       "max": {
         "display": "10.2%",
         "value": 10.19,
-        "is_negative": false,
-        "row_id": "D-02-0212"
+        "is_negative": false
       },
       "median": null,
       "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
@@ -1360,14 +1304,12 @@ const BASE_DATA = {
       "min": {
         "display": "2.9%",
         "value": 2.85,
-        "is_negative": false,
-        "row_id": "D-02-0216"
+        "is_negative": false
       },
       "max": {
         "display": "11.6%",
         "value": 11.64,
-        "is_negative": false,
-        "row_id": "D-02-0218"
+        "is_negative": false
       },
       "median": null,
       "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
@@ -1384,14 +1326,12 @@ const BASE_DATA = {
       "min": {
         "display": null,
         "value": null,
-        "is_negative": false,
-        "row_id": null
+        "is_negative": false
       },
       "max": {
         "display": null,
         "value": null,
-        "is_negative": false,
-        "row_id": null
+        "is_negative": false
       },
       "median": null,
       "median_hidden_reason": "표본 2곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
@@ -1408,14 +1348,12 @@ const BASE_DATA = {
       "min": {
         "display": "22.2%",
         "value": 22.18,
-        "is_negative": false,
-        "row_id": "D-02-0222"
+        "is_negative": false
       },
       "max": {
         "display": "29.3%",
         "value": 29.29,
-        "is_negative": false,
-        "row_id": "D-02-0224"
+        "is_negative": false
       },
       "median": null,
       "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
@@ -1432,14 +1370,12 @@ const BASE_DATA = {
       "min": {
         "display": "18.4%",
         "value": 18.37,
-        "is_negative": false,
-        "row_id": "D-02-0225"
+        "is_negative": false
       },
       "max": {
         "display": "27.8%",
         "value": 27.84,
-        "is_negative": false,
-        "row_id": "D-02-0227"
+        "is_negative": false
       },
       "median": null,
       "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
@@ -1456,20 +1392,17 @@ const BASE_DATA = {
       "min": {
         "display": "-4.0%",
         "value": -3.99,
-        "is_negative": true,
-        "row_id": "D-02-0228"
+        "is_negative": true
       },
       "max": {
         "display": "21.7%",
         "value": 21.74,
-        "is_negative": false,
-        "row_id": "D-02-0230"
+        "is_negative": false
       },
       "median": {
         "display": "10.9%",
         "value": 10.88,
         "is_negative": false,
-        "row_id": "D-02-0229",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1486,20 +1419,17 @@ const BASE_DATA = {
       "min": {
         "display": "1.4%",
         "value": 1.42,
-        "is_negative": false,
-        "row_id": "D-02-0234"
+        "is_negative": false
       },
       "max": {
         "display": "45.7%",
         "value": 45.69,
-        "is_negative": false,
-        "row_id": "D-02-0236"
+        "is_negative": false
       },
       "median": {
         "display": "16.8%",
         "value": 16.8,
         "is_negative": false,
-        "row_id": "D-02-0235",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1516,20 +1446,17 @@ const BASE_DATA = {
       "min": {
         "display": "8.1%",
         "value": 8.11,
-        "is_negative": false,
-        "row_id": "D-02-0240"
+        "is_negative": false
       },
       "max": {
         "display": "43.6%",
         "value": 43.59,
-        "is_negative": false,
-        "row_id": "D-02-0242"
+        "is_negative": false
       },
       "median": {
         "display": "16.8%",
         "value": 16.76,
         "is_negative": false,
-        "row_id": "D-02-0241",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1546,20 +1473,17 @@ const BASE_DATA = {
       "min": {
         "display": "-10.0%",
         "value": -9.99,
-        "is_negative": true,
-        "row_id": "D-02-0246"
+        "is_negative": true
       },
       "max": {
         "display": "5.2%",
         "value": 5.17,
-        "is_negative": false,
-        "row_id": "D-02-0248"
+        "is_negative": false
       },
       "median": {
         "display": "2.5%",
         "value": 2.5,
         "is_negative": false,
-        "row_id": "D-02-0247",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1576,20 +1500,17 @@ const BASE_DATA = {
       "min": {
         "display": "2.1%",
         "value": 2.1,
-        "is_negative": false,
-        "row_id": "D-02-0249"
+        "is_negative": false
       },
       "max": {
         "display": "5.1%",
         "value": 5.07,
-        "is_negative": false,
-        "row_id": "D-02-0251"
+        "is_negative": false
       },
       "median": {
         "display": "4.8%",
         "value": 4.8,
         "is_negative": false,
-        "row_id": "D-02-0250",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
@@ -1606,67 +1527,58 @@ const BASE_DATA = {
       "min": {
         "display": "0.1%",
         "value": 0.11,
-        "is_negative": false,
-        "row_id": "D-02-0252"
+        "is_negative": false
       },
       "max": {
         "display": "12.8%",
         "value": 12.8,
-        "is_negative": false,
-        "row_id": "D-02-0254"
+        "is_negative": false
       },
       "median": {
         "display": "3.6%",
         "value": 3.61,
         "is_negative": false,
-        "row_id": "D-02-0253",
         "zero_negative_note": null
       },
       "median_hidden_reason": null
     }
   ],
   "export_stats": {
-    "separation_warning": "MTI 기준(SD-01)과 ICT 기준(SD-04·SD-05)은 품목 분류가 다르므로 같은 그래프나 비율 계산에 섞지 않는다.",
+    "separation_warning": "MTI 기준과 ICT 기준은 품목 분류가 다르므로 같은 그래프나 비율 계산에 섞지 않는다.",
     "mti_series": {
       "label": "산업통상부 수출입 동향 (MTI 15대 품목)",
       "annual_value": [
         {
           "period": "2023.1~12",
           "display": "98,630",
-          "unit": "백만 달러",
-          "row_id": "SD-01-0001"
+          "unit": "백만 달러"
         },
         {
           "period": "2024.1~12",
           "display": "141,920",
-          "unit": "백만 달러",
-          "row_id": "SD-01-0027"
+          "unit": "백만 달러"
         },
         {
           "period": "2025.1~12",
           "display": "173,406",
-          "unit": "백만 달러",
-          "row_id": "SD-01-0053"
+          "unit": "백만 달러"
         }
       ],
       "annual_share": [
         {
           "period": "2023.1~12",
           "display": "15.6%",
-          "unit": "%",
-          "row_id": "SD-01-0002"
+          "unit": "%"
         },
         {
           "period": "2024.1~12",
           "display": "20.8%",
-          "unit": "%",
-          "row_id": "SD-01-0028"
+          "unit": "%"
         },
         {
           "period": "2025.1~12",
           "display": "24.4%",
-          "unit": "%",
-          "row_id": "SD-01-0054"
+          "unit": "%"
         }
       ]
     },
@@ -1674,59 +1586,47 @@ const BASE_DATA = {
       "label": "산업통상부·과기정통부 ICT 수출입 동향 (품목·지역)",
       "highlights": [
         {
-          "indicator": "SD-05",
           "item": "ICT 기준 반도체 수출액(월)",
           "period": "2026.11",
           "display": "63,000.0",
-          "unit": "백만 달러",
-          "row_id": "SD-05-0032"
+          "unit": "백만 달러"
         },
         {
-          "indicator": "SD-05",
           "item": "ICT 기준 메모리반도체 수출액(월)",
           "period": "2026.11",
           "display": "56,960.0",
-          "unit": "백만 달러",
-          "row_id": "SD-05-0035"
+          "unit": "백만 달러"
         },
         {
-          "indicator": "SD-05",
           "item": "ICT 기준 시스템반도체 수출액(월)",
           "period": "2026.11",
           "display": "5,427.0",
-          "unit": "백만 달러",
-          "row_id": "SD-05-0038"
+          "unit": "백만 달러"
         },
         {
-          "indicator": "SD-05",
           "item": "ICT 기준 반도체 수입액(월)",
           "period": "2026.11",
           "display": "14,011.0",
-          "unit": "백만 달러",
-          "row_id": "SD-05-0041"
+          "unit": "백만 달러"
         },
         {
-          "indicator": "SD-05",
           "item": "ICT 기준 메모리반도체 수입액(월)",
           "period": "2026.11",
           "display": "7,982.0",
-          "unit": "백만 달러",
-          "row_id": "SD-05-0044"
+          "unit": "백만 달러"
         },
         {
-          "indicator": "SD-05",
           "item": "ICT 기준 시스템반도체 수입액(월)",
           "period": "2026.11",
           "display": "5,342.0",
-          "unit": "백만 달러",
-          "row_id": "SD-05-0047"
+          "unit": "백만 달러"
         }
       ]
     }
   },
   "limitations": [
     "비상장사(세메스, SK실트론 등), 해외 기업(TSMC, ASML 등), 지주회사, 신규 상장으로 2025 사업보고서가 없는 20곳, 원재료 채굴, 해외 EDA·IP는 조사 범위 밖이다.",
-    "회사별 이익률·해외 매출 비중·단계 매출/비중 및 종목코드는 공개 화면에 싣지 않는다(대표 결정 승계).",
+    "회사별 이익률·해외 매출 비중·단계 매출/비중 및 종목코드는 공개 화면에 싣지 않는다.",
     "반도체 편은 (다) 대용 규칙을 포함하므로 1호(자동차 편)와 단계 이익률을 나란히 비교하지 않는다.",
     "본 지도는 무료 공개 연구·정보 서비스이며 투자 자문·주가 전망·회사 서열 평가가 아니다."
   ]
@@ -1737,7 +1637,7 @@ const DRIVERS_DATA = {
   "as_of": "2026-12-21",
   "deferred_to_v1_1": [],
   "excluded_by_policy": [
-    "메모리 고정가격(SD-13, 민간 조사업체 원출처) 및 민간 기관 전망치(SD-16)는 이용 조건·서비스 원칙상 배제 유지"
+    "메모리 고정가격(민간 조사업체 원출처)과 민간 기관 전망치는 이용 조건과 서비스 원칙에 따라 싣지 않습니다."
   ],
   "drivers": [
     {
@@ -1756,7 +1656,6 @@ const DRIVERS_DATA = {
         "ST6",
         "ST7"
       ],
-      "scenario_scope": "일정표 전용 (확정본 발표 후 시나리오 편입 검토)",
       "primary_source": "반도체산업 경쟁력 강화 및 지원에 관한 특별법 제1·2·5조, 산업통상부 보도자료(2026-08-04, 2026-09-01)"
     },
     {
@@ -1774,7 +1673,6 @@ const DRIVERS_DATA = {
         "ST5",
         "ST6"
       ],
-      "scenario_scope": "일정표 전용 (현행 시행 법령)",
       "primary_source": "조세특례제한법 제10조·제24조 (법률 제21467호, 2026-09-18 시행)"
     },
     {
@@ -1791,21 +1689,19 @@ const DRIVERS_DATA = {
         "ST5",
         "ST6"
       ],
-      "scenario_scope": "시나리오 포함 (SC-004)",
       "primary_source": "반도체특별법 제11·14·18조, 산업통상부 지정계획 공고(2026-12-14), 국가기간 전력망 확충 특별법"
     },
     {
       "id": "SC-DR-04",
       "area": "관세",
       "name": "미국 무역확장법 232조 반도체 품목관세",
-      "status": "1단계 시행 (첨단 컴퓨팅 칩 25%) · 2단계 미정",
-      "summary": "2026-01-15부터 첨단 컴퓨팅 칩에 한정해 25% 관세가 적용됐으며(미국 내 데이터센터·소비자 기기 등 예외), 반도체 전반 2단계는 미정이다.",
-      "next_event": "미국 2단계 품목 확대 여부 및 예외 범위 공고 확인",
+      "status": "1차 조치 시행 (첨단 컴퓨팅 칩 25%) · 2차 조치 미정",
+      "summary": "2026-01-15부터 첨단 컴퓨팅 칩에 한정해 25% 관세가 적용됐으며(미국 내 데이터센터·소비자 기기 등 예외), 반도체 전반으로 넓히는 2차 조치는 미정이다.",
+      "next_event": "미국 2차 조치의 품목 확대 여부 및 예외 범위 공고 확인",
       "touches": [
         "ST1",
         "ST2"
       ],
-      "scenario_scope": "시나리오 포함 (SC-001)",
       "primary_source": "산업통상부 보도참고자료(2026-01-15, 미국 포고령 요지)"
     },
     {
@@ -1824,7 +1720,6 @@ const DRIVERS_DATA = {
         "ST6",
         "ST7"
       ],
-      "scenario_scope": "시나리오 포함 (SC-002)",
       "primary_source": "산업통상부 보도참고자료(2026-11-26, USTR 2026-11-25 발표 요지)"
     },
     {
@@ -1839,7 +1734,6 @@ const DRIVERS_DATA = {
         "ST2",
         "ST6"
       ],
-      "scenario_scope": "시나리오 포함 (SC-003)",
       "primary_source": "대외무역법 제19조, 산업통상부 보도자료(2025-02-24, 2026-09-01), 산업기술보호법 제11조"
     },
     {
@@ -1854,7 +1748,6 @@ const DRIVERS_DATA = {
         "ST2",
         "ST6"
       ],
-      "scenario_scope": "일정표 전용 (개별 원문 미확보)",
       "primary_source": "산업통상부 무역안보정책과 보도자료(2026-04-28)"
     },
     {
@@ -1873,7 +1766,6 @@ const DRIVERS_DATA = {
         "ST6",
         "ST7"
       ],
-      "scenario_scope": "시나리오 포함 (SC-005)",
       "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율 (2026-12-01 1,333.7원 · 12-08 1,315.2원 · 12-14 1,331.5원, 조회일 2026-12-21)",
       "ecos_series": [
         {
@@ -1907,8 +1799,8 @@ const DRIVERS_DATA = {
       "id": "SC-DR-09",
       "area": "설비투자·가동률",
       "name": "주요 단계 설비투자(CAPEX)·가동률 (2025 사업보고서 원문 반영)",
-      "status": "v1.1 반영 (제조 4/4·후공정 6/6 가동률 공시, 장비 4/6 수주생산 미산정)",
-      "summary": "2단계 제조(4/4)와 3단계 후공정(6/6)은 전원 생산능력·가동률·생산설비를 공시하나 산정 기준(가동시간·투입량·제품믹스)이 상이하다. 6단계 장비는 4/6가 주문형 수주생산 특성상 가동률 기재를 생략해 전방 팹 증설·CAPEX 집행 일정에 수주가 직결되는 구조다.",
+      "status": "제조 4/4·후공정 6/6 가동률 공시, 장비 4/6 수주생산으로 미산정",
+      "summary": "2단계 제조(4/4)와 3단계 후공정(6/6)은 전원 생산능력·가동률·생산설비를 공시하나 산정 기준(가동시간·투입량·제품믹스)이 상이하다. 6단계 장비는 4/6가 주문 생산이라는 이유로 가동률을 적지 않았다. 전방 팹의 증설·CAPEX 집행 일정은 장비 발주에 닿는다.",
       "next_event": "분기·반기보고서 시설투자 집행 및 2026 사업보고서(2027년 3월 말) 갱신",
       "touches": [
         "ST2",
@@ -1917,7 +1809,6 @@ const DRIVERS_DATA = {
         "ST5",
         "ST6"
       ],
-      "scenario_scope": "시나리오 포함 (SC-006)",
       "primary_source": "DART 2025 사업보고서 II. 사업의 내용 > 3. 원재료 및 생산설비 (2단계 제조 4곳 · 3단계 후공정 6곳 · 6단계 장비 6곳 원문 확인, 개별 회사 수치 비노출)"
     },
     {
@@ -1935,8 +1826,7 @@ const DRIVERS_DATA = {
         "ST5",
         "ST6"
       ],
-      "scenario_scope": "일정표 전용 (회사별 단위 상이)",
-      "primary_source": "DART 2025 사업보고서 원재료·재고자산 표(T-0077 D-05·D-12)"
+      "primary_source": "DART 2025 사업보고서 원재료·재고자산 표"
     },
     {
       "id": "SC-DR-11",
@@ -1951,8 +1841,7 @@ const DRIVERS_DATA = {
         "ST3",
         "ST7"
       ],
-      "scenario_scope": "일정표 전용 (월간 수요 모니터링)",
-      "primary_source": "KOSIS 온라인쇼핑·소매판매액(SD-10·SD-11), 과기정통부·방통위 보유율 조사(SD-12)"
+      "primary_source": "KOSIS 온라인쇼핑·소매판매액, 과기정통부·방통위 보유율 조사"
     },
     {
       "id": "SC-DR-12",
@@ -1966,7 +1855,6 @@ const DRIVERS_DATA = {
         "ST3",
         "ST6"
       ],
-      "scenario_scope": "일정표 전용 (미시행 검토 과제)",
       "primary_source": "산업통상부 규제합리화위원회 보도자료(2026-10-23)"
     }
   ]
@@ -1975,13 +1863,12 @@ const SCENARIOS_DATA = {
   "schema_version": "1.2",
   "industry": "semiconductor",
   "as_of": "2026-12-21",
-  "display_rule": "시나리오 선택 시 전 단계의 회사 이름 목록은 접는다(대표 결정 2 승계). 시나리오는 단계와 연결선에만 닿으며 예측·주가·수혜주 표현을 쓰지 않는다.",
   "scenarios": [
     {
       "id": "SC-001",
       "driver_id": "SC-DR-04",
-      "title": "미국 무역확장법 232조 2단계 반도체 품목관세 확대 여부",
-      "status": "1단계 시행 중 · 2단계 미정",
+      "title": "미국 무역확장법 232조 반도체 관세의 2차 조치(품목 확대) 여부",
+      "status": "1차 조치 시행 중 · 2차 조치 미정",
       "decision_due": "미국 추가 포고령 발표 시점 (미정)",
       "reach_stages": [
         "ST1",
@@ -1992,57 +1879,21 @@ const SCENARIOS_DATA = {
         "L-ST1-ST7",
         "L-ST2-ST7"
       ],
-      "mechanism": "1단계(첨단 컴퓨팅 칩 25%, 미국 내 데이터센터·소비자 기기 등 예외)에서 2단계로 범용 칩·웨이퍼까지 확대되면 대미 직접·우회 수출 경로의 관세 부담과 예외 적용 심사가 설계·제조 단계에 직접 닿는다.",
+      "mechanism": "232조 반도체 관세의 1차 조치는 첨단 컴퓨팅 칩에 25%를 매기고 미국 내 데이터센터·소비자 기기 등을 예외로 두었다. 2차 조치가 범용 칩·웨이퍼까지 넓어지면 대미 직접·우회 수출의 관세와 예외 심사 절차가 설계·제조 단계에 닿는다.",
       "branches": [
         {
           "id": "SC-001-A",
-          "label": "갈림길 A · 현행 1단계 및 예외 범위 유지",
-          "condition": "2단계 추가 관세가 보류되거나 기존 데이터센터·소비자 기기 예외가 유지되는 경우",
-          "path_effect": "설계·제조 단계의 기존 수출 통관 경로 유지. 예외 입증 서류 관리 비용만 지속.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "데이터센터·소비자 기기 예외 유지로 대미 칩 수출 경로 안정"
-            },
-            "ST2": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "범용 메모리·파운드리 추가 관세 회피로 기존 통관 유지"
-            },
-            "ST7": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "관세 부담은 피하나 예외 입증 서류·통관 관리 업무 지속"
-            }
-          }
+          "label": "갈림길 A · 1차 조치와 예외 범위 유지",
+          "condition": "2차 조치가 보류되거나 기존 데이터센터·소비자 기기 예외가 유지되는 경우"
         },
         {
           "id": "SC-001-B",
-          "label": "갈림길 B · 2단계 품목 확대 또는 예외 축소",
-          "condition": "미국이 반도체 품목 전반으로 관세를 확대하거나 예외 항목을 축소하는 경우",
-          "path_effect": "설계→유통 및 제조→유통 대미 공급선의 단가 재협상과 미국 외 거점 우회·현지 조달 검토가 확대.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "대미 칩 수출 단가 압박 및 설계 칩 공급선 재협상 부담"
-            },
-            "ST2": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "범용·첨단 웨이퍼·칩 전반의 대미 관세 부담 확대"
-            },
-            "ST7": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "대미 유통 물량 가격 전가·우회 조달 비용 증가"
-            }
-          }
+          "label": "갈림길 B · 2차 조치로 품목 확대 또는 예외 축소",
+          "condition": "미국이 반도체 품목 전반으로 관세를 확대하거나 예외 항목을 축소하는 경우"
         }
       ],
       "unknowns": [
-        "2단계 관세 시행 여부, 대상 품목(HS 코드), 최종 세율과 예외 조건은 2026-12-21 기준 미확인이다."
+        "2차 조치의 시행 여부, 대상 품목(HS 코드), 최종 세율과 예외 조건은 2026-12-21 기준 미확인이다."
       ],
       "primary_source": "산업통상부 보도참고자료(2026-01-15, 미국 포고령 요지)"
     },
@@ -2073,88 +1924,12 @@ const SCENARIOS_DATA = {
         {
           "id": "SC-002-A",
           "label": "갈림길 A · 반도체 품목 제외 또는 제안 세율 하향",
-          "condition": "2027년 1월 의견수렴·공청회 결과 반도체가 적용 대상에서 제외되거나 세율이 완화되는 경우",
-          "path_effect": "전 단계 직접 관세 충격은 제한적이며 232조 품목관세 트랙만 별도 추적.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "전면적 보편 관세 불확실성 해소"
-            },
-            "ST2": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "대미 수출 단가 및 제조 원가 연쇄 압박 회피"
-            },
-            "ST3": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "후공정 위탁 물량 단가 조정 압력 완화"
-            },
-            "ST4": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "소재 공급망 간접 단가 압박 해소"
-            },
-            "ST5": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "부품 공급 단가 유지 여건 확보"
-            },
-            "ST6": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "장비 수출·납품 조건 불확실성 완화"
-            },
-            "ST7": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "유통 마진 및 재고 가격 변동 부담 축소"
-            }
-          }
+          "condition": "2027년 1월 의견수렴·공청회 결과 반도체가 적용 대상에서 제외되거나 세율이 완화되는 경우"
         },
         {
           "id": "SC-002-B",
           "label": "갈림길 B · 반도체·소부장 포함 15~25% 확정",
-          "condition": "최종 확정안에 반도체 완제품 또는 관련 소부장 품목이 포함되는 경우",
-          "path_effect": "제조·설계 단계의 대미 수출 단가 압박이 후공정·소재·부품·장비 단가 협상으로 전이.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "대미 완제품 칩 15~25% 관세 직접 부담"
-            },
-            "ST2": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "핵심 수출 품목 관세 부과로 판가·가동률 압박"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "제조·설계 단계 원가 압박의 외주 임가공 단가 전이"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "소재 단가 인하 요구 및 대미 직접 수출 부담"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "장비·팹용 부품 공급 단가 협상 압력"
-            },
-            "ST6": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "대미 장비 납품 관세 및 고객사 투자 속도 둔화 우려"
-            },
-            "ST7": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "수입·유통 단가 상승과 수요 위축 부담"
-            }
-          }
+          "condition": "최종 확정안에 반도체 완제품 또는 관련 소부장 품목이 포함되는 경우"
         }
       ],
       "unknowns": [
@@ -2183,62 +1958,17 @@ const SCENARIOS_DATA = {
         {
           "id": "SC-003-A",
           "label": "갈림길 A · 현행 허가 품목 유지 및 심사 정례화",
-          "condition": "2026-09-01 개정 범위 내에서 추가 지정 없이 허가 심사가 운영되는 경우",
-          "path_effect": "설계·제조·장비 단계의 수출 통관 리드타임 관리가 상시 업무로 정착.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "기존 AI반도체 허가 절차는 지속되나 추가 규제 불확실성 완화"
-            },
-            "ST2": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "첨단 공정 기술 반출 관리는 유지되나 현행 기준 내 운영 가능"
-            },
-            "ST6": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "기지정 제조장비 수출허가는 상시화, 추가 품목 확대는 회피"
-            }
-          }
+          "condition": "2026-09-01 개정 범위 내에서 추가 지정 없이 허가 심사가 운영되는 경우"
         },
         {
           "id": "SC-003-B",
           "label": "갈림길 B · 첨단 패키징·후공정 장비·소재로 통제 확장",
-          "condition": "후속 고시 개정에서 후공정 장비나 핵심 공정 소재까지 전략물자 목록이 확대되는 경우",
-          "path_effect": "장비→후공정 및 소재→제조 연결선의 해외 납품·기술이전 절차 부담 확대.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "고성능 칩 설계·IP 해외 이전 승인 범위 확대"
-            },
-            "ST2": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "해외 팹 장비·기술 반출 허가 리드타임 증가"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "첨단 패키징 외주·해외 거점 연계 절차 부담 확대"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "핵심 공정 소재 수출 시 전략물자 판정·허가 부담"
-            },
-            "ST6": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "제조·후공정 장비 해외 납품 제한 및 허가 지연 우려"
-            }
-          }
+          "condition": "후속 고시 개정에서 후공정 장비나 핵심 공정 소재까지 전략물자 목록이 확대되는 경우"
         }
       ],
       "unknowns": [
-        "고시 별표의 상세 사양 기준과 향후 추가 지정 품목은 고시 본문 개정 시점에 확인해야 한다."
+        "고시 별표의 상세 사양 기준과 향후 추가 지정 품목은 고시 본문 개정 시점에 확인해야 한다.",
+        "갈림길 B의 조건에 나오는 후공정 장비와 소재가 어느 단계에 닿는지는 지도에 따로 표시하지 않았습니다."
       ],
       "primary_source": "대외무역법 제19조, 산업통상부 보도자료(2025-02-24, 2026-09-01)"
     },
@@ -2266,68 +1996,12 @@ const SCENARIOS_DATA = {
         {
           "id": "SC-004-A",
           "label": "갈림길 A · 기반시설 국비 지원(50~100%) 및 전력망 적기 반영",
-          "condition": "클러스터 지정 후 전력수급·수도 기본계획에 반도체 기반시설이 일정대로 반영되는 경우",
-          "path_effect": "제조·후공정 증설 계획과 소재·부품·장비 납품 일정의 가시성 유지.",
-          "stage_directions": {
-            "ST2": {
-              "dir": "positive",
-              "label": "우호·부담 완화",
-              "reason": "전력·용수 기반시설 국비 부담(50~100%)으로 신규 팹 착공·가동 여건 개선"
-            },
-            "ST3": {
-              "dir": "positive",
-              "label": "우호·부담 완화",
-              "reason": "패키징 클러스터 기반시설 지원 및 후공정 수요 연계 가시성 확보"
-            },
-            "ST4": {
-              "dir": "positive",
-              "label": "우호·부담 완화",
-              "reason": "신규 팹 가동 일정 가시화로 공정 소재 중장기 공급 수요 연결"
-            },
-            "ST5": {
-              "dir": "positive",
-              "label": "우호·부담 완화",
-              "reason": "팹 증설에 따른 장비·검사용 소모 부품 수요 기반 확대"
-            },
-            "ST6": {
-              "dir": "positive",
-              "label": "우호·부담 완화",
-              "reason": "신규 라인 반입 일정 확정으로 제조·후공정 장비 발주 가시성 제고"
-            }
-          }
+          "condition": "클러스터 지정 후 전력수급·수도 기본계획에 반도체 기반시설이 일정대로 반영되는 경우"
         },
         {
           "id": "SC-004-B",
           "label": "갈림길 B · 송전망·용수 인허가 지연",
-          "condition": "전력·용수 기반시설 착공 또는 송전 설비 확충이 계획보다 지연되는 경우",
-          "path_effect": "제조·후공정 신규 팹 가동 시점이 밀리며 장비→제조·소재→제조 발주 일정도 순연.",
-          "stage_directions": {
-            "ST2": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "전력·용수 공급 지연 시 신규 팹 가동 일정 순연 및 인프라 비용 증가"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "전공정 증설 지연에 따른 후공정 물량 확대 시점 이연"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "신규 라인 가동 순연으로 소재 납품 확대 시점 지연"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "장비 가동 확대 지연에 따른 소모 부품 교체 주기 둔화"
-            },
-            "ST6": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "팹 완공 지연 시 장비 입고·검수 일정 순연 부담"
-            }
-          }
+          "condition": "전력·용수 기반시설 착공 또는 송전 설비 확충이 계획보다 지연되는 경우"
         }
       ],
       "unknowns": [
@@ -2357,93 +2031,17 @@ const SCENARIOS_DATA = {
         "L-ST1-ST7",
         "L-ST2-ST7"
       ],
-      "mechanism": "해외 매출 공시 기업이 40곳 중 38곳에 달하고 해외 웨이퍼·장비·원재료 수입 결제도 병존하므로, 환율 방향에 따라 원화 환산 매출과 수입 원가가 반대 방향으로 동시에 움직인다.",
+      "mechanism": "해외 매출을 공시한 기업이 40곳 가운데 38곳이고 해외 웨이퍼·장비·원재료의 수입 결제도 있어, 환율은 수출 대금과 수입 대금의 원화 환산에 함께 닿는다.",
       "branches": [
         {
           "id": "SC-005-A",
           "label": "갈림길 A · 원/달러 환율 상승(원화 약세) 국면",
-          "condition": "원/달러 매매기준율이 최근 관측 구간(1,315~1,334원) 위로 올라가는 경우",
-          "path_effect": "달러 표시 수출 매출의 원화 환산액은 커지나, 수입 웨이퍼·화학 원료·해외 장비 도입 원가도 함께 상승.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "해외 칩 수출 원화 환산(+)과 해외 파운드리 위탁 결제 비용(-) 동시 작용"
-            },
-            "ST2": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "달러 수출 매출 원화 환산(+) 크나 해외 장비·웨이퍼 도입 원가(-) 동반 상승"
-            },
-            "ST3": {
-              "dir": "positive",
-              "label": "우호 요인",
-              "reason": "해외 고객사 대상 달러 결제 후공정 용역의 원화 환산 매출 우호"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "비용 부담",
-              "reason": "수입 화학·귀금속·기초 원재료 매입 원가 상승 압박"
-            },
-            "ST5": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "해외 장비사 납품 수출(+)과 수입 실리콘·쿼츠 원료 매입(-) 혼재"
-            },
-            "ST6": {
-              "dir": "positive",
-              "label": "우호 요인",
-              "reason": "해외 팹·후공정향 달러 표시 장비 수출의 원화 환산 유리"
-            },
-            "ST7": {
-              "dir": "negative",
-              "label": "비용 부담",
-              "reason": "해외 칩·전자부품 달러 매입 원가 상승으로 국내 유통 마진 압박"
-            }
-          }
+          "condition": "원/달러 매매기준율이 최근 관측 구간(1,315~1,334원) 위로 올라가는 경우"
         },
         {
           "id": "SC-005-B",
           "label": "갈림길 B · 원/달러 환율 하락(원화 강세) 국면",
-          "condition": "원/달러 매매기준율이 최근 관측 구간 아래로 내려가는 경우",
-          "path_effect": "수입 원재료·장비 매입 부담은 완화되나, 해외 매출 비중이 높은 단계의 원화 환산 매출은 축소.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "해외 파운드리 결제 원가(+) 완화, 달러 수출 원화 환산(-) 축소"
-            },
-            "ST2": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "해외 장비·웨이퍼 도입 부담(+) 완화, 수출 원화 환산 매출(-) 축소"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "환산 부담",
-              "reason": "달러 표시 후공정 수출 용역의 원화 환산 매출 감소"
-            },
-            "ST4": {
-              "dir": "positive",
-              "label": "비용 완화",
-              "reason": "수입 화학·귀금속 원재료 매입 원가 부담 완화"
-            },
-            "ST5": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "수입 원료비(+) 완화와 해외 납품 환산액(-) 축소 혼재"
-            },
-            "ST6": {
-              "dir": "negative",
-              "label": "환산 부담",
-              "reason": "해외 장비 수출의 원화 환산 매출 축소"
-            },
-            "ST7": {
-              "dir": "positive",
-              "label": "비용 완화",
-              "reason": "해외 칩·부품 달러 매입 원가 하락으로 국내 유통 매입 부담 완화"
-            }
-          }
+          "condition": "원/달러 매매기준율이 최근 관측 구간 아래로 내려가는 경우"
         }
       ],
       "unknowns": [
@@ -2455,7 +2053,7 @@ const SCENARIOS_DATA = {
       "id": "SC-006",
       "driver_id": "SC-DR-09",
       "title": "반도체 설비투자(CAPEX) 집행 속도 및 팹·후공정 가동률 변동",
-      "status": "v1.1 반영 · 2025 사업보고서 원문 기반 단계 구조",
+      "status": "2025 사업보고서 원문 기준",
       "decision_due": "분기별 시설투자 공시 및 연례 사업보고서 갱신",
       "reach_stages": [
         "ST2",
@@ -2473,73 +2071,17 @@ const SCENARIOS_DATA = {
         "L-ST2-ST3",
         "L-ST3-ST2"
       ],
-      "mechanism": "제조 단계의 첨단공정 증설·전환과 가동률 변화는 장비→제조·후공정 발주와 소재·부품 소모량에 연쇄적으로 닿는다. 6단계 장비는 다수(4/6)가 주문형 수주생산 특성상 자체 가동률보다 전방 CAPEX 집행 속도에 직결되며, 3단계 후공정은 제품 믹스와 위탁 물량에 따라 가동률 편차가 크게 나타난다.",
+      "mechanism": "제조 단계의 첨단공정 증설·전환과 가동률 변화는 장비 발주와 후공정 위탁, 소재·부품 주문에 닿는다. 6단계 장비는 4/6가 주문 생산이라는 이유로 가동률을 적지 않았고, 3단계 후공정은 가동률 산정 기준이 회사마다 다르다.",
       "branches": [
         {
           "id": "SC-006-A",
           "label": "갈림길 A · 팹 증설·가동률 확대 국면",
-          "condition": "제조·후공정 단계의 첨단공정 증설·보완투자가 계획대로 집행되고 라인 가동률이 높은 수준을 유지·확대하는 경우",
-          "path_effect": "장비→제조·후공정 납품과 부품→장비·제조 및 소재→제조·후공정 투입 물량이 동반 확대. 제조 단계는 대규모 자본적지출에 따른 감가상각 부담이 병존.",
-          "stage_directions": {
-            "ST2": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "높은 가동률로 고정비 흡수(+)되나 대규모 증설에 따른 자본적지출·감가상각 부담(-) 동시 작용"
-            },
-            "ST3": {
-              "dir": "positive",
-              "label": "물량 확대",
-              "reason": "전공정 가동률 상승 및 첨단 패키징·검사 위탁 물량 확대로 후공정 가동률 개선 여건"
-            },
-            "ST4": {
-              "dir": "positive",
-              "label": "수요 확대",
-              "reason": "웨이퍼 투입량 증가에 따라 공정용 화학·가스·패키지 기판 등 소모성 소재 수요 연결"
-            },
-            "ST5": {
-              "dir": "positive",
-              "label": "수요 확대",
-              "reason": "팹 가동시간 증가로 식각·세정·검사용 소모 부품 교체 수요 및 장비사향 부품 공급 확대"
-            },
-            "ST6": {
-              "dir": "positive",
-              "label": "수주 확대",
-              "reason": "제조·후공정 신규 라인 반입 및 공정 전환 투자 집행이 주문형 장비 수주·출하로 직결"
-            }
-          }
+          "condition": "제조·후공정 단계의 첨단공정 증설·보완투자가 계획대로 집행되고 라인 가동률이 높은 수준을 유지·확대하는 경우"
         },
         {
           "id": "SC-006-B",
           "label": "갈림길 B · CAPEX 속도 조절·가동률 조정 국면",
-          "condition": "수요 둔화나 투자 효율화 기조로 제조·후공정 단계의 설비투자 집행이 이연되고 가동률이 하향 조정되는 경우",
-          "path_effect": "장비→제조·후공정 신규 발주가 지연되고, 웨이퍼 투입 감소가 후공정 외주 물량과 소재·부품 소모량 축소로 전이.",
-          "stage_directions": {
-            "ST2": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "현금 유출·투자 부담(+)은 완화되나 가동률 하락에 따른 고정비 부담(-) 증가"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "가동률 부담",
-              "reason": "제조 단계 위탁 물량 축소 및 제품 믹스 변화가 후공정 가동률 하방 압력으로 직결"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "수요 둔화",
-              "reason": "팹 가동률 조정으로 웨이퍼 가공·패키징 투입 소재 출하량 감소"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "수요 둔화",
-              "reason": "장비 가동시간 단축에 따른 소모 부품 교체 주기 연장 및 장비사 발주 축소"
-            },
-            "ST6": {
-              "dir": "negative",
-              "label": "수주 둔화",
-              "reason": "고객사 신규 라인 투자 이연이 주문형 장비 수주·납품 일정 순연으로 직결"
-            }
-          }
+          "condition": "수요 둔화나 투자 효율화 기조로 제조·후공정 단계의 설비투자 집행이 이연되고 가동률이 하향 조정되는 경우"
         }
       ],
       "unknowns": [
@@ -2650,9 +2192,7 @@ function renderSvg(){
   const P = isScen ? POS_SCEN : POS_BASE;
   const vbH = isScen ? 416 : 656;
   const sc = isScen ? SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen) : null;
-  const br = sc ? (sc.branches[state.selectedBranchIdx] || sc.branches[0]) : null;
-  const dirMap = (br && br.stage_directions) ? br.stage_directions : {};
-  const hitS = new Set(sc ? (Object.keys(dirMap).length ? Object.keys(dirMap) : sc.reach_stages) : []);
+  const hitS = new Set(sc ? sc.reach_stages : []);
   const hitL = new Set(sc ? sc.reach_links : []);
 
   let svg = `<svg class="ind-map" viewBox="0 0 824 ${vbH}" role="img" aria-label="반도체 7단계 가치사슬 지도">`;
@@ -2707,17 +2247,10 @@ function renderSvg(){
   // 7단계 상자 (P0-5: 시나리오 모드에서는 static 클래스 적용, role="button"/tabindex 제거)
   BASE_DATA.stages.forEach(st => {
     const p = P[st.id];
-    const dInfo = isScen ? dirMap[st.id] : null;
+    const reached = hitS.has(st.id);
     let cls = isScen ? "node-g static" : "node-g";
     if (!isScen && state.selectedStage === st.id) cls += " selected";
-    if (isScen) {
-      if (dInfo && dInfo.dir === "positive") cls += " dir-pos";
-      else if (dInfo && dInfo.dir === "negative") cls += " dir-neg";
-      else if (dInfo && dInfo.dir === "mixed") cls += " dir-mix";
-      else if (hitS.has(st.id)) cls += " hit";
-      else cls += " dim";
-    }
-
+    if (isScen) cls += reached ? " hit" : " dim";
     const comps = BASE_DATA.companies.filter(c => c.stage_id === st.id);
     let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>`;
     inner += `<text x="${p.x+12}" y="${p.y+23}" font-size="13.5" font-weight="700" fill="var(--text)">${CIRC[st.order]} ${st.name}</text>`;
@@ -2731,14 +2264,8 @@ function renderSvg(){
         inner += `<text x="${p.x+12}" y="${p.y+67 + idx*17}" font-size="11" fill="var(--text)">${nm}</text>`;
       });
     } else {
-      let tag = "— 직접 경로 외";
-      let tColor = "var(--text-2)";
-      if (dInfo) {
-        if (dInfo.dir === "positive") { tag = `▲ ${dInfo.label}`; tColor = "var(--dir-pos-txt)"; }
-        else if (dInfo.dir === "negative") { tag = `▼ ${dInfo.label}`; tColor = "var(--dir-neg-txt)"; }
-        else { tag = `⇅ ${dInfo.label}`; tColor = "var(--dir-mix-txt)"; }
-      }
-      inner += `<text x="${p.x+12}" y="${p.y+68}" font-size="11" font-weight="700" fill="${tColor}">${tag}</text>`;
+      const tag = reached ? "닿는 단계" : "— 닿는 단계로 적지 않음";
+      inner += `<text x="${p.x+12}" y="${p.y+68}" font-size="11" font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}">${tag}</text>`;
     }
 
     const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.order}단계 ${st.name}"`;
@@ -2762,24 +2289,6 @@ function renderDetail(){
   if (state.mode === "scenario") {
     const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
     const br = sc.branches[state.selectedBranchIdx] || sc.branches[0];
-    const dMap = br.stage_directions || {};
-    const posList = [], negList = [], mixList = [];
-    BASE_DATA.stages.forEach(st => {
-      const d = dMap[st.id];
-      if (!d) return;
-      const item = { id: st.id, name: `${CIRC[st.order]} ${st.name}`, ...d };
-      if (d.dir === "positive") posList.push(item);
-      else if (d.dir === "negative") negList.push(item);
-      else mixList.push(item);
-    });
-    const renderGroup = (title, cls, icon, items) => items.length ? `
-      <div style="margin-top:var(--s3);">
-        <span class="dir-pill ${cls}">${icon} ${title} (${items.length}개 단계)</span>
-        <div class="dir-list">
-          ${items.map(it => `<div class="dir-row ${cls}"><b>${it.name}</b>${it.reason}</div>`).join("")}
-        </div>
-      </div>` : "";
-
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <span class="lab lab-scn">시나리오 · ${sc.id}</span>
@@ -2790,15 +2299,17 @@ function renderDetail(){
       <div class="guide-sec">
         <h4>고른 갈림길: ${br.label}</h4>
         <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
-        ${renderGroup("우호 · 부담 완화 영역", "pos", "▲", posList)}
-        ${renderGroup("비용 · 절차 부담 영역", "neg", "▼", negList)}
-        ${renderGroup("양면 작용 영역 (매출·원가 혼재)", "mix", "⇅", mixList)}
       </div>
       <div class="guide-sec">
-        <h4>작동 경로 <span class="lab lab-pub">1차 자료</span></h4>
+        <h4>닿는 단계 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
+        <div class="reach-list">${sc.reach_stages.map(id => `<span class="reach-pill">${CIRC[Number(id.slice(2))]} ${BASE_DATA.stages.find(s => s.id === id).name}</span>`).join("")}</div>
+        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 단계가 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 단계는 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 단계에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
+      </div>
+      <div class="guide-sec">
+        <h4>작동 경로 <span class="lab lab-view">눈길의 해석</span></h4>
         <p style="margin-top:6px;">${sc.mechanism}</p>
       </div>
-      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (단계별 구조 방향이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 단계를 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
       <div class="guide-sec">
         <h4>1차 출처</h4>
         <p>${sc.primary_source}</p>
@@ -2814,7 +2325,7 @@ function renderDetail(){
       <ul class="guide-list">
         <li>물건과 서비스는 왼쪽 소재·부품·장비에서 가운데 설계·제조·후공정을 거쳐 오른쪽 유통·최종 수요로 넘어갑니다. 제조와 후공정은 IDM 위탁으로 양방향입니다.</li>
         <li>단계를 누르면 하는 일, 사 오는 것과 파는 것, 연도별 단계 이익률 범위, 속한 회사, 공시 근거 연결선이 이 칸에 나옵니다.</li>
-        <li>위의 '시나리오 보기'에서 정책·관세·환율 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선만 지도에 표시됩니다.</li>
+        <li>위의 '시나리오 보기'에서 정책·관세·환율 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
         <li>표본이 3곳 이하인 단계는 중앙값을 비워 두고 범위(최소~최대)만 적었습니다.</li>
       </ul>
       <div class="guide-sec">
@@ -2937,8 +2448,8 @@ function renderStaticTables(){
   `;
   const ict = BASE_DATA.export_stats.ict_series.highlights;
   document.getElementById("ictTbl").innerHTML = `
-    <thead><tr><th>지표</th><th>항목</th><th>기간</th><th style="text-align:right;">값</th></tr></thead>
-    <tbody>${ict.map(x=>`<tr><td>${x.indicator}</td><td>${x.item}</td><td>${x.period}</td><td class="num">${x.display} ${x.unit}</td></tr>`).join("")}</tbody>
+    <thead><tr><th>항목</th><th>기간</th><th style="text-align:right;">값</th></tr></thead>
+    <tbody>${ict.map(x=>`<tr><td>${x.item}</td><td>${x.period}</td><td class="num">${x.display} ${x.unit}</td></tr>`).join("")}</tbody>
   `;
 
   // 변수 일정표 필터 + 표
@@ -2966,20 +2477,19 @@ function renderStaticTables(){
   `;
 
   // 고지와 출처
-  const capexLine = (DRIVERS_DATA.deferred_to_v1_1 && DRIVERS_DATA.deferred_to_v1_1.length)
-    ? `v1.1 분기 갱신 분리: ${DRIVERS_DATA.deferred_to_v1_1[0].id} ${DRIVERS_DATA.deferred_to_v1_1[0].name} — ${DRIVERS_DATA.deferred_to_v1_1[0].reason}`
-    : `설비투자(CAPEX)·가동률(SC-DR-09): ${BASE_DATA.governance.capex_scope} (개별 회사 CAPEX 금액·가동률 수치 비노출)`;
+  const capexLine = "설비투자(CAPEX)·가동률(SC-DR-09)은 단계 단위로 요약해 실었습니다. 회사별 CAPEX 금액과 가동률 수치는 싣지 않습니다.";
   document.getElementById("noticeList").innerHTML = [
     BASE_DATA.criteria_line,
     BASE_DATA.source_line,
     capexLine,
     ...DRIVERS_DATA.excluded_by_policy,
     ...BASE_DATA.limitations,
-  ].map(x => `<li>${x}</li>`).join("");
+  ].map(x => `<li>${x.replace(/(비상장사|해외 기업)(\([^)]*\))/g, "$1<span class=\"co-names\">$2</span>")}</li>`).join("");
   document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 반도체 산업 지도 2호(v1.1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
 }
 
 function renderAll(){
+  document.getElementById("noticeList").classList.toggle("scen", state.mode === "scenario");
   const isScen = state.mode === "scenario";
   document.getElementById("btnBase").setAttribute("aria-pressed", String(!isScen));
   document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
@@ -2988,13 +2498,11 @@ function renderAll(){
     ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
     : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
   document.getElementById("mapNote").innerHTML = isScen
-    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 갈림길에서 어느 단계에 우호·부담·양면 요인이 작용하는지 색으로 구분합니다. (회사별 주가·실적 판정 아님)"
+    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 변수가 닿는 단계와 연결선을 표시합니다. 닿는 단계는 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다. (회사별 주가·실적 판정 아님)"
     : "화살표는 물건과 서비스가 팔려 가는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
   document.getElementById("legendBar").innerHTML = isScen
-    ? `<span class="dir-pill pos">▲ 우호 · 부담 완화</span>
-       <span class="dir-pill neg">▼ 비용 · 절차 부담</span>
-       <span class="dir-pill mix">⇅ 양면 작용 (매출·원가 혼재)</span>
-       <span class="chip">— 직접 경로 외</span>`
+    ? `<span class="reach-pill">닿는 단계</span>
+       <span class="chip">— 닿는 단계로 적지 않음</span><span style="flex-basis:100%">적지 않은 단계는 닿지 않는다고 확인한 것이 아닙니다.</span>`
     : `<span class="lg-line"><i></i>팔려 가는 방향 (공시 근거 13개)</span>
        <span class="lg-line dash"><i></i>앞단·외부 수요 연결</span>
        <span class="lg-line accent"><i></i>선택 단계·시나리오 도달 경로</span>`;

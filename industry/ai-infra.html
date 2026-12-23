@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <title>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</title>
-<meta name="description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 방향성 지도 (v1.1)">
+<meta name="description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 지도 (v1.1)">
 <meta property="og:title" content="AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
-<meta property="og:description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 방향성 지도 (v1.1)">
+<meta property="og:description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 지도 (v1.1)">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -17,9 +17,6 @@
   --text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--text-inv:#FFFFFF;--link:#1D4ED8;--on-primary:#FFFFFF;
   --border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#2563EB;--primary-hover:#1D4ED8;--primary-subtle:#EFF6FF;
   --secondary-subtle:#F0FDFA;--warn-bg:#FFFBEB;--warn-border:#FCD34D;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;
-  --dir-pos:#15803D;--dir-pos-bg:#F0FDF4;--dir-pos-txt:#166534;
-  --dir-neg:#B91C1C;--dir-neg-bg:#FEF2F2;--dir-neg-txt:#991B1B;
-  --dir-mix:#B45309;--dir-mix-bg:#FFFBEB;--dir-mix-txt:#92400E;
   --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
   --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
   --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;
@@ -33,9 +30,6 @@
   --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--text-inv:#0F172A;--link:#93C5FD;--on-primary:#020617;
   --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
   --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
-  --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
-  --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
-  --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
   --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
   color-scheme:dark;
 }
@@ -45,9 +39,6 @@
     --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--text-inv:#0F172A;--link:#93C5FD;--on-primary:#020617;
     --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-hover:#93C5FD;--primary-subtle:#172554;
     --secondary-subtle:#042F2E;--warn-bg:#451A03;--warn-border:#92400E;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
-    --dir-pos:#4ADE80;--dir-pos-bg:#052E16;--dir-pos-txt:#86EFAC;
-    --dir-neg:#F87171;--dir-neg-bg:#450A0A;--dir-neg-txt:#FCA5A5;
-    --dir-mix:#FBBF24;--dir-mix-bg:#451A03;--dir-mix-txt:#FCD34D;
     --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
     color-scheme:dark;
   }
@@ -93,6 +84,7 @@ details.more p{margin-top:var(--s2);color:var(--text-2)}
 
 .lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
 .lab-pub{background:var(--info-bg);border-color:var(--pub-border)}
+.lab-view{background:var(--warn-bg);border-color:var(--warn-border)}
 .lab-calc{background:var(--bg-muted)}
 .lab-scn{background:var(--surface);border:2px dashed var(--border-strong);padding:0 6px}
 .chip{display:inline-block;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2);white-space:nowrap}
@@ -133,20 +125,10 @@ svg.ind-map{width:100%;min-width:720px;height:auto;display:block}
 .node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
 .node-g:not(.static):hover .box-rect{stroke:var(--primary);stroke-width:2}
 .node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
-.node-g.dir-pos .box-rect{fill:var(--dir-pos-bg);stroke:var(--dir-pos);stroke-width:2.2}
-.node-g.dir-neg .box-rect{fill:var(--dir-neg-bg);stroke:var(--dir-neg);stroke-width:3}
-.node-g.dir-mix .box-rect{fill:var(--dir-mix-bg);stroke:var(--dir-mix);stroke-width:2.2;stroke-dasharray:6 3}
+.node-g.hit .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
 .node-g.dim{opacity:.32}
-.dir-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1px solid transparent}
-.dir-pill.pos{background:var(--dir-pos-bg);border-color:var(--dir-pos);color:var(--dir-pos-txt)}
-.dir-pill.neg{background:var(--dir-neg-bg);border-color:var(--dir-neg);color:var(--dir-neg-txt)}
-.dir-pill.mix{background:var(--dir-mix-bg);border-color:var(--dir-mix);color:var(--dir-mix-txt)}
-.dir-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
-.dir-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.45}
-.dir-row.pos{border-left:3px solid var(--dir-pos)}
-.dir-row.neg{border-left:3px solid var(--dir-neg)}
-.dir-row.mix{border-left:3px solid var(--dir-mix)}
-.dir-row b{display:inline-block;margin-right:6px;font-size:var(--fs-xs)}
+.reach-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
+.reach-list{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:6px}
 .out-rect{fill:var(--bg-canvas);stroke:var(--border);stroke-width:1;stroke-dasharray:4 3}
 .e-path{fill:none;stroke:var(--border-strong);stroke-width:1.25}
 .e-path.dash{stroke-dasharray:4 3;opacity:.75}
@@ -221,6 +203,13 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
   .tbl-hint{display:block}
   .tbl-hint.tbl-hint-xs{display:none}
 }
+.scen .co-names{display:none}
+/* 변수 일정표: 번호는 한 줄로, 낱말은 가운데에서 끊지 않는다 */
+#driverTbl{overflow-wrap:break-word}
+#driverTbl th:first-child,#driverTbl td:first-child b{white-space:nowrap}
+.ecos-item div{white-space:nowrap}
+@media (min-width:1024px){#driverTbl th:first-child{width:104px}}
+@media (max-width:1023px){#driverTbl .ecos-strip{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}}
 </style>
 </head>
 <body>
@@ -235,19 +224,19 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
     </div>
     <h1>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</h1>
-    <p class="lead">전력기기·냉각·네트워크에서 데이터센터(IDC)·클라우드 인프라(IaaS)·AI 플랫폼(MSP)·보안 SW까지 일곱 단계로 나눠 그린 지도입니다. 국가 AI 컴퓨팅센터, 전력계통영향평가, CSAP·망분리, AI 기본법, 수출통제, 환율, CAPEX·수주잔고, PUE·액침/수랭 냉각 변수가 어느 단계에 어떤 방향으로 작용하는지 1차 자료 범위에서 표시했습니다.</p>
-    <p class="lead-sub">반도체 칩 설계·제조는 2호(반도체 편) 영역으로 분리해 상호 연결했으며, 해외 칩사(NVIDIA·AMD 등)와 글로벌 하이퍼스케일러(AWS·Azure·GCP 등)는 외부 노드로 구분했습니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
+    <p class="lead">전력기기·냉각·네트워크에서 데이터센터(IDC)·클라우드 인프라(IaaS)·AI 플랫폼(MSP)·보안 SW까지 일곱 단계로 나눠 그린 지도입니다. 국가 AI 컴퓨팅센터, 전력계통영향평가, CSAP·망분리, AI 기본법, 수출통제, 환율, CAPEX·수주잔고, PUE·액침/수랭 냉각 변수가 어느 단계에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
+    <p class="lead-sub">반도체 칩 설계·제조는 2호(반도체 편) 영역으로 분리해 상호 연결했으며, 해외 칩사<span class="co-names">(NVIDIA·AMD 등)</span>와 글로벌 하이퍼스케일러<span class="co-names">(AWS·Azure·GCP 등)</span>는 외부 노드로 구분했습니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
     <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
 
     <ol class="steps3">
       <li>지도에서 단계를 누르면 하는 일, 사 오는 것·파는 것, 연도별 단계 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
-      <li>'시나리오 보기'에서 변수를 고르면 전 단계 회사 목록이 접히고, 갈림길별 우호·부담·양면 방향이 색과 선종으로 구분됩니다.</li>
+      <li>'시나리오 보기'에서 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
       <li>표본이 3곳 이하인 단계(4단계 IDC · 5단계 IaaS)는 중앙값을 비워 두고 범위만 표기하며, v1.1에서 CAPEX·수주잔고와 PUE·액침/수랭 규제를 추가했습니다.</li>
     </ol>
 
     <details class="more">
       <summary>이 페이지 소개 더 읽기</summary>
-      <p>유가증권·코스닥 후보 77개사의 Open DART 2025 사업보고서를 직접 조회해 2025 매출 500억 원 이상·단계 핵심 사업 기준을 충족한 34개 상장사를 확정했습니다. 1·2호와 동일한 비투자자문 공개 원칙과 회사 디자인 토큰 0.4.0을 적용했습니다.</p>
+      <p>유가증권·코스닥 후보 77개사의 Open DART 2025 사업보고서를 직접 조회해 2025 매출 500억 원 이상·단계 핵심 사업 기준을 충족한 34개 상장사를 확정했습니다. 1·2호와 같은 공개 원칙을 적용했습니다.</p>
     </details>
 
     <div class="meta">
@@ -281,13 +270,13 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="pk-head">
         <div>
           <h3>정책·전력·규제·환율 시나리오 고르기</h3>
-          <p class="hint">변수와 갈림길을 고르면 지도의 7개 단계가 우호·부담·양면 색과 선종으로 구분됩니다.</p>
+          <p class="hint">변수를 고르면 닿는 단계와 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
         </div>
         <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
       </div>
       <div id="pkBody"><div class="pk-grid" id="scenOptions"></div></div>
       <div class="br-row">
-        <div style="font-size:var(--fs-xs);font-weight:700;color:var(--text-2);">갈림길 고르기 (조건에 따라 달라지는 경로)</div>
+        <div style="font-size:var(--fs-xs);font-weight:700;color:var(--text-2);">갈림길 고르기 (조건)</div>
         <div class="br-list" id="branchOptions"></div>
       </div>
     </div>
@@ -319,7 +308,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="gloss-item"><dt>MSP · MLOps</dt><dd>기업의 클라우드 이관·최적화·운영을 대행하는 관리 서비스(MSP)와 AI 모델의 학습·배포·모니터링 체계(MLOps)입니다.</dd></div>
       <div class="gloss-item"><dt>CSAP · N2SF</dt><dd>공공기관에 클라우드를 공급하기 위한 보안인증(CSAP)과 국가망보안체계(N2SF) 등급 기반 망분리 개편 프레임워크입니다.</dd></div>
       <div class="gloss-item"><dt>PUE · 액침/수랭 냉각</dt><dd>PUE는 데이터센터 전체 전력 소비를 IT 장비 전력으로 나눈 효율 지표(1.0에 가까울수록 고효율)이며, 고발열 AI 랙 대응을 위해 직접칩냉각(DLC)·액침냉각 전환이 진행 중입니다.</dd></div>
-      <div class="gloss-item"><dt>표본 3곳 이하 중앙값 제외</dt><dd>4단계(IDC 3곳)·5단계(IaaS 3곳)처럼 확정 표본이 3곳 이하이면 대표 결정에 따라 중앙값을 싣지 않고 최소~최대 범위만 표기합니다.</dd></div>
+      <div class="gloss-item"><dt>표본 3곳 이하 중앙값 제외</dt><dd>4단계(IDC 3곳)·5단계(IaaS 3곳)처럼 확정 표본이 3곳 이하이면 중앙값을 싣지 않고 최소~최대 범위만 표기합니다.</dd></div>
     </dl>
   </section>
 
@@ -342,20 +331,6 @@ const BASE_DATA = {
   "as_of": "2026-12-21",
   "criteria_line": "회사 선정 기준: 유가증권·코스닥 상장사 중 2025 사업보고서 기준 해당 단계 핵심 사업을 영위하고 매출 500억 원 이상인 회사, 단계당 6곳 이하(가나다순·순서에 뜻 없음).",
   "source_line": "출처: 금융감독원 전자공시(Open DART) 각 사 2025 사업보고서(텍스트 표기), 과학기술정보통신부·산업통상부·금융위원회 1차 발표, 한국은행 ECOS. 자료 기준일 2026-12-21.",
-  "governance": {
-    "public_only": true,
-    "company_values_exposed": false,
-    "stock_codes_exposed": false,
-    "dart_external_links_exposed": false,
-    "median_hide_max_n": 3,
-    "customer_real_names_exposed": false,
-    "cross_industry_margin_compare_allowed": false,
-    "semiconductor_cross_link": "./semiconductor.html",
-    "deferred_v1_1_drivers": [
-      "AI-DR-09",
-      "AI-DR-10"
-    ]
-  },
   "stages": [
     {
       "id": "ST1",
@@ -403,7 +378,7 @@ const BASE_DATA = {
       "sells": "데이터센터 코로케이션 상면, IX 회선, IDC 구축·운영",
       "sample_count_2025": 3,
       "year_discontinuity": false,
-      "discontinuity_note": "4단계(데이터센터 구축·운영(IDC))는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 대표 결정(A2)에 따라 중앙값은 비워 두고 범위만 표기한다."
+      "discontinuity_note": "4단계(데이터센터 구축·운영(IDC))는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 중앙값은 비워 두고 범위만 표기한다."
     },
     {
       "id": "ST5",
@@ -415,7 +390,7 @@ const BASE_DATA = {
       "sells": "클라우드 컴퓨팅(IaaS), 호스팅·GPUaaS 인프라",
       "sample_count_2025": 3,
       "year_discontinuity": false,
-      "discontinuity_note": "5단계(클라우드 인프라(IaaS)·GPUaaS)는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 대표 결정(A2)에 따라 중앙값은 비워 두고 범위만 표기한다."
+      "discontinuity_note": "5단계(클라우드 인프라(IaaS)·GPUaaS)는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 중앙값은 비워 두고 범위만 표기한다."
     },
     {
       "id": "ST6",
@@ -1256,9 +1231,10 @@ const BASE_DATA = {
   ],
   "limitations": [
     "해외 AI 칩 공급사(NVIDIA·AMD 등), 글로벌 하이퍼스케일러(AWS·Azure·GCP 등), 국내 비상장 IDC·클라우드 사업자 및 2025 매출 500억 원 미만 기업은 국내 상장사 본편 범위 밖이다.",
-    "회사별 이익률·매출액·해외 비중 및 종목코드는 공개 화면에 싣지 않는다(대표 결정 A1 승계).",
-    "표본이 3곳 이하인 단계(4단계 IDC 3곳 · 5단계 클라우드 IaaS 3곳)는 중앙값을 비워 두고 범위만 표기한다(대표 결정 A2).",
-    "본 지도는 무료 공개 연구·정보 서비스이며 투자 자문·주가 전망·회사 서열 평가가 아니다."
+    "회사별 이익률·매출액·해외 비중 및 종목코드는 공개 화면에 싣지 않는다.",
+    "표본이 3곳 이하인 단계(4단계 IDC 3곳 · 5단계 클라우드 IaaS 3곳)는 중앙값을 비워 두고 범위만 표기한다.",
+    "본 지도는 무료 공개 연구·정보 서비스이며 투자 자문·주가 전망·회사 서열 평가가 아니다.",
+    "2026년 12월 24일 정정: '비수도권 50MW 이하 AI 데이터센터 평가 면제'가 작동 중이라는 글을 뺐습니다. 계통영향평가 고시에 그런 규정이 없고, 비수도권 특례는 2027년 3월 10일 시행 예정인 AIDC 특별법 제19조에 있습니다. AIDC 특별법의 국회 통과가 확정 전이라고 적은 것도 잘못이어서 고쳤습니다(2026년 5월 7일 의결, 6월 9일 공포). 통과 기준이 '70점에서 75점으로' 바뀌었다는 글은 이전 값을 확인하지 못해 지금의 점수(수도권 75점, 비수도권 70점)로 고쳤고, 근거를 찾지 못한 'PUE 보완 입법 논의'를 뺐습니다. 산업 보고서 3호에 있는 같은 내용은 아직 고치기 전입니다."
   ]
 };
 const DRIVERS_DATA = {
@@ -1274,7 +1250,7 @@ const DRIVERS_DATA = {
       "id": "AI-DR-01",
       "area": "정책·인프라",
       "name": "국가 AI 컴퓨팅센터 구축 및 정부 GPU 확보 정책",
-      "status": "착공 진행 중 (SPC '코아크(KOACC)' 설립 2026-06 · 전남 해남 솔라시도 착공 2026-08-03)",
+      "status": "착공 진행 중 (민관합작 SPC 설립 2026-06 · 전남 해남 솔라시도 착공 2026-08-03)",
       "summary": "민관합작 특수목적법인(SPC)을 통해 전남 해남 솔라시도에 국가 AI 컴퓨팅센터를 착공했으며, 2028년 첨단 GPU 1.5만 장 이상·2030년 5만 장 이상 확보 목표와 2027년 조기 서비스·첨단 GPU 활용 지원 사업을 병행 추진 중이다.",
       "next_event": "2027년 조기 서비스 개시 일정 및 첨단 GPU 조달·예산 집행 공고 확인 (연·반기)",
       "touches": [
@@ -1284,24 +1260,22 @@ const DRIVERS_DATA = {
         "ST4",
         "ST5"
       ],
-      "scenario_scope": "시나리오 포함 (SC-001)",
-      "primary_source": "과학기술정보통신부 보도자료·정책브리핑(국가 AI 컴퓨팅센터 추진방안 개편 2025-09, SPC '코아크(KOACC)' 설립 2026-06, 전남 해남 착공 2026-08-03)"
+      "primary_source": "과학기술정보통신부 보도자료·정책브리핑(국가 AI 컴퓨팅센터 추진방안 개편 2025-09, 민관합작 SPC 설립 2026-06, 전남 해남 착공 2026-08-03)"
     },
     {
       "id": "AI-DR-02",
       "area": "전력·입지",
       "name": "분산에너지 특별법·전력계통영향평가 및 AIDC 특례",
-      "status": "고시 본격 시행 중 (분산에너지법 2024-06-14 · 계통영향평가 운영규정 2026-11 시행)",
-      "summary": "수도권 데이터센터 전력계통영향평가 통과 기준이 70점에서 75점으로 상향되고 결과서 양도 금지 및 유효기간 1년이 적용됐다. 비수도권 50MW 이하 AI 데이터센터 평가 면제 등 비수도권 분산 및 AIDC 특례 트랙이 병행 작동 중이다.",
-      "next_event": "계통영향평가 고시 운영 점검 및 AIDC 특별법 입법·시행령 제정 현황 확인 (수시)",
+      "status": "고시 시행 중 (분산에너지법 2024-06-14 · 계통영향평가 운영규정 고시 제2026-284호 2026-11 시행) · AIDC 특별법 평가 특례는 2027-03-10 시행 예정",
+      "summary": "전력계통영향평가는 전국에서 10메가와트 이상의 전기를 사용하려는 사업자가 받는다. 데이터센터의 통과 점수는 수도권 75점, 비수도권 70점이고, 심의결과 통보서는 양도할 수 없으며 유효기간은 발급일부터 1년이다(기후에너지환경부고시 제2026-284호, 2026-11 시행). 비수도권 인공지능 데이터센터를 평가 실시대상에서 빼는 특례는 AIDC 특별법 제19조에 있으나 2027-03-10 시행 예정이고, 면제받는 전력용량은 대통령령으로 정하도록 되어 있어 아직 정해지지 않았다.",
+      "next_event": "계통영향평가 고시 운영 점검 및 AIDC 특별법(인공지능 데이터센터 산업 진흥에 관한 특별법, 2027-03-10 시행 예정) 시행령·시행규칙 제정 확인 (수시)",
       "touches": [
         "ST1",
         "ST2",
         "ST4",
         "ST5"
       ],
-      "scenario_scope": "시나리오 포함 (SC-002)",
-      "primary_source": "분산에너지 활성화 특별법(2024-06-14 시행), 기후에너지환경부·산업통상자원부 전력계통영향평가 제도 운영에 관한 규정 고시(2026-11 시행)"
+      "primary_source": "분산에너지 활성화 특별법 제23조·같은 법 시행령 제25조·제26조, 전력계통영향평가 제도 운영에 관한 규정(기후에너지환경부고시 제2026-284호), 인공지능 데이터센터 산업 진흥에 관한 특별법(법률 제21759호) 제19조"
     },
     {
       "id": "AI-DR-03",
@@ -1315,7 +1289,6 @@ const DRIVERS_DATA = {
         "ST4",
         "ST5"
       ],
-      "scenario_scope": "일정표 전용 (분기별 전기요금·송변전 설비계획 이행 추적)",
       "primary_source": "산업통상자원부 제11차 전력수급기본계획(2024~2038) 및 제11차 장기 송·변전 설비계획, KDI·국회도서관 자료"
     },
     {
@@ -1330,7 +1303,6 @@ const DRIVERS_DATA = {
         "ST6",
         "ST7"
       ],
-      "scenario_scope": "시나리오 포함 (SC-003)",
       "primary_source": "금융위원회 망분리 개선 로드맵·전자금융감독규정 개정 자료, 금융보안원 2026년 평가체계 안내, 과학기술정보통신부 CSAP·N2SF 자료"
     },
     {
@@ -1345,7 +1317,6 @@ const DRIVERS_DATA = {
         "ST6",
         "ST7"
       ],
-      "scenario_scope": "시나리오 포함 (SC-004)",
       "primary_source": "법제처 국가법령정보센터 인공지능 발전과 신뢰 기반 조성 등에 관한 기본법(2026-01-22 시행), 과학기술정보통신부 하위 법령·가이드라인 발표"
     },
     {
@@ -1361,7 +1332,6 @@ const DRIVERS_DATA = {
         "ST5",
         "ST7"
       ],
-      "scenario_scope": "시나리오 포함 (SC-005)",
       "primary_source": "미국 상무부 산업안보국(BIS)·Federal Register EAR §744.24(2026-11-19 발효)"
     },
     {
@@ -1378,7 +1348,6 @@ const DRIVERS_DATA = {
         "ST5",
         "ST6"
       ],
-      "scenario_scope": "일정표 전용 (정기국회 세법 개정안 최종 처리 추적)",
       "primary_source": "기획재정부·정책브리핑 조세특례제한법 시행령(2025년 개정), 국회 의안정보시스템 조세특례제한법 개정안"
     },
     {
@@ -1386,7 +1355,7 @@ const DRIVERS_DATA = {
       "area": "거시·환율",
       "name": "원/미국달러 환율 (한국은행 ECOS 매매기준율)",
       "status": "실측 반영 (2026-12-01~14: 1,315.2~1,333.7원)",
-      "summary": "AI 인프라·클라우드 밸류체인은 전력기기·냉각 설비의 해외 달러 수출과 해외 AI 가속기·서버·네트워크 장비 조달 및 글로벌 클라우드 정산이 공존해, 원/달러 환율 변동이 단계별로 상반된 방향으로 작용한다.",
+      "summary": "전력기기·냉각 설비의 달러 수출과 해외 AI 가속기·서버·네트워크 장비 조달, 글로벌 클라우드 정산이 함께 있어, 원/달러 환율은 수출 대금과 매입 대금의 원화 환산에 닿는다.",
       "next_event": "매월 말·분기 말 한국은행 ECOS 공식 시계열 갱신",
       "touches": [
         "ST1",
@@ -1397,7 +1366,6 @@ const DRIVERS_DATA = {
         "ST6",
         "ST7"
       ],
-      "scenario_scope": "시나리오 포함 (SC-006)",
       "primary_source": "한국은행 경제통계시스템(ECOS) 원/미국달러 매매기준율 (2026-12-01 1,333.7원 · 12-04 1,321.0원 · 12-08 1,315.2원 · 12-11 1,319.6원 · 12-14 1,331.5원, 조회일 2026-12-21)",
       "ecos_series": [
         {
@@ -1431,8 +1399,8 @@ const DRIVERS_DATA = {
       "id": "AI-DR-09",
       "area": "설비·수주",
       "name": "국내 AI 인프라 CAPEX 및 전력기기·IDC 수주잔고",
-      "status": "v1.1 승격 반영 (34개 상장사 2025 사업보고서 실조회 · 관세청·산업부 초고압 변압기 수출·수주잔고 추이)",
-      "summary": "확정 34개 상장사의 2025 사업보고서(Open DART 실조회)와 관세청·산업통상자원부·한국무역협회 공식 통계 기준으로, 북미 노후 전력망 교체와 글로벌 AI 데이터센터 증설이 맞물려 초고압 변압기 수출·수주잔고와 국내 IDC·클라우드 설비투자(CAPEX) 집행 속도가 전 단계 가동률과 납기 가시성을 좌우하고 있다.",
+      "status": "34개 상장사 2025 사업보고서 실조회 · 관세청·산업부 초고압 변압기 수출·수주잔고 통계 확인",
+      "summary": "확정 34개 상장사의 2025 사업보고서(Open DART 실조회)와 관세청·산업통상자원부·한국무역협회 공식 통계로 초고압 변압기 수출·수주잔고와 국내 IDC·클라우드 설비투자(CAPEX)를 확인한다. 설비투자의 집행 일정은 전력기기·냉각·서버·네트워크·데이터센터·클라우드 단계의 발주와 납품 일정에 닿는다.",
       "next_event": "2026년 4분기·2026 사업보고서 설비투자·수주잔고 공시 및 관세청 월별 전력기기 수출 통계 갱신 (분기)",
       "touches": [
         "ST1",
@@ -1441,24 +1409,22 @@ const DRIVERS_DATA = {
         "ST4",
         "ST5"
       ],
-      "scenario_scope": "시나리오 포함 (SC-007)",
       "primary_source": "금융감독원 Open DART 2025 사업보고서(확정 34개 상장사 공시 원문), 산업통상자원부·관세청·한국무역협회 전력기기·초고압 변압기 수출 통계(2025~2026)"
     },
     {
       "id": "AI-DR-10",
       "area": "에너지·효율",
       "name": "데이터센터 에너지효율(PUE)·액침/수랭 전환 및 탄소 규제",
-      "status": "v1.1 승격 반영 (K-택소노미 신축 PUE<1.4·기축<1.5 · AIDC 특별법 2027-03 시행 · 산업부 냉각 R&D 1,480억 원)",
+      "status": "K-택소노미 신축 PUE<1.4·기축<1.5 · AIDC 특별법 2027-03-10 시행 예정 · 산업부 냉각 R&D 1,480억 원",
       "summary": "국내 데이터센터 PUE 기준은 법적 일률 강제(독일 에너지효율법 신규 PUE 1.2 이하 의무화와 대조)가 아니라, 「녹색건축물 조성 지원법」·한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2 기준 신축 PUE 1.4 미만·기축 1.5 미만)의 녹색금융·인증 요건과 「에너지이용 합리화법」 에너지사용계획·온실가스 배출권거래제(BAT·PUE 검증) 연계 체계로 작동 중이다. 산업통상자원부는 차세대 냉각(칠러·수랭·액침냉각) 핵심 기술 1,300억 원·실증 180억 원 지원을 병행하고 있다.",
-      "next_event": "AIDC 특별법(2027-03 시행) 하위 시행령·PUE 보완 입법 논의 및 산업부·과기정통부 차세대 냉각 실증·국산화 과제 점검 (반기)",
+      "next_event": "AIDC 특별법(2027-03-10 시행 예정) 시행령·시행규칙 제정안 입법예고(2026-12-30까지)와 공포 여부, 일부개정법률안 2건(의안 2222262, 2222359, 과방위 계류) 처리 여부, 산업부·과기정통부 차세대 냉각 실증·국산화 과제 점검 (반기)",
       "touches": [
         "ST1",
         "ST2",
         "ST4",
         "ST5"
       ],
-      "scenario_scope": "시나리오 포함 (SC-008)",
-      "primary_source": "기후에너지환경부·환경부 한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2), 녹색건축물 조성 지원법, 에너지이용 합리화법, 온실가스 배출권거래제(KDCC PUE 검증), 산업통상자원부·과학기술정보통신부 AI 데이터센터 냉각시스템 기술개발·실증 발표(2025~2026)"
+      "primary_source": "기후에너지환경부·환경부 한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2), 녹색건축물 조성 지원법, 에너지이용 합리화법, 온실가스 배출권거래제(KDCC PUE 검증), 산업통상자원부·과학기술정보통신부 AI 데이터센터 냉각시스템 기술개발·실증 발표(2025~2026), 인공지능 데이터센터 산업 진흥에 관한 특별법(법률 제21759호)"
     }
   ]
 }
@@ -1467,7 +1433,6 @@ const SCENARIOS_DATA = {
   "schema_version": "1.2",
   "industry": "ai-infra",
   "as_of": "2026-12-21",
-  "display_rule": "시나리오 선택 시 전 단계의 회사 이름 목록은 접는다(CEO G1 결정 A1 승계). 시나리오는 단계와 연결선에만 닿으며 개별 기업명 및 투자 권유·향후 시세·특정 종목 유불리 표현을 쓰지 않는다.",
   "scenarios": [
     {
       "id": "SC-001",
@@ -1494,68 +1459,12 @@ const SCENARIOS_DATA = {
         {
           "id": "SC-001-A",
           "label": "갈림길 A · 계획대로 적기 조달·착공",
-          "condition": "민관합작 SPC의 전남 해남 센터 공정과 2027년 조기 서비스·첨단 GPU 조달 예산이 계획 일정대로 집행되는 경우",
-          "path_effect": "전력기기·냉각·서버→IDC 공급선과 IDC→클라우드(IaaS/GPUaaS) 상면·연산 가동 일정의 가시성 확보.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "초대규모 AI 데이터센터 인입용 초고압 변압기·배전반·UPS 설비 발주 일정 가시화"
-            },
-            "ST2": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "고발열 GPU 랙 대응 수랭·액침 및 대형 칠러 공조 설비 도입 확대"
-            },
-            "ST3": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "AI 서버 조립·고속 광트랜시버·네트워크 스위치 적기 납품 수요 연결"
-            },
-            "ST4": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "국가 AI 컴퓨팅센터 건축·MEP EPC 공정 및 대규모 상면 운영 물량 확보"
-            },
-            "ST5": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "공공·산학연 대상 GPUaaS 조기 서비스 및 국가 클라우드 연산 자원 운용 기반 확대"
-            }
-          }
+          "condition": "민관합작 SPC의 전남 해남 센터 공정과 2027년 조기 서비스·첨단 GPU 조달 예산이 계획 일정대로 집행되는 경우"
         },
         {
           "id": "SC-001-B",
           "label": "갈림길 B · GPU 조달·예산 집행 지연",
-          "condition": "해외 첨단 GPU 수급 병목이나 정부 예산·민간 출자 집행 지연으로 구축·조기 서비스 일정이 순연되는 경우",
-          "path_effect": "IDC 착공·준공 일정과 서버·전력·냉각 설비 입고 시점이 동반 이연되며 클라우드 GPUaaS 개시 시점도 지연.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "negative",
-              "label": "일정 순연 부담",
-              "reason": "대형 데이터센터 전력 설비 발주 및 납품 검수 시점 이연"
-            },
-            "ST2": {
-              "dir": "negative",
-              "label": "일정 순연 부담",
-              "reason": "고밀도 GPU 랙 반입 지연에 따른 냉각·열관리 설비 납기 순연"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "조달·납품 부담",
-              "reason": "GPU 확보 지연으로 AI 서버·광트랜시버·네트워크 장비 통합 출하 지연"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "일정 순연 부담",
-              "reason": "EPC 공정 지연 및 상면 가동률 상승 시점 이연에 따른 고정비 부담"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "가동 지연 부담",
-              "reason": "2027년 조기 서비스 및 GPUaaS 연산 자원 공급 개시 지연"
-            }
-          }
+          "condition": "해외 첨단 GPU 수급 병목이나 정부 예산·민간 출자 집행 지연으로 구축·조기 서비스 일정이 순연되는 경우"
         }
       ],
       "unknowns": [
@@ -1566,9 +1475,9 @@ const SCENARIOS_DATA = {
     {
       "id": "SC-002",
       "driver_id": "AI-DR-02",
-      "title": "분산에너지·전력계통영향평가(수도권 강화·비수도권 특례)",
-      "status": "2026-11 계통영향평가 운영규정 고시 시행 · AIDC 특별법 병행 추진",
-      "decision_due": "고시 운영 점검 및 AIDC 특별법 입법·시행령 확정 시점",
+      "title": "분산에너지·전력계통영향평가(통과 점수·비수도권 특례)",
+      "status": "2026-11 계통영향평가 운영규정 고시 시행 · AIDC 특별법 2026-06-09 공포, 2027-03-10 시행 예정",
+      "decision_due": "고시 운영 점검 및 AIDC 특별법 시행령·시행규칙 공포 시점(법 시행 2027-03-10)",
       "reach_stages": [
         "ST1",
         "ST2",
@@ -1580,69 +1489,23 @@ const SCENARIOS_DATA = {
         "L-ST2-ST4",
         "L-ST4-ST5"
       ],
-      "mechanism": "수도권 전력계통영향평가 통과 기준 상향(70→75점), 결과서 양도 금지, 유효기간 1년 적용은 수도권 신규 데이터센터 인허가 문턱을 높이는 반면, 비수도권 50MW 이하 평가 면제 등 분산 특례는 지방 신규 부지 개발 경로를 열어준다.",
+      "mechanism": "데이터센터의 전력계통영향평가 통과 점수(수도권 75점, 비수도권 70점), 심의결과 통보서의 양도 금지와 유효기간 1년은 신규 데이터센터의 인허가 절차에 닿는다. 비수도권 인공지능 데이터센터를 평가 실시대상에서 빼는 특례(AIDC 특별법 제19조, 2027-03-10 시행 예정)는 비수도권에서 짓거나 넓히는 데이터센터의 인허가 절차에 닿는다. 면제받는 전력용량은 대통령령으로 정한다.",
       "branches": [
         {
           "id": "SC-002-A",
-          "label": "갈림길 A · 비수도권 분산 및 전력 인허가 신속화",
-          "condition": "비수도권 50MW 이하 AIDC 평가 면제와 분산에너지 특화지역·AIDC 특별법 특례가 안착해 지방 신규 데이터센터 인허가가 신속히 진행되는 경우",
-          "path_effect": "비수도권 중심의 신규 IDC 착공이 전력기기·냉각 설비 발주로 이어지며, 국내 클라우드 사업자의 대규모 AI 학습용 상면 확보 여건 개선.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "비수도권 신규 데이터센터 및 분산전원 계통 연계용 변압기·배전 설비 수요 확대"
-            },
-            "ST2": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "신규 비수도권 AIDC 증설에 따른 고효율 냉각·공조 설비 발주 연결"
-            },
-            "ST4": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "비수도권 특례로 신규 부지·EPC 물량(+) 확보되나 수도권 입지 규제 강화(-) 및 회선·운영 분산 부담 병존"
-            },
-            "ST5": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "대규모 AI 학습 클러스터용 비수도권 상면·전력 확보 가시성 개선"
-            }
-          }
+          "label": "갈림길 A · 시행일까지 면제 용량 확정",
+          "condition": "평가를 면제받는 전력용량이 대통령령으로 정해진 뒤 2027-03-10에 AIDC 특별법이 시행되는 경우"
         },
         {
           "id": "SC-002-B",
-          "label": "갈림길 B · 수도권 계통 심사 탈락·신규 DC 지연",
-          "condition": "수도권 75점 기준 미달·유효기간 1년 만료로 인허가 탈락이 늘고 비수도권 특례 입법·계통 보강도 지연되는 경우",
-          "path_effect": "신규 IDC 착공 자체가 병목에 걸리며 전력기기·냉각→IDC 납품 일정과 IDC→클라우드 상면 공급이 연쇄적으로 지연.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "신규 데이터센터 착공 지연으로 국내 IDC향 배전·변압 설비 발주 이연"
-            },
-            "ST2": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "신규 상면 구축 지연에 따른 냉각·항온항습 설비 납품 시점 순연"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "인허가 병목",
-              "reason": "수도권 계통영향평가 탈락·결과서 양도 금지로 프로젝트 무산 및 개발 기간 장기화"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "공급 제약 부담",
-              "reason": "저지연 추론·기업용 수도권 상면 확보 난항 및 상면 임차 비용 상승 압력"
-            }
-          }
+          "label": "갈림길 B · 시행일까지 면제 용량 미정",
+          "condition": "평가를 면제받는 전력용량이 대통령령으로 정해지지 않은 채 2027-03-10에 AIDC 특별법이 시행되는 경우"
         }
       ],
       "unknowns": [
-        "AIDC 특별법의 최종 국회 통과 시점과 비수도권 분산 특례의 세부 세제·전력요금 연계 조건은 2026-12-21 기준 확정 전이다."
+        "AIDC 특별법은 2026-05-07 국회 본회의에서 의결돼 2026-06-09 공포됐고 2027-03-10부터 시행된다. 비수도권 전력계통영향평가를 면제받을 수 있는 전력용량은 대통령령으로 정하게 돼 있고, 시행령 제정안은 2026-12-30까지 입법예고 중이어서 2026-12-24 기준 확정 전이다. 세제·전력요금과 잇는 조건은 이 법의 본문에서 확인되지 않는다."
       ],
-      "primary_source": "분산에너지 활성화 특별법(2024-06-14 시행), 기후에너지환경부·산업통상자원부 전력계통영향평가 제도 운영에 관한 규정 고시(2026-11)"
+      "primary_source": "분산에너지 활성화 특별법 제23조·같은 법 시행령 제25조·제26조, 전력계통영향평가 제도 운영에 관한 규정(기후에너지환경부고시 제2026-284호), 인공지능 데이터센터 산업 진흥에 관한 특별법(법률 제21759호) 제19조"
     },
     {
       "id": "SC-003",
@@ -1658,7 +1521,6 @@ const SCENARIOS_DATA = {
       "reach_links": [
         "L-ST5-ST6",
         "L-ST5-ST7",
-        "L-ST6-ST7",
         "L-ST7-ST5",
         "L-ST7-ST6"
       ],
@@ -1666,49 +1528,13 @@ const SCENARIOS_DATA = {
       "branches": [
         {
           "id": "SC-003-A",
-          "label": "갈림길 A · 공공·금융 클라우드·생성형 AI 도입 본격화",
-          "condition": "N2SF 등급별 보안 기준과 금융권 망분리 완화·자율보안 규정이 명확히 정착해 공공·금융기관의 SaaS·생성형 AI·클라우드 전환 발주가 확대되는 경우",
-          "path_effect": "클라우드 인프라→MSP·AI 플랫폼 구축과 보안·관제 SW 연동 수요가 3단계 전반으로 확산.",
-          "stage_directions": {
-            "ST5": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "공공·금융권 민간 클라우드 및 전용 AI 인프라(IaaS/GPUaaS) 이용 범위 확대"
-            },
-            "ST6": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "멀티·하이브리드 클라우드 전환(MSP) 및 공공·금융 맞춤형 AI 플랫폼 구축 수요 증가"
-            },
-            "ST7": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "제로트러스트·클라우드 보안(CSPM/CWPP)·데이터 보안관제 신규 도입 확대"
-            }
-          }
+          "label": "갈림길 A · 공공·금융 보안 기준 확정",
+          "condition": "N2SF 등급별 보안 기준과 금융권 망분리 완화·자율보안 규정이 확정되는 경우"
         },
         {
           "id": "SC-003-B",
-          "label": "갈림길 B · 보안 검증 강화로 전환 속도 조절",
-          "condition": "신설된 클라우드 관리체계 평가 항목(73개 포함 총 869항목) 및 N2SF 보안 검증 요건 충족에 시간이 걸려 공공·금융 전환이 보수적으로 진행되는 경우",
-          "path_effect": "클라우드 인프라와 MSP·AI 플랫폼 신규 도입 속도는 완만해지나, 보안·관제 단계는 평가 대응과 망연계 유지 수요가 병존.",
-          "stage_directions": {
-            "ST5": {
-              "dir": "negative",
-              "label": "전환 지연 부담",
-              "reason": "보안인증·관리체계 검증 리드타임 장기화로 공공·금융 인프라 이관 속도 둔화"
-            },
-            "ST6": {
-              "dir": "negative",
-              "label": "전환 지연 부담",
-              "reason": "규제기관 사전 심의 및 내부 보안 검토 장기화로 MSP·AI 플랫폼 프로젝트 발주 지연"
-            },
-            "ST7": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "신규 클라우드 전환 물량 둔화(-)와 강화된 보안 평가·망연계·통제 솔루션 수요(+) 동시 작용"
-            }
-          }
+          "label": "갈림길 B · 보안 검증 절차 장기화",
+          "condition": "신설된 클라우드 관리체계 평가 항목(73개 포함 총 869항목) 및 N2SF 보안 검증 요건을 확인하는 절차가 길어지는 경우"
         }
       ],
       "unknowns": [
@@ -1730,56 +1556,19 @@ const SCENARIOS_DATA = {
       "reach_links": [
         "L-ST5-ST6",
         "L-ST5-ST7",
-        "L-ST6-ST7",
         "L-ST7-ST6"
       ],
-      "mechanism": "AI 기본법 시행으로 고영향 AI의 위험관리·사람 감독 의무와 생성형 AI의 사전 고지·식별 표시 의무가 법제화됐다. 하위 가이드라인의 명확성과 집행 강도에 따라 AI 플랫폼·보안·관제 SW의 규제 대응 수요와 수요처의 AI 도입 속도가 갈린다.",
+      "mechanism": "AI 기본법 시행으로 고영향 AI의 위험관리·사람 감독 의무와 생성형 AI의 사전 고지·식별 표시 의무가 법제화됐다. 하위 가이드라인의 내용과 집행 방식은 클라우드·AI 플랫폼·보안·관제 SW 단계가 지켜야 할 절차에 닿는다.",
       "branches": [
         {
           "id": "SC-004-A",
-          "label": "갈림길 A · 가이드라인 안착·보안/관제 수요 확대",
-          "condition": "고영향 AI 판별 기준과 생성형 AI 표시 가이드라인이 명확히 안착해 기업·기관이 규제 준수 체계를 갖추며 AI 서비스를 정상 도입하는 경우",
-          "path_effect": "AI 거버넌스·모니터링·보안관제 SW 도입이 표준 절차로 자리 잡으며 클라우드 인프라 및 플랫폼 운영과 결합.",
-          "stage_directions": {
-            "ST5": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "법적 불확실성 해소로 기업·공공의 합법적 AI 연산 인프라 이용 지속"
-            },
-            "ST6": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "위험관리·식별 표시 기능 탑재 비용(-)과 AI 거버넌스·MLOps 구축 수요(+) 동시 작용"
-            },
-            "ST7": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "AI 모델 감사·데이터 유출 방지·관제 및 규제 준수(컴플라이언스) SW 수요 확대"
-            }
-          }
+          "label": "갈림길 A · 가이드라인 기준 확정",
+          "condition": "고영향 AI 판별 기준과 생성형 AI 표시 가이드라인이 확정되는 경우"
         },
         {
           "id": "SC-004-B",
-          "label": "갈림길 B · 규제 준수 비용 부담으로 도입 지연",
-          "condition": "고영향 AI 해당 범위 해석이 모호하거나 과태료·감사 대응 비용 부담이 커져 수요처가 생성형·고영향 AI 도입을 보류·축소하는 경우",
-          "path_effect": "수요처의 AI 프로젝트 지연이 AI 플랫폼 구축과 클라우드 GPUaaS 이용량 둔화로 이어지며, 보안·관제 단계는 신규 물량 위축과 점검 수요가 혼재.",
-          "stage_directions": {
-            "ST5": {
-              "dir": "negative",
-              "label": "수요 둔화 부담",
-              "reason": "기업의 생성형·고영향 AI 서비스 출시 보류로 클라우드 연산 자원 수요 둔화"
-            },
-            "ST6": {
-              "dir": "negative",
-              "label": "비용·수요 부담",
-              "reason": "규제 대응 개발·문서화 비용 증가 및 고객사 AI 플랫폼 구축 발주 지연"
-            },
-            "ST7": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "신규 AI 프로젝트 위축(-)과 기존 시스템 대상 법령 준수 점검·보안 감사 수요(+) 혼재"
-            }
-          }
+          "label": "갈림길 B · 기준 해석과 집행 범위 미정",
+          "condition": "고영향 AI에 해당하는 범위의 해석이나 과태료 집행 기준이 정해지지 않은 채 남는 경우"
         }
       ],
       "unknowns": [
@@ -1811,58 +1600,12 @@ const SCENARIOS_DATA = {
         {
           "id": "SC-005-A",
           "label": "갈림길 A · 현행 통제 유지·동맹국 조달 안정",
-          "condition": "EAR §744.24가 현행 원격접속·우려국 대상 범위 내에서 운영되고 동맹국 데이터센터의 첨단 GPU·장비 조달 경로가 안정적으로 유지되는 경우",
-          "path_effect": "서버·네트워크 조달 불확실성은 완화되며, IDC·클라우드 단계는 고객 실사와 접근통제 절차 정례화로 대응.",
-          "stage_directions": {
-            "ST3": {
-              "dir": "positive",
-              "label": "부담 완화",
-              "reason": "동맹국 대상 AI 서버·광트랜시버·네트워크 장비 조달 및 공급 경로 안정"
-            },
-            "ST4": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "추가 입지·장비 반입 제한은 회피(+)하나 대형 상면 입주 고객 실사 관리 비용(-) 지속"
-            },
-            "ST5": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "첨단 GPU 조달 경로는 유지(+)되나 원격접속 고객 확인(KYC) 및 통제 준수 의무(-) 상시화"
-            },
-            "ST7": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "클라우드 원격접속 통제·계정 관리·접속 로그 감사 보안 솔루션 수요 유지"
-            }
-          }
+          "condition": "EAR §744.24가 현행 원격접속·우려국 대상 범위 내에서 운영되고 동맹국 데이터센터의 첨단 GPU·장비 조달 경로가 안정적으로 유지되는 경우"
         },
         {
           "id": "SC-005-B",
           "label": "갈림길 B · GPU·광트랜시버·클라우드 원격접속 규제 추가 확대",
-          "condition": "미 BIS가 TPP 임계치를 하향하거나 광트랜시버·네트워크 장비·클라우드 원격접속 허가 요건을 추가 확대하는 경우",
-          "path_effect": "서버·광통신 조달 리드타임이 길어지고, 대형 IDC와 클라우드 인프라의 해외 고객 유치 및 연산 자원 조달에 허가·컴플라이언스 부담 가중.",
-          "stage_directions": {
-            "ST3": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "첨단 GPU 탑재 서버·고속 광트랜시버 수출입 허가 범위 확대 및 조달 리드타임 증가"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "TPP 기준 강화 시 대형 데이터센터 해외 고객 유치 제약 및 설비 반입 심사 부담 확대"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "비용·절차 부담",
-              "reason": "클라우드 원격접속 차단·허가 절차 강화로 글로벌 GPUaaS 영업 범위 제약 및 조달 비용 상승"
-            },
-            "ST7": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "클라우드 인프라 확장 둔화(-)와 강화된 원격접속 통제·수출통제 준수 감사 SW 수요(+) 동시 작용"
-            }
-          }
+          "condition": "미 BIS가 TPP 임계치를 하향하거나 광트랜시버·네트워크 장비·클라우드 원격접속 허가 요건을 추가 확대하는 경우"
         }
       ],
       "unknowns": [
@@ -1893,93 +1636,17 @@ const SCENARIOS_DATA = {
         "L-ST4-ST5",
         "L-ST5-ST6"
       ],
-      "mechanism": "AI 인프라·클라우드 산업은 전력기기 등의 달러 표시 해외 수출 구조와 해외 AI 가속기·서버·네트워크 장비 및 글로벌 클라우드 정산의 달러 매입 구조가 공존한다. 따라서 환율 방향에 따라 수출 비중이 높은 단계와 외화 장비 조달 비중이 높은 단계에 상반된 영향이 동시에 작용한다.",
+      "mechanism": "AI 인프라·클라우드 산업에는 전력기기 등의 달러 표시 수출과 해외 AI 가속기·서버·네트워크 장비, 글로벌 클라우드 정산의 달러 매입이 함께 있다. 원/달러 환율은 달러로 받는 대금과 달러로 치르는 대금의 원화 환산에 닿는다.",
       "branches": [
         {
           "id": "SC-006-A",
           "label": "갈림길 A · 원/달러 환율 상승(원화 약세) 국면",
-          "condition": "원/달러 매매기준율이 최근 관측 구간(1,315.2~1,333.7원) 위로 올라가는 경우",
-          "path_effect": "전력기기 해외 수출의 원화 환산 매출에는 우호적이나, 해외 GPU·서버·IDC 핵심 장비 도입 원가와 외화 클라우드 정산 부담은 동반 상승.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "positive",
-              "label": "우호 요인",
-              "reason": "초고압 변압기·배전 설비·전력 케이블 등 달러 표시 해외 수출 매출의 원화 환산 우호"
-            },
-            "ST2": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "공조·열관리 설비 해외 수출 환산(+)과 수입 핵심 부품·냉매 매입 원가(-) 동시 작용"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "비용 부담",
-              "reason": "해외 AI 가속기·서버 칩셋·광통신 부품 달러 조달 원가 상승 압박"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "비용 부담",
-              "reason": "데이터센터 구축용 외산 핵심 전력·냉각·네트워크 설비 도입 CAPEX 상승"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "비용 부담",
-              "reason": "해외 GPU 클러스터 조달 원가 및 글로벌 상용 SW 라이선스 달러 정산 비용 증가"
-            },
-            "ST6": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "글로벌 클라우드 리셀링·라이선스 달러 정산 부담(-)과 국내 구축·운영 원화 계약(+) 혼재"
-            },
-            "ST7": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "외산 보안 연동·구독 비용(-)과 보안·관제 SW 해외 수출 환산(+) 혼재"
-            }
-          }
+          "condition": "원/달러 매매기준율이 최근 관측 구간(1,315.2~1,333.7원) 위로 올라가는 경우"
         },
         {
           "id": "SC-006-B",
           "label": "갈림길 B · 원/달러 환율 하락(원화 강세) 국면",
-          "condition": "원/달러 매매기준율이 최근 관측 구간 아래로 내려가는 경우",
-          "path_effect": "해외 GPU·서버·IDC 장비 도입 원가와 외화 클라우드 정산 부담은 완화되나, 전력기기 등 달러 표시 해외 수출의 원화 환산 매출은 축소.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "negative",
-              "label": "환산 부담",
-              "reason": "달러 표시 전력기기·변압기 해외 수출 매출의 원화 환산액 축소"
-            },
-            "ST2": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "수입 핵심 부품·냉매 매입 원가(+) 완화와 해외 공조 설비 수출 환산(-) 축소 동시 작용"
-            },
-            "ST3": {
-              "dir": "positive",
-              "label": "비용 완화",
-              "reason": "해외 AI 가속기·서버 칩셋·광통신 부품 달러 조달 원가 부담 완화"
-            },
-            "ST4": {
-              "dir": "positive",
-              "label": "비용 완화",
-              "reason": "데이터센터 구축용 외산 핵심 설비 도입 CAPEX 부담 완화"
-            },
-            "ST5": {
-              "dir": "positive",
-              "label": "비용 완화",
-              "reason": "해외 GPU 클러스터 도입 원가 및 글로벌 SW 라이선스 달러 정산 부담 완화"
-            },
-            "ST6": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "글로벌 클라우드·라이선스 달러 정산 부담(+) 완화와 외화 서비스 매출 환산(-) 축소 혼재"
-            },
-            "ST7": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "외산 보안 연동 비용(+) 완화와 보안·관제 SW 해외 수출 환산(-) 축소 혼재"
-            }
-          }
+          "condition": "원/달러 매매기준율이 최근 관측 구간 아래로 내려가는 경우"
         }
       ],
       "unknowns": [
@@ -1991,7 +1658,7 @@ const SCENARIOS_DATA = {
       "id": "SC-007",
       "driver_id": "AI-DR-09",
       "title": "국내 AI 인프라 CAPEX 및 전력기기·IDC 수주잔고 집행 속도",
-      "status": "v1.1 승격 반영 (34개 상장사 2025 사업보고서 확인 · 전력기기 수출·수주잔고 확대 국면)",
+      "status": "34개 상장사 2025 사업보고서 확인 · 전력기기 수출·수주잔고 통계 확인",
       "decision_due": "분기별 사업·분기보고서 수주잔고·설비투자 공시 시점",
       "reach_stages": [
         "ST1",
@@ -2007,73 +1674,17 @@ const SCENARIOS_DATA = {
         "L-ST3-ST5",
         "L-ST4-ST5"
       ],
-      "mechanism": "글로벌 빅테크와 국내 데이터센터 사업자의 설비투자(CAPEX) 집행 속도는 전력기기·냉각·서버·네트워크 단계의 수주잔고 매출 전환 시점과 공장 가동률, 그리고 IDC·클라우드 단계의 상면 증설과 감가상각 부담을 동시에 결정한다.",
+      "mechanism": "글로벌 빅테크와 국내 데이터센터 사업자의 설비투자(CAPEX) 집행 속도는 전력기기·냉각·서버·네트워크 단계의 수주잔고 매출 전환 시점과 공장 가동률, IDC·클라우드 단계의 상면 증설과 감가상각에 닿는다.",
       "branches": [
         {
           "id": "SC-007-A",
-          "label": "갈림길 A · 전력기기·IDC 수주잔고 적기 매출화 및 증설 CAPEX 지속",
-          "condition": "글로벌 전력망 교체와 국내외 AI 데이터센터 설비투자가 계획대로 이어져 기존 수주잔고가 지연 없이 납품·매출로 전환되는 경우",
-          "path_effect": "전력기기·냉각·서버→IDC 공급선의 가동률과 납품 가시성이 유지되며, 클라우드 인프라 단계는 상면 확충과 감가상각 부담이 병존.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "초고압 변압기·배전반 수주잔고의 적기 납품 전환 및 증설 라인 가동률 유지"
-            },
-            "ST2": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "신규 AI 데이터센터 착공 지속에 따른 칠러·항온항습·열관리 설비 발주 연결"
-            },
-            "ST3": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "데이터센터 증설과 맞물린 AI 서버·고속 광트랜시버·네트워크 장비 출하 확대"
-            },
-            "ST4": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "대형 IDC EPC 공정 진행 및 임차 상면 인도 일정 가시화"
-            },
-            "ST5": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "AI 연산 인프라·상면 확충(+)과 대규모 GPU·설비 투자에 따른 초기 감가상각 부담(-) 병존"
-            }
-          }
+          "label": "갈림길 A · 설비투자 계획대로 집행",
+          "condition": "글로벌 전력망 교체와 국내외 AI 데이터센터 설비투자가 계획대로 집행되는 경우"
         },
         {
           "id": "SC-007-B",
-          "label": "갈림길 B · 글로벌 CAPEX 속도 조절 및 수주·발주 이연",
-          "condition": "글로벌 하이퍼스케일러나 국내 발주처가 투자 집행 속도를 늦추면서 신규 수주와 기존 수주잔고의 인도 일정이 순연되는 경우",
-          "path_effect": "전력기기·냉각·서버·IDC 4개 단계의 신규 발주와 납품 일정이 동반 이연되며, 클라우드 단계는 투자 부담 완화와 수요 둔화 우려가 혼재.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "negative",
-              "label": "발주 이연 부담",
-              "reason": "신규 변압기·배전반 수주 둔화 및 증설 공장 가동률 하락 압력"
-            },
-            "ST2": {
-              "dir": "negative",
-              "label": "발주 이연 부담",
-              "reason": "데이터센터 착공 순연으로 공조·열관리 설비 납품 일정 이연"
-            },
-            "ST3": {
-              "dir": "negative",
-              "label": "수요 둔화 부담",
-              "reason": "서버·광트랜시버·네트워크 장비 증설 물량 축소 및 재고 조정 부담"
-            },
-            "ST4": {
-              "dir": "negative",
-              "label": "일정 순연 부담",
-              "reason": "신규 IDC 착공 보류 및 공실·상면 가동률 상승 지연 부담"
-            },
-            "ST5": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "단기 설비투자 현금 유출 부담 완화(+)와 AI 연산 수요 성장 둔화 우려(-) 동시 작용"
-            }
-          }
+          "label": "갈림길 B · 설비투자 집행 속도 조절",
+          "condition": "글로벌 하이퍼스케일러나 국내 발주처가 투자 집행 속도를 늦추는 경우"
         }
       ],
       "unknowns": [
@@ -2085,8 +1696,8 @@ const SCENARIOS_DATA = {
       "id": "SC-008",
       "driver_id": "AI-DR-10",
       "title": "데이터센터 PUE 효율 기준 강화 및 액침·수랭 냉각 전환",
-      "status": "v1.1 승격 반영 (K-택소노미 신축 PUE<1.4·기축<1.5 · AIDC 특별법 2027-03 시행)",
-      "decision_due": "AIDC 특별법 하위 시행령·PUE 보완 입법 및 배출권거래제·K-택소노미 개정 시점",
+      "status": "K-택소노미 신축 PUE<1.4·기축<1.5 · AIDC 특별법 2027-03-10 시행 예정",
+      "decision_due": "AIDC 특별법 하위 시행령 및 배출권거래제·K-택소노미 개정 시점",
       "reach_stages": [
         "ST1",
         "ST2",
@@ -2098,69 +1709,23 @@ const SCENARIOS_DATA = {
         "L-ST2-ST4",
         "L-ST4-ST5"
       ],
-      "mechanism": "고발열 AI GPU 랙 확산과 함께 한국형 녹색분류체계(신축 PUE 1.4 미만·기축 1.5 미만) 및 온실가스 배출권거래제·에너지사용계획 규율이 맞물려, 기존 공랭 중심 데이터센터가 수랭(DLC·CDU)·액침냉각과 고효율 전력 설비로 얼마나 빠르게 전환되는지가 4개 단계의 비용과 수요를 가른다.",
+      "mechanism": "한국형 녹색분류체계(신축 PUE 1.4 미만·기축 1.5 미만)와 온실가스 배출권거래제·에너지사용계획 규율은 데이터센터의 효율을 따지는 기준이다. 이 기준은 수랭(DLC·CDU)·액침냉각과 전력 설비를 고르는 조건을 거쳐 전력기기·냉각·데이터센터·클라우드 단계에 닿는다.",
       "branches": [
         {
           "id": "SC-008-A",
-          "label": "갈림길 A · PUE·탄소 감축 요건 강화 및 수랭·액침 전환 가속",
-          "condition": "K-택소노미·배출권거래제·하위 시행령에서 PUE 관리 및 효율 기준이 실질적 인허가·금융 요건으로 강화되고 정부 R&D·실증과 맞물려 수랭·액침냉각 도입이 빨라지는 경우",
-          "path_effect": "차세대 냉각 설비 수요가 확대되고 클라우드 운영 전력 효율은 개선되나, IDC 단계는 초기 냉각 개조·인증 설비투자 부담과 녹색금융 우대가 병존.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "고효율 변압기·UPS·전력변환 설비 교체 수요(+)와 전체 전력 손실 절감 구조(-) 병존"
-            },
-            "ST2": {
-              "dir": "positive",
-              "label": "수요 여건 개선",
-              "reason": "직접칩냉각(DLC)·냉각수분배장치(CDU)·액침냉각·고효율 칠러 설비 도입 확대"
-            },
-            "ST4": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "K-택소노미 녹색금융·배출권 BAT 우대(+)와 초기 냉각 설비 개조·PUE 검증 CAPEX(-) 동시 작용"
-            },
-            "ST5": {
-              "dir": "positive",
-              "label": "운영 효율 개선",
-              "reason": "고발열 차세대 GPU 랙 집적 수용력 확보 및 장기 단위 연산당 전력비(OPEX) 절감"
-            }
-          }
+          "label": "갈림길 A · PUE·탄소 감축 요건 강화",
+          "condition": "K-택소노미·배출권거래제·하위 시행령에서 PUE 관리 및 효율 기준이 실질적 인허가·금융 요건으로 강화되는 경우"
         },
         {
           "id": "SC-008-B",
-          "label": "갈림길 B · 권고·자율 인증 유지 및 공랭 중심 점진 전환",
-          "condition": "PUE 기준이 법적 강제 없이 자율·권고 인증 수준에 머물고 고가 액침·수랭 설비의 상용 도입이 보수적으로 진행되는 경우",
-          "path_effect": "IDC의 단기 설비 개조 부담은 완화되나, 차세대 냉각 장비 교체 속도는 둔화되고 고밀도 GPU 랙 수용 및 장기 전력비·배출권 부담은 지속.",
-          "stage_directions": {
-            "ST1": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "기존 공랭 기반 배전·전력 설비 납품 유지(+)와 고효율 차세대 설비 전환 지연(-) 혼재"
-            },
-            "ST2": {
-              "dir": "negative",
-              "label": "전환 지연 부담",
-              "reason": "수랭·액침냉각 등 고부가 차세대 열관리 설비의 국내 상용 발주 속도 둔화"
-            },
-            "ST4": {
-              "dir": "mixed",
-              "label": "양면 작용",
-              "reason": "단기 냉각 개조 CAPEX 부담 완화(+)와 장기 전력비·온실가스 배출권·녹색금융 불이익(-) 병존"
-            },
-            "ST5": {
-              "dir": "negative",
-              "label": "운영 제약 부담",
-              "reason": "고발열 GPU 랙 집적 한계 및 높은 PUE에 따른 장기 전력 운영비(OPEX) 부담 지속"
-            }
-          }
+          "label": "갈림길 B · 권고·자율 인증 유지",
+          "condition": "PUE 기준이 법적 강제 없이 자율·권고 인증 수준에 머무는 경우"
         }
       ],
       "unknowns": [
         "2027년 3월 시행 예정인 AIDC 특별법 하위 시행령에 PUE 보고·효율 기준이 추가될지 여부와 국내 데이터센터 평균 PUE의 공식 전수 통계는 2026-12-21 기준 확정 전이다."
       ],
-      "primary_source": "기후에너지환경부·환경부 한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2), 녹색건축물 조성 지원법, 에너지이용 합리화법, 온실가스 배출권거래제(KDCC PUE 검증), 산업통상자원부·과학기술정보통신부 차세대 냉각 R&D·실증 발표(2025~2026)"
+      "primary_source": "기후에너지환경부·환경부 한국형 녹색분류체계(K-택소노미, ISO/IEC 30134-2), 녹색건축물 조성 지원법, 에너지이용 합리화법, 온실가스 배출권거래제(KDCC PUE 검증), 산업통상자원부·과학기술정보통신부 차세대 냉각 R&D·실증 발표(2025~2026), 인공지능 데이터센터 산업 진흥에 관한 특별법(법률 제21759호)"
     }
   ]
 }
@@ -2186,22 +1751,22 @@ const CIRC = {1:"①",2:"②",3:"③",4:"④",5:"⑤",6:"⑥",7:"⑦"};
 
 // 3열 직교 흐름도: 열1(전력·냉각·네트워크) → 열2(IDC·IaaS·MSP) → 열3(보안·최종수요)
 const POS_BASE = {
-  ST1: { x: 18,  y: 70,  w: 184, h: 174 },
-  ST2: { x: 18,  y: 272, w: 184, h: 146 },
-  ST3: { x: 18,  y: 446, w: 184, h: 174 },
-  ST4: { x: 292, y: 70,  w: 184, h: 132 },
-  ST5: { x: 292, y: 244, w: 184, h: 132 },
-  ST6: { x: 292, y: 422, w: 184, h: 174 },
-  ST7: { x: 562, y: 70,  w: 184, h: 174 },
+  ST1: { x: 10,  y: 70,  w: 184, h: 174 },
+  ST2: { x: 10,  y: 272, w: 184, h: 146 },
+  ST3: { x: 10,  y: 446, w: 184, h: 174 },
+  ST4: { x: 280, y: 70,  w: 206, h: 132 },
+  ST5: { x: 280, y: 244, w: 206, h: 132 },
+  ST6: { x: 280, y: 422, w: 206, h: 174 },
+  ST7: { x: 572, y: 70,  w: 184, h: 174 },
 };
 const POS_SCEN = {
-  ST1: { x: 18,  y: 70,  w: 184, h: 88 },
-  ST2: { x: 18,  y: 190, w: 184, h: 88 },
-  ST3: { x: 18,  y: 310, w: 184, h: 88 },
-  ST4: { x: 292, y: 70,  w: 184, h: 88 },
-  ST5: { x: 292, y: 190, w: 184, h: 88 },
-  ST6: { x: 292, y: 310, w: 184, h: 88 },
-  ST7: { x: 562, y: 70,  w: 184, h: 88 },
+  ST1: { x: 10,  y: 70,  w: 184, h: 88 },
+  ST2: { x: 10,  y: 190, w: 184, h: 88 },
+  ST3: { x: 10,  y: 310, w: 184, h: 88 },
+  ST4: { x: 280, y: 70,  w: 206, h: 88 },
+  ST5: { x: 280, y: 190, w: 206, h: 88 },
+  ST6: { x: 280, y: 310, w: 206, h: 88 },
+  ST7: { x: 572, y: 70,  w: 184, h: 88 },
 };
 
 function stageTitle(id){
@@ -2210,7 +1775,7 @@ function stageTitle(id){
 }
 
 const CH_OFF = {
-  "L-ST1-ST4": -14, "L-ST2-ST4": 0, "L-ST3-ST4": 14, "L-ST3-ST5": 24,
+  "L-ST1-ST4": -14, "L-ST2-ST4": 0, "L-ST3-ST4": 14, "L-ST3-ST5": 20,
   "L-ST5-ST7": -14, "L-ST7-ST4": -6, "L-ST7-ST5": 6, "L-ST7-ST6": 18,
 };
 
@@ -2239,8 +1804,7 @@ function renderSvg(){
   const P = isScen ? POS_SCEN : POS_BASE;
   const vbH = isScen ? 430 : 650;
   const sc = isScen ? SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen) : null;
-  const br = sc ? (sc.branches[state.selectedBranchIdx] || sc.branches[0]) : null;
-  const dirMap = (br && br.stage_directions) ? br.stage_directions : {};
+  const hitS = new Set(sc ? sc.reach_stages : []);
   const hitL = new Set(sc ? sc.reach_links : []);
 
   let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="AI 인프라·클라우드 7단계 가치사슬 지도">`;
@@ -2249,24 +1813,24 @@ function renderSvg(){
     <marker id="m-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--primary)"></path></marker>
   </defs>`;
 
-  // 상단 외부 노드 (CEO A4: 해외 AI 칩 NVIDIA·AMD + 2호 반도체 편 상호 링크 / 글로벌 하이퍼스케일러 AWS·Azure·GCP)
-  svg += `<a href="./semiconductor.html"><rect class="out-rect" x="18" y="8" width="248" height="40" rx="6"></rect>
-    <text x="142" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--link)">해외 AI 칩 (NVIDIA·AMD 등) · 2호 반도체 편 ↗</text>
-    <text x="142" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">칩 설계·제조는 2호 연계 (단계 밖)</text></a>
-    <path class="e-path dash" d="M 110 48 L 110 ${P.ST1.y}" marker-end="url(#m-def)"></path>`;
+  // 상단 외부 노드 (해외 AI 칩 NVIDIA·AMD + 2호 반도체 편 상호 링크 / 글로벌 하이퍼스케일러 AWS·Azure·GCP)
+  svg += `<a href="./semiconductor.html"><rect class="out-rect" x="10" y="8" width="248" height="40" rx="6"></rect>
+    <text x="134" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--link)">${isScen ? "해외 AI 칩 · 2호 반도체 편 ↗" : "해외 AI 칩 (NVIDIA·AMD 등) · 2호 반도체 편 ↗"}</text>
+    <text x="134" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">칩 설계·제조는 2호 연계 (단계 밖)</text></a>
+    <path class="e-path dash" d="M 102 48 L 102 ${P.ST1.y}" marker-end="url(#m-def)"></path>`;
 
-  svg += `<rect class="out-rect" x="292" y="8" width="246" height="40" rx="6"></rect>
-    <text x="415" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">글로벌 하이퍼스케일러 (AWS·Azure·GCP 등)</text>
-    <text x="415" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">해외 클라우드 원천 · 국내 MSP·IDC 연계</text>
-    <path class="e-path dash" d="M 384 48 L 384 ${P.ST4.y}" marker-end="url(#m-def)"></path>`;
+  svg += `<rect class="out-rect" x="280" y="8" width="246" height="40" rx="6"></rect>
+    <text x="403" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${isScen ? "글로벌 하이퍼스케일러" : "글로벌 하이퍼스케일러 (AWS·Azure·GCP 등)"}</text>
+    <text x="403" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">해외 클라우드 원천 · 국내 MSP·IDC 연계</text>
+    <path class="e-path dash" d="M 383 48 L 383 ${P.ST4.y}" marker-end="url(#m-def)"></path>`;
 
   // 우측 하단 최종 수요
   const demY = isScen ? 260 : 340;
-  svg += `<rect class="out-rect" x="562" y="${demY}" width="184" height="72" rx="18"></rect>
-    <text x="654" y="${demY+28}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">공공 · 금융 · 기업 AX</text>
-    <text x="654" y="${demY+46}" text-anchor="middle" font-size="10.5" fill="var(--text-2)">최종 수요 (단계 밖)</text>
-    <text x="654" y="${demY+60}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">생성형 AI·클라우드 도입처</text>
-    <path class="e-path dash" d="M ${P.ST6.x+P.ST6.w} ${P.ST6.y+44} L 562 ${demY+36}" marker-end="url(#m-def)"></path>`;
+  svg += `<rect class="out-rect" x="572" y="${demY}" width="184" height="72" rx="18"></rect>
+    <text x="664" y="${demY+28}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">공공 · 금융 · 기업 AX</text>
+    <text x="664" y="${demY+46}" text-anchor="middle" font-size="10.5" fill="var(--text-2)">최종 수요 (단계 밖)</text>
+    <text x="664" y="${demY+60}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">생성형 AI·클라우드 도입처</text>
+    <path class="e-path dash" d="M ${P.ST6.x+P.ST6.w} ${P.ST6.y+44} L 572 ${demY+36}" marker-end="url(#m-def)"></path>`;
 
   BASE_DATA.links.forEach(lk => {
     const hi = isScen ? hitL.has(lk.id) : (state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
@@ -2274,22 +1838,17 @@ function renderSvg(){
     svg += `<path class="${cls}" d="${orthoPath(lk, P)}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.what}</title></path>`;
   });
 
-  svg += `<text class="e-lbl" x="210" y="${P.ST1.y+72}">전력</text>`;
-  svg += `<text class="e-lbl" x="210" y="${P.ST2.y+56}">냉각</text>`;
-  svg += `<text class="e-lbl" x="210" y="${P.ST3.y+66}">네트워크</text>`;
-  svg += `<text class="e-lbl" x="484" y="${P.ST7.y+56}">보안·관제</text>`;
+  svg += `<text class="e-lbl" x="202" y="${P.ST1.y+72}">전력</text>`;
+  svg += `<text class="e-lbl" x="202" y="${P.ST2.y+56}">냉각</text>`;
+  svg += `<text class="e-lbl" x="202" y="${P.ST3.y+66}">네트워크</text>`;
+  svg += `<text class="e-lbl" x="494" y="${P.ST7.y+56}">보안·관제</text>`;
 
   BASE_DATA.stages.forEach(st => {
     const p = P[st.id];
-    const dInfo = isScen ? dirMap[st.id] : null;
+    const reached = hitS.has(st.id);
     let cls = isScen ? "node-g static" : "node-g";
     if (!isScen && state.selectedStage === st.id) cls += " selected";
-    if (isScen) {
-      if (dInfo && dInfo.dir === "positive") cls += " dir-pos";
-      else if (dInfo && dInfo.dir === "negative") cls += " dir-neg";
-      else if (dInfo && dInfo.dir === "mixed") cls += " dir-mix";
-      else cls += " dim";
-    }
+    if (isScen) cls += reached ? " hit" : " dim";
     const comps = BASE_DATA.companies.filter(c => c.stage_id === st.id);
     let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>`;
     inner += `<text x="${p.x+12}" y="${p.y+23}" font-size="12.8" font-weight="700" fill="var(--text)">${CIRC[st.order]} ${st.name}</text>`;
@@ -2300,13 +1859,8 @@ function renderSvg(){
         inner += `<text x="${p.x+12}" y="${p.y+67 + idx*17}" font-size="11" fill="var(--text)">${c.name}</text>`;
       });
     } else {
-      let tag = "— 직접 경로 외", col = "var(--text-2)";
-      if (dInfo) {
-        if (dInfo.dir === "positive") { tag = `▲ ${dInfo.label}`; col = "var(--dir-pos-txt)"; }
-        else if (dInfo.dir === "negative") { tag = `▼ ${dInfo.label}`; col = "var(--dir-neg-txt)"; }
-        else { tag = `⇅ ${dInfo.label}`; col = "var(--dir-mix-txt)"; }
-      }
-      inner += `<text x="${p.x+12}" y="${p.y+68}" font-size="11" font-weight="700" fill="${col}">${tag}</text>`;
+      const tag = reached ? "닿는 단계" : "— 닿는 단계로 적지 않음";
+      inner += `<text x="${p.x+12}" y="${p.y+68}" font-size="11" font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}">${tag}</text>`;
     }
     const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.order}단계 ${st.name}"`;
     svg += `<g class="${cls}" data-stage="${st.id}"${a11y}>${inner}</g>`;
@@ -2329,14 +1883,6 @@ function renderDetail(){
   if (state.mode === "scenario") {
     const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
     const br = sc.branches[state.selectedBranchIdx] || sc.branches[0];
-    const dMap = br.stage_directions || {};
-    const pos=[], neg=[], mix=[];
-    BASE_DATA.stages.forEach(st => {
-      const d = dMap[st.id]; if (!d) return;
-      const it = { name: `${CIRC[st.order]} ${st.name}`, ...d };
-      if (d.dir === "positive") pos.push(it); else if (d.dir === "negative") neg.push(it); else mix.push(it);
-    });
-    const grp = (title, cls, icon, arr) => arr.length ? `<div style="margin-top:var(--s3);"><span class="dir-pill ${cls}">${icon} ${title} (${arr.length}개 단계)</span><div class="dir-list">${arr.map(x=>`<div class="dir-row ${cls}"><b>${x.name}</b>${x.reason}</div>`).join("")}</div></div>` : "";
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="lab lab-scn">시나리오 · ${sc.id}</span><span class="chip">${sc.driver_id}</span></div>
       <h3 style="margin-top:var(--s2);">${sc.title}</h3>
@@ -2344,12 +1890,14 @@ function renderDetail(){
       <div class="guide-sec">
         <h4>고른 갈림길: ${br.label}</h4>
         <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
-        ${grp("우호 · 부담 완화 영역", "pos", "▲", pos)}
-        ${grp("비용 · 절차 부담 영역", "neg", "▼", neg)}
-        ${grp("양면 작용 영역 (매출·원가 혼재)", "mix", "⇅", mix)}
       </div>
-      <div class="guide-sec"><h4>작동 경로 <span class="lab lab-pub">1차 자료</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
-      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (단계별 구조 방향이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="guide-sec">
+        <h4>닿는 단계 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
+        <div class="reach-list">${sc.reach_stages.map(id => `<span class="reach-pill">${CIRC[Number(id.slice(2))]} ${BASE_DATA.stages.find(s => s.id === id).name}</span>`).join("")}</div>
+        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 단계가 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 단계는 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 단계에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
+      </div>
+      <div class="guide-sec"><h4>작동 경로 <span class="lab lab-view">눈길의 해석</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 단계를 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
       <div class="guide-sec"><h4>1차 출처</h4><p>${sc.primary_source}</p></div>
     `;
     return;
@@ -2361,10 +1909,10 @@ function renderDetail(){
       <ul class="guide-list">
         <li>왼쪽 물리 인프라(전력기기·냉각·네트워크)가 가운데 데이터센터(IDC)·클라우드(IaaS)·AI 플랫폼(MSP)으로 공급되고, 오른쪽 보안·관제 SW가 전 층을 감싸 최종 수요(공공·금융·기업 AX)로 이어집니다.</li>
         <li>단계를 누르면 하는 일, 연도별 단계 영업이익률 범위, Open DART 2025 사업보고서 검증 상장사, 연결선이 이 칸에 나옵니다.</li>
-        <li>위의 '시나리오 보기'에서 정책·전력·규제·환율 변수를 고르면 전 단계 회사 목록이 접히고 갈림길별 우호·부담·양면 방향이 색과 선종으로 구분됩니다.</li>
+        <li>위의 '시나리오 보기'에서 정책·전력·규제·환율 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
       </ul>
       <div class="guide-sec"><h4>2호 반도체 편 연계 안내</h4><p>상단 '해외 AI 칩 · 2호 반도체 편 ↗' 카드를 누르면 칩 설계·제조·소부장 영역을 다룬 2호 반도체 산업 지도로 바로 이동합니다.</p></div>
-      <div class="guide-sec"><h4>표본 3곳 이하 단계 안내</h4><p>4단계(IDC 3곳)·5단계(IaaS 3곳)는 통신·포털 등 타 사업 비중이 큰 복합기업을 제외해 표본이 3곳 이하이며, 대표 결정에 따라 중앙값을 비워 두고 범위만 표기합니다.</p></div>
+      <div class="guide-sec"><h4>표본 3곳 이하 단계 안내</h4><p>4단계(IDC 3곳)·5단계(IaaS 3곳)는 통신·포털 등 타 사업 비중이 큰 복합기업을 제외해 표본이 3곳 이하이며, 중앙값을 비워 두고 범위만 표기합니다.</p></div>
     `;
     return;
   }
@@ -2446,11 +1994,12 @@ function renderStatic(){
   const defs = (DRIVERS_DATA.deferred_to_v1_1 || []).map(x => `v1.1 분기 갱신 분리: ${x.id} ${x.name} — ${x.reason}`);
   document.getElementById("noticeList").innerHTML = [
     BASE_DATA.criteria_line, BASE_DATA.source_line, ...defs, ...(DRIVERS_DATA.excluded_by_policy || []), ...BASE_DATA.limitations,
-  ].map(x => `<li>${x}</li>`).join("");
-  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · AI 인프라·클라우드 산업 지도 3호(v1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+  ].map(x => `<li>${x.replace(/(해외 AI 칩 공급사|글로벌 하이퍼스케일러)(\([^)]*\))/g, "$1<span class=\"co-names\">$2</span>")}</li>`).join("");
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · AI 인프라·클라우드 산업 지도 3호(v1.1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
 }
 
 function renderAll(){
+  document.body.classList.toggle("scen", state.mode === "scenario");
   const isScen = state.mode === "scenario";
   document.getElementById("btnBase").setAttribute("aria-pressed", String(!isScen));
   document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
@@ -2459,10 +2008,10 @@ function renderAll(){
     ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
     : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
   document.getElementById("mapNote").innerHTML = isScen
-    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 갈림길에서 어느 단계에 우호·부담·양면 요인이 작용하는지 색과 선종으로 구분합니다."
+    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 변수가 닿는 단계와 연결선을 표시합니다. 닿는 단계는 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다."
     : "화살표는 설비·인프라·서비스가 공급되는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
   document.getElementById("legendBar").innerHTML = isScen
-    ? `<span class="dir-pill pos">▲ 우호 · 부담 완화</span><span class="dir-pill neg">▼ 비용 · 절차 부담</span><span class="dir-pill mix">⇅ 양면 작용 (매출·원가 혼재)</span><span class="chip">— 직접 경로 외</span>`
+    ? `<span class="reach-pill">닿는 단계</span><span class="chip">— 닿는 단계로 적지 않음</span><span style="flex-basis:100%">적지 않은 단계는 닿지 않는다고 확인한 것이 아닙니다.</span>`
     : `<span class="lg-line"><i></i>공급·연계 방향 (11개)</span><span class="lg-line dash"><i></i>외부 노드·최종 수요 연결</span><span class="lg-line accent"><i></i>선택 단계 연결선</span>`;
   renderScenarioPicker();
   renderSvg();
