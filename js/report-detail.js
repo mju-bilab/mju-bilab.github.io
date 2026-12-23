@@ -17,7 +17,8 @@
     $("#rdSummary").textContent = list.length
       ? "주소가 바뀌었거나 삭제된 리포트입니다. 목록에서 다시 찾아 주세요."
       : "매주 발행되는 Blue Spot Magazine 리포트가 곧 이곳에 게시됩니다.";
-    $("#rdActions").innerHTML = `<a href="bluespot.html" class="btn btn-primary">리포트 목록 →</a>`;
+    $("#rdActions").innerHTML = `<a href="${esc(home)}" class="btn btn-primary">리포트 목록 →</a>`;
+    document.querySelector(".rv-back").href = home;
     $("#rdCover").hidden = true;
     document.querySelector(".rd-head").classList.add("is-empty");
   }
@@ -70,7 +71,7 @@
   function cardnewsButton() {
     const has = typeof CARDNEWS_DATA !== "undefined" && CARDNEWS_DATA.some((c) => c.week === report.week);
     return has
-      ? `<a href="bluespot.html?cn=${encodeURIComponent(report.week)}#cardnews" class="btn btn-outline">카드뉴스로 보기</a>`
+      ? `<a href="${esc(B.listURL("cardnews", report.week))}" class="btn btn-outline">카드뉴스로 보기</a>`
       : "";
   }
 

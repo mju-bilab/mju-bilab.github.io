@@ -31,6 +31,27 @@
     return list.find((x) => x !== r && (x.week === r.pair || x.pair === r.week)) || null;
   }
 
+  // The topic last picked on the report list, kept for this browser tab only, so
+  // "리포트 목록" goes back to it. Storage can be blocked: then the full list opens.
+  const TOPIC_KEY = "bluespot-topic";
+  function rememberTopic(id) {
+    try {
+      if (id) sessionStorage.setItem(TOPIC_KEY, id);
+      else sessionStorage.removeItem(TOPIC_KEY);
+    } catch (e) { /* storage blocked */ }
+  }
+  // Every link back to the Blue Spot page carries the topic, whichever tab it opens.
+  // cn: the week whose card news to open
+  function listURL(tab, cn) {
+    const q = new URLSearchParams();
+    try {
+      const id = sessionStorage.getItem(TOPIC_KEY);
+      if (id) q.set("topic", id);
+    } catch (e) { /* storage blocked */ }
+    if (cn) q.set("cn", cn);
+    return "bluespot.html" + (String(q) ? "?" + q : "") + (tab ? "#" + tab : "");
+  }
+
   // The address key finds its list: weekly reports, or the 산업 분석 tab.
   // home is where "목록" links go back to.
   function findReport(want) {
@@ -39,7 +60,7 @@
     const isIndustry = !!want && industry.some((r) => r.week === want);
     const list = isIndustry ? industry : weekly;
     const index = want ? list.findIndex((r) => r.week === want) : 0;
-    return { list, index, report: list[index], isIndustry, home: isIndustry ? "bluespot.html#industry" : "bluespot.html" };
+    return { list, index, report: list[index], isIndustry, home: listURL(isIndustry ? "industry" : "") };
   }
 
   // download name from the title, minus characters file systems reject
@@ -87,5 +108,5 @@
     document.documentElement.classList.toggle("no-chat", !!on);
   }
 
-  window.BlueSpot = { findReport, hideChat, esc, authorOf, bylineHTML, detailURL, viewerURL, listTitle, pairOf, fileName, coverOf, coverHTML, cardHTML };
+  window.BlueSpot = { findReport, rememberTopic, listURL, hideChat, esc, authorOf, bylineHTML, detailURL, viewerURL, listTitle, pairOf, fileName, coverOf, coverHTML, cardHTML };
 })();

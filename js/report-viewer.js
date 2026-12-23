@@ -58,7 +58,7 @@
   function showError(title, text, withFile) {
     $("#rvPages").innerHTML = `<div class="insight-empty rv-error"><b>${title}</b><p>${text}</p>${
       withFile && report ? `<a class="btn btn-primary btn-sm" href="${esc(report.pdf)}" target="_blank" rel="noopener">PDF 파일 바로 열기</a>` : ""
-    }<a class="btn btn-outline btn-sm" href="${home}">리포트 목록으로</a></div>`;
+    }<a class="btn btn-outline btn-sm" href="${esc(home)}">리포트 목록으로</a></div>`;
     $("#rvBar").hidden = true;
   }
 

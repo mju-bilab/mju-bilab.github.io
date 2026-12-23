@@ -102,7 +102,11 @@
       if (topic) url.searchParams.set("topic", topic.id);
       else url.searchParams.delete("topic");
       history.replaceState({ ...history.state, shown }, "", url);
+      remember();
     }
+    // also on every showing: a page brought back by the browser runs no other code
+    const remember = () => window.BlueSpot.rememberTopic(topic && topic.id);
+    window.addEventListener("pageshow", remember);
 
     function draw() {
       // "전체": the latest report is featured and the grid holds the rest;
