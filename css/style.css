@@ -1075,7 +1075,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .insight-empty p{color:var(--muted);font-size:.92rem;margin:0}
 
 /* Trend Report list: latest issue up top, then a filterable card grid (js/insights.js, js/reports.js) */
+/* Blue Spot list page: less space above the tabs so the latest report shows on the first screen */
+.bs-list{padding-top:36px}
+.bs-list .insight-tabs{border-color:var(--line);margin-bottom:26px}
+.bs-list .section-head{margin-bottom:24px}
+.bs-list .section-head h2{margin-bottom:6px}
 .rp-list{display:flex;flex-direction:column;gap:36px}
+.rp-feature-slot[hidden]{display:none}
 .rp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem}
 .rp-meta b{color:var(--accent);font-weight:800}
 .rp-meta time{color:var(--dim);font-weight:600}
@@ -1113,7 +1119,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   padding-top:8px;margin-bottom:-12px}
 .rp-toolbar[hidden]{display:none}
 .rp-toolbar-title{font-size:1.15rem;color:var(--ink);margin:0}
-.rp-filter{display:flex;flex-wrap:wrap;gap:6px}
+.rp-filter{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.rp-filter button span{font-weight:600;font-variant-numeric:tabular-nums;margin-left:2px}
 .rp-filter button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);
   font:inherit;font-size:.8rem;font-weight:700;color:var(--muted);cursor:pointer}
 .rp-filter button[aria-pressed="true"]{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}
@@ -1177,8 +1184,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 @media (max-width:980px){ .rp-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:760px){ .rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:760px){
-  .rp-feature{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px}
-  .rp-feature-cover{width:min(220px,62%)}
+  /* phones: title beside a small cover, summary below at full width */
+  .rp-feature{display:flow-root;padding:18px}
+  .rp-feature-cover{float:left;width:min(150px,36%);margin:0 16px 14px 0}
+  .rp-feature-body h3{font-size:1.15rem;margin:8px 0}
+  .rp-feature-body .rp-by{margin:0 0 10px}
+  .rp-feature-body p,.rp-feature-body .rp-tags,.rp-feature-body .report-actions{clear:both}
+  .bs-list{padding-top:20px}
+  .bs-list .insight-tabs{margin:0 0 20px}
+  /* topic buttons: one row that scrolls sideways, running to the screen edge */
+  .rp-toolbar{display:block}
+  .rp-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -28px 0;padding:4px 28px}
+  .rp-filter::-webkit-scrollbar{display:none}
+  .rp-filter button{flex:none;min-height:44px}
   .rd-head{grid-template-columns:minmax(0,1fr);gap:28px}
   .rd-cover{width:min(200px,56%)}
   .rd-points-list{grid-template-columns:minmax(0,1fr)}

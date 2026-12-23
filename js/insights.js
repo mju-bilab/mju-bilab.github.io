@@ -62,19 +62,21 @@
       return;
     }
 
-    // tags ordered by how many reports use them
-    const counts = {};
-    REPORT_DATA.forEach((r) => (r.tags || []).forEach((t) => (counts[t] = (counts[t] || 0) + 1)));
-    const tags = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    // topic buttons (REPORT_TOPICS): a report has one topic or a list of them
+    const inTopic = (id) => REPORT_DATA.filter((r) => [].concat(r.topic || []).includes(id));
+    const topics = (typeof REPORT_TOPICS === "undefined" ? [] : REPORT_TOPICS)
+      .map((t) => ({ ...t, items: inTopic(t.id) }))
+      .filter((t) => t.items.length);
 
     el.innerHTML = `
       <div class="rp-feature-slot"></div>
       <div class="rp-toolbar"${REPORT_DATA.length > 1 ? "" : " hidden"}>
         <h3 class="rp-toolbar-title">지난 리포트</h3>
-        ${tags.length > 1 ? `<div class="rp-filter" role="group" aria-label="키워드로 거르기">
-          <button type="button" aria-pressed="true" data-tag="">전체</button>
-          ${tags.map((t) => `<button type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}
+        ${topics.length > 1 ? `<div class="rp-filter" role="group" aria-label="주제로 거르기">
+          <button type="button" data-topic="">전체 <span>${REPORT_DATA.length}</span></button>
+          ${topics.map((t) => `<button type="button" data-topic="${esc(t.id)}">${esc(t.name)} <span>${t.items.length}</span></button>`).join("")}
         </div>` : ""}
+        <p class="sr-only" role="status"></p>
       </div>
       <div class="rp-grid"></div>
       <div class="rp-more" hidden><button type="button" class="btn btn-outline btn-sm">더 보기</button></div>`;
@@ -84,14 +86,32 @@
     const title = el.querySelector(".rp-toolbar-title");
     const grid = el.querySelector(".rp-grid");
     const more = el.querySelector(".rp-more");
-    let tag = "", shown = PAGE, first = true;
+    const status = el.querySelector("[role=status]");
+    const buttons = [...el.querySelectorAll(".rp-filter button")];
+    let topic = null, shown = PAGE, first = true;
+
+    // The address keeps the topic (?topic=choice) and the history entry keeps how
+    // many cards were open, so coming back from a report shows the same list.
+    function restore() {
+      const want = new URLSearchParams(location.search).get("topic");
+      topic = topics.find((t) => t.id === want) || null;
+      shown = Math.max(PAGE, Number(history.state && history.state.shown) || 0);
+    }
+    function save() {
+      const url = new URL(location.href);
+      if (topic) url.searchParams.set("topic", topic.id);
+      else url.searchParams.delete("topic");
+      history.replaceState({ ...history.state, shown }, "", url);
+    }
 
     function draw() {
       // "전체": the latest report is featured and the grid holds the rest;
-      // a keyword: every matching report, the latest included, goes in the grid
-      const items = tag ? REPORT_DATA.filter((r) => (r.tags || []).includes(tag)) : REPORT_DATA.slice(1);
-      slot.innerHTML = tag ? "" : featuredHTML(REPORT_DATA[0]);
-      title.textContent = tag ? `‘${tag}’ 리포트 ${items.length}편` : "지난 리포트";
+      // a topic: every matching report, the latest included, goes in the grid
+      const items = topic ? topic.items : REPORT_DATA.slice(1);
+      slot.innerHTML = topic ? "" : featuredHTML(REPORT_DATA[0]);
+      slot.hidden = !!topic;
+      title.textContent = topic ? `‘${topic.name}’ 리포트 ${items.length}편` : "지난 리포트";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === (topic ? topic.id : ""))));
       grid.innerHTML = items.slice(0, shown).map(window.BlueSpot.cardHTML).join("");
       more.hidden = items.length <= shown;
       toolbar.hidden = REPORT_DATA.length < 2;
@@ -99,19 +119,48 @@
       first = false;
     }
 
-    el.querySelectorAll(".rp-filter button").forEach((b) =>
+    buttons.forEach((b) =>
       b.addEventListener("click", () => {
-        tag = b.dataset.tag;
+        const top = b.getBoundingClientRect().top;
+        topic = topics.find((t) => t.id === b.dataset.topic) || null;
         shown = PAGE;
-        el.querySelectorAll(".rp-filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         draw();
+        save();
+        status.textContent = topic ? title.textContent : `전체 리포트 ${REPORT_DATA.length}편`;
+        // the latest report above the buttons comes and goes: keep the pressed
+        // button where the reader's finger is
+        window.scrollBy({ top: b.getBoundingClientRect().top - top, behavior: "instant" });
+        showPressed("smooth");
       })
     );
     more.querySelector("button").addEventListener("click", () => {
+      const from = grid.children.length;
       shown += PAGE;
       draw();
+      save();
+      status.textContent = `${grid.children.length}편까지 표시`;
+      if (more.hidden) grid.children[from].focus({ preventScroll: true }); // the pressed button is gone
     });
+
+    // on phones the buttons are one row that scrolls sideways
+    function showPressed(behavior) {
+      center(buttons.find((b) => b.getAttribute("aria-pressed") === "true"), behavior);
+    }
+    function center(on, behavior) {
+      if (!on) return;
+      const row = on.parentElement;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: still ? "instant" : behavior });
+    }
+
+    restore();
     draw();
+    if (!buttons.length) return;
+    // runs now, and again when the panel is shown by its tab or the phone is turned
+    if ("ResizeObserver" in window) new ResizeObserver(() => showPressed("instant")).observe(buttons[0].parentElement);
+    else showPressed("instant");
+    // keyboard only: moving the row under a finger or mouse would make it miss
+    buttons.forEach((b) => b.addEventListener("focus", () => b.matches(":focus-visible") && center(b, "instant")));
   }
 
   /* ---------- 산업 분석: 전체(쌍) · 보고서 · 산업 지도 세부 탭 ---------- */
@@ -304,12 +353,23 @@
         const on = t === tab;
         t.classList.toggle("active", on);
         t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
       });
       panels.forEach((p) => (p.hidden = p.dataset.insightGroup !== tab.dataset.target));
       if (window.BlueSpot) window.BlueSpot.hideChat(tab.dataset.target === "industry"); // 산업 분석 탭에서만 챗봇 단추를 숨긴다
-      if (push) history.replaceState(null, "", "#" + tab.dataset.target);
+      if (push) history.replaceState(history.state, "", "#" + tab.dataset.target);
     }
-    tabs.forEach((t) => t.addEventListener("click", () => activate(t.dataset.target, true)));
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => activate(t.dataset.target, true));
+      t.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+        if (to === undefined || e.ctrlKey || e.altKey || e.metaKey) return;
+        e.preventDefault();
+        tabs[to].focus();
+        activate(tabs[to].dataset.target, true);
+      });
+    });
     const fromHash = () => activate(location.hash.slice(1), false);
     window.addEventListener("hashchange", fromHash);
     fromHash();

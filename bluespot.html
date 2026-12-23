@@ -40,35 +40,32 @@
     </div>
   </section>
 
-  <section>
+  <section class="bs-list">
     <div class="wrap">
       <div class="pub-tabs insight-tabs" role="tablist" aria-label="콘텐츠 종류">
-        <button type="button" class="pub-tab active" role="tab" data-target="report" aria-selected="true">리포트</button>
-        <button type="button" class="pub-tab" role="tab" data-target="cardnews" aria-selected="false">카드뉴스</button>
-        <button type="button" class="pub-tab" role="tab" data-target="industry" aria-selected="false">산업 분석</button>
+        <button type="button" class="pub-tab active" role="tab" id="tab-report" aria-controls="panel-report" data-target="report" aria-selected="true">리포트</button>
+        <button type="button" class="pub-tab" role="tab" id="tab-cardnews" aria-controls="panel-cardnews" data-target="cardnews" aria-selected="false" tabindex="-1">카드뉴스</button>
+        <button type="button" class="pub-tab" role="tab" id="tab-industry" aria-controls="panel-industry" data-target="industry" aria-selected="false" tabindex="-1">산업 분석</button>
       </div>
 
-      <div data-insight-group="report" role="tabpanel">
+      <div data-insight-group="report" role="tabpanel" id="panel-report" aria-labelledby="tab-report">
         <div class="section-head">
-          <span class="eyebrow">Report</span>
           <h2>주간 리포트</h2>
-          <p>이번 주 리포트를 먼저 보여 드리고, 지난 리포트는 키워드로 골라 볼 수 있습니다</p>
+          <p>최신 리포트를 먼저 보여 드리고, 지난 리포트는 주제로 골라 볼 수 있습니다</p>
         </div>
         <div class="rp-list" id="reportList"></div>
       </div>
 
-      <div data-insight-group="cardnews" role="tabpanel" hidden>
+      <div data-insight-group="cardnews" role="tabpanel" id="panel-cardnews" aria-labelledby="tab-cardnews" hidden>
         <div class="section-head">
-          <span class="eyebrow">Card News</span>
           <h2>주간 카드뉴스</h2>
           <p>카드를 누르면 슬라이드로 넘겨 볼 수 있습니다</p>
         </div>
         <div class="cardnews-grid" id="cardnewsGrid"></div>
       </div>
 
-      <div data-insight-group="industry" role="tabpanel" hidden>
+      <div data-insight-group="industry" role="tabpanel" id="panel-industry" aria-labelledby="tab-industry" hidden>
         <div class="section-head">
-          <span class="eyebrow">Industry</span>
           <h2>산업 분석</h2>
           <p>산업 하나를 골라 구조와 참여자를 공시와 공개 통계로 정리합니다. 투자 권유나 종목 추천이 아닙니다</p>
           <p class="mt-12"><a href="https://mju-bilab.github.io/bi-enterprise-office/#archive" target="_blank" rel="noopener" class="btn-arrow">BI Enterprise AI Office에서 전체 아카이브·카드뉴스 보기 ↗</a></p>
