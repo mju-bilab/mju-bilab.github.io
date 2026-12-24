@@ -25,63 +25,55 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/bluespot.css">
-<noscript><style>#bar,#home{display:none}</style></noscript>
+<link rel="stylesheet" href="css/bluespot.css?v=3">
+<noscript><style>#bar,.bs-view{display:none}</style></noscript>
 </head>
 <body data-page="bluespot">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <div id="site-header"></div>
 
 <main id="main" tabindex="-1">
-  <section class="pagehero bs-hero bs-low">
-    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <section class="pagehero bs-hero bs-low" id="hero">
     <div class="wrap">
       <h1>Blue Spot</h1>
-      <p>비즈니스, 제품, 서비스, 기술 트렌드를 데이터로 분석해 매주 트렌드 리포트와 카드뉴스로 발행합니다</p>
+      <p>매주 발행하는 비즈니스 트렌드 리포트와 카드뉴스</p>
     </div>
   </section>
 
   <div class="bs-bar" id="bar">
     <div class="wrap">
-      <nav class="bs-jump" aria-label="이 페이지의 구역">
-        <a href="#week">이번 주 자료</a>
-        <a href="#topics">주제별 자료</a>
-        <a href="#industry">산업 분석</a>
+      <nav class="bs-tabs" aria-label="Blue Spot 자료">
+        <a href="bluespot.html" data-view="weekly">리포트·카드뉴스 <span class="n" data-n="weekly"></span></a>
+        <a href="#industry" data-view="industry">산업 분석 <span class="n" data-n="industry"></span></a>
+        <a href="?view=all" data-view="all">전체 목록 <span class="n" data-n="all"></span></a>
       </nav>
       <form class="bs-find" role="search" id="find">
         <label class="sr-only" for="q">자료 검색</label>
-        <input id="q" name="q" type="search" placeholder="제목, 키워드, 요약 검색" autocomplete="off" enterkeyhint="search">
-        <button type="button" class="btn btn-outline" id="toggleAll">전체 보기</button>
+        <input id="q" name="q" type="search" placeholder="낱말로 찾기 (예: 구독)" autocomplete="off" enterkeyhint="search">
+        <button type="submit" class="btn">검색</button>
       </form>
     </div>
   </div>
 
-  <div id="home">
-    <section class="bs-week" id="week" aria-labelledby="h-week">
-      <div class="wrap">
-        <h2 id="h-week">이번 주 자료</h2>
-        <div id="weekBody"><p class="bs-loading">자료를 불러오고 있습니다</p></div>
-      </div>
-    </section>
-
-    <section class="bs-topics" id="topics" aria-labelledby="h-topics">
-      <div class="wrap"><h2 id="h-topics">주제별 자료</h2></div>
-      <div id="rows"><p class="wrap bs-loading">자료를 불러오고 있습니다</p></div>
-    </section>
-
-    <section class="bs-industry" id="industry" aria-labelledby="h-industry">
-      <div class="wrap">
-        <h2 id="h-industry">산업 분석</h2>
-        <p class="bs-lead">산업 하나를 골라 구조와 참여자를 공시와 공개 통계로 정리합니다. 투자 권유나 종목 추천이 아닙니다</p>
-        <div id="industryBody"><p class="bs-loading">자료를 불러오고 있습니다</p></div>
-        <p class="bs-office"><a href="https://mju-bilab.github.io/bi-enterprise-office/#archive" target="_blank" rel="noopener" class="btn-arrow">BI Enterprise AI Office에서 전체 아카이브·카드뉴스 보기 ↗</a></p>
-      </div>
-    </section>
+  <div class="bs-view" id="v-weekly">
+    <div class="wrap"><div class="topic-box">
+      <h2 class="bs-pick-h" id="h-weekly">주제 고르기</h2>
+      <div id="topicTiles" class="topic-tiles"></div>
+    </div></div>
+    <div id="topicPanel"><p class="wrap bs-loading">자료를 불러오고 있습니다</p></div>
   </div>
 
-  <section class="bs-all" id="all" aria-labelledby="h-all" hidden></section>
+  <div class="bs-view" id="v-industry" hidden>
+    <div class="wrap">
+      <div class="bs-pick"><h2 class="bs-pick-h" id="h-industry">산업 고르기</h2><p>투자 권유나 종목 추천이 아닙니다</p></div>
+      <div id="industryBody"><p class="bs-loading">자료를 불러오고 있습니다</p></div>
+      <p class="bs-office"><a href="https://mju-bilab.github.io/bi-enterprise-office/#archive" target="_blank" rel="noopener">BI Enterprise AI Office에서 전체 아카이브·카드뉴스 보기 ↗</a></p>
+    </div>
+  </div>
 
-  <noscript><p class="wrap bs-off">이 목록은 자바스크립트를 켜야 보입니다. 산업 분석은 투자 권유나 종목 추천이 아닙니다</p></noscript>
+  <div class="bs-view" id="v-all" hidden></div>
+
+  <noscript><p class="wrap bs-loading">이 목록은 자바스크립트를 켜야 보입니다. 산업 분석은 투자 권유나 종목 추천이 아닙니다</p></noscript>
 </main>
 
 <footer><div id="site-footer"></div></footer>
@@ -90,8 +82,7 @@
 <script src="js/theme-colors.js" defer></script>
 <script src="js/components.js" defer></script>
 <script src="js/reports.js" defer></script>
-<script src="js/insights.js?v=2" defer onerror="document.querySelectorAll('.bs-loading').forEach(function(p){p.textContent='자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요'});document.getElementById('bar').hidden=true"></script>
-<script src="js/hero-network.js" defer></script>
+<script src="js/insights.js?v=3" defer onerror="document.querySelectorAll('.bs-loading').forEach(function(p){p.textContent='자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요'});document.getElementById('bar').hidden=true"></script>
 <script src="js/bilab-chat.js" data-api="https://ttcxh3bwrc37modrr2bzwxy4440vvkza.lambda-url.ap-northeast-2.on.aws" defer></script>
 </body>
 </html>
