@@ -1134,7 +1134,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .rp-rise{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
 .rp-rise-in{opacity:1;transform:none}
 .rp-card-body{display:flex;flex-direction:column;gap:6px}
+.rp-kicker{font-size:.8rem;font-weight:700;line-height:1.45;color:var(--accent);word-break:keep-all}
 .rp-card strong{font-size:1rem;line-height:1.45;color:var(--ink)}
+.rp-kicker span{display:inline-block}
+.rp-kicker+strong,.rp-kicker+h3{word-break:keep-all;overflow-wrap:anywhere}
 .rp-sum{font-size:.86rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rp-card .rp-tags{margin-top:4px}
 @media (hover:hover) and (pointer:fine){

@@ -88,6 +88,13 @@
       </span>`;
   }
 
+  // 산업 보고서(PDF)는 제목을 크게, 호수와 산업 이름(tab)을 그 위에 작게 보여 준다
+  const isIssue = (r) => !!(r.pdf && r.tab);
+  const headTitle = (r) => (isIssue(r) ? r.title : listTitle(r));
+  function kickerHTML(r) {
+    return isIssue(r) ? `<span class="rp-kicker">${r.tab.split(" · ").map((t) => `<span>${esc(t)}</span>`).join(" · ")}</span>` : "";
+  }
+
   function cardHTML(r) {
     const tags = (r.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
     return `
@@ -95,7 +102,8 @@
         ${coverHTML(r)}
         <span class="rp-card-body">
           <span class="rp-meta"><time>${esc(r.date)}</time></span>
-          <strong>${esc(listTitle(r))}</strong>
+          ${kickerHTML(r)}
+          <strong>${esc(headTitle(r))}</strong>
           ${bylineHTML(r)}
           ${r.summary ? `<span class="rp-sum">${esc(r.summary)}</span>` : ""}
           ${tags ? `<span class="rp-tags">${tags}</span>` : ""}
@@ -108,5 +116,5 @@
     document.documentElement.classList.toggle("no-chat", !!on);
   }
 
-  window.BlueSpot = { findReport, rememberTopic, listURL, hideChat, esc, authorOf, bylineHTML, detailURL, viewerURL, listTitle, pairOf, fileName, coverOf, coverHTML, cardHTML };
+  window.BlueSpot = { findReport, rememberTopic, listURL, hideChat, esc, authorOf, bylineHTML, detailURL, viewerURL, listTitle, headTitle, kickerHTML, pairOf, fileName, coverOf, coverHTML, cardHTML };
 })();

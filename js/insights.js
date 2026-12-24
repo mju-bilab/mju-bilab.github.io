@@ -41,7 +41,8 @@
         <a class="rp-feature-cover" href="${B.detailURL(r)}" tabindex="-1" aria-hidden="true">${B.coverHTML(r, true)}</a>
         <div class="rp-feature-body">
           <span class="rp-meta"><em class="tag news">${badge || "Latest"}</em><time>${esc(r.date)}</time></span>
-          <h3><a href="${B.detailURL(r)}">${esc(B.listTitle(r))}</a></h3>
+          ${B.kickerHTML(r)}
+          <h3><a href="${B.detailURL(r)}">${esc(B.headTitle(r))}</a></h3>
           ${B.bylineHTML(r)}
           ${r.summary ? `<p>${esc(r.summary)}</p>` : ""}
           ${tags ? `<div class="rp-tags">${tags}</div>` : ""}
