@@ -25,64 +25,72 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/bluespot.css">
+<noscript><style>#bar,#home{display:none}</style></noscript>
 </head>
 <body data-page="bluespot">
-
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <div id="site-header"></div>
 
-<main>
-  <section class="pagehero bs-hero">
+<main id="main" tabindex="-1">
+  <section class="pagehero bs-hero bs-low">
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
-      <span class="eyebrow">Magazine</span>
       <h1>Blue Spot</h1>
       <p>비즈니스, 제품, 서비스, 기술 트렌드를 데이터로 분석해 매주 트렌드 리포트와 카드뉴스로 발행합니다</p>
     </div>
   </section>
 
-  <section class="bs-list">
+  <div class="bs-bar" id="bar">
     <div class="wrap">
-      <div class="pub-tabs insight-tabs" role="tablist" aria-label="콘텐츠 종류">
-        <button type="button" class="pub-tab active" role="tab" id="tab-report" aria-controls="panel-report" data-target="report" aria-selected="true">리포트</button>
-        <button type="button" class="pub-tab" role="tab" id="tab-cardnews" aria-controls="panel-cardnews" data-target="cardnews" aria-selected="false" tabindex="-1">카드뉴스</button>
-        <button type="button" class="pub-tab" role="tab" id="tab-industry" aria-controls="panel-industry" data-target="industry" aria-selected="false" tabindex="-1">산업 분석</button>
-      </div>
-
-      <div data-insight-group="report" role="tabpanel" id="panel-report" aria-labelledby="tab-report">
-        <div class="section-head">
-          <h2>주간 리포트</h2>
-          <p>최신 리포트를 먼저 보여 드리고, 지난 리포트는 주제로 골라 볼 수 있습니다</p>
-        </div>
-        <div class="rp-list" id="reportList"></div>
-      </div>
-
-      <div data-insight-group="cardnews" role="tabpanel" id="panel-cardnews" aria-labelledby="tab-cardnews" hidden>
-        <div class="section-head">
-          <h2>주간 카드뉴스</h2>
-          <p>카드를 누르면 슬라이드로 넘겨 볼 수 있습니다</p>
-        </div>
-        <div class="cardnews-grid" id="cardnewsGrid"></div>
-      </div>
-
-      <div data-insight-group="industry" role="tabpanel" id="panel-industry" aria-labelledby="tab-industry" hidden>
-        <div class="section-head">
-          <h2>산업 분석</h2>
-          <p>산업 하나를 골라 구조와 참여자를 공시와 공개 통계로 정리합니다. 투자 권유나 종목 추천이 아닙니다</p>
-          <p class="mt-12"><a href="https://mju-bilab.github.io/bi-enterprise-office/#archive" target="_blank" rel="noopener" class="btn-arrow">BI Enterprise AI Office에서 전체 아카이브·카드뉴스 보기 ↗</a></p>
-        </div>
-        <div class="rp-list" id="industryList"></div>
-      </div>
+      <nav class="bs-jump" aria-label="이 페이지의 구역">
+        <a href="#week">이번 주 자료</a>
+        <a href="#topics">주제별 자료</a>
+        <a href="#industry">산업 분석</a>
+      </nav>
+      <form class="bs-find" role="search" id="find">
+        <label class="sr-only" for="q">자료 검색</label>
+        <input id="q" name="q" type="search" placeholder="제목, 키워드, 요약 검색" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="btn btn-outline" id="toggleAll">전체 보기</button>
+      </form>
     </div>
-  </section>
+  </div>
+
+  <div id="home">
+    <section class="bs-week" id="week" aria-labelledby="h-week">
+      <div class="wrap">
+        <h2 id="h-week">이번 주 자료</h2>
+        <div id="weekBody"><p class="bs-loading">자료를 불러오고 있습니다</p></div>
+      </div>
+    </section>
+
+    <section class="bs-topics" id="topics" aria-labelledby="h-topics">
+      <div class="wrap"><h2 id="h-topics">주제별 자료</h2></div>
+      <div id="rows"><p class="wrap bs-loading">자료를 불러오고 있습니다</p></div>
+    </section>
+
+    <section class="bs-industry" id="industry" aria-labelledby="h-industry">
+      <div class="wrap">
+        <h2 id="h-industry">산업 분석</h2>
+        <p class="bs-lead">산업 하나를 골라 구조와 참여자를 공시와 공개 통계로 정리합니다. 투자 권유나 종목 추천이 아닙니다</p>
+        <div id="industryBody"><p class="bs-loading">자료를 불러오고 있습니다</p></div>
+        <p class="bs-office"><a href="https://mju-bilab.github.io/bi-enterprise-office/#archive" target="_blank" rel="noopener" class="btn-arrow">BI Enterprise AI Office에서 전체 아카이브·카드뉴스 보기 ↗</a></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="bs-all" id="all" aria-labelledby="h-all" hidden></section>
+
+  <noscript><p class="wrap bs-off">이 목록은 자바스크립트를 켜야 보입니다. 산업 분석은 투자 권유나 종목 추천이 아닙니다</p></noscript>
 </main>
 
 <footer><div id="site-footer"></div></footer>
 
 <script src="js/insights-data.js" defer></script>
-<script src="js/reports.js" defer></script>
-<script src="js/insights.js" defer></script>
 <script src="js/theme-colors.js" defer></script>
 <script src="js/components.js" defer></script>
+<script src="js/reports.js" defer></script>
+<script src="js/insights.js?v=2" defer onerror="document.querySelectorAll('.bs-loading').forEach(function(p){p.textContent='자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요'});document.getElementById('bar').hidden=true"></script>
 <script src="js/hero-network.js" defer></script>
 <script src="js/bilab-chat.js" data-api="https://ttcxh3bwrc37modrr2bzwxy4440vvkza.lambda-url.ap-northeast-2.on.aws" defer></script>
 </body>

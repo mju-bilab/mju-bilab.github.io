@@ -1108,14 +1108,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .insight-empty b{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:6px}
 .insight-empty p{color:var(--muted);font-size:.92rem;margin:0}
 
-/* Trend Report list: latest issue up top, then a filterable card grid (js/insights.js, js/reports.js) */
-/* Blue Spot list page: less space above the tabs so the latest report shows on the first screen */
-.bs-list{padding-top:36px}
-.bs-list .insight-tabs{border-color:var(--line);margin-bottom:26px}
-.bs-list .section-head{margin-bottom:24px}
-.bs-list .section-head h2{margin-bottom:6px}
-.rp-list{display:flex;flex-direction:column;gap:36px}
-.rp-feature-slot[hidden]{display:none}
+/* report cards and covers (js/reports.js), used by report.html. The Blue Spot list has its own css/bluespot.css */
 .rp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem}
 .rp-meta b{color:var(--accent);font-weight:800}
 .rp-meta time{color:var(--dim);font-weight:600}
@@ -1136,37 +1129,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .rp-cover-ph b{font-size:clamp(1.6rem,1rem + 2vw,2.6rem);font-weight:800;line-height:1.05;margin-top:6px}
 .rp-cover-ph span{font-size:.8rem;font-weight:700;color:#c9d5ea;margin-top:2px}
 
-.rp-feature{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:40px;align-items:center;
-  padding:32px;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft)}
-.rp-feature-cover .rp-cover{box-shadow:0 14px 34px rgba(14,32,56,.18)}
-.rp-feature-body h3{font-size:clamp(1.3rem,1.05rem + 1vw,1.7rem);line-height:1.4;margin:12px 0 12px;color:var(--ink)}
-.rp-feature-body h3 a{color:inherit}
-.rp-feature-body p{font-size:.96rem;margin:0}
-.rp-feature-body .rp-by{margin:-4px 0 12px;font-size:.86rem}
-.rp-feature-body .rp-tags{margin-top:14px}
-.rp-feature-body .rp-tags span{background:var(--card)}
 .report-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 /* navy disappears into the dark-theme page, so the report CTA uses the accent */
 .report-actions .btn-primary{background:var(--accent-solid)}
-
-.rp-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;
-  padding-top:8px;margin-bottom:-12px}
-.rp-toolbar[hidden]{display:none}
-.rp-toolbar-title{font-size:1.15rem;color:var(--ink);margin:0}
-.rp-filter{position:relative;display:flex;flex-wrap:wrap;gap:6px}
-.rp-filter button span{font-weight:600;font-variant-numeric:tabular-nums;margin-left:2px}
-.rp-filter button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);
-  font:inherit;font-size:.8rem;font-weight:700;color:var(--muted);cursor:pointer}
-.rp-filter button[aria-pressed="true"]{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}
-.rp-filter button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (hover:hover) and (pointer:fine){ .rp-filter button[aria-pressed="false"]:hover{border-color:var(--accent);color:var(--accent)} }
 
 .rp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
 .rp-grid:empty{display:none}
 .rp-card{display:flex;flex-direction:column;gap:14px;color:inherit}
 .rp-card .rp-cover{border:1px solid var(--line);transition:box-shadow .3s,transform .3s ease}
-.rp-rise{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
-.rp-rise-in{opacity:1;transform:none}
 .rp-card-body{display:flex;flex-direction:column;gap:6px}
 .rp-kicker{font-size:.8rem;font-weight:700;line-height:1.45;color:var(--accent);word-break:keep-all}
 .rp-card strong{font-size:1rem;line-height:1.45;color:var(--ink)}
@@ -1185,8 +1155,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 }
 .rp-card:focus-visible{outline:none}
 .rp-card:focus-visible .rp-cover{outline:2px solid var(--accent);outline-offset:3px}
-.rp-more{text-align:center}
-.rp-more[hidden]{display:none}
 
 /* Trend Report detail (report.html, js/report-detail.js) */
 .rd-hero{padding-bottom:56px}
@@ -1221,79 +1189,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 @media (max-width:980px){ .rp-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:760px){ .rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:760px){
-  /* phones: title beside a small cover, summary below at full width */
-  .rp-feature{display:flow-root;padding:18px}
-  .rp-feature-cover{float:left;width:min(150px,36%);margin:0 16px 14px 0}
-  .rp-feature-body h3{font-size:1.15rem;margin:8px 0}
-  .rp-feature-body .rp-by{margin:0 0 10px}
-  .rp-feature-body p,.rp-feature-body .rp-tags,.rp-feature-body .report-actions{clear:both}
-  .bs-list{padding-top:20px}
-  .bs-list .insight-tabs{margin:0 0 20px}
-  /* topic buttons: one row that scrolls sideways, running to the screen edge */
-  .rp-toolbar{display:block}
-  .rp-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -28px 0;padding:4px 28px}
-  .rp-filter::-webkit-scrollbar{display:none}
-  .rp-filter button{flex:none;min-height:44px}
   .rd-head{grid-template-columns:minmax(0,1fr);gap:28px}
   .rd-cover{width:min(200px,56%)}
   .rd-points-list{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){ .rp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px} .rp-sum,.rp-card .rp-tags{display:none} }
 
-.cardnews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.cardnews-grid.is-empty{display:block}
-.cardnews-card{display:flex;flex-direction:column;text-align:left;padding:0;background:var(--card);
-  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;
-  font:inherit;color:inherit;transition:box-shadow .2s,transform .2s}
-@media (hover:hover) and (pointer:fine){
-  .cardnews-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
-}
-.cardnews-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.cardnews-cover{position:relative;display:block;aspect-ratio:4/5;background:linear-gradient(135deg,var(--soft2),var(--soft))}
-.cardnews-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.cardnews-count{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;
-  background:rgba(10,23,41,.72);color:#fff;font-size:.72rem;font-weight:700}
-.cardnews-body{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px}
-.cardnews-body time{font-size:.78rem;color:var(--accent);font-weight:700}
-.cardnews-body .rp-by{font-size:.8rem}
-.cardnews-body b{font-size:.98rem;color:var(--ink);line-height:1.45}
-.cardnews-body span{font-size:.86rem;color:var(--muted)}
-
-.cn-viewer{margin:auto;border:none;padding:0;background:transparent;max-width:none;max-height:none;
-  width:min(560px,100vw - 32px);overflow:visible;color:#fff}
-.cn-viewer::backdrop{background:rgba(6,14,26,.86)}
-.cn-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.cn-head b{flex:1;min-width:0;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cn-author{flex:0 1 auto;min-width:0;max-width:40%;font-size:.82rem;color:#c9d5ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* on a phone the title needs the room; the card under the viewer already names the authors */
-@media (max-width:520px){ .cn-author{display:none} }
-.cn-counter{font-size:.82rem;color:#c9d5ea;font-variant-numeric:tabular-nums}
-.cn-close{background:none;border:none;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;padding:2px 6px}
-.cn-stage{position:relative}
-.cn-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;
-  max-height:calc(100dvh - 120px);background:#0A1729;outline:none}
-.cn-track::-webkit-scrollbar{display:none}
-.cn-slide{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
-.cn-slide img{display:block;max-width:100%;max-height:calc(100dvh - 120px);object-fit:contain}
-.cn-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
-  border:none;background:rgba(255,255,255,.92);color:#0E2038;font-size:1.6rem;line-height:1;cursor:pointer;
-  box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:2}
-.cn-prev{left:-22px}
-.cn-next{right:-22px}
-.cn-nav:disabled{opacity:0;pointer-events:none}
-.cn-report{display:block;width:fit-content;margin:14px auto 0;padding:10px 20px;border-radius:999px;
-  background:var(--accent-solid);color:#fff;font-size:.88rem;font-weight:700}
-.cn-report[hidden]{display:none}
-/* leave room for the report link under the slides */
-.cn-viewer.has-report .cn-track,.cn-viewer.has-report .cn-slide img{max-height:calc(100dvh - 176px)}
-.cn-report:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (hover:hover) and (pointer:fine){ .cn-report:hover{background:var(--accent-solid-hover)} }
-@media (max-width:980px){ .cardnews-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:760px){
-  .cardnews-grid{grid-template-columns:minmax(0,1fr)}
-  .cn-prev{left:6px}
-  .cn-next{right:6px}
-}
 /* ============ TREND REPORT VIEWER (report-view.html, js/report-viewer.js) ============ */
 .rv-hero{padding-bottom:44px}
 .rv-back{display:flex;width:fit-content;font-size:.84rem;font-weight:700;color:#a9bade;margin-bottom:16px;padding:6px 0}
@@ -1384,5 +1285,5 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .rd-notice dd{margin:0;color:var(--muted);line-height:1.75}
 .rv-notice{margin-top:18px;max-width:820px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.82)}
 @media (max-width:640px){.rd-notice>div{grid-template-columns:minmax(0,1fr)}}
-/* 산업 분석 페이지(산업 분석 탭, 산업 분석 상세·PDF 보기)에서는 챗봇 단추를 숨긴다. js/reports.js hideChat */
+/* 산업 분석 상세·PDF 보기와, Blue Spot 목록에서 산업 분석을 보는 동안 질문 단추를 숨긴다(js/reports.js 의 hideChat) */
 html.no-chat [data-bilab-chat],html.no-chat .ask-btn{display:none !important}

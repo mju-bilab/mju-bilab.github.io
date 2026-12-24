@@ -17,12 +17,13 @@ bilab/
 ├── lumenizer.html        Lumenizer(연구실 AI 논문 리더) 소개 · 기능 영상
 ├── publications.html    논문(저널/진행중/학술대회)
 ├── lectures.html         강의 목록
-├── bluespot.html         Blue Spot: 주간 트렌드 리포트 · 카드뉴스 (페이지 내 탭, #cardnews로 바로 열림)
+├── bluespot.html         Blue Spot 목록: 이번 주 자료, 주제별 가로 줄, 산업 분석, 전체 보기와 검색 (아래 "Blue Spot 목록 페이지" 참고)
 ├── activity.html         Our Lab (활동 아카이브 · 세미나)
 ├── contact.html          연락처 · 지도
 ├── 404.html              오류 페이지 (GitHub Pages가 자동으로 사용)
 ├── css/style.css       공통 스타일
 ├── css/home.css        홈과 join.html에서만 쓰는 스타일
+├── css/bluespot.css    bluespot.html에서만 쓰는 스타일
 ├── js/
 │   ├── components.js       공통 헤더/푸터, 상단 "질문" 버튼, 모바일 메뉴(모달), 스크롤 효과
 │   ├── bilab-chat.js       안내 챗봇 대화창 (상단 "질문" 버튼으로 열림, 상단 줄이 없는 페이지는 떠 있는 버튼)
@@ -31,7 +32,7 @@ bilab/
 │   ├── main.js             활동·졸업생 렌더링, 논문·구성원 탭 필터, 자동 카운트
 │   ├── news-data.js        뉴스·활동·졸업생 데이터 (여기만 수정하면 반영됨)
 │   ├── insights-data.js    트렌드 리포트·카드뉴스 목록 (매주 여기에 한 줄씩 추가)
-│   ├── insights.js         리포트/카드뉴스 탭 전환, 최신 리포트·키워드 필터·카드 그리드, 카드뉴스 갤러리/뷰어
+│   ├── insights.js         Blue Spot 목록 전체: 주제 줄, 산업 분석, 전체 보기와 검색, 카드뉴스 창, 돌아온 위치 되살리기
 │   ├── reports.js          리포트 표지·카드 공용 헬퍼 (목록·상세 페이지가 함께 사용)
 │   ├── report-detail.js    리포트 상세 페이지 (report.html)
 │   ├── report-viewer.js    리포트 PDF 뷰어 (report-view.html)
@@ -46,6 +47,7 @@ bilab/
 ├── files/publications/index.json   논문별 PDF 파일명 + DOI
 ├── files/reports/        주간 트렌드 리포트 PDF와 표지 (예: 2026-W44.pdf, 2026-W44.jpg)
 ├── tools/report-cover.py  PDF 첫 쪽으로 리포트 표지 .jpg 만들기 (pip install pymupdf)
+├── tools/cover-thumbs.py  목록에 쓰는 줄인 표지(thumb/*.webp) 만들기 (pip install pillow)
 ├── files/industry/       산업 분석 PDF와 표지 (예: industry-01.pdf, industry-01.jpg)
 ├── files/cardnews/       주간 카드뉴스 이미지 (예: 2026-W44/01.png, 02.png …)
 ├── media/lumenizer/      Lumenizer 기능 영상(MP4·WebM)과 포스터 이미지
@@ -70,6 +72,28 @@ bilab/
 
 자료를 읽지 못하면 홈과 join.html에는 숫자 대신 목록 페이지로 가는 안내가 나옵니다.
 join.html의 "하는 일"과 "다루는 데이터와 방법"은 자동이 아니므로 학생 발표가 늘면 직접 고칩니다.
+
+## Blue Spot 목록 페이지
+
+- 자료는 모두 `js/insights-data.js`에서 나옵니다. 새 항목을 넣으면 이번 주 자료, 주제 줄, 전체 보기, 검색에 함께 반영됩니다
+- 같은 `week`의 리포트와 카드뉴스는 한 장으로 묶입니다. 짝이 없으면 있는 쪽만으로 한 장이 됩니다
+- 주제를 비우거나 `REPORT_TOPICS`에 없는 값을 적은 자료는 맨 아래 "그 밖의 자료" 줄에 나옵니다
+- 발행일에서 8일이 지나면 "이번 주 자료"가 "최신 자료"로 바뀝니다
+- 산업 분석은 `pair`로 이어진 보고서와 지도를 나란히 보여 줍니다. "투자 권유나 종목 추천이 아닙니다"는 `bluespot.html`과 `js/insights.js`(전체 보기)에 적혀 있어 늘 보이고, `notice` 전문은 "자료와 유의 사항"을 펼치면 나옵니다
+- 받는 주소: `#cardnews`(카드뉴스 전체), `#industry`(산업 분석), `?topic=choice`(그 주제 줄), `?cn=2026-W44#cardnews`(그 호 카드뉴스 창), `?view=all&kind=&topic=&q=`(전체 보기)
+- 상단 질문 단추는 산업 분석을 보는 동안(산업 분석 구역, 전체 보기에서 "산업 분석"을 고른 때) 숨기고, 다른 구역으로 돌아오면 다시 보입니다. 산업 분석 상세와 PDF 보기에서도 숨깁니다(`js/reports.js`의 `hideChat`)
+- `js/insights.js`를 크게 고치면 `bluespot.html`의 `?v=` 숫자를 올립니다. 방문자 브라우저에 남은 예전 파일과 섞이지 않게 하려는 것입니다
+
+### 줄인 표지
+
+목록은 표지를 작게 보여 주므로 너비 360px로 줄인 사본을 씁니다. 원본은 바꾸지 않습니다.
+
+```bash
+python tools/cover-thumbs.py
+```
+
+- 새 리포트, 산업 분석, 카드뉴스를 넣거나 표지를 바꾼 뒤 한 번 실행하고, 생긴 `thumb/` 폴더의 파일도 함께 올립니다
+- 새 자료에서 빠뜨려도 원본 표지가 대신 보입니다(받는 양만 늘어납니다). 이미 있는 표지를 바꾸고 실행하지 않으면 예전 표지가 계속 보이니 꼭 실행합니다
 
 ## 학부연구생 모집 켜고 끄기
 
@@ -111,14 +135,15 @@ git push -u origin main
 
 - **주간 트렌드 리포트 올리기**: PDF를 `files/reports/2026-W44.pdf`처럼 넣고,
   `js/insights-data.js`의 `REPORT_DATA` 배열 **맨 위**에 항목 추가
-  (`week`, `date`, `title`, `author`, `summary`, `tags`, `pdf`). 맨 위 항목이 LATEST로 표시됩니다
+  (`week`, `date`, `title`, `author`, `summary`, `tags`, `pdf`). 발행일이 가장 최근인 항목이 "이번 주 자료"에 나옵니다. 끝으로 `python tools/cover-thumbs.py`를 실행합니다
 - **산업 분석 올리기**: PDF를 `files/industry/industry-02.pdf`처럼 넣고
   `python tools/report-cover.py files/industry/industry-02.pdf`로 표지를 만든 뒤,
   `js/insights-data.js`의 `INDUSTRY_DATA` 배열 **맨 위**에 항목 추가. 회사 이름이 나오는 글에는 `notice`(투자 유의 문구)를 꼭 넣습니다.
+  끝으로 `python tools/cover-thumbs.py`를 실행합니다.
   목록 주소는 `bluespot.html#industry`
 - **주간 카드뉴스 올리기**: 이미지를 `files/cardnews/2026-W44/01.png, 02.png …`로 넣고,
   `CARDNEWS_DATA` 배열 **맨 위**에 항목 추가 (`date`, `title`, `author`, `summary`, `slides`).
-  `slides`의 첫 장이 목록 커버가 됩니다. 4:5(1080×1350) 이미지 권장
+  `slides`의 첫 장이 목록 커버가 됩니다. 4:5(1080×1350) 이미지 권장. 끝으로 `python tools/cover-thumbs.py`를 실행합니다
 - **새 소식 추가**: `js/news-data.js`의 `NEWS_DATA` 배열 맨 위에 항목 추가
 - **활동 사진/기록 추가**: `js/news-data.js`의 `ACTIVITY_DATA` 배열에 항목 추가. 사진을 넣으려면 `images/activity/` 폴더에 파일을 넣고 그 항목에 `photo: "images/activity/파일명.jpg"` 필드만 추가하면 자동으로 카드 썸네일에 표시됨 (없으면 기본 플레이스홀더 표시)
 - **구성원 추가/변경**: `members.html`의 `person-card` 블록 복사해서 수정

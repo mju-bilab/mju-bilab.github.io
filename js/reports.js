@@ -31,8 +31,8 @@
     return list.find((x) => x !== r && (x.week === r.pair || x.pair === r.week)) || null;
   }
 
-  // The topic last picked on the report list, kept for this browser tab only, so
-  // "리포트 목록" goes back to it. Storage can be blocked: then the full list opens.
+  // The topic row a report was opened from, kept for this browser tab only, so
+  // "리포트 목록" goes back to it. Storage can be blocked: then the list opens at the top.
   const TOPIC_KEY = "bluespot-topic";
   function rememberTopic(id) {
     try {
@@ -52,7 +52,7 @@
     return "bluespot.html" + (String(q) ? "?" + q : "") + (tab ? "#" + tab : "");
   }
 
-  // The address key finds its list: weekly reports, or the 산업 분석 tab.
+  // The address key finds its list: weekly reports, or the 산업 분석 section.
   // home is where "목록" links go back to.
   function findReport(want) {
     const weekly = typeof REPORT_DATA !== "undefined" ? REPORT_DATA : [];
@@ -111,7 +111,8 @@
       </a>`;
   }
 
-  // 산업 분석 페이지에서는 챗봇 단추(js/bilab-chat.js, [data-bilab-chat])를 숨긴다. css/style.css 의 html.no-chat 규칙
+  // 산업 분석 상세·PDF 보기, 그리고 목록(bluespot.html)에서 산업 분석을 보는 동안에는 챗봇 단추(js/bilab-chat.js, [data-bilab-chat])를 숨긴다.
+  // 모양은 css/style.css 의 html.no-chat 규칙, 목록에서는 css/bluespot.css 가 단추 자리를 남긴다
   function hideChat(on) {
     document.documentElement.classList.toggle("no-chat", !!on);
   }
