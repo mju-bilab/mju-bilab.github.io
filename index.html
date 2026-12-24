@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<script>try{var t=localStorage.getItem('bilab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('bilab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BILAB | Business Intelligence Lab, Myongji University</title>
 <meta name="description" content="명지대학교 산업경영공학과 비즈니스 인텔리전스 연구실(BILAB). 데이터를 통해 비즈니스 시스템을 개선하고 혁신하는 연구를 수행합니다.">
@@ -25,6 +25,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,139 +65,124 @@
 </head>
 <body data-page="home">
 
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <div id="site-header"></div>
+<main id="main">
 
-<main>
-
-  <!-- HERO -->
-  <section class="hero">
+  <section class="hero hero-low">
     <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
-      <span class="eyebrow">Dept. of Industrial &amp; Management Engineering · Myongji University</span>
-      <h1 class="split-reveal">데이터로 비즈니스를 읽고,<br><em>더 나은 의사결정</em>을 설계합니다</h1>
+      <p class="hero-org">명지대학교 산업경영공학과</p>
+      <h1>데이터로 비즈니스를 읽고,<br><em>더 나은 의사결정</em>을 설계합니다</h1>
       <p class="lead">비즈니스 인텔리전스 연구실(BILAB)은 산업과 사회에서 발생하는 다양한 데이터를 활용하여 비즈니스 시스템을 개선하고 혁신하는 것을 연구합니다</p>
       <div class="actions">
-        <a href="research.html" class="btn btn-primary">연구 분야 살펴보기</a>
-        <a href="contact.html" class="btn btn-outline">문의하기 →</a>
+        <a href="#research" class="btn btn-primary">연구 분야 보기</a>
+        <a href="join.html" class="btn btn-outline">학부연구생 활동 보기</a>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><b id="statRefereed" data-count-suffix="편">0편</b><span>Refereed Journals</span></div>
-        <div class="stat"><b id="statConf" data-count-suffix="건">0건</b><span>Conference Papers</span></div>
-        <div class="stat"><b id="projectCount" data-count-target="8" data-count-suffix="건">0건</b><span>Research Projects</span></div>
-        <div class="stat"><b id="alumniCount" data-count-suffix="명">0명</b><span>Lab Alumni</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section>
-    <div class="wrap about-grid">
-      <div>
-        <span class="eyebrow">About the Lab</span>
-        <h2 class="split-reveal">데이터의 잠재력으로<br>비즈니스 시스템을 혁신합니다</h2>
-        <p>안녕하세요, 명지대학교 산업경영공학과 비즈니스 인텔리전스 연구실입니다. <br> <span lang="en">Welcome to Business Intelligence (BI) Laboratory in the Dept. of Industrial and Management Engineering @ Myongji University.</span></p>
-        <p>Business Intelligence(BI) 연구실은 Patent, GitHub, SF Media, Futuristic DB, Social Media, Job Posting 등 다양한 데이터로부터 해결 가능한 문제를 발굴하고, 이에 적용할 수 있는 방법론을 탐색합니다.</p>
-        <a href="members.html#director" class="btn-arrow">지도교수 소개 보기 →</a>
-      </div>
-      <div class="about-figure">
-        <div class="figcell"><b>Director</b><span>한민탁 교수</span></div>
-        <div class="figcell"><b>Founded</b><span>2021.03</span></div>
-        <div class="figcell"><b>Location</b><span>제1공학관 541호</span></div>
-        <div class="figcell"><b>Focus</b><span>Text Analytics · GNN · Agentic AI</span></div>
-        <div class="figcell"><b>Contact</b><span>mjubilab@gmail.com</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SHOWCASE: BLUE SPOT & AI OFFICE -->
-  <section class="tight soft-bg">
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="card showcase-card">
-          <span class="eyebrow">Blue Spot Magazine</span>
-          <h2>매주 발행하는 리포트와 카드뉴스</h2>
-          <p>비즈니스와 제품, 서비스, 기술의 흐름을 살펴보고 핵심 쟁점을 정리해 매주 공유합니다.</p>
-          <div class="cta-actions">
-            <a href="bluespot.html" class="btn btn-primary">리포트 보기 →</a>
-            <a href="bluespot.html#cardnews" class="btn btn-outline">카드뉴스 보기</a>
-          </div>
-        </div>
-        <div class="card showcase-card">
-          <span class="eyebrow">BI Enterprise · AI Office</span>
-          <h2>7개 부서 42명의 AI 에이전트 가상 본사</h2>
-          <p>산업 보고서와 인터랙티브 산업 지도, 입문 카드뉴스는 물론 2층 가상 캠퍼스의 운영 구조까지 AI Office에서 직접 살펴볼 수 있습니다.</p>
-          <div class="cta-actions">
-            <a href="https://mju-bilab.github.io/bi-enterprise-office/" target="_blank" rel="noopener" class="btn btn-primary">AI Office 방문하기 ↗</a>
-            <a href="https://mju-bilab.github.io/bi-enterprise-office/#archive" target="_blank" rel="noopener" class="btn btn-outline">산출물 아카이브</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH PREVIEW -->
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Research</span>
-        <h2>데이터로부터 시작되는 연구</h2>
-        <p>BILAB의 주요 연구는 다양한 데이터 소스로부터 시작되어, 해결 가능한 문제를 발굴하고 이에 적합한 방법론을 탐색하는 과정으로 이어집니다</p>
-      </div>
-      <div class="chiprow">
-        <span class="datasrc-chip">Patent</span>
-        <span class="datasrc-chip">GitHub</span>
-        <span class="datasrc-chip">SF Media</span>
-        <span class="datasrc-chip">Futuristic DB</span>
-        <span class="datasrc-chip">Social Media</span>
-        <span class="datasrc-chip">Job Posting</span>
-      </div>
-      <ul class="numlist">
-        <li><span class="n">01</span><p>이전에 없던 새로운 Data source를 발견하고 활용 가능한 형태로 변환</p></li>
-        <li><span class="n">02</span><p>Contents의 차별적 특성을 바탕으로 해결 가능한 산업·사회의 문제 발굴</p></li>
-        <li><span class="n">03</span><p>Data set의 구조적 특성에 적합한 방법론 탐색</p></li>
-        <li><span class="n">04</span><p>분석 결과물에 대한 통찰력 있는 해석 수행</p></li>
+      <ul class="facts">
+        <li><a href="publications.html#refereed">국제저널 <b data-fact="refereed"></b></a></li>
+        <li><a href="publications.html#conf">학술대회 논문 <b data-fact="conf"></b></a></li>
+        <li><a href="research.html#research-projects">연구 과제 <b data-fact="projects"></b></a></li>
+        <li><a href="members.html#alumni">졸업생 <b data-fact="alumni"></b></a></li>
       </ul>
-      <div class="mt-24"><a href="research.html" class="btn-arrow">연구 분야 자세히 보기 →</a></div>
     </div>
   </section>
 
-  <!-- NEWS -->
-  <section>
+  <section class="sec-report" aria-labelledby="h-report">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Updated News</span>
-        <h2>BILAB의 최신 소식</h2>
-        <p>학부연구생 합류, 학회 참가 등 연구실의 최신 소식을 확인하세요</p>
-      </div>
-      <div class="news-list" id="newsList"></div>
-      <div class="center-block">
-        <button id="newsMoreBtn" class="btn btn-outline">지난 소식 더 보기</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="tight">
-    <div class="wrap">
-      <div class="cta">
-        <div>
-          <h2>연구실에 궁금한 점이 있으신가요?</h2>
-          <p>지금은 학부연구생을 모집하지 않습니다. 연구와 협업에 대한 문의는 받고 있습니다</p>
+      <div class="sec-top"><h2 id="h-report">최신 Blue Spot 리포트</h2><a href="bluespot.html" class="more"><span id="reportAll">리포트 모두 보기</span> <span aria-hidden="true">→</span></a></div>
+      <div data-auto="reports">
+        <div class="fallback">
+          <p>리포트와 카드뉴스, 산업 분석은 Blue Spot 페이지에서 볼 수 있습니다.</p>
+          <div class="report-actions">
+            <a href="bluespot.html" class="btn btn-primary">리포트 목록</a>
+            <a href="bluespot.html#cardnews" class="btn btn-outline">카드뉴스 목록</a>
+            <a href="bluespot.html#industry" class="btn btn-outline">산업 분석 목록</a>
+          </div>
         </div>
-        <a href="contact.html" class="btn btn-primary">연구실 문의하기 →</a>
       </div>
     </div>
   </section>
 
+  <section class="soft-bg" aria-label="최근 논문과 연구 과제">
+    <div class="wrap work-grid">
+      <div>
+        <div class="sec-top"><h2>최근 논문</h2><a href="publications.html" class="more">전체 논문 <span aria-hidden="true">→</span></a></div>
+        <div data-auto="papers">
+          <div class="fallback"><p>학술지 논문과 학술대회 논문은 <a href="publications.html">논문 목록</a>에서 볼 수 있습니다.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-top"><h2>연구 과제</h2><a href="research.html#research-projects" class="more">전체 과제 <span aria-hidden="true">→</span></a></div>
+        <div data-auto="projects">
+          <div class="fallback"><p>연구 과제의 기간과 참여자는 <a href="research.html#research-projects">과제 목록</a>에서 볼 수 있습니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" aria-labelledby="h-research">
+    <div class="wrap">
+      <div class="sec-top"><h2 id="h-research">연구 분야</h2><a href="research.html" class="more">연구 분야 자세히 <span aria-hidden="true">→</span></a></div>
+      <p class="sec-lead">BILAB의 주요 연구는 다양한 데이터로부터 시작됩니다. 데이터를 통해 해결 가능한 문제를 발굴하고 이에 적용할 수 있는 방법론을 탐색합니다</p>
+      <div class="area-grid">
+        <div class="ri-card" data-ri="text"><canvas class="ri-canvas" aria-hidden="true"></canvas><h3 lang="en">Text Analytics</h3><p>비정형 텍스트 데이터로부터 산업·사회적 인사이트를 추출하는 방법론을 연구합니다</p></div>
+        <div class="ri-card" data-ri="graph"><canvas class="ri-canvas" aria-hidden="true"></canvas><h3 lang="en">Graph Machine Learning</h3><p>그래프 구조 데이터를 활용한 예측·추천·네트워크 분석을 연구합니다</p></div>
+        <div class="ri-card" data-ri="agent"><canvas class="ri-canvas" aria-hidden="true"></canvas><h3 lang="en">Agentic AI for R&amp;D Management</h3><p>AI 에이전트를 활용한 연구개발 관리 및 의사결정 지원을 연구합니다</p></div>
+        <div class="ri-card" data-ri="human-ai"><canvas class="ri-canvas" aria-hidden="true"></canvas><h3 lang="en">Interaction Design for Human &amp; AI</h3><p>인간과 AI의 상호작용 설계를 통한 협업 인텔리전스를 연구합니다</p></div>
+      </div>
+      <dl class="data-line"><dt>다루는 데이터</dt><dd lang="en">Patent · GitHub · SF Media · Futuristic DB · Social Media · Job Posting</dd></dl>
+    </div>
+  </section>
+
+  <section class="sec-join" aria-labelledby="h-join">
+    <div class="wrap">
+      <div class="cta join-band">
+        <div>
+          <h2 id="h-join">학부연구생 활동</h2>
+          <p><span data-recruit="home"></span><span id="joinText">주제 세미나를 매주 1회 진행하고 학술대회에서 연구를 발표합니다.</span></p>
+        </div>
+        <div class="join-actions">
+          <a href="join.html" class="btn btn-primary" data-recruit="home-link">학부연구생 활동 보기</a>
+          <a href="join.html#papers" class="btn btn-outline">학생 발표 목록</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-news" aria-label="소식과 연구실 정보">
+    <div class="wrap news-grid">
+      <div>
+        <div class="sec-top"><h2>소식</h2></div>
+        <div data-auto="news">
+          <div class="fallback"><p>소식을 불러오지 못했습니다. 자바스크립트가 켜져 있는지 확인하고 새로고침해 주세요.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-top"><h2>연구실</h2><a href="members.html#director" class="more">지도교수 소개 <span aria-hidden="true">→</span></a></div>
+        <dl class="lab-info">
+          <div><dt>지도교수</dt><dd>한민탁 교수</dd></div>
+          <div><dt>설립</dt><dd>2021.03</dd></div>
+          <div><dt>위치</dt><dd>명지대학교 자연캠퍼스 제1공학관 541호</dd></div>
+          <div><dt>이메일</dt><dd><a href="mailto:mjubilab@gmail.com">mjubilab@gmail.com</a></dd></div>
+        </dl>
+        <a class="office" href="https://mju-bilab.github.io/bi-enterprise-office/" target="_blank" rel="noopener"><b>AI Office <span aria-hidden="true">↗</span></b><span>AI 에이전트 가상 본사와 산업 보고서, 산업 지도</span></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer><div id="site-footer"></div></footer>
 
+<!-- 용량이 커서 async 로 따로 받는다. js/home.js 가 맨 위 몇 건만 쓴다 -->
+<script id="insightsData" src="js/insights-data.js" async fetchpriority="low" onerror="this.dataset.failed='1'"></script>
+<script src="js/recruit-data.js" defer></script>
 <script src="js/news-data.js" defer></script>
 <script src="js/pub-counts.js" defer></script>
 <script src="js/theme-colors.js" defer></script>
 <script src="js/components.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/reports.js" defer></script>
+<script src="js/home.js" defer></script>
 <script src="js/hero-network.js" defer></script>
 <script src="js/bilab-chat.js" data-api="https://ttcxh3bwrc37modrr2bzwxy4440vvkza.lambda-url.ap-northeast-2.on.aws" defer></script>
 </body>

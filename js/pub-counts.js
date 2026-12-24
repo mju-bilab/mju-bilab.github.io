@@ -6,6 +6,19 @@
    and otherwise fetches+parses that page once. */
 (function () {
   let cached = null;
+  const pages = {};
+
+  // One of the site's own pages, fetched and parsed once per visit. Resolves to
+  // null when it can't be read, so callers keep their fallback instead of a 0.
+  window.getSitePage = function (href) {
+    if (!pages[href]) {
+      pages[href] = fetch(href)
+        .then((res) => (res.ok ? res.text() : null))
+        .then((html) => (html ? new DOMParser().parseFromString(html, "text/html") : null))
+        .catch(() => null);
+    }
+    return pages[href];
+  };
 
   function countFrom(doc) {
     return {
@@ -21,14 +34,8 @@
       cached = countFrom(document);
       return cached;
     }
-    try {
-      const res = await fetch("publications.html");
-      const html = await res.text();
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      cached = countFrom(doc);
-    } catch (e) {
-      cached = null;
-    }
+    const doc = await window.getSitePage("publications.html");
+    cached = doc && doc.querySelector(".pub-item") ? countFrom(doc) : null;
     return cached;
   };
 })();

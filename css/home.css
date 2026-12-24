@@ -1,0 +1,205 @@
+/* 첫 화면(index.html)과 학부연구생 활동 페이지(join.html)에서만 쓰는 규칙.
+   색은 모두 style.css 의 토큰을 쓴다 */
+:root{--mark:#8fb2ff}
+.skip{position:fixed;left:16px;top:-60px;z-index:90;background:var(--card);color:var(--ink);padding:12px 18px;border-radius:8px;font-weight:700}
+.skip:focus{top:8px}
+main a:focus-visible,summary:focus-visible,main button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:focus-visible{border-radius:999px}
+.hero a:focus-visible,.pagehero a:focus-visible,.cta a:focus-visible,.topbar a:focus-visible,.topbar button:focus-visible,footer a:focus-visible,header:not(.scrolled) a:focus-visible,header:not(.scrolled) button:focus-visible{outline-color:var(--mark)}
+.btn{justify-content:center;min-height:46px;transition:background-color .15s,color .15s,border-color .15s,transform .15s}
+.btn:active{transform:scale(.96)}
+main .report-actions .btn-primary,.apply-actions .btn-primary{background:var(--accent-solid)}
+main .btn-outline{border-color:var(--dim-deco)}
+main time,.yr,.meta,.facts b{font-variant-numeric:tabular-nums}
+.brand .bt span{font-size:.75rem}
+
+[hidden]{display:none !important}
+
+/* js/home.js 가 채우는 자리. 읽는 동안에는 자리만 비워 두고, 4초가 지나거나
+   읽지 못하면 기본 안내를 보여 준다. 자바스크립트가 꺼져 있으면 바로 보인다 */
+.js [data-auto]:not([data-done]) .fallback{animation:fallback-in 1ms 4s backwards}
+@keyframes fallback-in{from{visibility:hidden}}
+/* 자료가 들어올 때 아래 구역이 밀리지 않게 비워 두는 높이 */
+.js [data-auto="reports"]:not([data-done]){min-height:450px}
+.js [data-auto="papers"]:not([data-done]){min-height:590px}
+.js [data-auto="projects"]:not([data-done]){min-height:545px}
+.js [data-auto="student-papers"]:not([data-done]){min-height:525px}
+@media (max-width:1100px){ .js [data-auto="reports"]:not([data-done]){min-height:625px} }
+@media (max-width:900px){ .js [data-auto="projects"]:not([data-done]){min-height:315px} }
+@media (max-width:760px){
+  .js [data-auto="reports"]:not([data-done]){min-height:920px}
+  .js [data-auto="papers"]:not([data-done]){min-height:780px}
+}
+.fallback .report-actions{margin-top:18px}
+.fallback p a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.js .facts b:empty{min-width:2.2em}
+
+/* 공통 */
+main>section{padding:72px 0}
+main h2{font-size:clamp(1.4rem,1.15rem + 1vw,1.8rem);line-height:1.35}
+.sec-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-bottom:24px}
+.more,.list-note a,.after p a,.work-list a,.lab-info a{color:var(--accent);font-weight:700}
+.more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.92rem}
+.list-note a,.after p a,.work-list a,.lab-info a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;display:inline-block;padding:10px 0;margin:-10px 0}
+.sec-lead{max-width:640px;margin-top:10px}
+.sec-top + .sec-lead{margin-top:-8px}
+.list-note{margin-top:20px;font-size:.92rem}
+.meta{font-size:.86rem;color:var(--muted)}
+
+/* 첫 화면: 낮춘 히어로 */
+.hero.hero-low{min-height:0;padding:130px 0 26px;display:block}
+.hero-low h1{font-size:clamp(1.9rem,1.2rem + 2.6vw,2.8rem);margin-bottom:14px}
+.hero-low p.lead{font-size:1.02rem;margin-bottom:24px}
+.hero-low .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:0 30px;margin-left:-2px}
+.facts a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 2px;color:#c9d5ea;font-size:.92rem}
+.facts b{color:#fff;font-size:1.08rem}
+
+/* 최신 리포트 */
+main>.sec-report{padding-top:48px}
+.sec-report .sec-top{margin-bottom:16px}
+.report-grid{display:grid;grid-template-columns:240px minmax(0,1fr) 330px;gap:40px;align-items:start}
+/* 표지 파일이 없으면 남색 바탕만 보인다 */
+.cover{display:block;overflow:hidden;background:var(--navy2);outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:top}
+.report-cover .cover{aspect-ratio:720/1019;border-radius:10px;box-shadow:0 14px 34px rgba(14,32,56,.18)}
+.report-main h3 a{display:inline-block;max-width:100%;padding:5px 0;margin:-5px 0}
+.report-main h3{font-size:clamp(1.35rem,1.1rem + 1vw,1.75rem);line-height:1.38;margin:8px 0 10px}
+.report-main .deck{font-size:1rem}
+.deck.long{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.points{margin-top:14px;display:grid;gap:8px}
+.points li{position:relative;padding-left:18px;color:var(--ink);font-size:.95rem}
+.points li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.report-prev{border-left:1px solid var(--line);padding-left:32px}
+.report-prev h3{font-size:.95rem;margin-bottom:4px}
+.report-prev li+li{border-top:1px solid var(--line)}
+.report-prev li a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;padding:11px 0}
+.report-prev .cover{width:56px;height:75px;border-radius:5px}
+.report-prev time{display:block;font-size:.8rem;color:var(--muted)}
+.report-prev b{font-size:.92rem;line-height:1.45;font-weight:700}
+.industry{display:block;margin-top:8px;padding:14px 16px;border-radius:10px;background:var(--soft)}
+.industry small{display:flex;gap:8px;font-size:.8rem;color:var(--accent-d);font-weight:700}
+.industry b{display:block}
+
+/* 최근 논문, 과제 */
+.work-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:64px}
+.work-grid .sec-top{margin-bottom:8px}
+.paper-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.soft-bg .paper-list li,.soft-bg .project-list li,.soft-bg .use-list>div{border-color:var(--soft2)}
+.yr{font-weight:800;color:var(--accent);font-size:.95rem;padding-top:1px}
+.paper-list h3,.project-list h3{font-size:1rem;line-height:1.5}
+.paper-list p,.project-list p{font-size:.88rem}
+.project-list li{padding:16px 0;border-top:1px solid var(--line)}
+.project-list .meta{color:var(--accent);font-weight:800}
+
+/* 연구 분야 */
+.area-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:28px}
+.area-grid h3{font-size:1.02rem;line-height:1.4;margin-bottom:6px}
+.area-grid p{font-size:.92rem}
+.data-line{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:.95rem}
+.data-line dt{font-weight:700}
+.data-line dd{color:var(--muted)}
+
+/* 학부연구생 */
+main>.sec-join{padding:0}
+.join-band{padding:44px 48px}
+.join-band h2{max-width:none}
+.join-band>div:first-child{flex:1 1 440px}
+.join-actions{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn-outline{border-color:rgba(255,255,255,.45);color:#fff}
+
+/* 소식, 연구실 */
+.news-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:64px}
+.news-grid .sec-top{min-height:44px;align-items:center;margin-bottom:8px}
+.news-min{margin-bottom:20px}
+.news-min li{display:grid;grid-template-columns:158px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:.93rem}
+.news-min li[hidden]{display:none}
+.news-min time{color:var(--muted);font-size:.86rem;padding-top:2px}
+.news-min p{color:var(--ink)}
+.lab-info>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.93rem}
+.lab-info dt{color:var(--muted)}
+.lab-info dd{color:var(--ink);overflow-wrap:anywhere}
+.office{display:block;margin-top:10px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:.88rem;color:var(--muted)}
+.office b{display:block;color:var(--ink);font-size:.95rem}
+
+/* 학부연구생 안내 */
+.pagehero.join-hero{padding:130px 0 34px}
+.join-hero h1{font-size:clamp(1.9rem,1.3rem + 2vw,2.5rem)}
+.page-nav{display:block;height:auto;border-bottom:1px solid var(--line)}
+.page-nav .wrap{display:flex;flex-wrap:wrap;gap:0 28px}
+.page-nav a{display:inline-flex;align-items:center;min-height:52px;font-weight:700;font-size:.93rem}
+.split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px}
+.work-list li{padding:20px 0;border-top:1px solid var(--line)}
+.work-list li:first-child{border-top:0;padding-top:4px}
+.work-list h3{font-size:1.1rem;margin-bottom:6px}
+.use-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:28px}
+.use-grid h3{font-size:1.1rem;margin-bottom:10px}
+.use-list>div{padding:14px 0;border-top:1px solid var(--line)}
+.use-list dt{font-weight:700}
+.use-list dd{color:var(--muted);font-size:.92rem}
+#papers .paper-list li:first-child{border-top:0;padding-top:4px}
+.older{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.older summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;color:var(--accent);list-style:none}
+.older summary::-webkit-details-marker{display:none}
+.older summary::after{content:"";width:9px;height:9px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.older[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.after{margin-top:36px}
+.after h3{font-size:1.1rem;margin-bottom:4px}
+.after ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.after li{padding:7px 14px;border-radius:8px;background:var(--soft2);font-weight:700;font-size:.9rem}
+.apply-lead{font-size:1.05rem;color:var(--ink);max-width:620px}
+.apply-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 28px}
+
+@media (hover:hover) and (pointer:fine){
+  .more:hover,.report-main h3 a:hover,.report-prev li a:hover b,.page-nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  .facts a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .industry:hover,.office:hover{background:var(--soft2)}
+  .cta .btn-outline:hover{border-color:#fff;color:#fff}
+}
+@media (max-width:1100px){
+  .report-grid{grid-template-columns:220px minmax(0,1fr);gap:32px}
+  .report-prev{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+  .report-prev ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .report-prev li+li{border-top:0}
+  .area-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:200px minmax(0,1fr);gap:36px}
+}
+@media (max-width:900px){
+  .work-grid,.news-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+}
+@media (max-width:760px){
+  main>section{padding:48px 0}
+  .wrap{padding:0 20px}
+  .hero.hero-low,.pagehero.join-hero{padding:128px 0 24px}
+  .hero-low p.lead{font-size:.98rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  main>.sec-report{padding-top:32px}
+  .report-grid{grid-template-columns:112px minmax(0,1fr);gap:18px}
+  .report-main{display:contents}
+  .report-head{align-self:center}
+  .report-body{grid-column:1/-1}
+  .report-prev ul{grid-template-columns:1fr;gap:0}
+  .report-prev li+li{border-top:1px solid var(--line)}
+  .area-grid{grid-template-columns:1fr;gap:20px}
+  .area-grid .ri-canvas{display:none}
+  .join-band{padding:32px 24px;align-items:stretch}
+  .join-actions .btn{flex:1 1 200px}
+  .split,.use-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .use-grid{gap:36px}
+  .news-min li{grid-template-columns:1fr;gap:2px}
+  .join-band>div:first-child{flex:none}
+  .page-nav .wrap{gap:0 14px}
+  .page-nav a{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn{transition:none}
+  .btn:active,.btn:hover{transform:none}
+}
+@media (min-width:1025px){
+  .menu>a,.menu .hassub>.top{min-height:44px}
+  .menu>a::after,.menu .hassub>.top::after{bottom:5px}
+}
+.hero-org,.pagehero .hero-org{margin:0 0 12px;color:var(--mark);font-weight:700;font-size:.95rem}
+.pagehero .recruit{max-width:max-content;margin-top:20px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-weight:700}
+.soft-bg .lab-info>div{border-color:var(--soft2)}
+@media (max-width:900px){ .project-list li:nth-child(n+4){display:none} }

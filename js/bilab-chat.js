@@ -1,8 +1,12 @@
 /**
  * BILAB 연구실 안내 챗봇 위젯
  *
- * 연구실 사이트 아무 페이지에나 이 한 줄만 넣으면 오른쪽 아래에 채팅 버튼이 생깁니다.
  *   <script src="bilab-chat.js" data-api="https://<함수 URL>" defer></script>
+ *
+ * 상단 줄(js/components.js)이 있는 페이지에서는 그 안의 "질문" 버튼으로 열고,
+ * 상단 줄이 없는 페이지에서는 오른쪽 아래에 떠 있는 버튼이 생깁니다.
+ * 본문에서도 data-ask 를 붙인 버튼은 모두 대화창을 엽니다.
+ * 챗봇이 있을 때만 보일 요소에는 hidden 과 data-needs-chat 을 함께 적습니다.
  *
  * 사이트 CSS와 섞이지 않도록 Shadow DOM 안에서 그립니다.
  */
@@ -43,6 +47,10 @@
     '  --botbg:#16294A; --inbg:#0A1729; }',
     '.wrap { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000;',
     '  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }',
+    // 상단 줄의 "질문" 버튼으로 여는 페이지: 떠 있는 버튼 없이 상단 줄 아래에 펼칩니다.
+    '.wrap.docked { top: 118px; bottom: auto; right: max(20px, calc(50% - 562px)); }',
+    '.wrap.docked .launch { display: none; }',
+    '.wrap.docked .panel { max-height: calc(100vh - 134px); max-height: calc(100dvh - 134px); }',
     '.launch { display: flex; align-items: center; gap: 8px; border: 0; cursor: pointer;',
     '  background: var(--accent); color: #fff; border-radius: 999px; padding: 13px 20px;',
     '  font-size: 15px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.22); }',
@@ -61,7 +69,8 @@
     '.head h2 { margin: 0; font-size: 15px; font-weight: 700; }',
     '.head p { margin: 2px 0 0; font-size: 11.5px; opacity: .85; }',
     '.close { background: transparent; border: 0; color: #fff; cursor: pointer; font-size: 22px;',
-    '  line-height: 1; padding: 4px 6px; border-radius: 8px; }',
+    '  line-height: 1; width: 44px; height: 44px; margin: -6px -10px -6px 0; border-radius: 8px; }',
+    '.close:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }',
     '.close:hover { background: rgba(255,255,255,.18); }',
     '.log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }',
     '.msg { max-width: 86%; padding: 10px 13px; border-radius: 13px; font-size: 14px; line-height: 1.62;',
@@ -99,13 +108,20 @@
     '  .launch { width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 20px; }',
     '  .launch .lbl { display: none; }',
     '  .panel { width: auto; height: calc(100vh - 24px); height: calc(100dvh - 24px); }',
+    '  .wrap.docked, .wrap.docked.open { top: 118px; right: 12px; bottom: auto; left: 12px; }',
+    '  .wrap.docked:not(.open) { display: none; }',
     '  .form textarea { font-size: 16px; } }',
+    // 높이가 낮은 화면(가로로 든 휴대폰)에서는 상단 줄 위까지 씁니다.
+    '@media (max-height: 520px) {',
+    '  .wrap.docked, .wrap.docked.open { top: 8px; }',
+    '  .wrap.docked .panel { height: calc(100vh - 16px); height: calc(100dvh - 16px); max-height: none; } }',
     '@media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }',
   ].join('\n');
 
   var host = document.createElement('div');
   host.setAttribute('data-bilab-chat', '');
   var root = host.attachShadow({ mode: 'open' });
+  host.hidden = true; // 어느 버튼으로 열지 정해질 때까지(ready) 보이지 않게
   document.body.appendChild(host);
 
   root.innerHTML =
@@ -114,7 +130,7 @@
       '<button class="launch" type="button" aria-label="' + TITLE + ' 열기" title="무엇이든 물어보세요">' +
         '<span aria-hidden="true">💬</span><span class="lbl">무엇이든 물어보세요</span>' +
       '</button>' +
-      '<section class="panel" role="dialog" aria-modal="false" aria-label="' + TITLE + '">' +
+      '<div class="panel" role="dialog" aria-modal="false" aria-label="' + TITLE + '">' +
         '<header class="head"><div><h2>' + TITLE + '</h2>' +
           '<p>연구실 자료를 근거로 답합니다</p></div>' +
           '<button class="close" type="button" aria-label="닫기">&times;</button></header>' +
@@ -125,7 +141,7 @@
           '<textarea rows="1" placeholder="궁금한 점을 적어 주세요" aria-label="질문"></textarea>' +
           '<button class="send" type="submit">보내기</button>' +
         '</form>' +
-      '</section>' +
+      '</div>' +
     '</div>';
 
   var wrap = root.querySelector('.wrap');
@@ -288,18 +304,68 @@
     }
   }
 
-  root.querySelector('.launch').addEventListener('click', function () {
-    wrap.classList.add('open');
-    panel.classList.add('open');
+  var launch = root.querySelector('.launch');
+  var closeBtn = root.querySelector('.close');
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  var opener = null; // 닫을 때 초점을 돌려줄 버튼
+
+  function isOpen() { return panel.classList.contains('open'); }
+
+  function setOpen(on) {
+    wrap.classList.toggle('open', on);
+    panel.classList.toggle('open', on);
+    document.querySelectorAll('[data-ask]').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(on));
+    });
+  }
+
+  function openPanel(from) {
+    opener = from;
+    setOpen(true);
     if (!log.children.length) addMsg('bot', GREETING);
     renderChips();
-    input.focus();
+    // 터치 화면에서는 입력창에 초점을 주면 자판이 대화창을 가리므로 닫기 버튼으로 보냅니다.
+    (canHover ? input : closeBtn).focus({ preventScroll: true });
+  }
+
+  function closePanel() {
+    if (!isOpen()) return;
+    setOpen(false);
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  launch.addEventListener('click', function () { openPanel(launch); });
+  closeBtn.addEventListener('click', closePanel);
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ask]');
+    if (b) {
+      if (isOpen()) closePanel();
+      else openPanel(b);
+    } else if (isOpen() && e.target.closest && e.target.closest('#burger')) {
+      setOpen(false); // 메뉴를 열면 대화창은 닫고, 초점은 메뉴에 둡니다.
+    }
   });
 
-  root.querySelector('.close').addEventListener('click', function () {
-    wrap.classList.remove('open');
-    panel.classList.remove('open');
-  });
+  // 상단 줄은 components.js 가 DOMContentLoaded 에 그리므로 그 뒤에 버튼을 찾습니다.
+  var started = false;
+  function ready() {
+    if (started) return;
+    started = true;
+    if (document.querySelector('header .ask-btn')) wrap.classList.add('docked');
+    document.querySelectorAll('[data-ask]').forEach(function (b) {
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('aria-expanded', 'false');
+      b.hidden = false;
+    });
+    document.querySelectorAll('[data-needs-chat]').forEach(function (el) { el.hidden = false; });
+    host.hidden = false;
+  }
+  if (document.readyState === 'complete' || document.querySelector('header .ask-btn')) ready();
+  else {
+    document.addEventListener('DOMContentLoaded', ready);
+    window.addEventListener('load', ready);
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -319,8 +385,6 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && panel.classList.contains('open')) {
-      root.querySelector('.close').click();
-    }
+    if (e.key === 'Escape' && !e.isComposing) closePanel();
   });
 })();

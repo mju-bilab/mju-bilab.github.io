@@ -1,38 +1,6 @@
-/* Page-specific rendering: news list, activity gallery, publication tabs */
+/* Page-specific rendering: activity gallery, alumni table, publication and
+   member tabs. The home and join pages are drawn by js/home.js. */
 (function () {
-  function tagLabel(tag) {
-    if (tag === "conference") return "CONFERENCE";
-    if (tag === "award") return "AWARD";
-    if (tag === "seminar") return "SEMINAR";
-    return "NEWS";
-  }
-
-  // Conference posts consistently read "...에 <이름[, 이름...]> 학부연구생이
-  // 참가하였습니다" — bold the presenting student's name(s) right before
-  // that phrase so the byline stands out from the rest of the sentence.
-  function highlightPresenters(text) {
-    return text.replace(
-      /([가-힣]{2,4}(?:,\s*[가-힣]{2,4})*)(\s*학부연구생(?:이|들이)\s*참가)/,
-      '<b class="presenter">$1</b>$2'
-    );
-  }
-
-  function newsRowHTML(n) {
-    return `
-      <div class="news-row">
-        <time>${n.date}</time>
-        <span class="tag ${n.tag}">${tagLabel(n.tag)}</span>
-        <p>${n.tag === "conference" ? highlightPresenters(n.text) : n.text}</p>
-      </div>`;
-  }
-
-  function renderNews(elId, limit) {
-    const el = document.getElementById(elId);
-    if (!el || typeof NEWS_DATA === "undefined") return;
-    const items = limit ? NEWS_DATA.slice(0, limit) : NEWS_DATA;
-    el.innerHTML = items.map(newsRowHTML).join("");
-  }
-
   // Stable colour index for a person's name. Position-based colouring
   // (nth-child) gave the same student a different colour on every card, so
   // the colour carried no information; hashing the name fixes it in place.
@@ -119,40 +87,14 @@
     if (n) el.textContent = String(n);
   }
 
-  // Same idea for the homepage "Research Projects" stat: research.html's
-  // own .tl-item list is the source of truth.
-  async function renderProjectCount() {
-    const el = document.getElementById("projectCount");
-    if (!el) return;
-    try {
-      const res = await fetch("research.html");
-      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-      const n = doc.querySelectorAll(".timeline .tl-item").length;
-      if (n) el.setAttribute("data-count-target", String(n));
-    } catch (e) {
-      /* leave whatever the markup already declares */
-    }
-  }
-
-  function renderAlumniCount(elId) {
-    const el = document.getElementById(elId);
-    if (!el || typeof ALUMNI_DATA === "undefined") return;
-    el.setAttribute("data-count-target", ALUMNI_DATA.length);
-  }
-
   // Publication counts are never hand-typed: publications.html's own
   // .pub-item markup is the source of truth (see js/pub-counts.js).
-  // Feeds the homepage hero stats and, on publications.html itself,
-  // the pagehero summary line and each group's item-count label.
+  // On publications.html it fills the pagehero summary line and each
+  // group's item-count label.
   async function initPubStats() {
     if (typeof window.getPubCounts !== "function") return;
     const counts = await window.getPubCounts();
     if (!counts) return;
-
-    const refStat = document.getElementById("statRefereed");
-    if (refStat) refStat.setAttribute("data-count-target", counts.refereed);
-    const confStat = document.getElementById("statConf");
-    if (confStat) confStat.setAttribute("data-count-target", counts.conf);
 
     const summary = document.getElementById("pubSummary");
     if (summary) {
@@ -164,141 +106,6 @@
     if (wipCount) wipCount.textContent = counts.wip + "건";
     const confCount = document.getElementById("confCount");
     if (confCount) confCount.textContent = counts.conf + "건";
-  }
-
-  // Animate any <b data-count-target="N"> from 0 to N once it scrolls
-  // into view (e.g. the hero stats), each digit rolling into place like
-  // an odometer. Falls back to the plain target value under
-  // prefers-reduced-motion or without IntersectionObserver.
-  function initCountUp() {
-    const els = document.querySelectorAll("[data-count-target]");
-    if (!els.length) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const suffixFor = (el) => el.getAttribute("data-count-suffix") || "";
-
-    // Builds a hidden "0-9" strip per digit inside `el` and returns each
-    // strip alongside the digit it should land on. A visually-hidden
-    // sr-only span carries the real "19편" text so screen readers don't
-    // have to parse ten stacked digits per window.
-    function buildOdometer(el, target, suffix) {
-      el.textContent = "";
-      el.classList.add("odo-digits");
-
-      const sr = document.createElement("span");
-      sr.className = "sr-only";
-      sr.textContent = target + suffix;
-      el.appendChild(sr);
-
-      const visual = document.createElement("span");
-      visual.className = "odo-visual";
-      visual.setAttribute("aria-hidden", "true");
-      el.appendChild(visual);
-
-      const strips = String(target)
-        .split("")
-        .map((d) => {
-          const win = document.createElement("span");
-          win.className = "odo-window";
-          const strip = document.createElement("span");
-          strip.className = "odo-strip";
-          for (let n = 0; n <= 9; n++) {
-            const s = document.createElement("span");
-            s.textContent = String(n);
-            strip.appendChild(s);
-          }
-          win.appendChild(strip);
-          visual.appendChild(win);
-          return { strip, digit: Number(d) };
-        });
-
-      if (suffix) {
-        const sfx = document.createElement("span");
-        sfx.className = "odo-suffix";
-        sfx.textContent = suffix;
-        visual.appendChild(sfx);
-      }
-      return strips;
-    }
-
-    function animate(el) {
-      const target = parseInt(el.getAttribute("data-count-target"), 10);
-      const suffix = suffixFor(el);
-      if (Number.isNaN(target)) return;
-      if (reduceMotion) {
-        el.textContent = target + suffix;
-        return;
-      }
-      const strips = buildOdometer(el, target, suffix);
-      strips.forEach(({ strip, digit }, i) => {
-        setTimeout(() => {
-          strip.style.transform = `translateY(-${digit}em)`;
-        }, 180 + i * 160);
-      });
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      els.forEach(animate);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animate(entry.target);
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    els.forEach((el) => io.observe(el));
-  }
-
-  // Appends the remaining items instead of re-rendering the whole list, so
-  // the already-visible rows never flash/rebuild — only the newly-added
-  // rows animate in (forced to the .news-row hidden state via inline style,
-  // then released a frame later so the existing .reveal-in transition on
-  // .news-row carries them in, matching how the initial page load reveals
-  // this list — see the STAGGERED GROUP REVEAL rules in css/style.css).
-  function initNewsToggle() {
-    const btn = document.getElementById("newsMoreBtn");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const el = document.getElementById("newsList");
-      if (!el || typeof NEWS_DATA === "undefined") return;
-      const shown = el.querySelectorAll(".news-row").length;
-      const rest = NEWS_DATA.slice(shown);
-      if (!rest.length) {
-        btn.style.display = "none";
-        return;
-      }
-
-      const wrap = document.createElement("div");
-      wrap.innerHTML = rest.map(newsRowHTML).join("");
-      const newRows = Array.from(wrap.children);
-
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduceMotion) {
-        newRows.forEach((row) => {
-          row.style.opacity = "0";
-          row.style.transform = "translateY(14px)";
-        });
-      }
-      newRows.forEach((row) => el.appendChild(row));
-
-      if (!reduceMotion) {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            newRows.forEach((row) => {
-              row.style.opacity = "";
-              row.style.transform = "";
-            });
-          });
-        });
-      }
-
-      btn.style.display = "none";
-    });
   }
 
   // Generic pill-tab filter: clicking a button with data-target="X" shows
@@ -332,17 +139,12 @@
     fromHash();
   }
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    renderNews("newsListPreview", 6);
-    renderNews("newsList", 8);
-    initNewsToggle();
+  document.addEventListener("DOMContentLoaded", () => {
     renderActivity("activityGrid");
     renderAlumniTable("alumniTableBody");
-    renderAlumniCount("alumniCount");
     renderMemberCount();
     initTabGroups(".pub-tabs", "data-pub-group");
     initTabGroups(".member-tabs", "data-member-group");
-    await Promise.all([renderProjectCount(), initPubStats()]);
-    initCountUp();
+    initPubStats();
   });
 })();

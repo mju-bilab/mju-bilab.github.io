@@ -7,7 +7,8 @@
 
 ```
 bilab/
-├── index.html          홈
+├── index.html          홈 (최신 리포트 · 논문 · 과제 · 소식은 js/home.js가 자동으로 채움)
+├── join.html           학부연구생 활동 (메뉴·푸터에는 없고 홈에서만 연결)
 ├── members.html         People: Director · Members · Alumni 탭 (#director / #members / #alumni)
 ├── director.html       → members.html#director 로 이동 (예전 링크·명함 QR 호환용)
 ├── research.html         연구 분야 · 연구 과제
@@ -20,10 +21,14 @@ bilab/
 ├── activity.html         Our Lab (활동 아카이브 · 세미나)
 ├── contact.html          연락처 · 지도
 ├── 404.html              오류 페이지 (GitHub Pages가 자동으로 사용)
-├── css/style.css
+├── css/style.css       공통 스타일
+├── css/home.css        홈과 join.html에서만 쓰는 스타일
 ├── js/
-│   ├── components.js       공통 헤더/푸터, 모바일 메뉴(모달), 스크롤 효과
-│   ├── main.js             뉴스/활동 렌더링, 논문·구성원 탭 필터, 자동 카운트
+│   ├── components.js       공통 헤더/푸터, 상단 "질문" 버튼, 모바일 메뉴(모달), 스크롤 효과
+│   ├── bilab-chat.js       안내 챗봇 대화창 (상단 "질문" 버튼으로 열림, 상단 줄이 없는 페이지는 떠 있는 버튼)
+│   ├── home.js             홈·join.html 자동 목록과 숫자 (리포트, 논문, 과제, 소식, 학생 발표, 졸업생)
+│   ├── recruit-data.js     학부연구생 모집 상태와 조건 (여기서만 켜고 끔)
+│   ├── main.js             활동·졸업생 렌더링, 논문·구성원 탭 필터, 자동 카운트
 │   ├── news-data.js        뉴스·활동·졸업생 데이터 (여기만 수정하면 반영됨)
 │   ├── insights-data.js    트렌드 리포트·카드뉴스 목록 (매주 여기에 한 줄씩 추가)
 │   ├── insights.js         리포트/카드뉴스 탭 전환, 최신 리포트·키워드 필터·카드 그리드, 카드뉴스 갤러리/뷰어
@@ -31,7 +36,7 @@ bilab/
 │   ├── report-detail.js    리포트 상세 페이지 (report.html)
 │   ├── report-viewer.js    리포트 PDF 뷰어 (report-view.html)
 │   ├── theme-colors.js     캔버스 일러스트용 테마별 색상 (라이트/다크 연동)
-│   ├── pub-counts.js       논문 수 단일 진실원 (publications.html 마크업을 셈)
+│   ├── pub-counts.js       논문 수 단일 진실원 (publications.html 마크업을 셈), 다른 페이지를 읽어 오는 getSitePage
 │   ├── pub-links.js        논문 PDF·DOI 링크 렌더링
 │   ├── hero-network.js     히어로 파티클 네트워크
 │   ├── pipeline-graph.js   Research 파이프라인 그래프
@@ -52,11 +57,29 @@ bilab/
 
 | 화면 | 값 | 계산 근거 |
 |---|---|---|
-| 홈 Refereed / Conference | 논문 수 | `publications.html`의 `.pub-item` 개수 (`pub-counts.js`) |
-| 홈 Research Projects | 과제 수 | `research.html`의 `.tl-item` 개수 |
-| 홈 Lab Alumni | 졸업생 수 | `ALUMNI_DATA.length` |
+| 홈 국제저널 / 학술대회 논문 | 논문 수 | `publications.html`의 `.pub-item` 개수 |
+| 홈 최근 논문 | 위 5건, 심사 중·투고 준비 편수 | `publications.html` 학술대회 목록 순서, Work in Progress의 상태 표시 |
+| 홈 연구 과제 | 과제 수, 위 5건 | `research.html`의 `.tl-item` |
+| 홈 졸업생, join 졸업 후 진로 | 졸업생 수, 진로 | `ALUMNI_DATA` (`dest`가 `-`이면 진로에서 빠짐) |
+| 홈 최신·지난 리포트, 산업 분석 | 맨 위 1건, 다음 3건, PDF가 있는 첫 산업 분석 | `REPORT_DATA`, `INDUSTRY_DATA` 순서. 한 줄 설명은 같은 `week`의 `CARDNEWS_DATA` 요약 |
+| 홈 소식 | 맨 위 3건, 나머지는 단추 | `NEWS_DATA` 순서 |
+| 홈·join 학생 발표 | 목록과 건수 | 첫 저자 이름이 `members.html`의 구성원이거나 `ALUMNI_DATA`에 있는 학술대회 논문 |
+| 홈 연구원 수 | 재학생 수 | `members.html`의 `.person-card` 개수 |
 | Members "N명이 함께하고 있습니다" | 재학생 수 | 페이지의 `.person-card` 개수 |
 | Publications 요약줄 / 그룹별 건수 | 논문 수 | `pub-counts.js` |
+
+자료를 읽지 못하면 홈과 join.html에는 숫자 대신 목록 페이지로 가는 안내가 나옵니다.
+join.html의 "하는 일"과 "다루는 데이터와 방법"은 자동이 아니므로 학생 발표가 늘면 직접 고칩니다.
+
+## 학부연구생 모집 켜고 끄기
+
+`js/recruit-data.js` 한 곳에서 바꿉니다. 기본값은 모집하지 않음(`open: false`)입니다.
+
+1. `period`, `who`, `number`, `time`, `benefit`, `submit`, `steps` 가운데 정해진 것만 적습니다. 비워 둔 항목은 화면에 나오지 않습니다
+2. `open: true`로 바꾸면 홈, 구성원 페이지, `join.html`의 문구가 함께 모집 중으로 바뀌고 `join.html`에 "모집 안내"가 나옵니다
+3. 모집이 끝나면 `open: false`로 되돌립니다
+
+HTML에 적힌 기본 문구는 모집하지 않는 상태입니다. 자바스크립트가 꺼진 브라우저에는 모집 중에도 이 문구가 보입니다.
 
 ## 로컬에서 미리보기
 

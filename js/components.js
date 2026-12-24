@@ -29,6 +29,8 @@
   const ABS = document.body && document.body.hasAttribute("data-abs-paths");
   const url = (href) => (ABS ? "/" + href : href);
 
+  // The "질문" button opens the chat panel. It stays hidden until
+  // js/bilab-chat.js finds it, so a page without the chat has no dead button.
   function headerHTML(activeKey) {
     const linkHTML = (item) => {
       const href = item.external ? item.href : url(item.href);
@@ -69,6 +71,7 @@
           <span class="bt"><b>BILAB</b><span>Business Intelligence Lab · MJU</span></span>
         </a>
         <div class="menu" id="mainMenu">${links}</div>
+        <button type="button" class="ask-btn" data-ask hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>질문</button>
         <button type="button" class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
       </nav>
     </header>`;
@@ -373,8 +376,15 @@
 
     const header = document.getElementById("siteHeader");
     const backToTopBtn = createBackToTop();
+    let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      // where the button would sit over the text (see .back-to-top in
+      // style.css) it only shows while the reader is scrolling up
+      if (backToTopBtn && Math.abs(y - lastY) > 5) {
+        backToTopBtn.classList.toggle("up", y < lastY);
+        lastY = y;
+      }
       if (header) header.classList.toggle("scrolled", y > 20);
       if (backToTopBtn) backToTopBtn.classList.toggle("show", y > 700);
     };
@@ -413,6 +423,15 @@
         setNav(!menu.classList.contains("open"), true)
       );
       overlay.addEventListener("click", () => setNav(false, true));
+
+      // The chat opens from a document-level listener, so the menu is already
+      // closed by the time the panel appears.
+      const askBtn = header.querySelector(".ask-btn");
+      if (askBtn) {
+        askBtn.addEventListener("click", () => {
+          if (menu.classList.contains("open")) setNav(false, false);
+        });
+      }
 
       document.addEventListener("keydown", (e) => {
         if (!menu.classList.contains("open")) return;
