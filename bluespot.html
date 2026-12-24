@@ -23,9 +23,9 @@
 <meta name="twitter:image" content="https://mju-bilab.github.io/images/og-bluespot.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/bluespot.css?v=4">
+<link rel="stylesheet" href="css/bluespot.css?v=5">
 <noscript><style>#bar,.bs-view{display:none}</style></noscript>
 </head>
 <body data-page="bluespot">
@@ -45,27 +45,27 @@
       <nav class="bs-tabs" aria-label="Blue Spot 자료">
         <a href="bluespot.html" data-view="weekly">리포트·카드뉴스 <span class="n" data-n="weekly"></span></a>
         <a href="#industry" data-view="industry">산업 분석 <span class="n" data-n="industry"></span></a>
-        <a href="?view=all" data-view="all">전체 목록 <span class="n" data-n="all"></span></a>
+        <a href="?view=all" data-view="all">전체 목록</a>
       </nav>
       <form class="bs-find" role="search" id="find">
         <label class="sr-only" for="q">자료 검색</label>
-        <input id="q" name="q" type="search" placeholder="낱말로 찾기 (예: 구독)" autocomplete="off" enterkeyhint="search">
-        <button type="submit" class="btn">검색</button>
+        <input id="q" name="q" type="search" placeholder="자료 검색 (예: 구독)" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="검색"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM13 13l4 4"/></svg></button>
       </form>
     </div>
   </div>
 
   <div class="bs-view" id="v-weekly">
-    <div class="wrap"><div class="topic-box">
-      <h2 class="bs-pick-h" id="h-weekly">주제 고르기</h2>
-      <div id="topicTiles" class="topic-tiles"></div>
-    </div></div>
-    <div id="topicPanel"><p class="wrap bs-loading">자료를 불러오고 있습니다</p></div>
+    <div class="wrap">
+      <h2 class="sr-only" id="h-weekly">주제별 리포트와 카드뉴스</h2>
+      <div id="topicTiles"></div>
+      <div id="topicPanel"><p class="bs-loading">자료를 불러오고 있습니다</p></div>
+    </div>
   </div>
 
   <div class="bs-view" id="v-industry" hidden>
     <div class="wrap">
-      <div class="bs-pick"><h2 class="bs-pick-h" id="h-industry">산업 고르기</h2><p>투자 권유나 종목 추천이 아닙니다</p></div>
+      <h2 class="bs-h" id="h-industry">산업별 리포트와 산업 지도</h2>
       <div id="industryBody"><p class="bs-loading">자료를 불러오고 있습니다</p></div>
       <p class="bs-office"><a href="https://mju-bilab.github.io/bi-enterprise-office/#archive" target="_blank" rel="noopener">BI Enterprise AI Office에서 전체 아카이브·카드뉴스 보기 ↗</a></p>
     </div>
@@ -82,7 +82,7 @@
 <script src="js/theme-colors.js" defer></script>
 <script src="js/components.js" defer></script>
 <script src="js/reports.js" defer></script>
-<script src="js/insights.js?v=4" defer onerror="document.querySelectorAll('.bs-loading').forEach(function(p){p.textContent='자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요'});document.getElementById('bar').hidden=true"></script>
+<script src="js/insights.js?v=5" defer onerror="document.querySelectorAll('.bs-loading').forEach(function(p){p.textContent='자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요'});document.getElementById('bar').hidden=true"></script>
 <script src="js/bilab-chat.js" data-api="https://ttcxh3bwrc37modrr2bzwxy4440vvkza.lambda-url.ap-northeast-2.on.aws" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Blue Spot 목록 페이지(bluespot.html): 리포트·카드뉴스(주제를 골라 넘겨 보기), 산업 분석, 전체 목록과 검색, 카드뉴스 창.
+/* Blue Spot 목록 페이지(bluespot.html): 리포트·카드뉴스(주제별 격자), 산업 분석, 전체 목록과 검색, 카드뉴스 창.
    자료: js/insights-data.js, 공용 함수: js/reports.js (window.BlueSpot), 모양: css/bluespot.css */
 (function () {
   "use strict";
@@ -67,27 +67,26 @@
   // → 없으면 원본 표지 → 그것도 없으면 바탕색
   const picOf = (src) => src.replace(/^(files\/(?:reports|industry)\/)([^/]+)\.\w+$/, "$1pic/$2.webp");
   const FALLBACK = "if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full}else this.remove()";
-  const img = (full, near, alt = "") => {
+  const img = (full, alt = "", first = false) => {
     if (!full) return "";
     const src = picOf(full);
-    return `<img ${near ? "data-src" : 'loading="lazy" src'}="${esc(src)}"${src === full ? "" : ` data-full="${esc(full)}"`} alt="${esc(alt)}" decoding="async" onerror="${FALLBACK}">`;
+    return `<img ${first ? 'fetchpriority="high"' : 'loading="lazy"'} src="${esc(src)}"${src === full ? "" : ` data-full="${esc(full)}"`} alt="${esc(alt)}" decoding="async" onerror="${FALLBACK}">`;
   };
-  // loading="lazy" 만으로는 가로로 숨은 그림까지 처음에 모두 받아서, 넘기는 줄 안의 그림은 직접 고른다
-  const load = (el) => { el.src = el.dataset.src; el.removeAttribute("data-src"); };
-  const loader = "IntersectionObserver" in window
-    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loader.unobserve(e.target); load(e.target); } }),
-        { rootMargin: "300px 0px", scrollMargin: "0px 400px" })
-    : null;
-  const loadNear = (root) => $$("img[data-src]", root).forEach((el) => (loader ? loader.observe(el) : load(el)));
+
+  const ICON = { prev: "M12.5 4.5 7 10l5.5 5.5", next: "M7.5 4.5 13 10l-5.5 5.5" };
+  const svg = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
 
   // 주된 단추는 리포트를 바로 펴는 "리포트 읽기". 누르는 자리를 카드 전체로 넓힌다. 카드뉴스 단추는 그 위에 따로 놓인다
   const readURL = (r) => (r.pdf ? B.viewerURL(r) : r.page || B.detailURL(r));
-  function weeklyActs(x, cardsFirst) {
+  // 대표 카드(lead)만 파란 단추를 쓰고, 나머지는 글자와 화살표로 적어 목록이 단추로 덮이지 않게 한다
+  const mainCls = (lead) => (lead ? "btn btn-primary is-main" : "go is-main");
+  function weeklyActs(x, { cardsFirst, lead } = {}) {
     const n = x.cards ? x.cards.slides.length : 0;
-    const first = cardsFirst && x.cards ? "c" : x.report ? "r" : "c";
-    const cls = (k) => (first === k ? "btn btn-primary is-main" : "btn btn-outline");
-    const r = x.report ? `<a class="${cls("r")}" href="${esc(readURL(x.report))}" data-go="report" aria-label="리포트 읽기: ${esc(x.title)}">리포트 읽기</a>` : "";
-    const c = x.cards ? `<button type="button" class="${cls("c")}" data-go="cards" aria-label="카드뉴스 보기 ${n}장: ${esc(x.title)}">카드뉴스 보기 <small>${n}장</small></button>` : "";
+    const first = (cardsFirst && x.cards) || !x.report ? "c" : "r";
+    const cls = (k) => (first === k ? mainCls(lead) : "alt");
+    const tip = (k) => (first === k ? svg(ICON.next) : "");
+    const r = x.report ? `<a class="${cls("r")}" href="${esc(readURL(x.report))}" data-go="report" aria-label="리포트 읽기: ${esc(x.title)}">리포트 읽기${tip("r")}</a>` : "";
+    const c = x.cards ? `<button type="button" class="${cls("c")}" data-go="cards" aria-label="카드뉴스 ${n}장 보기: ${esc(x.title)}">카드뉴스 ${n}장${tip("c")}</button>` : "";
     return first === "c" ? c + r : r + c;
   }
   // 표지의 "이미지: AI 생성" 글은 잘려 나가므로 목록에 따로 적는다. 그림으로 만든 표지(33·34호)도 있어 "대부분"이라고 쓴다
@@ -98,118 +97,84 @@
   const coverOf = (x) => (x.report && B.coverOf(x.report)) || (x.cards ? x.cards.slides[0] : "");
   // 7일이 지난 자료에는 "이번 주"를 쓰지 않는다
   const isNew = (x) => { const [y, m, d] = x.date.split(".").map(Number); return Date.now() - new Date(y, m - 1, d) <= 8 * 864e5; };
-  function slideCard(x) {
+  function card(x, { lead, note, cardsFirst } = {}) {
     const deck = (x.cards && x.cards.summary) || (x.report && x.report.summary) || "";
+    const points = lead && x.report ? listOf(x.report.highlights).slice(0, 2) : [];
     return `
-      <li class="cd" data-id="${esc(x.id)}">
-        <span class="cd-pic">${img(coverOf(x), true)}${x === WEEKLY[0] ? `<span class="cd-new">${isNew(x) ? "이번 주 새 자료" : "가장 최근 자료"}</span>` : ""}</span>
+      <li class="cd${lead ? " lead" : ""}" data-id="${esc(x.id)}">
+        <span class="cd-pic">${img(coverOf(x), "", lead)}</span>
         <div class="cd-body">
-          ${metaOf(x)}
-          <h3>${line(x.title)}</h3>
-          ${deck ? `<p class="cd-sum">${line(deck)}</p>` : ""}
-          <div class="cd-act">${weeklyActs(x)}</div>
+          <div class="cd-top">
+            ${lead ? `<p class="cd-new">${isNew(x) ? "이번 주 새 자료" : "가장 최근 자료"}</p>` : ""}
+            ${metaOf(x)}
+            <h3>${line(x.title)}</h3>
+            ${note ? `<p class="cd-note">${note}</p>` : deck ? `<p class="cd-sum">${line(deck)}</p>` : ""}
+            ${points.length ? `<ul class="cd-points">${points.map((t) => `<li>${line(t)}</li>`).join("")}</ul>` : ""}
+          </div>
+          <div class="cd-act">${weeklyActs(x, { cardsFirst, lead })}</div>
         </div>
       </li>`;
   }
   const isMap = (r) => !!r.page && !r.pdf;
-  const indActs = (r) => {
+  const indAct = (r, cls) => {
     const label = isMap(r) ? "산업 지도 열기" : r.pdf ? "리포트 읽기" : "소개 보기";
-    return `<a class="btn btn-primary is-main" data-go="industry" href="${esc(readURL(r))}" aria-label="${label}: ${esc(B.headTitle(r))}">${label}</a>`;
+    return `<a class="${cls}" data-go="industry" href="${esc(readURL(r))}" aria-label="${label}: ${esc(B.headTitle(r))}">${label}${cls === "alt" ? "" : svg(ICON.next)}</a>`;
   };
-  // 산업 그림: 차트는 넓은 화면의 산업 분석에서만 통째로 보이고(css .cd-chart), 글자를 읽을 수 없는 작은 자리에는 산업 이름을 쓴다
-  // 무엇을 잰 차트인지(chart)는 그림 속 글자가 작아 페이지 글자로 적는다
+  // 산업 그림: 산업 분석에서는 차트를 자르지 않고 통째로 보이고, 글자를 읽을 수 없는 작은 자리(전체 목록)에는 산업 이름을 쓴다
   // 이름은 가운뎃점 뒤에서만 줄을 바꾼다
   const plate = (r) => esc(nameOf(r)).replace(/-/g, "-\u2060").replace(/·/g, "\u2060·\u200b");
-  const indPic = (r, chart) => `<span class="cd-pic cd-ind${isMap(r) ? " is-map" : ""}"><b>${plate(r)}</b>${chart && B.coverOf(r) ? `<span class="cd-chart">${r.chart ? `<span class="cd-cap">${esc(r.chart)}</span>` : ""}${img(B.coverOf(r), false, r.chart ? `막대 차트: ${r.chart}` : "")}</span>` : ""}</span>`;
+  const indPic = (r) => `<span class="cd-pic cd-ind${isMap(r) ? " is-map" : ""}"><b>${plate(r)}</b></span>`;
   const indMeta = (r) => `<p class="cd-meta"><span class="cd-kind">${isMap(r) ? "산업 지도" : "리포트"}</span> · <time>${esc(r.date)}</time></p>`;
-  function listCard(a, { note, cardsFirst }) {
-    const x = a.x, r = a.ind;
+  // 전체 목록의 한 장
+  function listCard(a, opt) {
+    const r = a.ind;
+    if (!r) return card(a.x, opt);
     return `
-      <li class="cd" data-id="${esc(r ? r.week : x.id)}">
-        ${r ? indPic(r) : `<span class="cd-pic">${img(coverOf(x))}</span>`}
+      <li class="cd" data-id="${esc(r.week)}">
+        ${indPic(r)}
         <div class="cd-body">
           <div class="cd-top">
-            ${r ? indMeta(r) : metaOf(x)}
-            <h3>${line(r ? B.headTitle(r) : x.title)}</h3>
-            ${note ? `<p class="cd-note">${note}</p>` : ""}
+            ${indMeta(r)}
+            <h3>${line(B.headTitle(r))}</h3>
+            ${opt.note ? `<p class="cd-note">${opt.note}</p>` : ""}
           </div>
-          <div class="cd-act">${r ? indActs(r) : weeklyActs(x, cardsFirst)}</div>
+          <div class="cd-act">${indAct(r, "go is-main")}</div>
         </div>
       </li>`;
   }
 
-  /* ---------- 가로로 넘기기: 주제 카드와 카드뉴스 창이 같이 쓴다 ---------- */
-  const ICON = { prev: "M12.5 4.5 7 10l5.5 5.5", next: "M7.5 4.5 13 10l-5.5 5.5" };
-  const svg = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
-  const arrow = (dir, what) => (dir === "prev"
-    ? `<button type="button" class="ar" data-dir="-1">${svg(ICON.prev)}이전<span class="sr-only"> ${what}</span></button>`
-    : `<button type="button" class="ar" data-dir="1">다음<span class="sr-only"> ${what}</span>${svg(ICON.next)}</button>`);
-
-  function strip(root, { onMove, unit = "" } = {}) {
-    const track = $(".track", root), arrows = $$(".ar", root), pos = $(".pos", root), live = $(".live", root);
-    const items = () => [...track.children];
-    const pad = () => parseFloat(getComputedStyle(track).paddingLeft);
-    const left = (el) => el.offsetLeft - pad();
-    let said = 0;
-
+  /* ---------- 카드뉴스 창에서 가로로 넘기기 ---------- */
+  const arrow = (dir) => (dir === "prev"
+    ? `<button type="button" class="ar" data-dir="-1">${svg(ICON.prev)}이전<span class="sr-only"> 장</span></button>`
+    : `<button type="button" class="ar" data-dir="1">다음<span class="sr-only"> 장</span>${svg(ICON.next)}</button>`);
+  function strip(root, onMove) {
+    const track = $(".track", root), arrows = $$(".ar", root), pos = $(".pos", root), n = track.children.length;
     function update() {
-      const xs = items(), m = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
-      if (!xs.length || !track.clientWidth) return;
-      root.classList.toggle("fits", m <= 2);
-      arrows.forEach((b) => {
-        const end = Number(b.dataset.dir) < 0 ? x <= 2 : x >= m - 2;
-        // disabled 를 쓰면 끝에 닿는 순간 초점이 사라지므로 aria-disabled 로 둔다
-        b.setAttribute("aria-disabled", String(end));
-      });
-      const seen = xs.map((el, i) => [el, i]).filter(([el]) => {
-        const a = el.offsetLeft - x, w = el.offsetWidth;
-        return a >= -4 && a + w <= track.clientWidth + 4;
-      }).map(([, i]) => i);
-      const near = xs.reduce((best, el, i) => (Math.abs(left(el) - x) < Math.abs(left(xs[best]) - x) ? i : best), 0);
-      const a = seen.length ? seen[0] : near, b = seen.length ? seen[seen.length - 1] : near;
-      // Tab 은 지금 보이는 카드의 단추만 거친 뒤 이전·다음 단추로 간다. 숨은 카드도 화면 낭독기와 찾기에는 남는다
-      xs.forEach((el, i) => $$("[data-go]", el).forEach((g) => { g.tabIndex = i >= a && i <= b ? 0 : -1; }));
-      const text = (a === b ? a + 1 : `${a + 1}-${b + 1}`) + ` / ${xs.length}${unit}`;
-      if (pos) pos.textContent = text;
-      if (live) { clearTimeout(said); said = setTimeout(() => { live.textContent = text; }, 500); }
-      if (onMove) onMove(a, xs.length);
+      const w = track.clientWidth;
+      if (!w) return;
+      const at = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / w)));
+      root.classList.toggle("fits", n < 2);
+      // disabled 를 쓰면 끝에 닿는 순간 초점이 사라지므로 aria-disabled 로 둔다
+      arrows.forEach((b) => b.setAttribute("aria-disabled", String(Number(b.dataset.dir) < 0 ? at === 0 : at === n - 1)));
+      const text = `${at + 1} / ${n}장`;
+      if (pos.textContent !== text) pos.textContent = text;
+      onMove(at);
     }
-    const pitch = () => { const xs = items(); return xs.length > 1 ? xs[1].offsetLeft - xs[0].offsetLeft : track.clientWidth; };
     arrows.forEach((b) => b.addEventListener("click", (e) => {
       if (b.getAttribute("aria-disabled") === "true") return;
-      const step = Math.max(1, Math.floor((track.clientWidth - 2 * pad() + 26) / pitch()));
       // 키보드로 누르면(detail 0) 움직임 없이 바로 옮긴다
-      track.scrollBy({ left: Number(b.dataset.dir) * step * pitch(), behavior: e.detail ? glide() : "instant" });
+      track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth, behavior: e.detail ? glide() : "instant" });
     }));
-    // 줄 안에 초점이 있을 때만 좌우 화살표로 옆 자료의 같은 단추로 옮긴다
-    track.addEventListener("keydown", (e) => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!d || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      if (e.target === track) { track.scrollBy({ left: d * pitch(), behavior: "instant" }); return; }
-      const li = e.target.closest("li"), to = li && (d > 0 ? li.nextElementSibling : li.previousElementSibling);
-      if (to) ($(`[data-go="${e.target.dataset.go}"]`, to) || $("[data-go]", to)).focus();
-    });
-    // 초점이 간 자료는 줄 안에서 다 보이게 한다
-    track.addEventListener("focusin", (e) => {
-      const li = e.target.closest("li");
-      if (!li || !e.target.matches(":focus-visible")) return;
-      const a = li.offsetLeft - track.scrollLeft;
-      if (a < 0 || a + li.offsetWidth > track.clientWidth) track.scrollTo({ left: left(li), behavior: "instant" });
-    });
     let raf = 0;
-    track.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); saveSoon(); }); }, { passive: true });
-    if ("ResizeObserver" in window) new ResizeObserver(update).observe(track);
-    update();
-    return { track, update, show: (el) => { track.scrollTo({ left: left(el), behavior: "instant" }); update(); } };
+    track.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    return { track, update };
   }
 
-  // 고르는 단추 묶음(주제, 산업). Tab 한 번에 들어가고 화살표 키로 옮긴다
-  // 넓은 화면에서는 산업 8개, 주제 9개까지 한 줄(.one), 그보다 많으면 똑같이 나눈 두 줄(--cols)
-  function tiles(box, list, { label, panel, onPick }) {
+  // 주제 단추. Tab 한 번에 들어가고 화살표 키로 옮긴다
+  function chips(box, list, { label, panel, onPick }) {
     const n = list.length;
-    box.innerHTML = `<div class="tiles${n && n <= (list[0].items ? 9 : 8) ? " one" : ""}" style="--cols:${Math.ceil(n / 2)}" role="tablist" aria-label="${label}">${list.map((t, i) =>
-      `<button type="button" class="tile" role="tab" id="${panel}-${i}" aria-controls="${panel}" data-id="${esc(t.id)}">${esc(t.name)}${t.items ? `<span class="n">${t.items.length}편</span>` : ""}</button>`).join("")}</div>`;
+    box.innerHTML = `<div class="chips" role="tablist" aria-label="${label}">${list.map((t, i) =>
+      `<button type="button" class="chip" role="tab" id="${panel}-${i}" aria-controls="${panel}" data-id="${esc(t.id)}">${esc(t.name)} <span class="n">${t.items.length}<span class="sr-only">편</span></span></button>`).join("")}</div>`;
     const bar = box.firstElementChild;
     bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) onPick(b.dataset.id); });
     bar.addEventListener("keydown", (e) => {
@@ -218,74 +183,91 @@
       if (to === undefined || e.ctrlKey || e.altKey || e.metaKey) return;
       e.preventDefault();
       onPick(list[to].id);
-      bar.children[to].focus();
+      bar.children[to].focus({ preventScroll: true });
     });
     return (id) => $$("button", bar).forEach((b) => {
       const on = b.dataset.id === id;
       b.setAttribute("aria-selected", String(on));
       b.tabIndex = on ? 0 : -1;
-      if (on) $("#" + panel).setAttribute("aria-labelledby", b.id);
+      if (!on) return;
+      $("#" + panel).setAttribute("aria-labelledby", b.id);
+      // 휴대폰에서는 한 줄로 넘기므로 고른 주제가 보이게 한다
+      bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: "instant" });
     });
   }
 
-  /* ---------- 1. 리포트·카드뉴스: 주제 하나를 골라 넘겨 본다 ---------- */
-  let topicId = "", cards = null, markTopic;
+  /* ---------- 1. 리포트·카드뉴스: 가장 최근 한 편을 크게, 나머지는 격자로 ---------- */
+  const PAGE = 12, FIRST = 9; // 처음에는 대표 한 편 + 9편(세 칸씩 세 줄), 누를 때마다 12편 더
+  let topicId = "", wkShown = FIRST, markTopic;
   function renderWeekly() {
     const p = $("#topicPanel");
-    if (!WEEKLY.length) { p.innerHTML = `<p class="wrap bs-loading">첫 리포트를 준비하고 있습니다</p>`; return; }
+    if (!WEEKLY.length) { p.innerHTML = `<p class="bs-loading">첫 리포트를 준비하고 있습니다</p>`; return; }
     p.setAttribute("role", "tabpanel");
-    markTopic = tiles($("#topicTiles"), TILES, { label: "주제 고르기", panel: "topicPanel", onPick: (id) => { drawTopic(id); here(); } });
-    p.addEventListener("click", (e) => { if (e.target.closest(".to-list")) openAll({ topic: topicId }); });
+    markTopic = chips($("#topicTiles"), TILES, { label: "주제 고르기", panel: "topicPanel", onPick: (id) => { drawTopic(id); here(); } });
+    p.innerHTML = `<ul class="wk-grid" role="list"></ul><p class="more"><button type="button" class="btn btn-outline"></button></p><p class="cd-ai">${AI_NOTE}</p>`;
+    $(".more button", p).addEventListener("click", () => {
+      const from = $$(".wk-grid > .cd", p).length;
+      drawTopic(topicId, wkShown + PAGE, true);
+      save();
+      const next = $$(".wk-grid > .cd", p)[from];
+      if (next) $(".is-main", next).focus({ preventScroll: true });
+    });
     drawTopic("");
   }
-  function drawTopic(id) {
-    const t = tileOf(id), n = t.items.length;
+  // add: 이미 그린 카드는 두고 이어서 붙인다
+  function drawTopic(id, shownNow = FIRST, add = false) {
+    const t = tileOf(id), p = $("#topicPanel"), grid = $(".wk-grid", p);
+    const lead = t.id ? 0 : 1; // 대표 한 편은 전체 최신순에서만
     topicId = t.id;
+    wkShown = shownNow;
     markTopic(t.id);
-    const p = $("#topicPanel");
-    p.classList.remove("fits");
-    p.innerHTML = `
-      <ul class="track cards" role="list">${t.items.map(slideCard).join("")}</ul>
-      <div class="wrap pager">
-        ${arrow("prev", "자료")}<span class="pos" aria-hidden="true"></span>${arrow("next", "자료")}<span class="sr-only live" role="status"></span>
-        ${n > 3 ? `<button type="button" class="btn btn-outline to-list">${n}편 목록으로 보기</button>` : ""}
-      </div>
-      <p class="wrap cd-ai">${AI_NOTE}</p>`;
-    loadNear(p);
-    cards = strip(p, { unit: "편" });
+    const have = add ? grid.children.length : 0;
+    const html = t.items.slice(have, wkShown + lead).map((x, i) => card(x, { lead: lead && have + i === 0 })).join("");
+    if (add) grid.insertAdjacentHTML("beforeend", html); else grid.innerHTML = html;
+    const rest = t.items.length - wkShown - lead;
+    $(".more", p).hidden = rest <= 0;
+    $(".more button", p).textContent = `${Math.min(PAGE, rest)}편 더 보기`;
   }
 
-  /* ---------- 2. 산업 분석: 산업을 고르면 리포트와 지도가 함께 ---------- */
-  let industryId = GROUPS.length ? GROUPS[0].id : "", markIndustry;
-  const indCard = (r) => (!r ? "" : `
-      <article class="cd" data-id="${esc(r.week)}">
-        ${indPic(r, true)}
+  /* ---------- 2. 산업 분석: 산업 하나가 카드 하나. 차트와 함께 모두 펼쳐 둔다 ---------- */
+  // 표지 차트의 값(bars)을 화면 글자와 막대로 그린다. 그림 속 글자는 휴대폰에서 읽을 수 없다
+  function barsHTML(r) {
+    const rows = r.bars.map(([name, text]) => ({ name, text, v: parseFloat(text.replace(/,/g, "")), unit: text.replace(/[-\d.,]/g, ""), year: (name.match(/\d{4}/) || [])[0] }));
+    const last = rows.map((x) => x.year).filter(Boolean).sort().pop();
+    return `<ul class="bars" role="list">${rows.map((x) => {
+      const same = rows.filter((y) => y.unit === x.unit).map((y) => y.v); // 단위가 같은 값끼리 견준다
+      const low = Math.min(0, ...same), span = Math.max(0, ...same) - low || 1;
+      const at = (n) => (((n - low) / span) * 100).toFixed(2);
+      return `<li${x.v < 0 ? ' class="minus"' : x.year && x.year !== last ? ' class="past"' : ""}><span>${esc(x.name)}</span><i aria-hidden="true"><i style="left:${at(Math.min(0, x.v))}%;width:${((Math.abs(x.v) / span) * 100).toFixed(2)}%"></i></i><b>${esc(x.text)}</b></li>`;
+    }).join("")}</ul>${r.chart_note ? `<p class="cd-src">${esc(r.chart_note)}</p>` : ""}`;
+  }
+  function indCard(g) {
+    const r = g.report || g.map, cover = B.coverOf(r), bars = listOf(r.bars).length > 0;
+    return `
+      <li class="cd" data-id="${esc(r.week)}">
+        <div class="cd-chart${bars ? "" : " is-img"}">${r.chart ? `<p class="cd-cap">${esc(r.chart)}</p>` : ""}${bars ? barsHTML(r) : img(cover, r.chart ? `막대 차트: ${r.chart}` : "")}</div>
         <div class="cd-body">
-          <div class="cd-top">${indMeta(r)}<h3>${line(B.headTitle(r))}</h3></div>
-          <p class="cd-sum">${line(r.summary)}</p>
-          <div class="cd-act">${indActs(r)}</div>
+          <div class="cd-top">
+            <p class="cd-meta"><span class="cd-kind">${esc(g.name)}</span> · <time>${esc(r.date)}</time></p>
+            <h3>${line(B.headTitle(r))}</h3>
+            <p class="cd-sum">${line(r.summary)}</p>
+            <p class="cd-safe">투자 권유나 종목 추천이 아닙니다</p>
+          </div>
+          <div class="cd-act">${indAct(r, "go is-main")}${g.report && g.map ? indAct(g.map, "alt") : ""}</div>
         </div>
-      </article>`);
-  function drawIndustry(id) {
-    const g = GROUPS.find((x) => x.id === id) || GROUPS[0];
-    industryId = g.id;
-    markIndustry(g.id);
-    const notes = [["리포트", g.report], ["산업 지도", g.map]].filter(([, r]) => r && r.notice);
-    $("#indPanel").innerHTML = `
-      <div class="ind-pair${g.report && g.map ? "" : " one"}">${indCard(g.report)}${indCard(g.map)}</div>
-      <div class="bs-notice"><p><strong>투자 권유나 종목 추천이 아닙니다.</strong> 산업의 구조와 참여자를 공시와 공개 통계로 정리한 자료입니다</p>
-      ${notes.length ? `<details><summary>유의 사항 전문 보기</summary>${notes.map(([k, r]) => `<p><b>${k}</b> ${esc(r.notice)}</p>`).join("")}</details>` : ""}</div>`;
+      </li>`;
   }
   function renderIndustry() {
     const el = $("#industryBody");
     if (!GROUPS.length) { el.innerHTML = `<p class="bs-loading">첫 산업 분석을 준비하고 있습니다</p>`; return; }
-    el.innerHTML = `<div id="indTiles"></div><div id="indPanel" role="tabpanel"></div>`;
-    markIndustry = tiles($("#indTiles"), GROUPS, { label: "산업 고르기", panel: "indPanel", onPick: (id) => { drawIndustry(id); here(); } });
-    drawIndustry(industryId);
+    const notes = GROUPS.map((g) => [g.name, [["리포트", g.report], ["산업 지도", g.map]].filter(([, r]) => r && r.notice)]).filter(([, l]) => l.length);
+    el.innerHTML = `
+      <div class="bs-notice"><p><strong>투자 권유나 종목 추천이 아닙니다.</strong> 산업의 구조와 참여자를 공시와 공개 통계로 정리한 자료입니다</p>
+      ${notes.length ? `<details><summary>유의 사항 전문 보기</summary>${notes.map(([name, l]) => `<h3>${esc(name)}</h3>${l.map(([k, r]) => `<p><b>${k}</b> ${esc(r.notice)}</p>`).join("")}`).join("")}</details>` : ""}</div>
+      <ul class="ind-grid" role="list">${GROUPS.map(indCard).join("")}</ul>`;
   }
 
   /* ---------- 3. 전체 목록과 검색 ---------- */
-  const PAGE = 12;
   const KINDS = [["", "전체"], ["report", "리포트"], ["cardnews", "카드뉴스"], ["industry", "산업 분석"]];
   const norm = (s) => String(s || "").normalize("NFC").toLowerCase();
   const tight = (s) => norm(s).replace(/\s+/g, "");
@@ -334,7 +316,7 @@
       <ul class="all-grid" role="list"></ul>
       <p class="cd-ai" hidden>${AI_NOTE}</p>
       <div class="all-none" hidden><p>다른 낱말로 찾거나 조건을 지우고 전체 목록을 볼 수 있습니다</p><button type="button" class="btn btn-primary" data-clear>전체 목록 보기</button></div>
-      <p class="all-more"><button type="button" class="btn btn-outline"></button></p>
+      <p class="more"><button type="button" class="btn btn-outline"></button></p>
     </div>`;
     $$(".all-kinds button", all).forEach((b) => b.addEventListener("click", () => {
       filter.kind = b.dataset.kind;
@@ -352,7 +334,7 @@
       refilter();
       $("#h-all").focus({ preventScroll: true });
     }));
-    $(".all-more button", all).addEventListener("click", () => {
+    $(".more button", all).addEventListener("click", () => {
       const from = shown;
       shown += PAGE;
       drawAll(from);
@@ -367,8 +349,8 @@
     if (from) grid.insertAdjacentHTML("beforeend", html);
     else grid.innerHTML = html;
     const rest = got.length - shown;
-    $(".all-more", all).hidden = rest <= 0;
-    $(".all-more button", all).textContent = `${Math.min(PAGE, rest)}건 더 보기`;
+    $(".more", all).hidden = rest <= 0;
+    $(".more button", all).textContent = `${Math.min(PAGE, rest)}건 더 보기`;
     const t = TOPIC_LIST.find((k) => k.id === filter.topic), k = KINDS.find(([id]) => id === filter.kind);
     const q = filter.q.trim();
     const label = [t && t.name, filter.kind && k[1]].filter(Boolean).join(", ");
@@ -394,7 +376,6 @@
     Object.entries(boxes).forEach(([k, el]) => { el.hidden = k !== v; });
     $$(".bs-tabs a").forEach((a) => (a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     if (v === "all") drawAll();
-    if (v === "weekly" && cards) cards.update();
     watchAsk();
   }
   // 산업 분석을 보는 동안에는 상단 "질문" 단추를 숨긴다. 전체 목록에서는 종류로 산업 분석을 골랐을 때 숨긴다
@@ -438,42 +419,44 @@
   }
 
   /* ---------- 주소와 위치 ---------- */
-  // 주소: 처음 화면은 ?topic=, 산업 분석은 ?ind=#industry, 전체 목록은 ?view=all&kind=&topic=&q=
-  // 예전 주소 #cardnews, #industry, ?topic=, ?cn= 도 받는다
+  // 주소: 처음 화면은 ?topic=, 산업 분석은 #industry, 전체 목록은 ?view=all&kind=&topic=&q=
+  // 예전 주소 #cardnews, ?cn=, ?ind=산업#industry(그 산업 카드로 간다)도 받는다
   function urlOf(v) {
     const p = new URLSearchParams();
     if (v === "all") {
       p.set("view", "all");
       ["kind", "topic", "q"].forEach((k) => { const s = String(filter[k] || "").trim(); if (s) p.set(k, s); });
     } else if (v === "weekly" && topicId) p.set("topic", topicId);
-    else if (v === "industry" && GROUPS.length && industryId !== GROUPS[0].id) p.set("ind", industryId);
     return location.pathname + (String(p) ? "?" + p : "") + (v === "industry" ? "#industry" : "");
   }
   const put = (how, state, url) => { try { history[how](state, "", url); } catch (e) { /* 막혀 있으면 위치만 잊는다 */ } };
   let ready = false, lastItem = "", byKey = false;
   function snapshot() {
-    return { bs: 1, y: Math.round(typeY === null ? scrollY : typeY), topic: topicId, x: cards && cards.track.clientWidth ? Math.round(cards.track.scrollLeft) : keptX, ind: industryId, shown, item: lastItem, byKey };
+    return { bs: 1, y: Math.round(typeY === null ? scrollY : typeY), topic: topicId, wk: wkShown, shown, item: lastItem, byKey };
   }
   let typeY = null; // 검색칸에 첫 글자를 치면 브라우저가 화면을 올린다. 그 전의 위치
-  let keptX = 0; // 다른 화면에 있는 동안 잴 수 없는 줄 위치
   function save() {
     if (!ready) return;
     const s = snapshot();
-    keptX = s.x;
     if (dialog && dialog.open) { s.cn = vItem.id; s.slide = vAt; } // 카드뉴스 창과 보던 장도 함께 기억한다
     put("replaceState", { ...history.state, ...s });
   }
   let timer = 0;
   function saveSoon() { clearTimeout(timer); timer = setTimeout(save, 250); }
-  // 고른 주제나 산업을 주소에 적는다
+  // 고른 주제를 주소에 적는다
   function here() { put("replaceState", history.state, urlOf(view)); save(); }
 
-  function placeCards(x) { keptX = x || 0; if (cards) { cards.track.scrollTo({ left: keptX, behavior: "instant" }); cards.update(); } }
   function restore(s) {
-    if (s.ind && GROUPS.length) drawIndustry(s.ind);
-    if (WEEKLY.length) { if ((s.topic || "") !== topicId) drawTopic(s.topic || ""); placeCards(s.x); }
+    if (WEEKLY.length && ((s.topic || "") !== topicId || (s.wk || FIRST) !== wkShown)) drawTopic(s.topic || "", s.wk || FIRST);
     jump(s.y || 0);
     dock();
+    // 새로 고친 직후에는 글꼴이 오면서 줄 수가 달라져 자리가 조금 밀린다. 그 사이 움직이지 않았으면 다시 맞춘다
+    if (document.fonts && document.fonts.status === "loading") {
+      let moved = false;
+      const stop = () => { moved = true; };
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+      document.fonts.ready.then(() => { if (!moved) { jump(s.y || 0); dock(); } });
+    }
     if (s.item && s.byKey) {
       const el = $(`[data-id="${CSS.escape(s.item)}"] [data-go]`, boxes[view]);
       if (el) el.focus({ preventScroll: true });
@@ -485,7 +468,6 @@
     typeY = null;
     show(v);
     put("pushState", {}, urlOf(v));
-    if (v === "weekly") placeCards(keptX);
     toBar();
     if (byKeyboard) focusHead();
     else if (!keepFocus && v === "all") $("#h-all").focus({ preventScroll: true });
@@ -523,8 +505,6 @@
       show("all");
     } else {
       input.value = "";
-      const ind = p.get("ind");
-      if (GROUPS.some((g) => g.id === ind) && ind !== industryId) drawIndustry(ind);
       if (hash !== "industry" && WEEKLY.length && topic !== topicId) drawTopic(topic);
       show(hash === "industry" ? "industry" : "weekly");
     }
@@ -542,11 +522,16 @@
       return;
     }
     if (item) {
-      if (topic && !item.topics.includes(topic)) drawTopic("");
-      const li = $(`[data-id="${CSS.escape(item.id)}"]`, cards.track);
-      if (li) cards.show(li);
+      const list = tileOf(topic && item.topics.includes(topic) ? topic : ""), i = list.items.indexOf(item);
+      drawTopic(list.id, Math.max(FIRST, i + 1)); // 아직 펴지 않은 자리에 있으면 거기까지 편다
+      const li = $(`[data-id="${CSS.escape(item.id)}"]`, boxes.weekly);
+      if (li && i > 0) li.scrollIntoView({ block: "center", behavior: "instant" });
       openViewer(item, li && $('[data-go="cards"]', li), 0, true);
-    } else if (view !== "weekly") toBar();
+    } else if (view !== "weekly") {
+      toBar();
+      const g = view === "industry" && GROUPS.find((x) => [x.report, x.map].some((r) => r && r.week === p.get("ind")));
+      if (g) $(`[data-id="${CSS.escape((g.report || g.map).week)}"]`, boxes.industry).scrollIntoView({ block: "start", behavior: "instant" });
+    }
   }
 
   // 리포트를 읽고 "목록" 링크로 돌아오면(새로 연 주소) 떠날 때의 화면으로 되돌린다. 한 번만 쓴다
@@ -594,13 +579,13 @@
       <div class="vw-head"><b id="vwTitle">${esc(c.title)}</b><button type="button" class="vw-close">${svg("M5 5l10 10M15 5 5 15")}닫기</button></div>
       <div class="track" tabindex="0" role="group" aria-label="카드뉴스 ${n}장. 좌우 화살표로 넘깁니다">${c.slides.map((s, i) =>
         `<figure class="sl"><img src="${esc(s)}" alt="${esc((c.alts || [])[i] || `${c.title} ${i + 1}장`)}" width="800" height="1000" decoding="async" ${Math.abs(i - vAt) > 1 ? 'loading="lazy"' : ""}></figure>`).join("")}</div>
-      <div class="vw-ctl">${arrow("prev", "장")}<span class="pos" aria-live="polite"></span>${arrow("next", "장")}</div>
+      <div class="vw-ctl">${arrow("prev")}<span class="pos" aria-live="polite"></span>${arrow("next")}</div>
       ${x.report ? `<a class="btn btn-primary vw-report" data-go="report" href="${esc(readURL(x.report))}">이 주제의 리포트 읽기</a>` : ""}`;
     if (!noPush) { save(); put("pushState", { ...history.state, cn: x.id }); }
     vPushed = !noPush && !!(history.state && history.state.cn);
     dialog.showModal();
     root.classList.add("nav-open");
-    vStrip = strip(dialog, { unit: "장", onMove: (i) => { if (i !== vAt) { vAt = i; save(); } } }); // 장이 바뀔 때마다 바로 기억한다
+    vStrip = strip(dialog, (i) => { if (i !== vAt) { vAt = i; save(); } }); // 장이 바뀔 때마다 바로 기억한다
     vStrip.track.scrollTo({ left: (at || 0) * vStrip.track.clientWidth, behavior: "instant" });
     vStrip.update();
     vStrip.track.focus({ preventScroll: true });
@@ -629,9 +614,8 @@
       return;
     }
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    $('[data-n="weekly"]').textContent = WEEKLY.length + "편";
-    $('[data-n="industry"]').textContent = INDUSTRY.length + "건";
-    $('[data-n="all"]').textContent = ALL.length + "건";
+    $('[data-n="weekly"]').textContent = WEEKLY.length;
+    $('[data-n="industry"]').textContent = GROUPS.length;
     renderWeekly();
     renderIndustry();
     buildAll();

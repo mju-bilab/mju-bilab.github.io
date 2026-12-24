@@ -28,7 +28,10 @@ replaced original never keeps its old one; unchanged covers come out the same.
 Nothing has to be cut by hand. If this step is forgotten, the page falls back
 to the original cover.
 
-Needs Pillow:  pip install pillow
+Report pictures are cut from the first page of the PDF when PyMuPDF is there, so
+they stay sharp in the large card at the top; without it, from the .jpg cover.
+
+Needs Pillow:  pip install pillow pymupdf
 """
 import re
 import sys
@@ -38,6 +41,12 @@ try:
     from PIL import Image, ImageChops
 except ImportError:
     sys.exit("Pillow가 필요합니다:  pip install pillow")
+
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
+    print("PyMuPDF가 없어 리포트 그림을 작은 표지에서 자릅니다. 선명하게 하려면:  pip install pymupdf")
 
 WIDTH = 900  # px, widest picture
 QUALITY = 80
@@ -69,6 +78,17 @@ def scene(im: Image.Image) -> Image.Image | None:
     columns = list(differs.crop((0, top, w, bottom)).resize((w, 1), Image.BOX).tobytes())
     inside = [x for x, share in enumerate(columns) if share > 255 * 0.5]
     return im.crop((inside[0] + 2, top + 2, inside[-1] - 1, bottom - 1))
+
+
+def first_page(src: Path) -> Image.Image | None:
+    """The cover drawn again from the PDF, twice as wide as the .jpg."""
+    pdf = src.with_suffix(".pdf")
+    if pymupdf is None or not pdf.exists():
+        return None
+    with pymupdf.open(pdf) as doc:
+        zoom = 1440 / doc[0].rect.width
+        pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False)
+    return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 
 
 def runs(flags, start: int = 0) -> list[tuple[int, int]]:
@@ -242,6 +262,8 @@ def main() -> None:
             old = out.read_bytes() if out.exists() else b""
             with Image.open(src) as opened:
                 im = opened.convert("RGB")
+            if folder == "reports":
+                im = first_page(src) or im
             pic = chart(im, src.stem, src.stem in named) if folder == "industry" else scene(im)
             if pic is None:
                 pic = im

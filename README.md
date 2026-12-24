@@ -32,7 +32,7 @@ bilab/
 │   ├── main.js             활동·졸업생 렌더링, 논문·구성원 탭 필터, 자동 카운트
 │   ├── news-data.js        뉴스·활동·졸업생 데이터 (여기만 수정하면 반영됨)
 │   ├── insights-data.js    트렌드 리포트·카드뉴스 목록 (매주 여기에 한 줄씩 추가)
-│   ├── insights.js         Blue Spot 목록 전체: 주제 고르기, 산업 분석, 전체 목록과 검색, 카드뉴스 창, 돌아온 위치 되살리기
+│   ├── insights.js         Blue Spot 목록 전체: 주제 고르기, 산업 분석(막대), 전체 목록과 검색, 카드뉴스 창, 돌아온 위치 되살리기
 │   ├── reports.js          리포트 표지·카드 공용 헬퍼 (목록·상세 페이지가 함께 사용)
 │   ├── report-detail.js    리포트 상세 페이지 (report.html)
 │   ├── report-viewer.js    리포트 PDF 뷰어 (report-view.html)
@@ -47,7 +47,7 @@ bilab/
 ├── files/publications/index.json   논문별 PDF 파일명 + DOI
 ├── files/reports/        주간 트렌드 리포트 PDF와 표지 (예: 2026-W44.pdf, 2026-W44.jpg)
 ├── tools/report-cover.py  PDF 첫 쪽으로 리포트 표지 .jpg 만들기 (pip install pymupdf)
-├── tools/cover-thumbs.py  목록에 쓰는 표지 그림(pic/*.webp) 만들기 (pip install pillow)
+├── tools/cover-thumbs.py  목록에 쓰는 표지 그림(pic/*.webp) 만들기 (pip install pillow pymupdf)
 ├── files/industry/       산업 분석 PDF와 표지 (예: industry-01.pdf, industry-01.jpg)
 ├── files/cardnews/       주간 카드뉴스 이미지 (예: 2026-W44/01.png, 02.png …)
 ├── media/lumenizer/      Lumenizer 기능 영상(MP4·WebM)과 포스터 이미지
@@ -75,13 +75,13 @@ join.html의 "하는 일"과 "다루는 데이터와 방법"은 자동이 아니
 
 ## Blue Spot 목록 페이지
 
-- 화면은 셋입니다. 리포트·카드뉴스(주제를 고르면 그 주제만 넘겨 봄), 산업 분석, 전체 목록(검색, 종류, 주제). 자료는 모두 `js/insights-data.js`에서 나오며, 새 항목을 넣으면 세 화면과 검색에 함께 반영됩니다
+- 화면은 셋입니다. 리포트·카드뉴스(가장 최근 한 편을 크게, 나머지는 격자로. 주제를 고르면 그 주제만), 산업 분석, 전체 목록(검색, 종류, 주제). 자료는 모두 `js/insights-data.js`에서 나오며, 새 항목을 넣으면 세 화면과 검색에 함께 반영됩니다
 - "리포트 읽기"는 본문 읽기 페이지(`report-view.html`)로 바로 갑니다. 소개 페이지(`report.html`)는 읽기 페이지 위의 링크와 예전 주소로 들어갑니다
 - 같은 `week`의 리포트와 카드뉴스는 한 장으로 묶입니다. 짝이 없으면 있는 쪽만으로 한 장이 됩니다
 - 주제를 비우거나 `REPORT_TOPICS`에 없는 값을 적은 자료는 "그 밖의 자료"에 나옵니다
 - 발행일에서 8일이 지나면 "이번 주 새 자료"가 "가장 최근 자료"로 바뀝니다
-- 산업 분석은 `pair`로 이어진 보고서와 지도를 나란히 보여 줍니다. "투자 권유나 종목 추천이 아닙니다"는 `bluespot.html`과 `js/insights.js`(카드 아래, 전체 목록)에 적혀 있어 늘 보이고, `notice` 전문은 "유의 사항 전문 보기"를 펼치면 나옵니다
-- 받는 주소: `#cardnews`(카드뉴스 목록), `#industry`(산업 분석), `?ind=industry-06#industry`(그 산업), `?topic=choice`(그 주제), `?cn=2026-W44#cardnews`(그 호 카드뉴스 창), `?view=all&kind=&topic=&q=`(전체 목록)
+- 산업 분석은 산업 하나가 카드 하나이고, `pair`로 이어진 보고서와 지도의 단추가 함께 있습니다. "투자 권유나 종목 추천이 아닙니다"는 `bluespot.html`과 `js/insights.js`(산업 분석 맨 위와 카드마다, 전체 목록)에 적혀 있어 늘 보이고, `notice` 전문은 "유의 사항 전문 보기"를 펼치면 나옵니다
+- 받는 주소: `#cardnews`(카드뉴스 목록), `#industry`(산업 분석), `?ind=industry-06#industry`(그 산업 카드 자리), `?topic=choice`(그 주제), `?cn=2026-W44#cardnews`(그 호 카드뉴스 창), `?view=all&kind=&topic=&q=`(전체 목록)
 - 상단 질문 단추는 산업 분석을 보는 동안(산업 분석 화면, 전체 목록에서 "산업 분석"을 고른 때) 숨기고, 다른 화면으로 돌아오면 다시 보입니다. 산업 분석 상세와 PDF 보기에서도 숨깁니다(`js/reports.js`의 `hideChat`)
 - `js/insights.js`나 `css/bluespot.css`를 크게 고치면 `bluespot.html`의 `?v=` 숫자를 둘 다 올립니다. 방문자 브라우저에 남은 예전 파일과 섞이지 않게 하려는 것입니다
 
@@ -98,7 +98,8 @@ python tools/cover-thumbs.py
 - 빠뜨려도 원본 표지가 대신 보입니다. 다만 이미 있는 표지를 바꾸고 실행하지 않으면 예전 그림이 계속 보이니 꼭 실행합니다
 - `notice`가 없는 산업 분석이 있으면 이름을 알려 줍니다. 그 글에 투자 유의 문구를 넣습니다
 - 산업 리포트의 `chart`에는 표지 차트가 무엇을 잰 것인지 적습니다. 목록이 그림 위에 글자로 보여 주고, 그림에서는 그 줄을 뺍니다. `chart`를 넣거나 지운 뒤에는 도구를 다시 실행합니다. 비어 있으면 도구가 이름을 알려 줍니다
-- 산업 차트는 큰 화면(폭 1101px, 높이 890px 이상)의 산업 분석에서만 보이고, 그보다 작은 화면과 전체 목록에는 산업 이름이 대신 나옵니다
+- 산업 분석의 막대는 그림이 아니라 `bars`의 값으로 그립니다. 표지에 적힌 이름과 값을 글자 그대로 옮기고, 출처와 주의할 점은 `chart_note`에 적습니다. `bars`를 비우면 잘라 둔 차트 그림이 대신 보이는데 휴대폰에서는 글자를 읽기 어렵습니다. 전체 목록에는 산업 이름만 나옵니다
+- 리포트 그림은 PDF 첫 쪽에서 크게 다시 떠서 자릅니다(`pip install pymupdf`). 없으면 작은 표지에서 잘라 흐릿해집니다
 - 사진이 "이미지: AI 생성"인 표지가 많아 카드 아래에 그 사실을 적어 두었습니다. 표지를 만드는 방식이 바뀌면 `js/insights.js`의 `AI_NOTE`를 고칩니다
 
 ## 학부연구생 모집 켜고 끄기
@@ -146,7 +147,7 @@ git push -u origin main
 - **산업 분석 올리기**: PDF를 `files/industry/industry-02.pdf`처럼 넣고
   `python tools/report-cover.py files/industry/industry-02.pdf`로 표지를 만든 뒤,
   `js/insights-data.js`의 `INDUSTRY_DATA` 배열 **맨 위**에 항목 추가. 회사 이름이 나오는 글에는 `notice`(투자 유의 문구)를 꼭 넣습니다.
-  표지 차트가 무엇을 잰 것인지는 단위와 함께 `chart`에 적습니다.
+  표지 차트가 무엇을 잰 것인지는 단위와 함께 `chart`에, 막대의 값은 `bars`에, 출처와 주의할 점은 `chart_note`에 적습니다.
   **끝으로 `python tools/cover-thumbs.py`를 실행하고, 생긴 `files/industry/pic/` 그림도 함께 올립니다.** 빠뜨리면 목록 그림이 404가 되어 표지 전체가 작게 보입니다.
   목록 주소는 `bluespot.html#industry`
 - **주간 카드뉴스 올리기**: 이미지를 `files/cardnews/2026-W44/01.png, 02.png …`로 넣고,

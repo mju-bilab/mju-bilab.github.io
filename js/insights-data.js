@@ -30,6 +30,9 @@
      sources : "자료 출처"                     상세 페이지 "자료와 유의 사항"에 표시
      notice  : "투자 유의 문구"                상세 페이지와 PDF 뷰어에 표시. 회사 이름이 나오는 글에는 꼭 넣습니다
      chart   : "글로벌 전기차 배터리 사용량"       (선택) 표지 차트가 무엇을 잰 것인지. 목록에서 그림 위에 보인다. 넣은 뒤 tools/cover-thumbs.py 를 실행합니다
+     bars    : [["2024년", "92.9"], ["2025년", "104.4"]]   (선택) 표지 차트의 [이름, 값]. 표지에 적힌 글자 그대로 적으면 목록이 막대를 직접 그린다.
+               0에서 시작하고 단위가 같은 값끼리 견준다. 비우면 표지에서 자른 차트 그림을 쓴다
+     chart_note : "출처와 읽을 때 주의할 점"      (선택) bars 아래에 보이는 한 줄. 표지 차트 아래 글에서 옮긴다
      contact : "이용 안내와 정정 요청 방법"
      correction : "정정 안내"                  (선택) 올린 뒤 값을 고쳤을 때: 언제, 어디를, 무엇에서 무엇으로, 왜. 상세 페이지 "자료와 유의 사항" 맨 위에 표시
 
@@ -855,6 +858,8 @@ const INDUSTRY_DATA = [
     "author": "한민탁",
     "pdf": "files/industry/industry-08.pdf",
     "chart": "연도별 의약품 수출액 (억 달러)",
+    "bars": [["2021년", "99.3"], ["2022년", "80.9"], ["2023년", "75.7"], ["2024년", "92.9"], ["2025년", "104.4"]],
+    "chart_note": "식품의약품안전처. 2022년부터 진단기기가 의약품에서 빠졌습니다",
     "cover": "files/industry/industry-08.jpg",
     "as_of": "2026.12.24",
     "pair": "map-pharma-bio",
@@ -899,6 +904,8 @@ const INDUSTRY_DATA = [
     "author": "한민탁",
     "pdf": "files/industry/industry-07.pdf",
     "chart": "한국 화장품 수출에서 차지한 비중",
+    "bars": [["중국 2021년", "53.2%"], ["중국 2025년", "17.7%"], ["미국 2021년", "9.2%"], ["미국 2025년", "19.1%"]],
+    "chart_note": "식품의약품안전처 연간 통계로 눈길이 계산",
     "cover": "files/industry/industry-07.jpg",
     "as_of": "2026.12.24",
     "pair": "map-k-beauty",
@@ -942,6 +949,8 @@ const INDUSTRY_DATA = [
     "author": "한민탁",
     "pdf": "files/industry/industry-06.pdf",
     "chart": "글로벌 전기차(EV·PHEV·HEV) 배터리 사용량",
+    "bars": [["2021년†", "296.8 GWh"], ["2022년", "517.9 GWh"], ["2023년†", "705.5 GWh"], ["2024년", "894.4 GWh"], ["2025년", "1,187.0 GWh"]],
+    "chart_note": "SNE리서치가 다음 해 초에 발표한 값, 이후 수정치는 반영하지 않음. 막대 사이 비율은 SNE 발표 증가율과 다를 수 있음. † 보도 기준",
     "cover": "files/industry/industry-06.jpg",
     "as_of": "2026.12.22",
     "pair": "map-battery-ess",
@@ -986,6 +995,8 @@ const INDUSTRY_DATA = [
     "author": "한민탁",
     "pdf": "files/industry/industry-05.pdf",
     "chart": "연도별 한국 방산 수출 수주액 추이",
+    "bars": [["2021년", "72.5억 달러"], ["2022년", "173억 달러"], ["2023년", "135억 달러"], ["2024년", "96억 달러"], ["2025년", "154억 달러"]],
+    "chart_note": "방위사업청·국회 국방위원회·정책브리핑. 회사 이익과의 관계는 이 자료로 알 수 없습니다",
     "cover": "files/industry/industry-05.jpg",
     "as_of": "2026.12.22",
     "pair": "map-defense-aerospace",
@@ -1029,7 +1040,9 @@ const INDUSTRY_DATA = [
     ],
     "author": "한민탁",
     "pdf": "files/industry/industry-04.pdf",
-    "chart": "2025년 단계별 영업이익률 중앙값 (회색 0% 미만 · 남색 0% 이상)",
+    "chart": "2025년 단계별 영업이익률 중앙값",
+    "bars": [["제어기·피지컬 AI 7곳", "-17.9%"], ["완제품 7곳", "-7.5%"], ["로봇 SI·자동화 8곳", "5.4%"], ["수요처 6곳", "5.3%"]],
+    "chart_note": "공시로 눈길이 계산. 일곱 단계 가운데 네 단계이고, 회사 전체의 이익률이며 휴머노이드 사업만의 이익이 아닙니다",
     "cover": "files/industry/industry-04.jpg",
     "as_of": "2026.12.21",
     "pair": "map-humanoid-robot",
@@ -1073,6 +1086,8 @@ const INDUSTRY_DATA = [
     "author": "한민탁",
     "pdf": "files/industry/industry-03.pdf",
     "chart": "단계별 영업이익률 중앙값, 2023년과 2025년",
+    "bars": [["전력기기 2023년", "9.7%"], ["전력기기 2025년", "18.5%"], ["보안 2023년", "14.8%"], ["보안 2025년", "10.3%"]],
+    "chart_note": "공시로 눈길이 계산. 단계마다 상장사 6곳, 회사 전체 이익률입니다. 단계끼리 견주지 않습니다",
     "cover": "files/industry/industry-03.jpg",
     "as_of": "2026.12.21",
     "pair": "map-ai-infra",
@@ -1116,6 +1131,8 @@ const INDUSTRY_DATA = [
     ],
     "pdf": "files/industry/industry-02.pdf",
     "chart": "전체 수출에서 반도체가 차지한 비중(통관기준 잠정치)",
+    "bars": [["2023년", "15.6%"], ["2024년", "20.8%"], ["2025년", "24.4%"]],
+    "chart_note": "산업통상부 「수출입 동향」 보도자료",
     "pages": 39,
     "minutes": 71,
     "highlights": [
@@ -1166,6 +1183,8 @@ const INDUSTRY_DATA = [
     ],
     "pdf": "files/industry/industry-01.pdf",
     "chart": "2023년과 2025년 자동차 수출 대수와 수출액",
+    "bars": [["대수 2023년", "276.7만 대"], ["대수 2025년", "273.6만 대"], ["금액 2023년", "708.7억 달러"], ["금액 2025년", "719.9억 달러"]],
+    "chart_note": "산업통상부 「자동차산업 동향」(잠정). 막대는 대수끼리, 금액끼리 견줍니다",
     "pages": 37,
     "minutes": 63,
     "highlights": [
