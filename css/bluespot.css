@@ -21,6 +21,7 @@ main .btn,.vw .btn{justify-content:center;gap:6px;min-height:50px;padding:0 18px
 main .btn:active,.tile:active,.all-kinds button:active{transform:scale(.97)}
 main .btn-primary,.vw .btn-primary{background:var(--accent-solid);color:#fff}
 main .btn-outline{border-color:var(--dim);background:var(--card);color:var(--ink)}
+.nb{white-space:nowrap}
 main h3{letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:pretty}
 .bs-loading{padding:24px 0;color:var(--muted);font-size:1rem}
 .wrap.bs-loading{padding:24px 28px}
@@ -110,7 +111,7 @@ html.bs-dock .bs-bar{box-shadow:0 6px 18px rgba(14,32,56,.1)}
 .cd-chart:not(:has(img)){display:none !important}
 .cd-cap{padding:12px 18px 0;font-size:1rem;font-weight:700;line-height:1.35;color:#0E2038;text-align:left;text-wrap:pretty}
 .cd-pic .cd-chart img{flex:1 1 0;height:0;min-height:170px;object-fit:contain;padding:8px 12px 10px;box-sizing:border-box}
-@media (min-width:1101px) and (min-height:821px){
+@media (min-width:1101px) and (min-height:890px){
   /* 두 카드의 그림 줄을 맞춘다. 글자를 키워 차트 이름이 길어지면 두 그림 칸이 함께 커진다 */
   .ind-pair{grid-template-rows:auto auto;row-gap:0}
   .ind-pair .cd{display:grid;grid-row:span 2;grid-template-rows:subgrid}
@@ -119,7 +120,15 @@ html.bs-dock .bs-bar{box-shadow:0 6px 18px rgba(14,32,56,.1)}
   .cd-chart{display:flex;min-height:clamp(240px,18.5vw,266px)}
 }
 .ind-pair .cd-sum{-webkit-line-clamp:3}
-@media (min-width:1101px) and (min-height:821px) and (max-height:960px){.ind-pair .cd-sum{-webkit-line-clamp:2}} /* 제목이 두 줄이어도 단추가 첫 화면에 들어온다 */
+@media (min-width:1101px) and (min-height:821px) and (max-height:960px){
+  /* 제목이 두 줄이고 산업 단추가 두 줄이어도 "리포트 읽기"가 첫 화면에 들어온다 */
+  .ind-pair .cd-sum{-webkit-line-clamp:2}
+  #v-industry{padding-top:12px}
+  #v-industry .ind-pair{margin-top:12px}
+  #indTiles .tiles{gap:6px}
+  #indTiles .tile{min-height:46px}
+  #indTiles:has(.tiles:not(.one))~#indPanel .cd-chart{min-height:236px}
+}
 .ind-pair .cd-act .btn{flex:0 1 240px}
 .bs-notice{margin-top:18px;padding:12px 18px;border:1.5px solid var(--dim-deco);border-radius:12px;background:var(--card)}
 .bs-notice>p{color:var(--ink);font-size:1rem}
@@ -255,6 +264,7 @@ main .all-more .btn{min-width:240px}
   .topic-box .bs-pick-h{padding-top:14px;margin-bottom:0}
   .topic-tiles .tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:calc(-14px - 1.4 * 1.0625rem)}
   .topic-tiles .tile:first-child{grid-column:3}
+  .topic-tiles .tiles:has(.tile:nth-child(8):last-child) .tile:first-child{grid-column:2} /* 여덟 개면 첫 줄에 둘을 두어 하나만 남지 않게 한다 */
   /* 산업은 한 줄에 셋. 남는 것이 하나나 둘이면 마지막 줄들을 둘씩 놓아 하나만 덩그러니 남지 않게 한다 */
   #indTiles .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
   #indTiles .tile{grid-column:span 2}
@@ -265,8 +275,13 @@ main .all-more .btn{min-width:240px}
 @container (max-width:18.99rem){
   .tile:last-child:nth-child(odd){grid-column:1/-1}
 }
+/* 넓은 화면: 많아도 두 줄 안에 모두 보인다. 줄 수와 칸 수는 js/insights.js 의 tiles() */
+@container (min-width:40rem){
+  .tiles{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+}
 @container (min-width:62rem){
-  #indTiles .tiles:has(.tile:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tiles.one{display:flex}
+  .tiles.one .tile{flex:1 1 auto;min-width:0;padding:4px 10px;overflow-wrap:break-word}
 }
 @media (max-width:360px){
   .wrap{padding:0 14px}
@@ -287,10 +302,12 @@ main .all-more .btn{min-width:240px}
   .bs-bar .wrap{padding-top:8px;padding-bottom:8px}
   .bs-view{padding-top:8px}
   .tile{min-height:58px}
+  #indTiles .tiles{gap:6px}
+  #indTiles .tile{min-height:44px;padding-top:2px;padding-bottom:4px}
   .cards{padding-top:10px}
   .ind-pair{margin-top:10px}
   .cards .cd-pic{aspect-ratio:auto;height:88px}
-  .ind-pair .cd-ind{min-height:72px}
+  .ind-pair .cd-ind{min-height:56px}
   .cd-body{padding-top:10px}
   .cd-act{padding-top:10px}
   .ind-pair .cd-sum{-webkit-line-clamp:2}

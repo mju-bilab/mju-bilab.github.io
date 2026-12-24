@@ -82,6 +82,77 @@ def runs(flags, start: int = 0) -> list[tuple[int, int]]:
     return [(a + start, b + start) for a, b in out]
 
 
+def upright(far: Image.Image, blocks: list[tuple[int, int]], named: bool) -> tuple[int, int] | None:
+    """Top and bottom of a chart of upright bars, or None if any part of it is unsure.
+
+    Every bar has the same width and distance, stands on one line, and has one
+    number above it and one name below it. A bar too short to see breaks this.
+    """
+    w, h = far.size
+    low, high = int(h * 0.27), int(h * 0.85)
+    tall = high - low
+    mask = far.point(lambda v: 255 if v > 40 else 0)
+    side = mask.crop((0, low, w, high)).transpose(Image.TRANSPOSE).tobytes()  # one row for each column
+    pillars = []  # (top, foot) of the longest unbroken stretch in each column
+    for x in range(w):
+        column = side[x * tall:(x + 1) * tall]
+        best = max(column.split(b"\0"), key=len)
+        top = low + column.find(best)
+        pillars.append((top, top + len(best)) if len(best) >= h * 0.03 else None)
+    bars = [(left, right, *pillars[(left + right) // 2])
+            for left, right in runs(p is not None for p in pillars) if right - left >= w * 0.03]
+    if len(bars) < 2:
+        return None
+    wide = [right - left for left, right, _, _ in bars]
+    apart = [b[0] - a[0] for a, b in zip(bars, bars[1:])]
+    feet = [foot for *_, foot in bars]
+    if max(wide) - min(wide) > w * 0.01 or max(apart) - min(apart) > w * 0.01 or max(feet) - min(feet) > h * 0.004:
+        return None
+
+    def one_each(top: int, bottom: int) -> bool:
+        """One word for each bar, in the middle of it, and nothing else in these rows."""
+        words = []
+        strip = mask.crop((0, top, w, bottom)).transpose(Image.TRANSPOSE).tobytes()
+        size = bottom - top
+        for a, z in runs(any(strip[x * size:(x + 1) * size]) for x in range(w)):
+            if words and a - words[-1][1] < w * 0.015:
+                words[-1] = (words[-1][0], z)
+            else:
+                words.append((a, z))
+        return len(words) == len(bars) and all(
+            abs((a + z) - (left + right)) < w * 0.04 for (a, z), (left, right, _, _) in zip(words, bars))
+
+    # rows from the highest number to the foot of the bars, then the names
+    peak = min(top for _, _, top, _ in bars)
+    inside = [i for i, (a, z) in enumerate(blocks) if a < max(feet) and z > peak]
+    if not inside:
+        return None
+    first, last = inside[0], inside[-1]
+    if blocks[first][0] > peak - h * 0.01:  # a blank row between the highest number and its bar
+        first -= 1
+    if first < 1 or last + 1 >= len(blocks):
+        return None
+    top, names = blocks[first][0], blocks[last + 1]
+    if not h * 0.01 < peak - top < h * 0.045 or not h * 0.006 < names[1] - names[0] < h * 0.025 or not one_each(*names):
+        return None
+    reach = int((apart[0] - wide[0]) * 0.45)  # a number may be a little wider than its bar
+    for left, right, above, _ in bars:
+        slot = mask.crop((left - reach, top, right + reach, above - 1))
+        box = slot.getbbox()
+        if not box or not h * 0.006 < box[3] - box[1] < h * 0.035 or slot.height - box[3] > h * 0.02:
+            return None
+    # nothing at the sides, such as a scale or lines across
+    sides = ((0, top, bars[0][0] - reach, max(feet) - 4), (bars[-1][1] + reach, top, w, max(feet) - 4))
+    if any(mask.crop(box).getbbox() for box in sides):
+        return None
+    if not named:
+        above, below = blocks[first - 1]
+        if below - above > h * 0.02:
+            return None
+        top = above
+    return top - 5, names[1] + 8
+
+
 def chart(im: Image.Image, name: str, named: bool = False) -> Image.Image | None:
     """The chart or map of an industry cover, or None if the layout is new.
 
@@ -124,15 +195,21 @@ def chart(im: Image.Image, name: str, named: bool = False) -> Image.Image | None
                        for y in range(a + edge, z - edge))
 
         bars = [i for i, (a, z) in enumerate(blocks) if h * 0.27 < a and z < h * 0.85 and h * 0.015 < z - a < h * 0.06 and is_bar(a, z)]
-        if len(bars) < 2 or bars[0] < 2 or bars != list(range(bars[0], bars[-1] + 1, 2)):
+        if not bars:
+            found = upright(far, blocks, named)
+            if not found:
+                return None
+            top, bottom = found
+        elif len(bars) < 2 or bars[0] < 2 or bars != list(range(bars[0], bars[-1] + 1, 2)):
             return None
-        tall = [z - a for a, z in blocks]
-        number = min(tall[i - 1] for i in bars)
-        # a taller block above, or one as tall as a number below, may be a value
-        # whose bar is too short to see
-        if tall[bars[0] - 2] > number * 1.1 or (bars[-1] + 1 < len(blocks) and tall[bars[-1] + 1] > number * 0.8):
-            return None
-        top, bottom = blocks[bars[0] - (1 if named else 2)][0] - 5, blocks[bars[-1]][1] + 8
+        else:
+            tall = [z - a for a, z in blocks]
+            number = min(tall[i - 1] for i in bars)
+            # a taller block above, or one as tall as a number below, may be a value
+            # whose bar is too short to see
+            if tall[bars[0] - 2] > number * 1.1 or (bars[-1] + 1 < len(blocks) and tall[bars[-1] + 1] > number * 0.8):
+                return None
+            top, bottom = blocks[bars[0] - (1 if named else 2)][0] - 5, blocks[bars[-1]][1] + 8
     if top < h * 0.15 or bottom > h * 0.85 or any(ink[top:top + 2]) or any(ink[bottom - 2:bottom]):
         return None
     return im.crop((0, top, w, bottom))

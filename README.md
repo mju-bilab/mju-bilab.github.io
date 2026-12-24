@@ -94,11 +94,11 @@ python tools/cover-thumbs.py
 ```
 
 - 새 리포트나 산업 분석을 넣거나 표지를 바꾼 뒤 한 번 실행하고, 생긴 `files/reports/pic/`, `files/industry/pic/`의 파일도 함께 올립니다. 카드뉴스만 올릴 때는 필요 없습니다
-- 사진이나 차트의 자리를 찾지 못하면 표지 전체를 쓰고 파일 이름을 알려 줍니다. 산업 차트는 무엇을 잰 숫자인지 적은 줄, 숫자, 막대가 모두 들어갈 때만 자릅니다
+- 사진이나 차트의 자리를 찾지 못하면 표지 전체를 쓰고 파일 이름을 알려 줍니다. 산업 차트(가로 막대, 세로 막대)는 무엇을 잰 숫자인지 적은 줄, 숫자, 막대, 막대 이름이 모두 들어갈 때만 자릅니다
 - 빠뜨려도 원본 표지가 대신 보입니다. 다만 이미 있는 표지를 바꾸고 실행하지 않으면 예전 그림이 계속 보이니 꼭 실행합니다
 - `notice`가 없는 산업 분석이 있으면 이름을 알려 줍니다. 그 글에 투자 유의 문구를 넣습니다
 - 산업 리포트의 `chart`에는 표지 차트가 무엇을 잰 것인지 적습니다. 목록이 그림 위에 글자로 보여 주고, 그림에서는 그 줄을 뺍니다. `chart`를 넣거나 지운 뒤에는 도구를 다시 실행합니다. 비어 있으면 도구가 이름을 알려 줍니다
-- 산업 차트는 넓은 화면의 산업 분석에서만 보이고, 휴대폰과 전체 목록에는 산업 이름이 대신 나옵니다
+- 산업 차트는 큰 화면(폭 1101px, 높이 890px 이상)의 산업 분석에서만 보이고, 그보다 작은 화면과 전체 목록에는 산업 이름이 대신 나옵니다
 - 사진이 "이미지: AI 생성"인 표지가 많아 카드 아래에 그 사실을 적어 두었습니다. 표지를 만드는 방식이 바뀌면 `js/insights.js`의 `AI_NOTE`를 고칩니다
 
 ## 학부연구생 모집 켜고 끄기
@@ -141,11 +141,13 @@ git push -u origin main
 
 - **주간 트렌드 리포트 올리기**: PDF를 `files/reports/2026-W44.pdf`처럼 넣고,
   `js/insights-data.js`의 `REPORT_DATA` 배열 **맨 위**에 항목 추가
-  (`week`, `date`, `title`, `author`, `summary`, `tags`, `pdf`). 발행일이 가장 최근인 항목이 목록 맨 앞에 나옵니다. 끝으로 `python tools/cover-thumbs.py`를 실행합니다
+  (`week`, `date`, `title`, `author`, `summary`, `tags`, `pdf`). 발행일이 가장 최근인 항목이 목록 맨 앞에 나옵니다.
+  **끝으로 `python tools/cover-thumbs.py`를 실행하고, 생긴 `files/reports/pic/` 그림도 함께 올립니다**
 - **산업 분석 올리기**: PDF를 `files/industry/industry-02.pdf`처럼 넣고
   `python tools/report-cover.py files/industry/industry-02.pdf`로 표지를 만든 뒤,
   `js/insights-data.js`의 `INDUSTRY_DATA` 배열 **맨 위**에 항목 추가. 회사 이름이 나오는 글에는 `notice`(투자 유의 문구)를 꼭 넣습니다.
-  끝으로 `python tools/cover-thumbs.py`를 실행합니다.
+  표지 차트가 무엇을 잰 것인지는 단위와 함께 `chart`에 적습니다.
+  **끝으로 `python tools/cover-thumbs.py`를 실행하고, 생긴 `files/industry/pic/` 그림도 함께 올립니다.** 빠뜨리면 목록 그림이 404가 되어 표지 전체가 작게 보입니다.
   목록 주소는 `bluespot.html#industry`
 - **주간 카드뉴스 올리기**: 이미지를 `files/cardnews/2026-W44/01.png, 02.png …`로 넣고,
   `CARDNEWS_DATA` 배열 **맨 위**에 항목 추가 (`date`, `title`, `author`, `summary`, `slides`).

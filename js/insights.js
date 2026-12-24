@@ -92,6 +92,8 @@
   }
   // 표지의 "이미지: AI 생성" 글은 잘려 나가므로 목록에 따로 적는다. 그림으로 만든 표지(33·34호)도 있어 "대부분"이라고 쓴다
   const AI_NOTE = "카드의 사진은 대부분 AI로 만든 이미지입니다";
+  // "73%는", "(2025)는"처럼 기호 뒤에 붙은 말이 다음 줄로 떨어지지 않게 한다
+  const line = (s) => esc(s).replace(/[%)\]’”」』℃][가-힣]{1,3}/g, '<span class="nb">$&</span>');
   const metaOf = (x) => `<p class="cd-meta"><time>${esc(x.date)}</time>${x.report && x.report.minutes ? ` · 읽는 시간 약 ${x.report.minutes}분` : ""}</p>`;
   const coverOf = (x) => (x.report && B.coverOf(x.report)) || (x.cards ? x.cards.slides[0] : "");
   // 7일이 지난 자료에는 "이번 주"를 쓰지 않는다
@@ -103,8 +105,8 @@
         <span class="cd-pic">${img(coverOf(x), true)}${x === WEEKLY[0] ? `<span class="cd-new">${isNew(x) ? "이번 주 새 자료" : "가장 최근 자료"}</span>` : ""}</span>
         <div class="cd-body">
           ${metaOf(x)}
-          <h3>${esc(x.title)}</h3>
-          ${deck ? `<p class="cd-sum">${esc(deck)}</p>` : ""}
+          <h3>${line(x.title)}</h3>
+          ${deck ? `<p class="cd-sum">${line(deck)}</p>` : ""}
           <div class="cd-act">${weeklyActs(x)}</div>
         </div>
       </li>`;
@@ -128,7 +130,7 @@
         <div class="cd-body">
           <div class="cd-top">
             ${r ? indMeta(r) : metaOf(x)}
-            <h3>${esc(r ? B.headTitle(r) : x.title)}</h3>
+            <h3>${line(r ? B.headTitle(r) : x.title)}</h3>
             ${note ? `<p class="cd-note">${note}</p>` : ""}
           </div>
           <div class="cd-act">${r ? indActs(r) : weeklyActs(x, cardsFirst)}</div>
@@ -203,13 +205,15 @@
   }
 
   // 고르는 단추 묶음(주제, 산업). Tab 한 번에 들어가고 화살표 키로 옮긴다
+  // 넓은 화면에서는 산업 8개, 주제 9개까지 한 줄(.one), 그보다 많으면 똑같이 나눈 두 줄(--cols)
   function tiles(box, list, { label, panel, onPick }) {
-    box.innerHTML = `<div class="tiles" role="tablist" aria-label="${label}">${list.map((t, i) =>
+    const n = list.length;
+    box.innerHTML = `<div class="tiles${n && n <= (list[0].items ? 9 : 8) ? " one" : ""}" style="--cols:${Math.ceil(n / 2)}" role="tablist" aria-label="${label}">${list.map((t, i) =>
       `<button type="button" class="tile" role="tab" id="${panel}-${i}" aria-controls="${panel}" data-id="${esc(t.id)}">${esc(t.name)}${t.items ? `<span class="n">${t.items.length}편</span>` : ""}</button>`).join("")}</div>`;
     const bar = box.firstElementChild;
     bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) onPick(b.dataset.id); });
     bar.addEventListener("keydown", (e) => {
-      const n = list.length, i = $$("button", bar).findIndex((b) => b.tabIndex === 0);
+      const i = $$("button", bar).findIndex((b) => b.tabIndex === 0);
       const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
       if (to === undefined || e.ctrlKey || e.altKey || e.metaKey) return;
       e.preventDefault();
@@ -257,8 +261,8 @@
       <article class="cd" data-id="${esc(r.week)}">
         ${indPic(r, true)}
         <div class="cd-body">
-          <div class="cd-top">${indMeta(r)}<h3>${esc(B.headTitle(r))}</h3></div>
-          <p class="cd-sum">${esc(r.summary)}</p>
+          <div class="cd-top">${indMeta(r)}<h3>${line(B.headTitle(r))}</h3></div>
+          <p class="cd-sum">${line(r.summary)}</p>
           <div class="cd-act">${indActs(r)}</div>
         </div>
       </article>`);

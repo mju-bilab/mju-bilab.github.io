@@ -854,7 +854,7 @@ const INDUSTRY_DATA = [
     ],
     "author": "한민탁",
     "pdf": "files/industry/industry-08.pdf",
-    "chart": "연도별 의약품 수출액",
+    "chart": "연도별 의약품 수출액 (억 달러)",
     "cover": "files/industry/industry-08.jpg",
     "as_of": "2026.12.24",
     "pair": "map-pharma-bio",
