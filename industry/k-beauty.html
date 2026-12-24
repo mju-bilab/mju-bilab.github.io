@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<title>화장품·K-뷰티 산업 지도: 가치사슬과 정책 변수</title>
+<meta name="description" content="화장품 산업 7단계와 상장사 62곳, 수출·생산 통계, 정책 변수 9건, 조건 8개와 갈림길 15개를 정리한 지도 (v1)">
+<meta property="og:title" content="화장품·K-뷰티 산업 지도: 가치사슬과 정책 변수 · BI Enterprise">
+<meta property="og:description" content="화장품 산업 7단계와 상장사 62곳, 수출·생산 통계, 정책 변수 9건, 조건 8개와 갈림길 15개를 정리한 지도 (v1)">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg-canvas:#FFFFFF;--bg-subtle:#F8FAFC;--bg-muted:#F1F5F9;--surface:#FFFFFF;
+  --text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--link:#1D4ED8;--on-primary:#FFFFFF;
+  --border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#1E3A8A;--primary-subtle:#EFF6FF;
+  --flow:#1D4ED8;--flow-ess:#0F766E;
+  --warn-bg:#FFFBEB;--warn-border:#FCD34D;--warn-text:#92400E;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;
+  --view:#B45309;--view-txt:#92400E;
+  --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-full:9999px;
+  --dur-fast:120ms;--ease:cubic-bezier(.2,0,0,1);--touch:44px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+  --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+  --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+  --flow:#93C5FD;--flow-ess:#5EEAD4;
+  --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+  --view:#FBBF24;--view-txt:#FCD34D;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+    --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+    --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+    --flow:#93C5FD;--flow-ess:#5EEAD4;
+    --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+    --view:#FBBF24;--view-txt:#FCD34D;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg-canvas);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+.skip{position:absolute;left:var(--s4);top:-60px;z-index:200;padding:var(--s2) var(--s4);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md)}
+.skip:focus{top:var(--s2)}
+
+.top{padding:var(--s6) 0 var(--s3)}
+.back{margin:0 0 var(--s2);font-size:var(--fs-sm);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.back-links{display:flex;gap:0 var(--s4);align-items:center;flex-wrap:wrap}
+.back-links a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.pdf-pill b{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-full);background:var(--primary-subtle);border:1px solid var(--primary);color:var(--primary);font-weight:700;font-size:var(--fs-xs)}
+.back-links .pdf-pill{text-decoration:none}
+h1{font-size:var(--fs-4xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.lead{margin-top:var(--s2);max-width:860px;color:var(--text-2);font-size:var(--fs-lg);line-height:1.5}
+.meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-xs);color:var(--text-2)}
+.meta b{font-weight:600;color:var(--text)}
+.pagenav{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:var(--fs-sm)}
+.pagenav a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.btn{flex:none;min-height:var(--touch);padding:0 var(--s3);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xs);font-weight:600;color:var(--text-2);cursor:pointer}
+
+.viewbar{position:sticky;top:0;z-index:100;background:var(--bg-canvas);border-bottom:1px solid var(--border)}
+.viewbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding-top:var(--s2);padding-bottom:var(--s2)}
+.seg{display:inline-flex;gap:var(--s1);padding:var(--s1);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--bg-muted)}
+.seg button{min-height:var(--touch);padding:0 var(--s4);border:0;border-radius:var(--r-md);background:transparent;font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);border-radius:var(--r-full);background:var(--primary);vertical-align:1px}
+.now{flex:1 1 260px;min-width:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text-2)}
+.now b{color:var(--text);font-weight:600}
+
+.lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
+.lab-pub{background:var(--info-bg);border:2px solid var(--pub-border);padding:0 6px}
+.lab-calc{background:var(--bg-muted)}
+.lab-view{background:var(--warn-bg);border-color:var(--view);color:var(--view-txt)}
+.chip{display:inline-block;max-width:100%;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2)}
+a.chip{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.warn-strip{padding:var(--s2) var(--s3);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.55;color:var(--text)}
+
+.picker{margin:0 0 var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.picker h3{font-size:var(--fs-md);font-weight:700}
+.picker .hint{margin-top:2px;font-size:var(--fs-xs);color:var(--text-2)}
+.picker fieldset{margin:var(--s3) 0 0;padding:0;border:0;min-width:0}
+.picker legend{padding:0;font-size:var(--fs-xs);font-weight:700;color:var(--text-2)}
+.pk-grid{margin-top:var(--s2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.opt{position:relative;display:flex;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:block;width:100%;min-height:var(--touch);padding:var(--s2) var(--s3) var(--s2) 38px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg-canvas);font-size:var(--fs-sm);line-height:1.4}
+.opt .box::before{content:"";position:absolute;left:13px;top:12px;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:var(--r-full);background:var(--surface)}
+.opt input:checked+.box{border-color:var(--primary);background:var(--primary-subtle);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:checked+.box::before{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 4px,var(--surface) 5px)}
+.opt input:focus-visible+.box{outline:2px solid var(--focus);outline-offset:2px}
+.opt .t{display:block;font-weight:600;color:var(--text)}
+.opt .m{display:block;color:var(--text-2);font-size:var(--fs-xs)}
+
+main section{padding:var(--s10) 0 0}
+#map-sec{padding-top:var(--s5)}
+h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.sec-lead{margin-top:var(--s2);max-width:760px;color:var(--text-2);font-size:var(--fs-sm)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+.map-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg-subtle);padding:var(--s4)}
+.map-note{font-size:var(--fs-xs);color:var(--text-2);line-height:1.55;margin-bottom:var(--s3)}
+.map-card>.warn-strip{margin-bottom:var(--s3)}
+.legend-bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--s3);align-items:center}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line i{display:inline-block;width:26px;height:0;border-top:2px solid var(--flow)}
+.lg-line.ret i{border-top:2px dashed var(--flow-ess)}
+.lg-line.ext i{width:22px;height:12px;border:1px dashed var(--border-strong);border-radius:3px}
+.map-hint{margin:0 0 var(--s2);font-size:var(--fs-xs);font-weight:600;color:var(--link)}
+.map-wrap{position:relative}
+.map-wrap.more::after{content:"";position:absolute;inset:0 0 0 auto;width:28px;background:linear-gradient(to left,var(--bg-subtle),transparent);pointer-events:none}
+.svg-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+svg.ind-map{width:100%;min-width:700px;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g.static{cursor:default}
+.node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
+.node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.5}
+.node-g.reach .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.node-g.none .box-rect{fill:var(--bg-subtle);stroke:var(--border)}
+.node-g.none text{fill:var(--text-m)}
+.node-g:focus-visible{outline:none}
+.node-g:focus-visible .box-rect{stroke:var(--focus);stroke-width:3.5}
+.out-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 3}
+.e-path{fill:none;stroke:var(--flow);stroke-width:1.6}
+.e-path.device{stroke:var(--flow-ess);stroke-dasharray:6 4}
+.e-path.hi{stroke-width:3}
+.e-path.dim{opacity:.38}
+
+.reach-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
+.reach-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
+.reach-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.5}
+.reach-row p{margin-top:4px;color:var(--text-2)}
+
+.detail-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5);position:sticky;top:76px;max-height:max(420px,calc(100vh - 230px));overflow-y:auto}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2)}
+.detail-head .acts{display:flex;gap:var(--s1);flex:none}
+.detail-card h3{font-size:var(--fs-xl);font-weight:700;line-height:1.3}
+.detail-sub{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--text-2)}
+.guide-list{margin-top:var(--s3);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm)}
+.guide-sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+.guide-sec h4{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.guide-sec p{font-size:var(--fs-sm);color:var(--text-2)}
+.guide-sec p+p{margin-top:var(--s1)}
+.fine{font-size:var(--fs-xs)!important}
+.only-narrow{display:none}
+
+.mini{width:100%;margin-top:var(--s2);border-collapse:collapse;font-size:var(--fs-xs)}
+.mini th,.mini td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:right}
+.mini th:first-child{text-align:left}
+.mini th{color:var(--text-2);font-weight:600}
+
+.edge-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.edge-ul li{padding:var(--s2) var(--s3);background:var(--bg-muted);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.5}
+.edge-ul b{display:block}
+
+.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.tbl-hint{display:none;margin:0 0 var(--s2);font-size:var(--fs-xs);color:var(--text-2)}
+.tbl-scroll{margin-top:var(--s3);padding:0;overflow-x:auto;overscroll-behavior-x:contain}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);line-height:1.55}
+table.tbl th,table.tbl td{padding:var(--s3);border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;background:var(--bg-muted)}
+.sub{font-size:var(--fs-xs);color:var(--text-2);margin-top:4px}
+.nw{white-space:nowrap}
+#driverTbl th:nth-child(1){width:104px}
+#driverTbl th:nth-child(3){width:220px}
+#driverTbl th:nth-child(4){width:230px}
+#sourceTbl th:nth-child(2){width:220px}
+#sourceTbl th:nth-child(3){width:200px}
+#sourceTbl th:nth-child(4){width:120px}
+.url{overflow-wrap:anywhere;word-break:break-all;font-size:var(--fs-xs)}
+.fbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.fchip{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:var(--r-full);min-height:var(--touch);padding:0 var(--s4);font-size:var(--fs-xs);font-weight:600;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.read-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.read-grid h3{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-md);font-weight:700}
+.read-grid p{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.gloss-item{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4)}
+.gloss-item dt{font-weight:700;font-size:var(--fs-sm)}
+.gloss-item dd{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--text-2)}
+.notice-ul{padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.sub-h{margin-top:var(--s6);font-size:var(--fs-lg);font-weight:700}
+footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
+
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{border-color:var(--primary);color:var(--text)}
+  .fchip:hover,.opt:hover .box{border-color:var(--primary)}
+  .node-g:not(.static):not(.selected):hover .box-rect{stroke:var(--primary);stroke-width:2.25}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.fchip{transition:transform var(--dur-fast) var(--ease)}
+  .btn:active,.fchip:active{transform:scale(.96)}
+}
+@media (max-width:1024px){
+  .map-grid{grid-template-columns:minmax(0,1fr)}
+  .detail-card{position:static;max-height:none;overflow-y:visible}
+  .only-narrow{display:inline-flex;align-items:center}
+  a.chip{min-height:var(--touch)}
+}
+@media (max-width:1023px){
+  #driverTbl{--c2:clamp(200px,calc(100vw - 134px),400px);width:calc(494px + var(--c2));min-width:100%}
+  #driverTbl th:nth-child(1){width:92px}
+  #driverTbl th:nth-child(2){width:var(--c2)}
+  #driverTbl th:nth-child(3){width:190px}
+  #driverTbl th:nth-child(4){width:212px}
+  #sourceTbl{min-width:760px}
+  #sourceTbl th:nth-child(2){width:170px}
+  #sourceTbl th:nth-child(3){width:150px}
+  #sourceTbl th:nth-child(4){width:110px}
+  .tbl-hint{display:block}
+}
+@media (max-width:767px){
+  .wrap{padding:0 var(--s4)}
+  .top{padding:var(--s3) 0 var(--s2)}
+  h1{font-size:var(--fs-2xl)}
+  .lead{font-size:var(--fs-sm)}
+  .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+  .now{flex-basis:100%}
+  svg.ind-map{min-width:780px}
+  .map-card{padding:var(--s3)}
+  .picker,.detail-card,.card{padding:var(--s4)}
+  .card.tbl-scroll{padding:0}
+  .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt .box{padding:var(--s2) var(--s2) var(--s2) 32px}
+  .opt .box::before{left:9px}
+  .read-grid{grid-template-columns:minmax(0,1fr)}
+  html{scroll-padding-top:128px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top-notice{margin-top:var(--s3);max-width:860px;font-size:var(--fs-sm)}
+.picker>.warn-strip{margin-bottom:var(--s3)}
+.picker>.btn{margin-top:var(--s3)}
+.br-list{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.lg-none{display:inline-flex;align-items:center;gap:6px}
+.lg-none i{width:22px;height:12px;border:1px solid var(--border);border-radius:3px;background:var(--bg-subtle)}
+.st{display:inline-block;padding:1px 8px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:700;line-height:1.5;white-space:nowrap;color:var(--text);background:var(--bg-canvas)}
+.st-on{border-color:var(--primary);background:var(--primary-subtle)}
+.st-due{border-style:dashed;border-color:var(--primary)}
+.st-prop{border-style:dotted;border-width:2px}
+.st-if{border-color:var(--border-strong);background:var(--bg-muted)}
+.st-date{white-space:normal;border-color:var(--primary)}
+.st-row{margin-bottom:var(--s1);line-height:1.6}
+.st-t{font-size:var(--fs-xs);font-weight:400;color:var(--text-2)}
+.date-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.5}
+.date-ul li{padding-left:var(--s2);border-left:2px solid var(--border)}
+.date-ul b{display:block}
+details{margin-top:var(--s1)}
+summary{display:inline-flex;align-items:center;min-height:var(--touch);cursor:pointer;color:var(--link);font-size:var(--fs-sm);font-weight:600}
+details p+p{margin-top:var(--s2)}
+.bars{display:flex;align-items:flex-end;gap:var(--s3);margin:var(--s3) 0}
+.bar{flex:1 1 0;min-width:0;max-width:96px;text-align:center;font-size:var(--fs-xs);color:var(--text-2)}
+.bar b{display:block;font-size:var(--fs-sm);color:var(--text)}
+.bar i{display:block;margin:2px 0 4px;border-bottom:1px solid var(--border-strong);background:var(--flow);border-radius:3px 3px 0 0}
+.big-stat{color:var(--text-2)}
+.guide-sec .big-stat strong{font-size:var(--fs-2xl);color:var(--text)}
+.hidden-box{margin-top:var(--s2);padding:var(--s3);border:1px dashed var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted);font-size:var(--fs-sm)}
+.hidden-box p{margin-top:var(--s1);font-size:var(--fs-xs)}
+.name-ul{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s3);border-top:1px solid var(--border)}
+.name-ul li{padding:6px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.stat-chart{margin-top:var(--s3)}
+.stat-chart h3{font-size:var(--fs-md);font-weight:700}
+.val{margin-top:2px;font-size:var(--fs-md);font-weight:700;line-height:1.5}
+#statTbl th:nth-child(1){width:210px}
+#statTbl th:nth-child(3){width:320px}
+#statTbl th:nth-child(4){width:240px}
+@media (min-width:1024px){
+  #driverTbl th:nth-child(1){width:92px}
+  #driverTbl th:nth-child(3){width:270px}
+  #driverTbl th:nth-child(4){width:250px}
+}
+@media (max-width:1023px){
+  #statTbl{min-width:820px}
+  #statTbl th:nth-child(1){width:170px}
+  #statTbl th:nth-child(3){width:230px}
+  #statTbl th:nth-child(4){width:190px}
+}
+@media (max-width:767px){.br-list{grid-template-columns:minmax(0,1fr)}}
+#sourceTbl th:nth-child(4){width:210px}
+@media (max-width:1023px){#sourceTbl{min-width:860px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#map-sec">지도로 바로 가기</a>
+<header class="top">
+  <div class="wrap">
+    <div class="back">
+      <div class="back-links">
+        <a href="../bluespot.html#industry">← BI Enterprise 산업 분석 목록</a>
+        <a class="pdf-pill" href="https://mju-bilab.github.io/files/industry/industry-07.pdf" target="_blank" rel="noopener"><b>7호 화장품·K-뷰티 보고서 (PDF) ↗</b></a>
+        <a href="./battery-ess.html">6호 2차전지·ESS 편 ↗</a>
+        <a href="./defense-aerospace.html">5호 방산·우주항공 편 ↗</a>
+        <a href="./humanoid-robot.html">4호 휴머노이드 편 ↗</a>
+        <a href="./ai-infra.html">3호 AI 인프라 편 ↗</a>
+        <a href="./semiconductor.html">2호 반도체 편 ↗</a>
+        <a href="./automotive.html">1호 자동차 편 ↗</a>
+      </div>
+      <button type="button" class="btn" id="themeToggle">화면 테마 전환</button>
+    </div>
+    <h1>화장품·K-뷰티 산업 지도: 가치사슬과 정책 변수</h1>
+    <p class="lead">원료부터 수출 플랫폼까지 일곱 단계로 나눠 그린 지도입니다. 단계마다 하는 일, 공시에서 읽을 것과 알 수 없는 것, 2025 사업보고서로 확인한 상장사 이름을 보여 줍니다.</p>
+    <p class="warn-strip top-notice" id="topNotice">이 자료는 산업을 공부하기 위한 것으로 투자 조언이 아닙니다. 회사나 제품을 추천하거나 평가하지 않으며, 화장품과 기기의 효능을 다루지 않습니다.</p>
+    <div class="meta">
+      <span>공시·통계·제도 기준일 <b>2026-12-24</b></span>
+      <span>근거 보고서 <b>BIE-RPT-2026-018</b></span>
+      <span>무료 · 광고 없음</span>
+    </div>
+    <nav class="pagenav" aria-label="페이지 안 이동">
+      <a href="#map-sec">산업 지도</a>
+      <a href="#stats">통계</a>
+      <a href="#schedule">변수 표 (9건)</a>
+      <a href="#reading">공시 읽기 주의</a>
+      <a href="#glossary">용어 풀이</a>
+      <a href="#notice">고지와 한계</a>
+      <a href="#sources">출처</a>
+    </nav>
+  </div>
+</header>
+
+<div class="viewbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="지도 보기 전환">
+      <button type="button" id="btnBase" aria-pressed="true">기준 지도 보기</button>
+      <button type="button" id="btnScen" aria-pressed="false">조건 보기</button>
+    </div>
+    <div class="now" id="nowLine" role="status"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map-sec">
+    <h2 class="sr">산업 지도</h2>
+    <div class="picker" id="scenPicker" hidden>
+      <p class="warn-strip" id="scenNotice">이 자료는 산업을 공부하기 위한 것으로 투자 조언이 아닙니다. 회사나 제품을 추천하거나 평가하지 않으며, 화장품과 기기의 효능을 다루지 않습니다.</p>
+      <h3>조건 고르기</h3>
+      <p class="hint">조건과 갈림길을 고르면 닿는 단계가 지도에 나타나고, 설명 칸에 자세한 내용이 나옵니다. 이 보기에서는 회사 이름을 모두 접습니다. 상태의 '가정'은 법령이나 제안이 아니라 눈길이 놓아 본 조건이라는 뜻입니다.</p>
+      <fieldset><legend>조건 8개</legend><div class="pk-grid" id="scenOptions"></div></fieldset>
+      <fieldset><legend id="branchLegend"></legend><div class="br-list" id="branchOptions"></div></fieldset>
+      <button type="button" class="btn only-narrow" id="toDetail">설명 보기 ↓</button>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-card" id="mapCard">
+        <div class="map-note" id="mapNote"></div>
+        <div class="warn-strip" id="judgeNote" hidden></div>
+        <div class="legend-bar" id="legendBar"></div>
+        <p class="map-hint" id="mapHint" hidden>지도를 옆으로 밀어 보기 →</p>
+        <div class="map-wrap" id="mapWrap"><div class="svg-scroll" id="svgMount"></div></div>
+      </div>
+      <aside class="detail-card" id="detailCard" aria-label="고른 단계 또는 조건 설명"></aside>
+    </div>
+  </section>
+
+  <section id="stats">
+    <h2>통계로 보는 화장품 생산과 수출</h2>
+    <p class="sec-lead">숫자마다 기관, 기간, 단위와 출처 주소를 적었습니다. 이 통계에는 어느 단계의 회사가 얼마를 벌었는지가 들어 있지 않습니다.</p>
+    <div class="card stat-chart" id="exportChart"></div>
+    <div class="warn-strip" id="statCaution" style="margin-top:var(--s3)"></div>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="통계 표, 좌우로 스크롤"><table class="tbl" id="statTbl"></table></div>
+  </section>
+
+  <section id="schedule">
+    <h2>아홉 가지 정책 변수</h2>
+    <p class="sec-lead">상태는 2026-12-24 기준이며 시행 중, 시행 예정, 제안으로 나눠 적었습니다. 변수 1번은 시행 날짜로 적었습니다. 닿는 단계는 눈길의 해석이며 영향의 크기를 뜻하지 않습니다.</p>
+    <div class="fbar" id="driverFilters" role="group" aria-label="변수 영역 거르기"></div>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="변수 표, 좌우로 스크롤"><table class="tbl" id="driverTbl"></table></div>
+  </section>
+
+  <section id="reading">
+    <h2>공시 읽기 주의</h2>
+    <p class="sec-lead">매출과 영업이익이라는 말은 같아도 회사마다 잡는 방법이 다릅니다. 이익률을 읽기 전에 네 가지를 확인합니다.</p>
+    <div class="read-grid" id="readGrid"></div>
+  </section>
+
+  <section id="glossary">
+    <h2>용어 풀이</h2>
+    <dl class="gloss-grid">
+      <div class="gloss-item"><dt>OEM·ODM</dt><dd>브랜드 회사의 주문을 받아 화장품을 만드는 일. ODM은 처방 개발까지 맡습니다.</dd></div>
+      <div class="gloss-item"><dt>책임판매업자</dt><dd>화장품책임판매업으로 등록한 영업자. 생산실적은 책임판매업자가 보고한 값입니다.</dd></div>
+      <div class="gloss-item"><dt>기능성화장품</dt><dd>법에서 정한 화장품의 한 구분. 효능을 견주는 말로 쓰지 않습니다.</dd></div>
+      <div class="gloss-item"><dt>생산실적</dt><dd>책임판매업자가 보고한 한 해의 생산 금액</dd></div>
+      <div class="gloss-item"><dt>온라인 해외 직접 판매</dt><dd>온라인쇼핑 통계의 한 항목. 면세점 판매가 들어 있습니다.</dd></div>
+      <div class="gloss-item"><dt>잠정치</dt><dd>먼저 발표하고 뒤에 고쳐질 수 있는 값</dd></div>
+      <div class="gloss-item"><dt>총액·순액 매출</dt><dd>물건값 전체를 매출로 잡는 방법과 수수료만 잡는 방법</dd></div>
+      <div class="gloss-item"><dt>연결·별도</dt><dd>종속회사를 합친 재무제표와 회사 하나의 재무제표</dd></div>
+      <div class="gloss-item"><dt>중앙값</dt><dd>값을 크기 순서로 놓았을 때 한가운데 값</dd></div>
+      <div class="gloss-item"><dt>영업이익률</dt><dd>영업이익 ÷ 매출액 × 100. 여기서는 회사 전체의 값입니다.</dd></div>
+      <div class="gloss-item"><dt>MoCRA</dt><dd>미국 화장품 규제 현대화법(2022년)</dd></div>
+      <div class="gloss-item"><dt>소액 수입품 면세</dt><dd>미국은 800달러 이하, EU는 150유로 이하 수입품에 관세를 매기지 않던 제도</dd></div>
+    </dl>
+  </section>
+
+  <section id="notice">
+    <h2>고지와 한계</h2>
+    <h3 class="sub-h" style="margin-top:var(--s3)">알려 드립니다 (비투자자문 안내)</h3>
+    <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="noticeList"></ul></div>
+    <h3 class="sub-h">읽은 범위와 한계</h3>
+    <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="limitList"></ul></div>
+  </section>
+
+  <section id="sources">
+    <h2>출처</h2>
+    <p class="sec-lead">모두 2026-12-24에 조회했습니다. 증감률과 비중은 눈길이 계산했고, 기관이 적은 증감률은 발표값이라고 적었습니다. 정부 통계의 숫자는 대부분 정책브리핑 게시본에 붙은 첨부 파일의 표에서 옮겼고, 표와 그림은 새로 그렸습니다. 전체 출처는 보고서(BIE-RPT-2026-018) 30~31쪽에 있습니다.</p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="출처 표, 좌우로 스크롤"><table class="tbl" id="sourceTbl"></table></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footerLine"></div>
+</footer>
+
+<script>
+const BASE = {"industry":"k-beauty","issue":7,"title":"화장품·K-뷰티 산업 지도: 가치사슬과 정책 변수","version":"v1","as_of":"2026-12-24","report_no":"BIE-RPT-2026-018","report_pdf":"https://mju-bilab.github.io/files/industry/industry-07.pdf","stages":[{"id":"ST1","num":1,"name":"원료·소재","box_name":"원료·소재","short":"기초 원료, 색소, 향료","role":"화장품에 들어가는 기초 원료와 기능성화장품에 쓰는 원료, 색소, 향료를 만들어 팝니다.","buys":"화학·천연 원재료, 정제 설비","sells":"화장품 원료","how":"화장품용 매출과 의약품·식품용 매출이 한 부문에 섞여 있는지 먼저 봅니다. 섞여 있으면 화장품 이익은 따로 읽을 수 없습니다.","shakers":"나라별 성분 규정, 새 원료 등록 절차, 원재료 가격","unknown":"고객사별 공급 단가, 특정 제품에 들어간 양, 화장품용만 뗀 이익","note":"","page":10,"count":7,"margin":{"years":[{"year":"2023","median":"12%"},{"year":"2024","median":"14%"},{"year":"2025","median":"9%"}],"note":"회사 수가 홀수라 중앙값은 가운데에 있는 회사 한 곳의 이익률과 같습니다. 어느 회사인지는 싣지 않습니다."}},{"id":"ST2","num":2,"name":"용기·포장·부자재","box_name":"용기·포장","short":"용기, 펌프, 튜브, 포장재","role":"병과 튜브, 펌프, 쿠션 용기 같은 용기와 포장재를 만들어 팝니다.","buys":"플라스틱 수지, 유리, 금속 부품, 금형","sells":"용기와 포장재","how":"수주부터 납품까지의 기간과 금형 자산의 감가상각을 함께 봅니다. 화장품이 아닌 용기 매출도 구분합니다.","shakers":"수지 가격, 고객사 신제품 일정, 포장재 규정","unknown":"고객사별 물량, 재활용 소재 제품만의 이익, 용기 한 개당 단가","note":"","page":11,"count":2,"margin":{"hidden":"회사가 적어 합계와 이익률을 싣지 않았습니다."}},{"id":"ST3","num":3,"name":"위탁생산(OEM·ODM)","box_name":"위탁생산","short":"주문받아 만드는 완제품","role":"브랜드 회사의 주문을 받아 화장품을 만들고, ODM은 처방 개발까지 맡습니다.","buys":"원료(①), 용기와 포장재(②)","sells":"브랜드 회사에 납품하는 완제품과 처방","how":"국내 법인과 해외 법인의 매출과 이익을 나눠 읽고, 가동률과 매출채권이 매출과 같은 방향인지 봅니다.","shakers":"브랜드 회사의 주문량, 공장 가동률, 고객 구성, 미국 판매용 제품을 만드는 시설의 등록 의무","unknown":"고객사 이름과 자세한 비중(매출 10%가 넘는 고객은 공시에 있을 수 있음), 제품별 단가, 처방의 소유 관계","note":"이 단계의 표본에는 공장에서 직접 만들지 않고 외주로 개발하고 공급하는 방식의 회사도 들어 있습니다.","page":12,"count":16,"margin":{"years":[{"year":"2023","median":"1.8%"},{"year":"2024","median":"2.2%"},{"year":"2025","median":"6.3%"}],"note":"표본에는 2024년 말 화장품 제조회사를 인수해 2023·2024년 매출에 화장품이 거의 없는 회사도 있습니다."}},{"id":"ST4","num":4,"name":"종합 브랜드","box_name":"종합 브랜드","short":"여러 브랜드와 생활용품","role":"여러 화장품 브랜드를 함께 운영하고, 생활용품을 같이 파는 곳도 있습니다.","buys":"원료(①), 용기(②), 위탁생산 제품(③)","sells":"화장품과 생활용품","how":"부문별 매출과 이익에서 화장품만 골라 읽고, 면세점과 해외 매출이 어디에 들어 있는지 확인합니다.","shakers":"중국과 미국 판매, 면세점 거래 조건, 광고 규정, 광고선전비","unknown":"브랜드별 이익, 나라별 이익, 유통 채널별 할인율","note":"","page":13,"count":8,"margin":{"hidden":"한 회사의 비중이 커서 합계와 이익률을 싣지 않았습니다."}},{"id":"ST5","num":5,"name":"단일·소수 브랜드","box_name":"단일·소수 브랜드","short":"한 개나 몇 개의 브랜드","role":"한 개나 몇 개의 브랜드에 매출이 모여 있습니다. 직접 만드는지 맡기는지는 회사마다 공시로 확인합니다.","buys":"위탁생산 제품(③)이나 원료·용기(①·②), 광고, 온라인 판매 자리","sells":"화장품","how":"지급수수료와 광고선전비가 매출보다 빠르게 느는지, 재고자산이 함께 느는지 봅니다.","shakers":"수출 상대국 구성, 관세와 소액 면세, 온라인 판매 조건, 재고","unknown":"제품별 매출, 다시 산 고객의 비율, 온라인 채널별 이익","note":"","page":14,"count":14,"margin":{"years":[{"year":"2023","median":"6.9%"},{"year":"2024","median":"6.8%"},{"year":"2025","median":"5.5%"}],"note":""}},{"id":"ST6","num":6,"name":"미용기기·피부미용 의료기기","box_name":"미용기기·의료기기","short":"가정용 기기, 병의원용 장비","role":"가정용 미용기기와 병의원에서 쓰는 피부미용 의료기기(주사형 제품 포함), 소모품을 만들어 팝니다.","buys":"전자 부품, 센서, 소모품 재료","sells":"기기와 소모품","how":"기기 매출과 소모품 매출을 나눠 읽습니다. 의료기기 허가를 받은 제품과 미용기기를 같은 것으로 읽지 않습니다. 이 보고서는 제품별 의료기기 허가·인증·신고 여부를 확인하지 않았습니다.","shakers":"미국 관세, 나라별 기기 허가, 소모품 재구매, 환율","unknown":"설치된 기기 수, 병의원별 사용량, 기기와 소모품의 이익 차이","note":"가정용 미용기기, 병의원용 장비, 주사형 의료기기는 따르는 법과 파는 곳이 달라 한 묶음으로 설명하지 않습니다. 의료기기법도 AI로 만든 가상 전문가가 추천하는 것처럼 보이는 광고를 금지합니다(2026년 12월 10일 시행).","page":15,"count":11,"margin":{"years":[{"year":"2023","median":"18.1%"},{"year":"2024","median":"23.1%"},{"year":"2025","median":"16.5%"}],"note":"회사 수가 홀수라 중앙값은 가운데에 있는 회사 한 곳의 이익률과 같습니다. 어느 회사인지는 싣지 않습니다."}},{"id":"ST7","num":7,"name":"유통·수출 플랫폼","box_name":"유통·수출 플랫폼","short":"국내외 판매와 수출","role":"여러 브랜드의 화장품을 사들이거나 맡아서 국내와 해외에 팝니다.","buys":"브랜드 제품(④·⑤), 물류, 판매 자리","sells":"화장품 판매와 수출 서비스","how":"물건값 전체를 매출로 잡는지 수수료만 잡는지에 따라 매출 크기가 달라집니다. 수익 인식 주석을 먼저 봅니다.","shakers":"소액 면세와 통관, 위조품 규정, 재고와 반품, 브랜드의 직접 판매","unknown":"브랜드별 거래 조건, 최종 소비자 가격, 나라별 재고","note":"","page":16,"count":4,"margin":{"hidden":"한 회사의 비중이 커서 합계와 이익률을 싣지 않았습니다."}}],"total":{"count":62,"years":[{"year":"2023","median":"7.8%"},{"year":"2024","median":"7.8%"},{"year":"2025","median":"7.6%"}]},"companies":[{"stage":"ST1","name":"바이오에프디엔씨"},{"stage":"ST1","name":"삼양케이씨아이"},{"stage":"ST1","name":"선진뷰티사이언스"},{"stage":"ST1","name":"셀바이오휴먼텍"},{"stage":"ST1","name":"에이에스텍"},{"stage":"ST1","name":"제이투케이바이오"},{"stage":"ST1","name":"지에프씨생명과학"},{"stage":"ST2","name":"에스엠씨지"},{"stage":"ST2","name":"펌텍코리아"},{"stage":"ST3","name":"라파스"},{"stage":"ST3","name":"본느"},{"stage":"ST3","name":"뷰티스킨"},{"stage":"ST3","name":"씨앤씨인터내셔널"},{"stage":"ST3","name":"씨티케이"},{"stage":"ST3","name":"아우딘퓨쳐스"},{"stage":"ST3","name":"아이큐어"},{"stage":"ST3","name":"엔에프씨"},{"stage":"ST3","name":"제닉"},{"stage":"ST3","name":"진코스텍"},{"stage":"ST3","name":"코디"},{"stage":"ST3","name":"코스맥스"},{"stage":"ST3","name":"코스메카코리아"},{"stage":"ST3","name":"티앤알바이오팹"},{"stage":"ST3","name":"한국콜마"},{"stage":"ST3","name":"한국화장품제조"},{"stage":"ST4","name":"CSA 코스믹"},{"stage":"ST4","name":"네오팜"},{"stage":"ST4","name":"디와이디"},{"stage":"ST4","name":"삐아"},{"stage":"ST4","name":"아모레퍼시픽"},{"stage":"ST4","name":"에이블씨엔씨"},{"stage":"ST4","name":"에이피알"},{"stage":"ST4","name":"코리아나"},{"stage":"ST5","name":"TS트릴리온"},{"stage":"ST5","name":"내츄럴엔도텍"},{"stage":"ST5","name":"달바글로벌"},{"stage":"ST5","name":"마녀공장"},{"stage":"ST5","name":"브이티"},{"stage":"ST5","name":"세화피앤씨"},{"stage":"ST5","name":"아로마티카"},{"stage":"ST5","name":"아이패밀리에스씨"},{"stage":"ST5","name":"에스디생명공학"},{"stage":"ST5","name":"원익"},{"stage":"ST5","name":"제로투세븐"},{"stage":"ST5","name":"클리오"},{"stage":"ST5","name":"토니모리"},{"stage":"ST5","name":"한국화장품"},{"stage":"ST6","name":"동방메디컬"},{"stage":"ST6","name":"레이저옵텍"},{"stage":"ST6","name":"바이오플러스"},{"stage":"ST6","name":"아스테라시스"},{"stage":"ST6","name":"에스바이오메딕스"},{"stage":"ST6","name":"원텍"},{"stage":"ST6","name":"제테마"},{"stage":"ST6","name":"케어젠"},{"stage":"ST6","name":"클래시스"},{"stage":"ST6","name":"파마리서치"},{"stage":"ST6","name":"하이로닉"},{"stage":"ST7","name":"넥스트아이"},{"stage":"ST7","name":"실리콘투"},{"stage":"ST7","name":"졸스"},{"stage":"ST7","name":"청담글로벌"}],"external_nodes":[{"id":"EXT-KR","label":"국내 법 (변수 1·2·3번)","sub":["안전성 평가, 광고·위조품,","산업 육성법"]},{"id":"EXT-US","label":"미국 (변수 4·5·6·7번)","sub":["MoCRA, 자외선차단제,","301조 관세, 소액 면세"]},{"id":"EXT-EU","label":"EU (변수 7·8번)","sub":["소액 소포 면세,","화장품 규정"]},{"id":"EXT-CN","label":"중국 (변수 9번)","sub":["등록과 신고,","새 국가표준"]}],"links":[{"id":"L-1-3","from":"ST1","to":"ST3","kind":"supply","desc":"화장품 원료가 위탁생산으로 들어갑니다."},{"id":"L-2-3","from":"ST2","to":"ST3","kind":"supply","desc":"용기와 포장재가 위탁생산으로 들어갑니다."},{"id":"L-3-4","from":"ST3","to":"ST4","kind":"supply","desc":"위탁생산한 제품이 종합 브랜드로 갑니다."},{"id":"L-3-5","from":"ST3","to":"ST5","kind":"supply","desc":"위탁생산한 제품이 단일·소수 브랜드로 갑니다."},{"id":"L-4-7","from":"ST4","to":"ST7","kind":"supply","desc":"브랜드 제품이 유통·수출 플랫폼으로 갑니다."},{"id":"L-5-7","from":"ST5","to":"ST7","kind":"supply","desc":"브랜드 제품이 유통·수출 플랫폼으로 갑니다."},{"id":"L-6-7","from":"ST6","to":"ST7","kind":"device","desc":"미용기기는 화장품과 만드는 길이 달라 따로 두고 ⑦로만 이었습니다."}],"stats":{"title":"연도별 화장품 수출액 (억 달러)","bars":[{"year":"2021","value":"91.8"},{"year":"2022","value":"79.5"},{"year":"2023","value":"84.6"},{"year":"2024","value":"101.8"},{"year":"2025","value":"114.2"}],"bar_source":"mfds25","rows":[{"name":"화장품 수출액","value":"114.2억 달러","org":"식품의약품안전처","period":"2025년 연간, 확정값","note":"2024년 101.8억 달러보다 12.2% 늘었습니다(눈길 계산).","sources":["mfds25"]},{"name":"화장품 수출액, 1~9월 누적","value":"111.4억 달러","org":"식품의약품안전처","period":"2026년 1~9월, 잠정치","note":"2025년 같은 기간은 85.0억 달러입니다. 9개월분이라 연간 값과 견주지 않습니다.","sources":["mfds9m"]},{"name":"화장품 생산실적","value":"17.9조 원","org":"식품의약품안전처","period":"2025년 연간, 책임판매업자 보고","note":"2024년보다 2.3% 늘었습니다(눈길 계산). 원화 값이라 달러로 적은 수출과 증가율을 견주지 않습니다.","sources":["mfds25"]},{"name":"ODM 업체 생산실적","value":"5.26조 원","org":"식품의약품안전처","period":"2025년 연간","note":"전체 생산실적의 29.3%입니다(눈길 계산). 개별 회사의 매출이나 이익이 아닙니다.","sources":["mfds25"]},{"name":"많이 보낸 나라 5곳","value":"미국 21.8 · 중국 20.2 · 일본 10.9 · 홍콩 7.0 · 베트남 4.8 (억 달러)","org":"식품의약품안전처","period":"2025년 연간, 확정값","note":"수출액이 많은 순서이며 시장 점유율이 아닙니다.","sources":["mfds25"]},{"name":"수출액에서 중국과 미국의 비중","value":"중국 53.2% → 17.7%, 미국 9.2% → 19.1%","org":"식품의약품안전처","period":"2021년 → 2025년, 연간","note":"비중은 눈길이 계산했습니다. 같은 기간에 함께 나타난 변화이며 원인은 이 자료로 알 수 없습니다.","sources":["mfds21","mfds25"]},{"name":"화장품 수출액","value":"114.2억 달러","org":"산업통상부","period":"2025년 연간, 2026년 12월 발표에 실린 수정값","note":"2024년보다 12.2% 늘었습니다(발표값).","sources":["motir"]},{"name":"화장품 수출액, 한 달","value":"14.5억 달러","org":"산업통상부","period":"2026년 11월, 잠정치","note":"2025년 11월보다 52.8% 늘었습니다(발표값). 한 달 값입니다.","sources":["motir"]},{"name":"온라인 화장품 거래액","value":"13.8조 원","org":"국가데이터처","period":"2025년 연간","note":"2024년보다 6.3% 늘었습니다(눈길 계산).","sources":["mods"]},{"name":"화장품 온라인 해외 직접 판매액","value":"2조 90억 원","org":"국가데이터처","period":"2025년 연간","note":"이 가운데 면세점이 43.8%입니다(눈길 계산).","sources":["mods"]}],"caution":"식품의약품안전처와 산업통상부의 수출액은 품목 분류와 발표 시점이 달라 한 줄에 놓고 견주지 않습니다. 두 집계의 기준이 같은지는 확인하지 못했습니다."},"reading_notes":[{"title":"총액·순액 매출","text":"물건값 전체를 매출로 잡는 회사와 수수료만 매출로 잡는 회사가 있습니다. 같은 거래도 매출 크기가 달라지고 이익률도 달라집니다. ⑦ 단계에서 먼저 봅니다.","where":"수익 인식 주석"},{"title":"연결·별도","text":"연결은 종속회사를 합친 값이고 별도는 회사 하나의 값입니다. 표본 62곳 가운데 연결 재무제표를 쓴 곳은 52곳, 별도는 10곳입니다. 연결이 있으면 연결을 썼습니다.","where":"재무제표의 종류"},{"title":"겸업 매출","text":"화장품·미용기기 밖의 사업을 함께 하는 곳은 29곳입니다. 이 회사들의 매출과 영업이익은 회사 전체의 값입니다. 화장품 매출이 따로 적혀 있는지 봅니다.","where":"사업의 내용, 영업부문 주석"},{"title":"나라별 매출","text":"나라별 매출을 고객이 있는 곳으로 나눈 회사와 법인이 있는 곳으로 나눈 회사가 있습니다.","where":"지역별 매출 주석"}],"notices":["이 자료는 산업을 공부하기 위한 것으로 투자 조언이 아닙니다. 회사나 제품을 추천하거나 평가하지 않으며, 화장품과 기기의 효능을 다루지 않습니다.","특정 금융투자상품의 매수·매도를 권유하거나 투자 판단에 관한 조언을 제공하지 않습니다. 실린 회사는 산업 구조를 설명하기 위한 예시이고 추천이 아니며, 가나다순으로 적었습니다. 투자에 따른 판단과 결과의 책임은 투자자 본인에게 있으며 원금 손실이 발생할 수 있습니다.","152곳을 조회해 62곳을 표본으로 정했습니다. 2025 사업보고서가 있는 유가증권·코스닥 상장사 가운데 2025년 매출이 100억 원 이상이고 화장품·미용기기 관련 매출이 과반인 회사입니다. 유가증권 9곳, 코스닥 53곳이며, 회사마다 2025년 매출이 가장 큰 사업을 기준으로 한 단계에만 넣었습니다.","단계별 영업이익률은 회사 전체의 값으로 계산한 중앙값이며 화장품 사업만의 이익이 아닙니다. 회사가 4~7곳인 단계는 정수로, 8곳 이상인 단계는 소수 첫째 자리까지 적었습니다. 회사 수가 홀수인 ①·⑥ 단계의 중앙값은 가운데에 있는 회사 한 곳의 이익률과 같습니다. 어느 회사인지는 싣지 않습니다.","②·④·⑦ 단계는 숫자를 실으면 회사 한 곳의 값을 짐작할 수 있어 이익률과 합계를 싣지 않았습니다. 값이 0이라는 뜻이 아닙니다.","회사별 매출·영업이익·이익률은 싣지 않습니다. 회사별 사업보고서의 접수번호는 보고서 32쪽에 있으며, 금융감독원 전자공시(DART)에서 직접 확인할 수 있습니다. 공시 수치는 공시를 제출한 회사가 작성한 값입니다.","수치는 표기된 기준일과 출처의 것으로 이후 달라질 수 있습니다. 이 자료는 무료이고 광고와 후원을 받지 않습니다.","사실 정정 문의: 홈페이지 Contact의 연구실 전자우편으로 알려 주세요."],"limits":["공시는 2025 사업보고서의 매출·영업이익을 확인한 것입니다(기준일 2026년 12월 24일). 비상장 회사와 해외 회사는 다루지 않았습니다.","외부 통계는 기관이 발표한 값이며 눈길이 원자료를 다시 집계하지 않았습니다.","외국 법령은 눈길이 번역하고 요약했습니다. 중국 공고와 표준은 신화망 게시본으로 확인했습니다.","미국 법전은 Cornell LII 게시본으로 확인했고 편집 주석은 옮기지 않았습니다. 논문은 초록만 읽고 요약했습니다.","제품별 의료기기 허가·인증·신고 여부를 확인하지 않았습니다.","확인하지 못한 것: 미국 화장품의 기본 세율, 미국 제조품질 기준의 최종 규칙, EU 개정법의 관보 게재일, 중국 2026년 제99호 공고의 시행일."],"sources":[{"id":"dart","name":"금융감독원 Open DART","url":"https://opendart.fss.or.kr","used":"2025 사업보고서 62곳. 회사가 작성한 값","published":"조회 2026-12-24","type":"공시"},{"id":"mfds21","name":"식품의약품안전처 2021년 화장품 생산·수입·수출 통계","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156515361","used":"2021년 나라별 수출","published":"2022-07-07","type":"통계 · 정책브리핑 게시본, 텍스트에 한하여 공공누리 제1유형"},{"id":"mfds25","name":"식품의약품안전처 2025년 화장품 생산·수출입 통계","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156763112","used":"2021~2025년 생산과 수출, 2024~2025년 나라별 수출, ODM","published":"2026-05-22","type":"통계 · 정책브리핑 게시본, 텍스트에 한하여 공공누리 제1유형"},{"id":"mods","name":"국가데이터처 2026년 6월 온라인쇼핑동향","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773173","used":"온라인 거래액, 온라인 해외 직접 판매액","published":"2026-08-03","type":"통계 · 정책브리핑 게시본, 텍스트에 한하여 공공누리 제1유형"},{"id":"mfds9m","name":"식품의약품안전처 2026년 3분기 누적 화장품 수출(잠정)","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156784237","used":"2025·2026년 1~9월 누적 수출","published":"2026-10-02","type":"통계 · 정책브리핑 게시본, 텍스트에 한하여 공공누리 제1유형"},{"id":"motir","name":"산업통상부 2026년 11월 수출입 동향","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791678","used":"2025년 연간 수정값, 2026년 11월 값","published":"2026-12-01","type":"통계 · 정책브리핑 게시본, 텍스트에 한하여 공공누리 제1유형"},{"id":"p1-1","name":"법률 제21302호 개정문과 부칙","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=282015","used":"변수 1번 (부칙 제1조~제3조)","published":"조회 2026-12-24","type":"제도"},{"id":"p2-1","name":"법률 제21709호 개정문","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=286275","used":"변수 2번","published":"조회 2026-12-24","type":"제도"},{"id":"p2-2","name":"법률 제22113호 개정문","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=291337","used":"변수 2번","published":"조회 2026-12-24","type":"제도"},{"id":"p2-3","name":"식약처 시행규칙 개정 안내","url":"https://www.mfds.go.kr/brd/m_99/view.do?seq=50564","used":"변수 2번","published":"조회 2026-12-24","type":"제도"},{"id":"p2-4","name":"의료기기법 제24조","url":"https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286715&chrClsCd=010202&urlMode=lsInfoP&efYd=20261210&ancYnChk=0","used":"변수 2번","published":"조회 2026-12-24","type":"제도"},{"id":"p2-5","name":"식약처 표시·광고 관리 지침 개정","url":"https://www.mfds.go.kr/brd/m_99/view.do?seq=50552","used":"변수 2번","published":"조회 2026-12-24","type":"제도"},{"id":"p3-1","name":"화장품산업 육성 및 지원에 관한 법률","url":"https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=289743&chrClsCd=010202&urlMode=lsInfoP&efYd=20270916&ancYnChk=0","used":"변수 3번","published":"조회 2026-12-24","type":"제도"},{"id":"p3-2","name":"법률 제21950호 개정문","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=289763","used":"변수 3번","published":"조회 2026-12-24","type":"제도"},{"id":"p3-3","name":"법률 제21604호 개정문","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=285681","used":"변수 3번","published":"조회 2026-12-24","type":"제도"},{"id":"p3-4","name":"법률 제22113호 개정문","url":"https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=291337","used":"변수 3번 (부칙 제1조)","published":"조회 2026-12-24","type":"제도"},{"id":"p4-1","name":"21 U.S.C. 364c 등록과 제품 목록","url":"https://www.law.cornell.edu/uscode/text/21/364c","used":"변수 4번","published":"조회 2026-12-24","type":"제도"},{"id":"p4-2","name":"21 U.S.C. 364d 안전성 입증","url":"https://www.law.cornell.edu/uscode/text/21/364d","used":"변수 4번","published":"조회 2026-12-24","type":"제도"},{"id":"p4-3","name":"21 U.S.C. 364h 소규모 면제","url":"https://www.law.cornell.edu/uscode/text/21/364h","used":"변수 4번","published":"조회 2026-12-24","type":"제도"},{"id":"p4-4","name":"21 U.S.C. 364b 제조품질 기준","url":"https://www.law.cornell.edu/uscode/text/21/364b","used":"변수 4번","published":"조회 2026-12-24","type":"제도"},{"id":"p4-5","name":"FDA MoCRA 안내(2026-10-29 갱신)","url":"https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra","used":"변수 4번","published":"조회 2026-12-24","type":"제도"},{"id":"p4-6","name":"활석 시험 규칙안 철회","url":"https://www.govinfo.gov/content/pkg/FR-2025-11-28/html/2025-21407.htm","used":"변수 4번","published":"조회 2026-12-24","type":"제도"},{"id":"p5-1","name":"연방관보 고지","url":"https://www.govinfo.gov/content/pkg/FR-2026-06-10/html/2026-11578.htm","used":"변수 5번","published":"조회 2026-12-24","type":"제도"},{"id":"p5-2","name":"최종 행정명령 OTC000039","url":"https://www.accessdata.fda.gov/drugsatfda_docs/omuf/Order/OTC000039_Final_Administrative_Order.pdf","used":"변수 5번 (V절 독점, VI절 시행일)","published":"조회 2026-12-24","type":"제도"},{"id":"p6-1","name":"강제노동 301조 최종 조치, 91 FR 47318","url":"https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf","used":"변수 6번 (한국 49항, 주 52(b)·(e) 예외 목록 47353~47362쪽)","published":"조회 2026-12-24","type":"제도"},{"id":"p6-2","name":"한국 과잉생산 301조 판단과 조치안, 91 FR 78812","url":"https://ustr.gov/sites/default/files/files/Press/Releases/2026/KoreaFRN.pdf","used":"변수 6번 (조치안 V절, 예외 목록 78874쪽)","published":"조회 2026-12-24","type":"제도"},{"id":"p7-1","name":"CBP 잠정 최종 규칙, 91 FR 37789","url":"https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm","used":"변수 7번","published":"조회 2026-12-24","type":"제도"},{"id":"p7-2","name":"CBP 국제우편 잠정 최종 규칙, 91 FR 37801","url":"https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12669.htm","used":"변수 7번","published":"조회 2026-12-24","type":"제도"},{"id":"p7-3","name":"19 U.S.C. 1321과 개정 주석","url":"https://www.law.cornell.edu/uscode/text/19/1321","used":"변수 7번","published":"조회 2026-12-24","type":"제도"},{"id":"p7-4","name":"이사회 규정 (EU) 2026/382","url":"http://publications.europa.eu/resource/celex/32026R0382","used":"변수 7번 (제1조~제4조)","published":"조회 2026-12-24","type":"제도"},{"id":"p8-1","name":"규정 (EC) No 1223/2009","url":"http://publications.europa.eu/resource/celex/32009R1223","used":"변수 8번 (제40조)","published":"조회 2026-12-24","type":"제도"},{"id":"p8-2","name":"규정 (EU) 2026/78","url":"http://publications.europa.eu/resource/celex/32026R0078","used":"변수 8번 (제2조)","published":"조회 2026-12-24","type":"제도"},{"id":"p8-3","name":"규정 (EU) 2026/909","url":"http://publications.europa.eu/resource/celex/32026R0909","used":"변수 8번 (제2조, 부속서 (*)~(****) 주석)","published":"조회 2026-12-24","type":"제도"},{"id":"p8-4","name":"개정법 채택문 PE-CONS 48/1/26","url":"https://data.consilium.europa.eu/doc/document/PE-48-2026-REV-1/en/pdf","used":"변수 8번 (제2조, 제6조, 전문 31~32항)","published":"조회 2026-12-24","type":"제도"},{"id":"p8-5","name":"유럽의회 입법 기록 2025/0531(COD)","url":"https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0531(COD)","used":"변수 8번","published":"조회 2026-12-24","type":"제도"},{"id":"p9-1","name":"화장품감독관리조례","url":"https://www.gov.cn/zhengce/content/2020-06/29/content_5522593.htm","used":"변수 9번 (제17조, 제21조, 제80조)","published":"조회 2026-12-24","type":"제도"},{"id":"p9-2","name":"공고 2026년 제70호(신화망 게시본)","url":"https://www.news.cn/fashion/20260729/8dec38044050430c81c2ae2f1c0f03f0/c.html","used":"변수 9번","published":"조회 2026-12-24","type":"제도"},{"id":"p9-3","name":"GB 7916-2026 안내(신화망 게시본)","url":"https://www.news.cn/fashion/20260807/ac2f5143bc6b40aeb47290762f91474a/c.html","used":"변수 9번","published":"조회 2026-12-24","type":"제도"},{"id":"p9-4","name":"새 원료 규정 안내(신화망)","url":"https://www.news.cn/health/20260626/86a76dfa66d04903832a6440be71eebc/c.html","used":"변수 9번","published":"조회 2026-12-24","type":"제도"},{"id":"p9-5","name":"공고 2026년 제99호(신화망 게시본)","url":"https://www.news.cn/fashion/20261009/36efe3ced0f94dbb91c01d43d3472ae7/c.html","used":"변수 9번","published":"조회 2026-12-24","type":"제도"},{"id":"lit1","name":"Kim, Byong-Cheol(2025), 아태비즈니스연구 16(4), 131-144","url":"https://doi.org/10.32599/apjb.16.4.202512.131","used":"조건 8 원화 환율(초록만 읽음)","published":"2025","type":"연구"}]};
+const DRV = {"as_of":"2026-12-24","drivers":[{"id":"var-1","num":1,"area":"국내 법","name":"화장품법 안전성 평가","status":[{"word":"2026.12.31 법 시행 · 평가 의무 2028년부터","text":""}],"summary":"책임판매업자가 제품의 안전성 평가 자료를 만들고, 자격을 갖춘 사람의 검토를 받아 보관하도록 한 개정입니다. 2028년 1월 1일 기능성화장품부터 시작해 2031년 1월 1일에는 나머지 대상 업소까지 넓어집니다. 수입대행형 업체와 총리령으로 정하는 업체는 빠지고, 시행 뒤 만들거나 수입한 제품부터 적용합니다.","extra":[],"note":"10억 원은 매출이 아니라 공포일(2025년 12월 30일)을 기준으로 해당 영업장의 전년도(2024년) 1년간 생산금액과 수입금액을 더한 값입니다.","check":"연구개발 조직과 품질보증 비용 설명, 책임판매업 등록 여부","law":"화장품법 제4조의2, 제4조의3, 부칙 제1조·제3조(법률 제21302호)","dates":[{"date":"2026-12-31","event":"화장품법 개정(법률 제21302호) 시행. 안전정보센터와 통합정보시스템 조항이며 평가 의무는 2028년부터"},{"date":"2028-01-01","event":"연 생산액과 수입액을 더해 10억 원 이상이거나 2025년 12월 30일 공포 뒤 책임판매업을 등록한 업소가 파는, 공포 뒤 심사받거나 보고한 기능성화장품"},{"date":"2029-01-01","event":"영유아·어린이 사용 화장품 관련 조항(제4조의3제1항)"},{"date":"2030-01-01","event":"연 생산액과 수입액을 더해 10억 원 이상이거나 2025년 12월 30일 공포 뒤 책임판매업을 등록한 업소가 파는, 공포 뒤 처음 만들거나 수입해 출시하는 제품"},{"date":"2031-01-01","event":"연 생산액과 수입액을 더해 10억 원 미만인 업소와, 앞의 두 경우에 들지 않는 업소"}],"touch":[{"stage":"ST4","note":""},{"stage":"ST5","note":""}],"touch_note":"의무를 지는 곳은 책임판매업자입니다. 위탁생산사와 원료사에 자료 요청이 갈 수 있는지는 법 조문만으로 말할 수 없습니다.","sources":["p1-1"]},{"id":"var-2","num":2,"area":"국내 법","name":"화장품법 광고·위조품 규정","status":[{"word":"시행 중","text":""}],"summary":"영업자와 판매자는 AI로 만든, 실제와 구분하기 어려운 가상의 의사·약사·교수 등이 화장품을 추천하거나 쓰는 것으로 오인하게 할 우려가 있는 광고를 2026년 11월 27일부터 할 수 없습니다. 2026년 10월 20일부터는 포장이나 표시를 훼손하거나 위조·변조한 화장품에 대해 식약처가 판매 중지와 판매 정보 삭제 등을 요청할 수 있습니다.","extra":["판매 중지 등을 요청받은 영업자와 판매자는 정당한 사유가 없으면 따라야 합니다(화장품법 제16조제3항).","해를 끼칠 우려가 있는(위해) 화장품의 회수계획서를 내는 기한이 5일에서 3일로 줄었습니다(시행규칙 2026-11-26 공포).","⑥ 관련: 의료기기법도 AI로 만든 가상 전문가가 추천하는 것처럼 보이는 광고를 금지합니다(제24조제2항, 법률 제21775호, 2026년 12월 10일 시행)."],"note":"표시·광고 관리 지침(2026-11-30 개정)은 민원인 안내서입니다.","check":"광고 관련 행정처분 공시, 소송과 제재 현황","law":"화장품법 제13조제1항제4호(법률 제21709호), 제16조제3항(법률 제22113호)","dates":[],"touch":[{"stage":"ST4","note":""},{"stage":"ST5","note":""},{"stage":"ST7","note":""}],"touch_note":"광고를 하거나 온라인에서 파는 곳","sources":["p2-1","p2-2","p2-3","p2-4","p2-5"]},{"id":"var-3","num":3,"area":"국내 법","name":"화장품산업 육성법과 2027년 개정","status":[{"word":"시행 예정","text":"2027년 9월 16일"}],"summary":"화장품산업 육성 및 지원에 관한 법률이 2026년 9월 15일 새로 공포됐고 2027년 9월 16일 시행됩니다. 5년 단위 종합계획과 혁신형 화장품기업 인증이 담겼고, 원료·용기 기업과 유통 기업도 요건을 갖추면 대상이 될 수 있습니다. 지원 규모와 세부 기준은 하위 법령에서 정합니다.","extra":[],"note":"","check":"정부보조금 주석, 인증 취득 공시, 보건복지부 하위 법령","law":"화장품산업 육성 및 지원에 관한 법률 제2조, 제6조(5년 종합계획), 제10조, 제25조(법률 제21939호)","dates":[{"date":"2027-04-29","event":"맞춤형화장품 소분 판매 인력 기준 완화(법률 제21604호, 2026-04-28 공포)"},{"date":"2027-09-16","event":"육성법 시행(제21939호)과 화장품관리기본계획·협의회(제21950호, 2026-09-15 공포)"},{"date":"2027-10-21","event":"해외 규제 정보 수집·수출 규제 지원 조항(화장품법 제33조의3, 제22113호, 2026-10-20 공포)"}],"touch":[{"stage":"ST1","note":"대통령령으로 정하는 원료 기업"},{"stage":"ST2","note":"대통령령으로 정하는 용기 기업"},{"stage":"ST3","note":""},{"stage":"ST4","note":""},{"stage":"ST5","note":""},{"stage":"ST7","note":"대통령령 기준을 채운 유통 기업"}],"touch_note":"하위 법령이 나와야 대상이 정해집니다.","sources":["p3-1","p3-2","p3-3","p3-4"]},{"id":"var-4","num":4,"area":"미국","name":"미국 화장품 규제 현대화법(MoCRA)","status":[{"word":"시행 중","text":"일부 규칙의 최종안은 확인하지 못함"}],"summary":"미국에서 화장품을 파는 책임자는 제품 목록을 내고 해마다 갱신하며, 안전성을 뒷받침하는 기록을 갖춰야 합니다. 제조·가공 시설은 등록하고 2년마다 갱신합니다. 제조품질 기준과 향료 알레르겐 표시 규칙은 최종안을 확인하지 못했습니다.","extra":[],"note":"활석 제품 석면 시험 규칙안은 2025년 11월 28일 철회됐습니다.","check":"미국 매출 비중, 해외 규제 대응 설명, 시설 등록 언급","law":"21 U.S.C. 364b, 364c, 364d, 364e, 364h(Pub. L. 117-328)","dates":[],"touch":[{"stage":"ST3","note":"미국 판매용 제품을 만드는 시설"},{"stage":"ST4","note":""},{"stage":"ST5","note":""}],"touch_note":"최근 3년 평균 미국 매출이 100만 달러(물가 조정)보다 적으면 일부 의무가 면제되지만, 눈 점막에 닿는 제품 등은 면제되지 않습니다.","sources":["p4-1","p4-2","p4-3","p4-4","p4-5","p4-6"]},{"id":"var-5","num":5,"area":"미국","name":"미국 자외선차단제 규정","status":[{"word":"시행 중","text":""}],"summary":"미국에서는 자외선차단제를 화장품이 아니라 일반의약품 기준으로 다룹니다. 2026년 6월 10일 최종 명령으로 자외선차단 성분인 베모트리지놀을 6%까지 쓸 수 있게 됐고 2026년 8월 9일부터 효력이 생겼습니다. 다만 18개월 동안은 신청한 회사와 그 회사가 허락한 곳만 이 변경을 쓸 수 있습니다.","extra":[],"note":"명령에는 분쟁이 생기면 시행일이 달라질 수 있다는 단서가 있고, 분쟁이 있었는지는 확인하지 못했습니다.","check":"미국 판매 제품의 구분(화장품인지 일반의약품인지), 원료 사용 계약","law":"FDA 최종 행정명령 OTC000039(OTC Monograph M020 개정)","dates":[],"touch":[{"stage":"ST1","note":"자외선차단 원료"},{"stage":"ST3","note":"미국 판매용 자외선차단제"},{"stage":"ST4","note":"미국 판매용 자외선차단제"},{"stage":"ST5","note":"미국 판매용 자외선차단제"}],"touch_note":"미국에 파는 자외선차단제에만 닿습니다.","sources":["p5-1","p5-2"]},{"id":"var-6","num":6,"area":"미국","name":"미국 301조 관세","status":[{"word":"시행 중","text":"2026년 7월 24일부터"},{"word":"제안","text":"추가 조치안"}],"summary":"예외 목록에 없는 한국산 제품은 2026년 7월 24일부터 기본 관세와 합쳐 12.5%가 되도록 추가 관세가 붙습니다. 예외 목록에서 화장품 품목(3303~3307)은 찾지 못했습니다. 이와 별도로 기본 관세와 기존 301조 관세를 포함해 최대 15%로 하는 안이 2026년 12월 3일 관보에 실렸고 아직 확정되지 않았습니다.","extra":[],"note":"제안문에는 대안도 있습니다. 미국 무역대표가 한국과 진행 중인 협의와 기존 약속이 만족스럽지 않다고 판단하면, 예외 품목을 뺀 한국산 제품에 최대 25%를 매기는 방안을 검토하겠다는 내용입니다. 앞의 안은 기본 관세와 기존 301조 관세를 포함한 값이고, 이 대안은 기존 301조 관세만 포함한다고 적혀 있어 두 숫자를 견주지 않습니다. 둘 다 확정된 세율이 아닙니다.","check":"미국 수출 비중, 미국 현지 생산과 재고, 관세를 누가 내는지에 대한 설명","law":"1974년 통상법 301조, 91 FR 47318(시행 중), 91 FR 78812(제안)","dates":[{"date":"2027-01-05","event":"추가 조치안 서면 의견 마감"},{"date":"2027-01-25","event":"추가 조치안 공청회 시작"}],"touch":[{"stage":"ST4","note":"미국 수출분"},{"stage":"ST5","note":"미국 수출분"},{"stage":"ST6","note":"미국 수출분, 기기 품목번호 확인 필요"},{"stage":"ST7","note":"미국에 직접 들여와 파는 물량"}],"touch_note":"기본 관세가 12.5% 이상인 품목에는 추가 관세가 0입니다.","sources":["p6-1","p6-2"]},{"id":"var-7","num":7,"area":"미국·EU","name":"소액 수입품 면세 중단","status":[{"word":"시행 중","text":""}],"summary":"미국은 800달러 이하 수입품 면세를 2025년 8월 29일부터 중단했고 2026년 6월 24일 규정에 무기한으로 넣었습니다. 법률 조항도 2027년 7월 1일 없어집니다. EU는 2026년 7월 1일부터 150유로 이하 소포의 면세를 없앴습니다. 수입 간이신고 제도(IOSS)를 쓰는 판매와 우편물에는 품목당 3유로, 나머지에는 일반 관세율을 적용합니다.","extra":[],"note":"2026년 6월 24일은 중단이 시작된 날이 아니라 규정에 넣은 날입니다. 국제우편은 별도 규칙(91 FR 37801)을 따릅니다.","check":"해외 온라인 판매 방식, 현지 물류 거점, 배송비와 관세를 누가 내는지에 대한 설명","law":"행정명령 14324호, 91 FR 37789, 91 FR 37801(국제우편), 19 U.S.C. 1321(Pub. L. 119-21 제70531조), 이사회 규정 (EU) 2026/382 제1조·제2조","dates":[{"date":"2027-07-01","event":"미국 법률의 800달러 면세 조항 삭제"},{"date":"2028-07-01","event":"EU 품목당 3유로 임시 관세가 끝나는 날(연장될 수 있음)"}],"touch":[{"stage":"ST4","note":"해외 직접 배송분"},{"stage":"ST5","note":"해외 직접 배송분"},{"stage":"ST7","note":"해외 직접 배송분"}],"touch_note":"현지 창고로 한꺼번에 보내는 물량에는 이 면세가 처음부터 닿지 않을 수 있습니다.","sources":["p7-1","p7-2","p7-3","p7-4"]},{"id":"var-8","num":8,"area":"EU","name":"EU 화장품 규정","status":[{"word":"시행 중","text":""},{"word":"시행 예정","text":"서명된 개정법, 관보 게재 전"}],"summary":"2026년 5월 1일부터 발암성 등으로 분류된 물질의 금지·제한이 늘었습니다. 2026년 4월 공포된 규정 (EU) 2026/909의 성분 조건에 맞지 않는 제품은 2027년 1월 1일부터 EU에 새로 출시할 수 없습니다. 화장품 규정을 고치는 또 다른 법은 2026년 11월 25일 서명됐고 2026년 12월 24일 현재 관보 게재를 기다립니다.","extra":["2026/909는 트리페닐포스페이트를 금지 목록에 넣고 벤질살리실레이트, 시트랄, 알루미늄, 수용성 아연염 등의 조건을 바꿨습니다.","서명된 개정법은 발암성 등으로 분류돼 새로 금지되는 물질이 든 제품에 경우에 따라 3~24개월의 출시 유예 기간과 9~36개월의 판매 유예 기간을 둡니다. 출시 유예 기간은 금지된 뒤에도 EU 시장에 새로 내놓을 수 있는 기간이고, 판매 유예 기간은 이미 내놓은 제품을 계속 팔 수 있는 기간입니다. 두 기간 모두 그 물질을 금지 목록에 넣는 개정이 시행된 날부터 셉니다."],"note":"금지·제한 물질의 수는 세는 방법에 따라 달라 적지 않습니다. 서명된 개정법은 관보에 실린 뒤 날짜를 다시 확인해야 합니다.","check":"EU 매출 비중, 성분 교체와 재고 폐기 설명","law":"규정 (EC) No 1223/2009, 규정 (EU) 2026/78, 규정 (EU) 2026/909, 절차 2025/0531(COD)","dates":[{"date":"2027-01-01","event":"규정 (EU) 2026/909의 조건에 맞지 않는 해당 성분 제품의 EU 신규 출시 금지"},{"date":"2028-07-01","event":"규정 (EU) 2026/909의 조건에 맞지 않는 제품의 EU 판매 금지(일부 성분 제외)"},{"date":"2028-08-01","event":"규정 (EU) 2026/909 가운데 나머지 일부 성분 제품의 EU 판매 금지"}],"touch":[{"stage":"ST1","note":"분류 대상 물질"},{"stage":"ST4","note":"EU 판매분"},{"stage":"ST5","note":"EU 판매분"}],"touch_note":"EU에서 파는 제품에만 닿습니다.","sources":["p8-1","p8-2","p8-3","p8-4","p8-5"]},{"id":"var-9","num":9,"area":"중국","name":"중국 화장품 등록·안전 기준","status":[{"word":"시행 중","text":""},{"word":"시행 예정","text":"새 국가표준 2028년 1월 1일"}],"summary":"중국에서는 특수 화장품은 등록을, 일반 화장품은 신고를 마쳐야 팔 수 있습니다. 2026년 7월 29일 공고로 원료 안전 정보 제출과 일부 시험 자료가 줄었습니다. 새 강제 국가표준 GB 7916-2026은 2028년 1월 1일 시행 예정입니다. 자료가 줄어든 규정과 새 기준이 함께 있습니다.","extra":["새 원료 규정은 자료를 더 많이 내야 하는 용도를 10가지에서 5가지로 줄였습니다."],"note":"공고와 표준은 신화망 게시본으로 확인했습니다. 안전기술규범 개정 이행 공고(2026년 제99호)도 나와 있으나 시행일은 게시본에서 확인하지 못했습니다.","check":"중국 매출 비중, 등록·신고 비용과 기간 설명","law":"화장품감독관리조례 제17조·제21조, 국가약품감독관리국 공고 2026년 제70호, GB 7916-2026","dates":[{"date":"2028-01-01","event":"GB 7916-2026 시행. 그 전에 만들거나 수입한 제품은 사용기한까지 판매 가능"}],"touch":[{"stage":"ST1","note":"중국에 새 원료를 등록하는 경우"},{"stage":"ST4","note":"중국 판매분"},{"stage":"ST5","note":"중국 판매분"}],"touch_note":"중국에서 파는 제품과 원료에만 닿습니다.","sources":["p9-1","p9-2","p9-3","p9-4","p9-5"]}]};
+const SCN = {"as_of":"2026-12-24","judgment_note":"'닿는다'는 조건의 내용이 그 단계가 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 닿는 단계는 그 조건만 놓고 본 눈길의 해석이며, 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는다고 해서 그 단계에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다. 적지 않은 단계는 닿지 않는다고 확인한 것이 아닙니다. 전망이나 투자 의견이 아니며, 단계에 속한 회사의 실적이나 주가를 말하지 않습니다.","not_covered":["용기·포장(②) 단계에 조건이 닿는 근거는 이번 자료에서 찾지 못했습니다.","각 갈림길이 일어날 가능성과 시점, 영향의 크기.","여러 조건이 겹칠 때의 결과.","회사별 대응(생산지, 계약, 환헤지)의 효과와 회사의 실적."],"scenarios":[{"id":"1","title":"미국 301조 관세","drivers":[6],"sources":[],"check":"미국 매출 비중, 관세를 누가 내는지에 대한 설명, 미국 현지 생산과 재고","note":"","page":25,"branches":[{"id":"1a","mark":"가","label":"기본 관세와 합쳐 12.5%가 이어질 때","status":"시행 중","status_text":"","fact":"예외 목록에 없는 한국산 제품에는 2026년 7월 24일부터 기본 관세와 합쳐 12.5%가 되도록 추가 관세가 붙고 있습니다. 예외 목록에서 화장품 품목(3303~3307)은 찾지 못했습니다. 일반 예외 목록에서 가정용 전기 미용기기에 쓰일 수 있는 품목(8543.70)과 의료기기 품목(9018·9019)은 항공기용을 빼면 찾지 못했습니다.","reach":[{"stage":"ST4","box":"미국 수출분만","limit":"미국 수출분만"},{"stage":"ST5","box":"미국 수출분만","limit":"미국 수출분만"},{"stage":"ST6","box":"미국 수출분만","limit":"미국 수출분만. 제품별 품목번호 확인 필요"},{"stage":"ST7","box":"미국에 들여와 팔 때만","limit":"미국에 직접 들여와 파는 물량만"}],"unknown":["미국의 화장품 기본 세율. 관세율표 원문을 열지 못했습니다.","⑥ 단계 제품별 품목번호.","관세를 누가 나누어 내는지. 계약에 달려 있습니다."]},{"id":"1b","mark":"나","label":"제안된 추가 조치로 최대 15%가 될 때","status":"제안","status_text":"","fact":"기본 관세와 기존 301조 관세를 포함해 최대 15%로 하는 안이 2026년 12월 3일 관보에 실렸습니다. 아직 확정되지 않았습니다. 서면 의견은 2027년 1월 5일에 마감하고 공청회는 1월 25일에 시작합니다.","reach":[{"stage":"ST4","box":"미국 수출분만","limit":"미국 수출분만"},{"stage":"ST5","box":"미국 수출분만","limit":"미국 수출분만"},{"stage":"ST6","box":"미국 수출분만","limit":"미국 수출분만. 제품별 품목번호 확인 필요"},{"stage":"ST7","box":"미국에 들여와 팔 때만","limit":"미국에 직접 들여와 파는 물량만"}],"unknown":["추가 조치안이 확정될지와 그 세율.","제안문에는 계산 기준이 다른 대안도 있습니다. 이 갈림길에는 넣지 않고 변수 6번에 따로 적었습니다.","⑥ 단계 제품별 품목번호."]}]},{"id":"2","title":"소액 수입품 면세","drivers":[7],"sources":[],"check":"해외 직접 배송 비중, 현지 물류 거점","note":"","page":25,"branches":[{"id":"2a","mark":"가","label":"중단이 이어지고 2027년 법률 조항도 없어질 때","status":"시행 중","status_text":"미국 법률 조항 삭제는 2027년 7월 1일","fact":"미국은 800달러 이하 수입품 면세를 2025년 8월 29일부터 중단했고, 법률 조항도 2027년 7월 1일 없어집니다. EU는 2026년 7월 1일부터 150유로 이하 소포의 면세를 없앴습니다.","reach":[{"stage":"ST4","box":"해외 직접 배송분만","limit":"해외 직접 배송분만"},{"stage":"ST5","box":"해외 직접 배송분만","limit":"해외 직접 배송분만"},{"stage":"ST7","box":"해외 직접 배송분만","limit":"해외 직접 배송분만"}],"unknown":["⑥ 단계의 직접 배송 물량. 보여 주는 자료가 없어 닿는 단계로 적지 않았습니다. 면세 중단 자체는 품목을 가리지 않습니다.","현지 창고로 한꺼번에 보내는 물량. 이 면세가 처음부터 닿지 않을 수 있습니다."]},{"id":"2b","mark":"나","label":"미국의 중단 조치가 풀릴 때","status":"가정","status_text":"","fact":"중단이 풀리면 미국의 800달러 이하 면세가 다시 적용됩니다. 법률 조항이 2027년 7월 1일 없어지므로 그 전까지만 해당합니다.","reach":[{"stage":"ST4","box":"미국 직접 배송분만","limit":"미국 직접 배송분만, 2027년 6월까지"},{"stage":"ST5","box":"미국 직접 배송분만","limit":"미국 직접 배송분만, 2027년 6월까지"},{"stage":"ST7","box":"미국 직접 배송분만","limit":"미국 직접 배송분만, 2027년 6월까지"}],"unknown":["중단 조치가 풀릴지. 보고서에는 이를 푸는 안이 적혀 있지 않습니다.","⑥ 단계의 직접 배송 물량. 보여 주는 자료가 없습니다."]}]},{"id":"3","title":"국내 안전성 평가","drivers":[1],"sources":[],"check":"연구개발·품질보증 비용, 책임판매업 등록 여부","note":"","page":25,"branches":[{"id":"3a","mark":"가","label":"일정대로 2028년부터 시행될 때","status":"2026.12.31 법 시행 · 평가 의무 2028년부터","status_text":"","fact":"화장품법 개정은 2026년 12월 31일 시행되고, 평가 의무는 2028년 1월 1일 기능성화장품부터 2031년 1월 1일까지 단계별로 적용됩니다. 책임판매업자가 평가 자료를 만들고 검토를 받아 보관합니다.","reach":[{"stage":"ST4","box":"의무 대상 업체만","limit":"의무 대상인 책임판매업자만"},{"stage":"ST5","box":"의무 대상 업체만","limit":"의무 대상인 책임판매업자만"}],"unknown":["시행을 미루자는 안은 확인하지 못해 갈림길을 하나만 둡니다.","위탁생산사와 원료사에 자료 요청이 갈 수 있는지. 법 조문만으로 말할 수 없습니다."]}]},{"id":"4","title":"중국 등록과 안전 기준","drivers":[9],"sources":[],"check":"중국 매출 비중, 등록·신고 진행 상황","note":"두 갈림길은 함께 일어날 수 있습니다.","page":25,"branches":[{"id":"4a","mark":"가","label":"제출 자료 간소화가 이어질 때","status":"시행 중","status_text":"","fact":"2026년 7월 29일 공고(제70호)로 원료 안전 정보 제출과 일부 시험 자료가 줄었습니다. 새 원료 규정은 자료를 더 많이 내야 하는 용도를 10가지에서 5가지로 줄였습니다.","reach":[{"stage":"ST1","box":"새 원료 등록 때만","limit":"중국에 새 원료를 등록하는 경우만"},{"stage":"ST4","box":"중국 판매분만","limit":"중국 판매분만"},{"stage":"ST5","box":"중국 판매분만","limit":"중국 판매분만"}],"unknown":["안전기술규범 개정 이행 공고(2026년 제99호)의 시행일.","공고를 낸 기관의 게시본. 신화망 게시본으로 확인했습니다."]},{"id":"4b","mark":"나","label":"새 국가표준에 맞춰야 할 때","status":"시행 예정","status_text":"","fact":"GB 7916-2026이 2028년 1월 1일 시행되면 그 뒤 만들거나 수입하는 제품은 새 기준을 따라야 합니다. 그 전에 만들거나 수입한 제품은 사용기한까지 팔 수 있습니다.","reach":[{"stage":"ST4","box":"중국 판매분만","limit":"중국 판매분만"},{"stage":"ST5","box":"중국 판매분만","limit":"중국 판매분만"}],"unknown":["제도가 회사의 비용이나 매출을 얼마나 바꾸는지. 법 조문에는 금액이 없습니다.","표준을 낸 기관의 게시본. 신화망 게시본으로 확인했습니다."]}]},{"id":"5","title":"해외 판매량","drivers":[],"sources":["mfds25","mods"],"check":"지역별 매출 주석, 가동률, 재고자산","note":"","page":26,"branches":[{"id":"5a","mark":"가","label":"해외 판매가 늘 때","status":"가정","status_text":"","fact":"참고로 2025년 화장품 수출액은 114.2억 달러로 2024년 101.8억 달러보다 12.2% 늘었습니다(식약처 확정값, 증감률은 눈길 계산).","reach":[{"stage":"ST3","box":"수출품 위탁분만","limit":"수출품을 위탁생산한 경우만"},{"stage":"ST4","box":"수출분만","limit":"수출분만"},{"stage":"ST5","box":"수출분만","limit":"수출분만"},{"stage":"ST7","box":"온라인 해외 판매분만","limit":"온라인 해외 직접 판매분만. 2025년 이 통계의 43.8%는 면세점입니다(눈길 계산)."}],"unknown":["수출액 가운데 상장사와 각 단계가 차지하는 몫.","판매 수량. 수출액은 금액이라 판매량과 다를 수 있습니다.","①·② 단계. 원료와 용기의 국산 비중을 알 수 있는 통계가 없습니다.","수출액이 해마다 달라진 원인."]},{"id":"5b","mark":"나","label":"해외 판매가 줄 때","status":"가정","status_text":"","fact":"참고로 2022년 화장품 수출액은 79.5억 달러로 2021년 91.8억 달러보다 13.4% 줄었습니다(식약처 확정값, 증감률은 눈길 계산).","reach":[{"stage":"ST3","box":"수출품 위탁분만","limit":"수출품을 위탁생산한 경우만"},{"stage":"ST4","box":"수출분만","limit":"수출분만"},{"stage":"ST5","box":"수출분만","limit":"수출분만"},{"stage":"ST7","box":"온라인 해외 판매분만","limit":"온라인 해외 직접 판매분만. 2025년 이 통계의 43.8%는 면세점입니다(눈길 계산)."}],"unknown":["수출액 가운데 상장사와 각 단계가 차지하는 몫.","판매 수량. 수출액은 금액이라 판매량과 다를 수 있습니다.","①·② 단계. 원료와 용기의 국산 비중을 알 수 있는 통계가 없습니다.","수출액이 해마다 달라진 원인."]}]},{"id":"6","title":"EU의 새 금지 물질이 든 제품을 정리하는 기간","drivers":[8],"sources":[],"check":"EU 매출 비중, 재고 폐기 손실","note":"","page":26,"branches":[{"id":"6a","mark":"가","label":"개정법이 관보에 실려 시행될 때","status":"시행 예정","status_text":"서명됨, 관보 게재 전이라 날짜 미정","fact":"2026년 11월 25일 서명된 개정법은 발암성 등으로 분류돼 새로 금지되는 물질이 든 제품에 경우에 따라 3~24개월의 출시 유예 기간과 9~36개월의 판매 유예 기간을 둡니다.","reach":[{"stage":"ST4","box":"EU 해당 제품만","limit":"EU 판매분 중 해당 성분 제품만"},{"stage":"ST5","box":"EU 해당 제품만","limit":"EU 판매분 중 해당 성분 제품만"}],"unknown":["개정법이 관보에 실리는 날. 실린 뒤 날짜를 다시 확인해야 합니다."]},{"id":"6b","mark":"나","label":"개정법 시행 전까지","status":"시행 중","status_text":"","fact":"규정 (EU) 2026/78은 2026년 5월 1일부터 적용한다고만 정했고 따로 출시 유예 기간이나 판매 유예 기간을 두지 않았습니다.","reach":[{"stage":"ST4","box":"EU 해당 제품만","limit":"EU 판매분 중 해당 성분 제품만"},{"stage":"ST5","box":"EU 해당 제품만","limit":"EU 판매분 중 해당 성분 제품만"}],"unknown":["개정법이 관보에 실리는 날과 시행일."]}]},{"id":"7","title":"미국 자외선차단 성분","drivers":[5],"sources":[],"check":"미국 판매 제품의 구분(화장품인지 일반의약품인지), 원료 사용 계약","note":"","page":26,"branches":[{"id":"7a","mark":"가","label":"독점 기간이 이어지는 동안","status":"시행 중","status_text":"","fact":"자외선차단 성분인 베모트리지놀을 6%까지 쓸 수 있게 한 명령이 2026년 8월 9일부터 효력이 생겼습니다. 18개월 동안은 신청한 회사와 그 회사가 허락한 곳만 이 변경을 쓸 수 있습니다.","reach":[{"stage":"ST4","box":"미국용 차단제만","limit":"미국 판매용 자외선차단제만"},{"stage":"ST5","box":"미국용 차단제만","limit":"미국 판매용 자외선차단제만"}],"unknown":["명령에 분쟁이 있었는지. 분쟁이 생기면 시행일이 달라질 수 있다는 단서가 있습니다."]},{"id":"7b","mark":"나","label":"독점 기간이 끝난 뒤","status":"명령 시행 중","status_text":"18개월 독점 기간은 아직 끝나지 않음","fact":"독점 기간이 끝나면 기준을 지키는 다른 회사도 이 성분을 쓴 제품을 팔 수 있습니다.","reach":[{"stage":"ST4","box":"미국용 차단제만","limit":"미국 판매용 자외선차단제만"},{"stage":"ST5","box":"미국용 차단제만","limit":"미국 판매용 자외선차단제만"}],"unknown":["명령에 분쟁이 있었는지. 분쟁이 생기면 시행일이 달라질 수 있다는 단서가 있습니다."]}]},{"id":"8","title":"원화 환율","drivers":[],"sources":["lit1"],"check":"외화 자산·부채 주석, 환율 민감도 표","note":"","page":26,"branches":[{"id":"8a","mark":"가","label":"원화가 약해질 때","status":"가정","status_text":"","fact":"근거는 2010~2023년 14개 수출 상대국을 본 연구 한 편입니다. 초록은 원화가 약할 때와 화장품 수출액의 관계를 적었고, 연구진은 효과로 해석했습니다. 환율 수치는 싣지 않았습니다.","reach":[{"stage":"ST4","box":"수출분만","limit":"수출분만. 연구가 본 것은 수출 전체의 평균 관계입니다."},{"stage":"ST5","box":"수출분만","limit":"수출분만. 연구가 본 것은 수출 전체의 평균 관계입니다."}],"unknown":["회사마다 다른 달러 비용과 환헤지.","나라 단위의 관계라 특정 회사의 매출은 말하지 않습니다.","논문 본문. 초록만 읽었습니다."]},{"id":"8b","mark":"나","label":"원화가 강해질 때","status":"가정","status_text":"","fact":"연구 초록은 원화가 강해질 때를 말하지 않습니다. 근거를 찾지 못해 닿는 단계를 적지 않았습니다.","reach":[],"unknown":["원화가 강해질 때 닿는 단계.","이 산업의 달러 비용. 보여 주는 공공 통계를 찾지 못했습니다."]}]}]};
+
+const $ = id => document.getElementById(id);
+const state = { mode: "base", stage: null, scen: SCN.scenarios[0].id, branch: 0, area: "전체" };
+const CIRC = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦"];
+const stageOf = id => BASE.stages.find(s => s.id === id);
+const tag = id => `${CIRC[stageOf(id).num]} ${stageOf(id).name}`;
+const boxTag = id => `${CIRC[stageOf(id).num]} ${stageOf(id).box_name}`;
+const compsOf = id => BASE.companies.filter(c => c.stage === id);
+const some = t => t || "적은 내용이 없습니다.";
+/* 좁은 칸에서 줄이 가운뎃점으로 시작하지 않게, 점 뒤에서만 끊는다 */
+const dot = t => t.replace(/·/g, "\u2060·\u200B");
+const srcLink = id => { const s = BASE.sources.find(x => x.id === id); return `<a href="${s.url}" target="_blank" rel="noopener">${dot(s.name)}</a>`; };
+const narrow = () => window.matchMedia("(max-width:1024px)").matches;
+const scenNow = () => SCN.scenarios.find(x => x.id === state.scen);
+const branchNow = () => scenNow().branches[state.branch];
+const status = (w, t = "") => `<span class="st st-${{ "시행 중": "on", "명령 시행 중": "on", "시행 예정": "due", "제안": "prop", "가정": "if" }[w] || "date"}">${w}</span>${t ? ` <span class="st-t">${t}</span>` : ""}`;
+
+$("themeToggle").onclick = () => {
+  const root = document.documentElement, cur = root.getAttribute("data-theme");
+  const dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme:dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+};
+
+/* 지도 배치: 상자 높이를 회사 수에서 계산한다. 열1 ①②, 열2 ③, 열3 ④⑤, 열4 ⑦⑥ */
+const W = 176, X = [14, 214, 414, 614], ROW = 18, TOP = 98, GAP = 44;
+function layout(scen){
+  const h = id => scen ? 98 : 84 + ROW * Math.max(1, compsOf(id).length);
+  const P = {};
+  const put = (id, col, y) => { P[id] = { x: X[col], y, w: W, h: h(id) }; return y + P[id].h; };
+  put("ST2", 0, put("ST1", 0, TOP) + GAP);
+  put("ST3", 1, scen ? TOP + 71 : TOP);
+  put("ST5", 2, put("ST4", 2, TOP) + GAP);
+  put("ST6", 3, put("ST7", 3, TOP) + GAP);
+  P.bottom = Math.max(...BASE.stages.map(s => P[s.id].y + P[s.id].h));
+  return P;
+}
+const clampY = (y, r) => Math.max(r.y + 24, Math.min(r.y + r.h - 24, y));
+const SHARE = { "L-1-3": ["from", .5], "L-2-3": ["from", .5], "L-3-4": ["to", .5], "L-3-5": ["to", .3], "L-4-7": ["to", .3], "L-5-7": ["to", .76] };
+function route(l, P){
+  const a = P[l.from], b = P[l.to];
+  if (a.x === b.x) return `M${a.x + a.w / 2} ${a.y}V${b.y + b.h + 2}`;
+  const [end, share] = SHARE[l.id], fixed = end === "from" ? a : b, y = fixed.y + fixed.h * share;
+  const ya = fixed === a ? y : clampY(y, a), yb = fixed === b ? y : clampY(y, b);
+  const xa = a.x + a.w, xb = b.x - 2, mid = (xa + xb) / 2 - 3;
+  return ya === yb ? `M${xa} ${ya}H${xb}` : `M${xa} ${ya}H${mid}V${yb}H${xb}`;
+}
+const txt = (x, y, size, body, extra = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="var(--text)" ${extra}>${body}</text>`;
+
+function renderSvg(){
+  const scen = state.mode === "scenario", P = layout(scen), H = P.bottom + 12;
+  const reach = new Map(scen ? branchNow().reach.map(r => [r.stage, r]) : []);
+  const mk = (id, v) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" style="fill:var(${v})"></path></marker>`;
+  let s = `<svg class="ind-map" viewBox="0 0 804 ${H}" role="group" aria-label="화장품·K-뷰티 7단계 지도"><defs>${mk("m-flow", "--flow")}${mk("m-dev", "--flow-ess")}</defs>`;
+  BASE.external_nodes.forEach((n, i) => {
+    const x = X[i];
+    s += `<g><rect class="out-rect" x="${x}" y="6" width="${W}" height="62" rx="8"></rect>${txt(x + W / 2, 25, 11.5, n.label, 'text-anchor="middle" font-weight="700"')}` +
+      n.sub.map((t, k) => txt(x + W / 2, 42 + k * 15, 11.5, t, 'text-anchor="middle" style="fill:var(--text-2)"')).join("") + `</g>`;
+  });
+  BASE.links.forEach(l => {
+    const on = scen ? reach.has(l.from) && reach.has(l.to) : state.stage && (l.from === state.stage || l.to === state.stage);
+    const cls = on ? " hi" : (scen || state.stage) ? " dim" : "";
+    s += `<path class="e-path ${l.kind}${cls}" data-link="${l.id}" d="${route(l, P)}" marker-end="url(#${l.kind === "supply" ? "m-flow" : "m-dev"})"><title>${tag(l.from)} → ${tag(l.to)}: ${l.desc}</title></path>`;
+  });
+  BASE.stages.forEach(st => {
+    const p = P[st.id], cs = compsOf(st.id), tx = p.x + 12;
+    let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>` +
+      txt(tx, p.y + 22, 13.5, boxTag(st.id), 'font-weight="700"') + txt(tx, p.y + 39, 11.5, st.short, 'style="fill:var(--text-2)"');
+    if (scen) {
+      const r = reach.get(st.id);
+      inner += r ? txt(tx, p.y + 66, 13, "닿는 단계", 'class="sign" font-weight="700"') + txt(tx, p.y + 84, 11.5, r.box, 'class="lim" style="fill:var(--text-2)"')
+        : txt(tx, p.y + 66, 11.5, "닿는 단계로 적지 않음", 'class="sign"');
+      s += `<g class="node-g static ${r ? "reach" : "none"}" data-stage="${st.id}">${inner}</g>`;
+    } else {
+      inner += `<line x1="${tx}" y1="${p.y + 48}" x2="${p.x + p.w - 12}" y2="${p.y + 48}" stroke="var(--border)"></line>` + txt(tx, p.y + 64, 11.5, `표본 상장사 ${cs.length}곳`, 'font-weight="700" style="fill:var(--text-2)"') +
+        cs.map((c, i) => txt(tx, p.y + 84 + i * ROW, 12, c.name, 'class="co"')).join("");
+      const on = state.stage === st.id;
+      s += `<g class="node-g${on ? " selected" : ""}" data-stage="${st.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${st.num}단계 ${st.name}, 상장사 ${cs.length}곳">${inner}</g>`;
+    }
+  });
+  const m = $("svgMount");
+  m.innerHTML = s + "</svg>";
+  /* 상자보다 긴 회사 이름은 줄이고 전체 이름을 title로 남긴다 */
+  m.querySelectorAll("text.co").forEach(t => {
+    if (t.getComputedTextLength() <= W - 24) return;
+    const full = t.textContent; let cut = full;
+    while (cut.length > 1 && t.getComputedTextLength() > W - 24) { cut = cut.slice(0, -1); t.textContent = cut + "…"; }
+    t.insertAdjacentHTML("beforeend", `<title>${full}</title>`);
+  });
+  if (!scen) m.querySelectorAll(".node-g").forEach(g => {
+    g.onclick = () => pickStage(g.dataset.stage, true);
+    g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickStage(g.dataset.stage, false); } };
+  });
+  updateHint();
+}
+
+/* 브라우저 뒤로가기: 보기 상태를 주소 끝(#view=...)에 남긴다 */
+const viewHash = () => "#view=" + (state.mode === "scenario" ? scenNow().id + "ab"[state.branch] : state.stage || "map");
+const remember = push => history[push ? "pushState" : "replaceState"]({ view: viewHash() }, "", viewHash());
+function applyView(h){
+  const v = (h || "").replace("#view=", ""), sc = SCN.scenarios.find(s => s.id === v.slice(0, -1)), i = "ab".indexOf(v.slice(-1));
+  if (sc && i >= 0 && sc.branches[i]) { state.mode = "scenario"; state.scen = sc.id; state.branch = i; }
+  else { state.mode = "base"; state.stage = stageOf(v) ? v : null; }
+  renderAll();
+}
+window.addEventListener("popstate", e => {
+  if (e.state && e.state.view) applyView(e.state.view);
+  else if (location.hash.startsWith("#view=")) applyView(location.hash);
+});
+
+function pickStage(id, pointer){
+  if (state.stage !== id) { state.stage = id; remember(true); }
+  renderAll();
+  if (pointer && narrow()) return showDetail();
+  document.querySelector(`.node-g[data-stage="${id}"]`).focus({ preventScroll: true });
+  /* 넓은 화면에서 지도 아래쪽을 눌러 설명 제목이 가려졌을 때만 보이는 만큼 올린다 */
+  const gap = $("detailCard").getBoundingClientRect().top - document.querySelector(".viewbar").getBoundingClientRect().bottom - 12;
+  if (pointer && gap < 0) window.scrollBy({ top: gap, behavior: motion() });
+}
+const motion = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+const showDetail = () => $("detailCard").scrollIntoView({ block: "start", behavior: motion() });
+
+function updateHint(){
+  const m = $("svgMount"), over = m.scrollWidth > m.clientWidth + 1;
+  $("mapHint").hidden = !over;
+  $("mapWrap").classList.toggle("more", over && m.scrollLeft + m.clientWidth < m.scrollWidth - 2);
+  if (over) { m.tabIndex = 0; m.setAttribute("role", "region"); m.setAttribute("aria-label", "산업 지도, 좌우로 스크롤"); }
+  else { m.removeAttribute("tabindex"); m.removeAttribute("role"); m.removeAttribute("aria-label"); }
+}
+$("svgMount").addEventListener("scroll", updateHint, { passive: true });
+window.addEventListener("resize", updateHint);
+
+/* 막대 높이는 화면에 적은 값(반올림한 값)에 비례하고 0에서 시작한다 */
+function bars(list, label, height){
+  const v = t => parseFloat(t), max = Math.max(...list.map(b => v(b.text)));
+  return `<div class="bars" role="img" aria-label="${label}: ${list.map(b => `${b.year}년 ${b.text}`).join(", ")}">${list.map(b => `<div class="bar"><b>${b.text}</b><i style="height:${Math.round(v(b.text) / max * height)}px"></i><span>${b.year}</span></div>`).join("")}</div>`;
+}
+
+function guideHtml(){
+  return `<h3 id="detailTitle">지도 읽는 법</h3>
+    <ul class="guide-list">
+      <li>원료(①)와 용기(②)가 위탁생산(③)으로 들어가고, 만든 제품은 브랜드 회사(④·⑤)를 거쳐 유통·수출 플랫폼(⑦)으로 갑니다. 미용기기(⑥)는 화장품과 만드는 길이 달라 따로 두었습니다.</li>
+      <li>단계를 누르면 하는 일, 공시에서 읽을 것, 상장사 이름, 닿는 변수가 나옵니다.</li>
+      <li>선은 산업 구조의 연결이며 회사 사이의 거래가 아닙니다. ④·⑤가 ①·②에서 직접 사는 경우도 있습니다. 점선 상자는 바깥 조건이고 <a href="#schedule">변수 표</a>에 자세히 적었습니다.</li>
+      <li>'조건 보기'에서는 조건 8개와 갈림길 15개를 골라 닿는 단계를 볼 수 있습니다.</li>
+    </ul>
+    <div class="guide-sec"><h4>표본 ${BASE.total.count}곳 전체의 영업이익률 중앙값 <span class="lab lab-calc">자체 계산</span></h4>
+      <table class="mini"><thead><tr><th scope="col">연도</th><th scope="col">표본</th><th scope="col">중앙값</th></tr></thead><tbody>
+      ${BASE.total.years.map(y => `<tr><th scope="row">${y.year}</th><td>${BASE.total.count}곳</td><td>${y.median}</td></tr>`).join("")}</tbody></table>
+      <p class="fine" style="margin-top:6px">회사 전체의 값이며 화장품 사업만의 이익이 아닙니다. 출처: ${srcLink("dart")}, 2025 사업보고서.</p>
+    </div>`;
+}
+
+function statsHtml(st){
+  const src = `출처: ${srcLink("dart")}, 2025 사업보고서. 기준일 ${BASE.as_of}.`;
+  if (st.margin.hidden) return `<h4>단계 영업이익률</h4><div class="hidden-box"><b>${st.margin.hidden}</b><p>숫자를 실으면 회사 한 곳의 값을 짐작할 수 있기 때문입니다. 값이 0이라는 뜻이 아닙니다.</p></div>`;
+  const last = st.margin.years[st.margin.years.length - 1];
+  return `<h4>단계 영업이익률 중앙값 <span class="lab lab-calc">자체 계산</span></h4>
+    <p class="big-stat"><strong>${last.median}</strong> <span>${last.year}년, 표본 ${st.count}곳</span></p>
+    ${bars(st.margin.years.map(y => ({ year: y.year, text: y.median })), `${st.name} 영업이익률 중앙값`, 56)}
+    ${st.margin.note ? `<p class="fine" id="marginNote">${st.margin.note}</p>` : ""}
+    <p class="fine">회사 전체의 값으로 계산했으며 화장품 사업만의 이익이 아닙니다. 단계끼리 높고 낮음을 견주는 값이 아닙니다. ${src}</p>`;
+}
+
+function stageHtml(){
+  const st = stageOf(state.stage), cs = compsOf(st.id), links = BASE.links.filter(l => l.from === st.id || l.to === st.id);
+  const drv = DRV.drivers.filter(d => d.touch.some(t => t.stage === st.id));
+  return `<div class="detail-head"><h3 id="detailTitle">${tag(st.id)}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button><button type="button" class="btn" id="resetStage">읽는 법</button></div></div>
+    <p class="detail-sub">${some(st.role)}</p>
+    ${st.note ? `<p class="detail-sub fine">${st.note}</p>` : ""}
+    <div class="guide-sec"><p><b>사 오는 것:</b> ${some(st.buys)}</p><p><b>파는 것:</b> ${some(st.sells)}</p></div>
+    <div class="guide-sec" id="statBlock">${statsHtml(st)}</div>
+    <div class="guide-sec"><h4>공시를 읽는 법 <span class="lab lab-view">눈길의 해석</span></h4><p>${some(st.how)}</p><h4 style="margin-top:var(--s3)">이익에 영향을 줄 수 있는 조건</h4><p>${some(st.shakers)}</p><h4 style="margin-top:var(--s3)">공시로 알 수 없는 것</h4><p>${some(st.unknown)}</p></div>
+    <div class="guide-sec"><h4>표본 상장사 ${cs.length}곳 <span class="lab lab-pub">공시</span></h4>
+      <p class="fine">가나다순이며 추천이 아닙니다. 접수번호와 사업 구분은 <a href="${BASE.report_pdf}#page=${st.page}" target="_blank" rel="noopener">보고서 ${st.page}쪽</a>에 있습니다.</p>
+      <ul class="name-ul">${cs.map(c => `<li>${c.name}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>이 단계의 연결선 ${links.length}개</h4><ul class="edge-ul">${links.map(l => `<li><b>${tag(l.from)} → ${tag(l.to)}</b>${l.desc}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>닿는 변수 ${drv.length}건 <span class="lab lab-view">눈길의 해석</span></h4><div class="chips">${drv.map(d => `<a class="chip" href="#${d.id}">${d.num} ${d.name}</a>`).join("")}</div></div>`;
+}
+
+function scenHtml(){
+  const sc = scenNow(), b = branchNow(), on = b.reach, off = BASE.stages.filter(s => !on.some(r => r.stage === s.id));
+  const drv = DRV.drivers.filter(d => sc.drivers.includes(d.num));
+  const key = x => x.reach.map(r => r.stage).join(), twin = sc.branches.length === 2 && key(sc.branches[0]) === key(sc.branches[1]);
+  return `<div class="detail-head"><h3 id="detailTitle">조건 ${sc.id}. ${sc.title}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button></div></div>
+    <p class="detail-sub">갈림길 ${b.mark}. ${b.label}</p>
+    <div class="guide-sec"><h4>조건 ${status(b.status, b.status_text)}</h4><p>${b.fact}</p><p class="fine">상태는 ${SCN.as_of} 기준입니다.${sc.note ? " " + sc.note : ""}</p></div>
+    <div class="guide-sec"><h4>닿는 단계 ${on.length}개 <span class="lab lab-view">눈길의 해석</span></h4>
+      ${on.length ? `<div class="reach-list">${on.map(r => `<div class="reach-row"><b>${tag(r.stage)}</b><p>${r.limit}</p></div>`).join("")}</div>` : `<p>근거를 찾지 못해 적은 단계가 없습니다.</p>`}
+      <p class="fine" style="margin-top:var(--s2)"><b>닿는 단계로 적지 않음:</b> ${off.map(s => tag(s.id)).join(", ")}. 닿지 않는다고 확인한 것이 아닙니다.</p>
+      ${twin ? `<p class="fine">두 갈림길은 닿는 단계가 같고 조건이 다릅니다. 닿는 정도까지 같다는 뜻은 아닙니다.</p>` : ""}
+      ${drv.length ? `<p class="fine">보고서 5장에 근거 문장이 있는 단계만 적어, 변수 표의 닿는 단계보다 적을 수 있습니다.</p>` : ""}</div>
+    <div class="guide-sec"><h4>공시에서 확인할 항목</h4><p>${some(sc.check)}</p></div>
+    <div class="guide-sec"><h4>확인하지 못한 것</h4><ul class="guide-list" style="margin-top:4px">${b.unknown.map(x => `<li>${x}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>근거</h4><p class="fine">보고서 24쪽과 ${sc.page}쪽${sc.sources.length ? ", " + sc.sources.map(srcLink).join(", ") : ""}</p>${drv.length ? `<div class="chips" style="margin-top:var(--s2)">${drv.map(d => `<a class="chip" href="#${d.id}">변수 ${d.num} ${d.name}</a>`).join("")}</div>` : ""}</div>
+    <div class="guide-sec"><h4>조건 8개에서 말할 수 없는 것</h4><ul class="guide-list" style="margin-top:4px">${SCN.not_covered.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+
+function renderDetail(){
+  const card = $("detailCard");
+  card.innerHTML = state.mode === "scenario" ? scenHtml() : state.stage ? stageHtml() : guideHtml();
+  card.scrollTop = 0;
+  const reset = $("resetStage"), up = $("toMap");
+  if (reset) reset.onclick = () => { const id = state.stage; state.stage = null; remember(true); renderAll(); document.querySelector(`.node-g[data-stage="${id}"]`).focus({ preventScroll: true }); };
+  if (up) up.onclick = () => $("mapCard").scrollIntoView({ block: "start" });
+  card.querySelectorAll("a.chip").forEach(a => a.addEventListener("click", () => { state.area = "전체"; renderDrivers(); }));
+}
+
+function renderPicker(){
+  $("scenPicker").hidden = state.mode !== "scenario";
+  if (state.mode !== "scenario") return;
+  const radio = (name, value, on, t, m) => `<label class="opt"><input type="radio" name="${name}" value="${value}"${on ? " checked" : ""}><span class="box"><span class="m">${m}</span><span class="t">${t}</span></span></label>`;
+  const so = $("scenOptions"), bo = $("branchOptions");
+  if (!so.childElementCount) {
+    so.innerHTML = SCN.scenarios.map(s => radio("scen", s.id, false, s.title, `조건 ${s.id}`)).join("");
+    so.onchange = e => { state.scen = e.target.value; state.branch = 0; remember(false); renderAll(); };
+    bo.onchange = e => { state.branch = Number(e.target.value); remember(false); renderAll(); };
+  }
+  so.querySelector(`input[value="${state.scen}"]`).checked = true;
+  $("branchLegend").textContent = `조건 ${state.scen}의 갈림길 ${scenNow().branches.length}개`;
+  if (bo.dataset.scen !== state.scen) {
+    bo.dataset.scen = state.scen;
+    bo.innerHTML = scenNow().branches.map((b, i) => radio("branch", i, false, b.label, `갈림길 ${b.mark}`)).join("");
+  }
+  bo.querySelector(`input[value="${state.branch}"]`).checked = true;
+}
+
+function renderDrivers(){
+  const areas = ["전체", ...new Set(DRV.drivers.map(d => d.area))];
+  const fb = $("driverFilters");
+  if (!fb.childElementCount) fb.innerHTML = areas.map(a => `<button type="button" class="fchip" data-a="${a}">${a}</button>`).join("");
+  fb.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.a === state.area)); b.onclick = () => { state.area = b.dataset.a; renderDrivers(); }; });
+  const rows = DRV.drivers.filter(d => state.area === "전체" || d.area === state.area);
+  $("driverTbl").innerHTML = `<thead><tr><th scope="col">번호 · 영역</th><th scope="col">변수와 핵심 내용</th><th scope="col">상태와 앞으로의 날짜</th><th scope="col">닿는 단계 · 확인할 곳</th></tr></thead><tbody>${rows.map(d => `<tr id="${d.id}">
+    <td><b class="nw">${d.num}</b><div class="sub">${d.area}</div></td>
+    <td><b>${d.name}</b><div style="margin-top:2px">${dot(d.summary)}</div>${d.extra.length ? `<details><summary>더 읽기</summary>${d.extra.map(x => `<p>${dot(x)}</p>`).join("")}</details>` : ""}${d.note ? `<div class="sub">주의: ${dot(d.note)}</div>` : ""}<div class="sub">근거: ${dot(d.law)}</div><div class="sub">출처: ${d.sources.map(srcLink).join(", ")}</div></td>
+    <td>${d.status.map(s => `<div class="st-row">${status(s.word, s.text)}</div>`).join("")}${d.dates.length ? `<ul class="date-ul">${d.dates.map(t => `<li><b class="nw">${t.date}</b> ${dot(t.event)}</li>`).join("")}</ul>` : `<div class="sub">앞으로의 날짜로 적은 것은 없습니다.</div>`}</td>
+    <td><div class="chips">${d.touch.map(t => `<span class="chip">${boxTag(t.stage)}${t.note ? `: ${t.note}` : ""}</span>`).join("")}</div>${d.touch_note ? `<div class="sub">${d.touch_note}</div>` : ""}<div class="sub"><b>공시에서 확인할 것:</b> ${d.check}</div></td></tr>`).join("")}</tbody>`;
+}
+
+function renderStatic(){
+  renderDrivers();
+  const S = BASE.stats;
+  $("exportChart").innerHTML = `<h3>${S.title}</h3>${bars(S.bars.map(b => ({ year: b.year, text: b.value })), S.title, 120)}<p class="fine">연간 확정값. 막대는 0에서 시작합니다. 2026년은 한 해가 다 차지 않아 넣지 않았습니다. 출처: ${srcLink(S.bar_source)}</p>`;
+  $("statCaution").textContent = S.caution;
+  $("statTbl").innerHTML = `<thead><tr><th scope="col">기관 · 기간</th><th scope="col">항목과 값</th><th scope="col">읽을 때 주의</th><th scope="col">출처</th></tr></thead><tbody>${S.rows.map(r => `<tr><td><b>${r.org}</b><div class="sub">${r.period}</div></td><td>${r.name}<div class="val">${r.value}</div></td><td>${r.note}</td><td>${r.sources.map(srcLink).join("<br>")}</td></tr>`).join("")}</tbody>`;
+  $("readGrid").innerHTML = BASE.reading_notes.map(r => `<div class="card"><h3>${r.title}</h3><p>${r.text}</p><p><b>확인할 곳:</b> ${r.where}</p></div>`).join("");
+  $("noticeList").innerHTML = BASE.notices.map(x => `<li>${x}</li>`).join("");
+  $("limitList").innerHTML = BASE.limits.map(x => `<li>${x}</li>`).join("");
+  $("sourceTbl").innerHTML = `<thead><tr><th scope="col">기관·자료와 주소</th><th scope="col">쓴 것</th><th scope="col">발표일 또는 조회일</th><th scope="col">구분</th></tr></thead><tbody>${BASE.sources.map(s => `<tr><td><b>${s.name}</b><br><a class="url" href="${s.url}" target="_blank" rel="noopener">${s.url}</a></td><td>${s.used}</td><td>${s.published.replace(/\d{4}-\d{2}-\d{2}/g, '<span class="nw">$&</span>')}</td><td>${s.type}</td></tr>`).join("")}</tbody>`;
+  $("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 화장품·K-뷰티 산업 지도 7호(${BASE.version}) · 근거 보고서 ${BASE.report_no} · 기준일 ${BASE.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+}
+
+function renderAll(){
+  const scen = state.mode === "scenario";
+  $("btnBase").setAttribute("aria-pressed", String(!scen));
+  $("btnScen").setAttribute("aria-pressed", String(scen));
+  $("nowLine").innerHTML = scen ? `지금: <b>조건 ${scenNow().id} ${branchNow().mark}</b> ${branchNow().label}` : state.stage ? `고른 단계: <b>${tag(state.stage)}</b>` : "지도에서 단계를 누르면 설명이 나옵니다.";
+  $("mapNote").textContent = scen ? "닿는 두 단계를 잇는 선만 진하게 보입니다. 선의 굵기는 영향의 크기가 아닙니다."
+    : `기준일 ${BASE.as_of} · 2025 사업보고서로 정한 표본 상장사 ${BASE.total.count}곳. 상자 안 회사는 가나다순이며 추천이 아닙니다.`;
+  $("judgeNote").hidden = !scen;
+  $("judgeNote").textContent = SCN.judgment_note;
+  $("legendBar").innerHTML = scen
+    ? `<span class="reach-pill">닿는 단계</span><span>눈길의 해석</span><span class="lg-none"><i></i>닿는 단계로 적지 않음</span>`
+    : `<span class="lg-line"><i></i>물건이 넘어가는 순서</span><span class="lg-line ret"><i></i>미용기기(⑥)에서 유통(⑦)으로</span><span class="lg-line ext"><i></i>바깥 조건</span>`;
+  renderPicker(); renderSvg(); renderDetail();
+}
+
+const setMode = m => { if (state.mode !== m) { state.mode = m; remember(true); } renderAll(); };
+$("btnBase").onclick = () => setMode("base");
+$("btnScen").onclick = () => setMode("scenario");
+$("toDetail").onclick = showDetail;
+renderStatic();
+if (location.hash.startsWith("#view=")) applyView(location.hash); else renderAll();
+if (!location.hash || location.hash.startsWith("#view=")) remember(false);
+</script>
+</body>
+</html>
