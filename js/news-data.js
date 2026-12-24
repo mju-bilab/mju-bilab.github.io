@@ -1,6 +1,11 @@
 /* BILAB news items — newest first */
 const NEWS_DATA = [
   {
+    date: "2026.12.03 - 12.04",
+    tag: "conference",
+    text: "부산항국제여객터미널에서 진행된 2026 대한산업공학회 추계학술대회에 김민경, 정의주, 이혜정, 허재성 학부연구생이 참가하였습니다. (논문 4건 발표)",
+  },
+  {
     date: "2026.06.04 - 06.05",
     tag: "conference",
     text: "경주화백컨벤션센터에서 진행된 2026 대한산업공학회 춘계공동학술대회에 김민경, 김진경 학부연구생이 참가하였습니다. (포스터 2건 발표)",
@@ -72,6 +77,8 @@ const NEWS_DATA = [
    in images/ (e.g. photo: "images/activity/2025-conference.jpg") — the
    card will show that image instead of the plain placeholder. */
 const ACTIVITY_DATA = [
+  { date: "2026.12.03 - 12.04", title: "2026 대한산업공학회 추계학술대회", people: ["김민경", "정의주", "이혜정", "허재성"] },
+  { date: "2026.06.04 - 06.05", title: "2026 대한산업공학회 춘계공동학술대회", people: ["김민경", "김진경"] },
   { date: "2025.06.18 - 06.20", title: "2025 대한산업공학회 춘계공동학술대회", people: ["권예지", "백세린", "김민경", "이서연"] },
   { date: "2025.08.20", title: "2024 후기 학위수여식", people: ["권예지"] },
   { date: "2025.02.19", title: "2024 전기 학위수여식", people: ["이슬", "이예빈", "이예진"] },
