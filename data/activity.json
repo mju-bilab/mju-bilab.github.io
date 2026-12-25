@@ -89,7 +89,10 @@
         "이예빈",
         "이예진"
       ],
-      "photos": []
+      "photos": [
+        "images/activity/20250219/my317omq-1-1800x2400.jpg",
+        "images/activity/20250219/my317omq-2-1800x2400.jpg"
+      ]
     },
     {
       "id": "20240825",
@@ -192,5 +195,5 @@
       ]
     }
   ],
-  "cover": "images/activity/20220602/my316uvw-2-1914x963.jpg"
+  "cover": "images/activity/20250219/my317omq-2-1800x2400.jpg"
 }
