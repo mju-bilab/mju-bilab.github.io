@@ -56,6 +56,18 @@ const COURSES = [
     games: [],
   },
   {
+    id: "ie-intro",
+    season: "fall",
+    name: "산업경영공학개론",
+    en: "Introduction to Industrial & Management Engineering",
+    level: "Undergraduate",
+    since: "2021 SPRING",
+    desc: "산업경영공학이 다루는 분야를 처음 배우는 과목입니다. 경영, 제조, 서비스 시스템의 설계와 경제성, 수리, 통계 분석, 자원과 품질 관리의 기초를 다룹니다.",
+    textbook: [],
+    slides: [],
+    games: [],
+  },
+  {
     id: "mot",
     season: "fall",
     name: "기술경영",
@@ -83,7 +95,6 @@ const COURSES = [
 
 /* 더 이상 맡지 않는 과목. 최근에 끝난 순서 */
 const PAST_COURSES = [
-  { name: "산업경영공학개론", en: "Introduction to Industrial & Management Engineering", level: "Undergraduate", period: "2021 SPRING - 2026 FALL" },
   { name: "인간공학 및 작업관리", en: "Ergonomics & Work Design", level: "Undergraduate", period: "2021 SPRING - 2026 SPRING" },
   { name: "컴퓨터정보통신 및 산업경영공학 전공탐색세미나", level: "Undergraduate", period: "2025 SPRING - 2026 SPRING" },
   { name: "테크놀로지 인텔리전스", en: "Technology Intelligence", level: "Graduate", period: "2024 SPRING 개설" },

@@ -31,7 +31,7 @@
   .lm-row a:hover small{text-decoration:none}
 }
 
-.lec-other{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.lec-other{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px 56px}
 .lec-other article{scroll-margin-top:96px}
 .lec-other h3{font-size:1.1rem;word-break:keep-all}
 .lec-other p:not(.lec-en):not(.lec-meta){margin-top:12px;font-size:.92rem}
