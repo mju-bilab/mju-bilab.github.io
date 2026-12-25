@@ -186,8 +186,11 @@
         "김정현",
         "최정원"
       ],
-      "photos": []
+      "photos": [
+        "images/activity/20220602/my316uvw-1-1207x694.jpg",
+        "images/activity/20220602/my316uvw-2-1914x963.jpg"
+      ]
     }
   ],
-  "cover": "images/activity/20240221/my2pm2q6-1-2400x1800.jpg"
+  "cover": "images/activity/20220602/my316uvw-2-1914x963.jpg"
 }
