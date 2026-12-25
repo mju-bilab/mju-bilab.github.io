@@ -130,7 +130,11 @@
         "박지훈",
         "서수원"
       ],
-      "photos": []
+      "photos": [
+        "images/activity/20240221/my2pm2q6-1-2400x1800.jpg",
+        "images/activity/20240221/my2pm2q6-2-1800x2400.jpg",
+        "images/activity/20240221/my2pm2q6-3-1800x2400.jpg"
+      ]
     },
     {
       "id": "20240202",
@@ -184,5 +188,6 @@
       ],
       "photos": []
     }
-  ]
+  ],
+  "cover": "images/activity/20240221/my2pm2q6-1-2400x1800.jpg"
 }
