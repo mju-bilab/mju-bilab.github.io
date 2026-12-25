@@ -436,16 +436,6 @@ section.tight{padding:64px 0}
 .people{display:flex;flex-wrap:wrap;gap:6px}
 .people span{background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:.76rem;color:var(--ink)}
 
-/* Colourful participant tags — Our Lab activity cards only. The index
-   comes from a hash of the person's name (js/main.js), not from
-   nth-child: with position-based colours the same student showed up
-   blue on one card and purple on the next, so the colour meant nothing. */
-.gallery-body .people span{border:none;font-weight:600}
-.gallery-body .people span[data-chip="0"]{background:var(--chip0-bg);color:var(--chip0-ink)}
-.gallery-body .people span[data-chip="1"]{background:var(--chip1-bg);color:var(--chip1-ink)}
-.gallery-body .people span[data-chip="2"]{background:var(--chip2-bg);color:var(--chip2-ink)}
-.gallery-body .people span[data-chip="3"]{background:var(--chip3-bg);color:var(--chip3-ink)}
-.gallery-body .people span[data-chip="4"]{background:var(--chip4-bg);color:var(--chip4-ink)}
 
 /* ============ PUBLICATIONS ============ */
 .pub-tabs{
@@ -607,31 +597,6 @@ section.tight{padding:64px 0}
 .status-badge.running{background:var(--ok-bg);color:var(--ok-ink)}
 .status-badge.closed{background:var(--soft2);color:var(--muted)}
 .level-badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--soft);color:var(--muted)}
-
-/* ============ ACTIVITY / GALLERY ============ */
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.gallery-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s,transform .2s}
-@media (hover:hover) and (pointer:fine){
-  .gallery-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
-}
-.gallery-thumb{
-  height:150px;background:linear-gradient(135deg,var(--soft2),var(--soft));
-  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
-}
-.gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb-kind{display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--kind-ink)}
-.thumb-kind svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6;
-  stroke-linecap:round;stroke-linejoin:round}
-.thumb-kind b{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.thumb-kind i{font-style:normal;font-size:.7rem;font-weight:700;opacity:.7;letter-spacing:.04em}
-.gallery-thumb{--kind-ink:var(--dim)}
-.gallery-thumb[data-kind="conference"]{background:linear-gradient(135deg,var(--chip0-bg),var(--soft));--kind-ink:var(--chip0-ink)}
-.gallery-thumb[data-kind="commencement"]{background:linear-gradient(135deg,var(--chip3-bg),var(--soft));--kind-ink:var(--chip3-ink)}
-.gallery-thumb[data-kind="seminar"]{background:linear-gradient(135deg,var(--chip1-bg),var(--soft));--kind-ink:var(--chip1-ink)}
-.gallery-body{padding:20px}
-.gallery-body time{font-size:.78rem;color:var(--accent);font-weight:700}
-.gallery-body h4{font-size:.96rem;margin:8px 0 10px;color:var(--ink);line-height:1.5}
-.gallery-body .people{margin-top:2px}
 
 /* ============ CONTACT ============ */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
@@ -837,7 +802,7 @@ header.scrolled .ask-btn{color:var(--accent);border-color:var(--accent)}
 }
 
 /* ============ TILT ============ */
-.person-card,.gallery-card{transform-style:preserve-3d;will-change:transform}
+.person-card{transform-style:preserve-3d;will-change:transform}
 
 /* ============ FOCUS STATES ============ */
 /* ============ INLINE LINKS ============ */
@@ -931,7 +896,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   .about-grid{grid-template-columns:1fr;gap:30px}
   .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
   .director-hero{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:repeat(2,1fr)}
   .contact-grid{grid-template-columns:1fr}
 }
 /* The 8-item menu plus the brand lockup stops fitting around 1050px — well
@@ -983,7 +947,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   /* footer: brand and contact full width, the two link lists side by side */
   .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
   .foot-grid>:first-child,.foot-grid>:last-child{grid-column:1 / -1}
-  .gallery-grid{grid-template-columns:1fr}
   /* tab bars stay one row and scroll sideways instead of wrapping */
   .pub-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:10px;margin-left:-6px;margin-right:-6px}
   .pub-tabs::-webkit-scrollbar{display:none}

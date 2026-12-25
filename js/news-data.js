@@ -72,25 +72,6 @@ const NEWS_DATA = [
   },
 ];
 
-/* Our Lab — activity log.
-   To attach a photo to an entry, add a "photo" field pointing at a file
-   in images/ (e.g. photo: "images/activity/2025-conference.jpg") — the
-   card will show that image instead of the plain placeholder. */
-const ACTIVITY_DATA = [
-  { date: "2026.12.03 - 12.04", title: "2026 대한산업공학회 추계학술대회", people: ["김민경", "정의주", "이혜정", "허재성"] },
-  { date: "2026.06.04 - 06.05", title: "2026 대한산업공학회 춘계공동학술대회", people: ["김민경", "김진경"] },
-  { date: "2025.06.18 - 06.20", title: "2025 대한산업공학회 춘계공동학술대회", people: ["권예지", "백세린", "김민경", "이서연"] },
-  { date: "2025.08.20", title: "2024 후기 학위수여식", people: ["권예지"] },
-  { date: "2025.02.19", title: "2024 전기 학위수여식", people: ["이슬", "이예빈", "이예진"] },
-  { date: "2024.08.25 - 08.29", title: "International Ergonomics Association (IEA) 2024", people: ["이슬", "이예빈", "이예진", "권예지"] },
-  { date: "2024.05.02 - 05.03", title: "2024 대한산업공학회 춘계공동학술대회", people: ["권예지", "이슬", "이예빈", "이예진"] },
-  { date: "2024.02.21", title: "2023 전기 학위수여식", people: ["김정현", "최정원", "박지훈", "서수원"] },
-  { date: "2024.02.02", title: "2024 기술경영경제학회 동계학술대회", people: ["권예지", "서수원", "이슬", "이예빈", "이예진"] },
-  { date: "2023.06.01", title: "2023 대한산업공학회 춘계공동학술대회", people: ["권예지", "박지훈", "서수원", "최정원"] },
-  { date: "2023.02.15", title: "2022 전기 학위수여식", people: ["김규한"] },
-  { date: "2022.06.02", title: "2022 대한산업공학회 춘계공동학술대회", people: ["김규한", "김정현", "최정원"] },
-];
-
 /* Alumni — single source of truth for both the members.html table and
    the "Lab Alumni" count on index.html (computed as ALUMNI_DATA.length,
    so adding/removing a row here updates both automatically). */

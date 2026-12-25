@@ -1,0 +1,47 @@
+/* activity.html에서만 쓰는 스타일 */
+.pub-tabs[hidden]{display:none}
+.act-group + .act-group{margin-top:64px}
+main .act-group{padding:0}
+.act-group h3{font-size:1.4rem;margin-bottom:18px}
+.act-group h3 span{font-size:.86rem;font-weight:700;color:var(--dim);margin-left:6px}
+.act-item{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.act-item:last-child{border-bottom:1px solid var(--line)}
+.act-group ol{list-style:none}
+.act-date{color:var(--muted);font-size:.88rem;font-weight:600;line-height:1.6;font-variant-numeric:tabular-nums}
+.act-item h4{font-size:1.04rem;line-height:1.5;margin-bottom:10px;word-break:keep-all}
+.act-item .people span{border:none;font-weight:600}
+.act-item .people span[data-chip="0"]{background:var(--chip0-bg);color:var(--chip0-ink)}
+.act-item .people span[data-chip="1"]{background:var(--chip1-bg);color:var(--chip1-ink)}
+.act-item .people span[data-chip="2"]{background:var(--chip2-bg);color:var(--chip2-ink)}
+.act-item .people span[data-chip="3"]{background:var(--chip3-bg);color:var(--chip3-ink)}
+.act-item .people span[data-chip="4"]{background:var(--chip4-bg);color:var(--chip4-ink)}
+
+.act-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.act-photos button{position:relative;padding:0;border-radius:10px;overflow:hidden;background:var(--soft2);aspect-ratio:4/3}
+.act-photos img{width:100%;height:100%;object-fit:cover}
+.act-photos span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,24,48,.6);color:#fff;font-weight:800;font-size:1.15rem}
+.act-photos button:focus-visible{outline-offset:3px;border-radius:10px}
+@media (hover:hover) and (pointer:fine){
+  .act-photos button:hover img{opacity:.88}
+}
+
+.photo-box{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:transparent;color:#fff}
+.photo-box[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
+.photo-box::backdrop{background:rgba(6,14,28,.94)}
+.photo-box img{align-self:center;max-width:min(1200px,100vw - 32px);max-height:100%;padding-top:64px;object-fit:contain;pointer-events:none}
+.pb-text{color:#dbe4f3;font-size:.92rem;text-align:center;padding:16px 20px 24px}
+.photo-box button{position:fixed;min-width:48px;height:48px;border-radius:999px;background:rgba(10,24,48,.72);color:#fff;font-weight:700;font-size:.9rem;padding:0 16px}
+.photo-box button[hidden]{display:none}
+.photo-box button:focus-visible{outline-color:#fff}
+.photo-box [data-close]{top:12px;right:16px}
+.photo-box [data-step]{top:50%;margin-top:-24px}
+.photo-box [data-step="-1"]{left:16px}
+.photo-box [data-step="1"]{right:16px}
+
+@media (max-width:640px){
+  .act-item{grid-template-columns:minmax(0,1fr)}
+  .act-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* 좁은 화면에서는 단추가 사진을 가리지 않게 설명 아래에 둡니다 */
+  .pb-text{padding-bottom:84px}
+  .photo-box [data-step]{top:auto;bottom:20px;margin-top:0}
+}

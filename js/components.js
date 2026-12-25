@@ -305,7 +305,7 @@
   // Subtle cursor-driven 3D tilt on people/activity cards.
   function initTilt() {
     if (reduceMotion || !window.matchMedia("(hover: hover)").matches) return;
-    document.querySelectorAll(".person-card, .gallery-card").forEach((card) => {
+    document.querySelectorAll(".person-card").forEach((card) => {
       let rafId = 0;
       let lastX = 0;
       let lastY = 0;

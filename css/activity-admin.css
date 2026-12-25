@@ -1,0 +1,41 @@
+/* activity-admin.html에서만 쓰는 스타일 */
+.adm{max-width:760px;margin:0 auto;padding:40px 20px 120px}
+.adm header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:28px;position:static;background:none}
+.adm [hidden]{display:none}
+.adm h1{font-size:1.6rem}
+.adm h2{font-size:1.15rem;margin:0 0 8px}
+.adm section{padding:0}
+.adm a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.adm p{font-size:.92rem}
+.adm label{display:block;font-weight:700;font-size:.88rem;color:var(--ink);margin:18px 0 6px}
+.adm input[type=text],.adm input[type=password],.adm input[type=date],.adm select{
+  width:100%;height:48px;padding:10px 12px;border:1.5px solid var(--dim-deco);border-radius:10px;
+  background:var(--card);color:var(--ink);font:inherit;font-size:1rem;color-scheme:light dark;
+}
+.adm input:focus-visible,.adm select:focus-visible,.adm summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.adm form .btn{margin-top:18px;min-height:46px}
+.adm .btn-primary{background:var(--accent-solid)}
+.adm button:disabled{opacity:.5;cursor:default}
+.adm details{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.adm summary{cursor:pointer;font-weight:700}
+.adm ol{margin:14px 0 14px 20px;color:var(--muted);font-size:.92rem}
+.adm ol li{margin-bottom:8px}
+.adm-pick{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.adm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+#form h2{margin-top:34px}
+#photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:16px 0}
+#photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--soft2)}
+#photos div{display:flex;gap:4px;margin-top:4px}
+#photos button{flex:1;min-height:44px;font-size:.82rem;font-weight:700;color:var(--muted);border-radius:8px}
+#photos button:not(:disabled):hover{background:var(--soft2);color:var(--ink)}
+#files{position:absolute;width:1px;height:1px;opacity:0}
+.adm .adm-drop{margin:0;padding:26px 20px;border:2px dashed var(--dim-deco);border-radius:14px;text-align:center;cursor:pointer}
+.adm-drop b{display:block;color:var(--accent);font-size:1rem}
+.adm-drop span{font-weight:500;color:var(--muted)}
+.adm-drop.over,.adm-drop:hover{background:var(--soft)}
+.adm-drop:has(+ #files:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.adm-consent{margin-top:18px}
+.adm-actions{display:flex;flex-wrap:wrap;gap:12px}
+#status{margin-top:22px;font-weight:700;color:var(--ink)}
+#status[data-bad]{color:var(--kaeda-ink)}
+@media (max-width:560px){ .adm-row{grid-template-columns:minmax(0,1fr)} }

@@ -18,20 +18,25 @@ bilab/
 ├── publications.html    논문(저널/진행중/학술대회)
 ├── lectures.html         강의: 이번(다음) 학기 과목과 자료, 다른 학기 과목, 지난 강의
 ├── bluespot.html         Blue Spot 목록: 리포트·카드뉴스, 산업 분석, 전체 목록과 검색 (아래 "Blue Spot 목록 페이지" 참고)
-├── activity.html         Our Lab (활동 아카이브 · 세미나)
+├── activity.html         Our Lab (분류별 활동 기록과 사진 · 세미나)
+├── activity-admin.html   활동 기록·사진 올리기 (메뉴에 없음, GitHub 토큰 필요)
+├── data/activity.json    활동 기록과 분류 (activity-admin.html이 고침)
 ├── contact.html          연락처 · 지도
 ├── 404.html              오류 페이지 (GitHub Pages가 자동으로 사용)
 ├── css/style.css       공통 스타일
 ├── css/home.css        홈과 join.html에서만 쓰는 스타일
 ├── css/bluespot.css    bluespot.html에서만 쓰는 스타일
 ├── css/lectures.css    lectures.html에서만 쓰는 스타일
+├── css/activity.css    activity.html에서만 쓰는 스타일 (관리 페이지는 css/activity-admin.css)
 ├── js/
 │   ├── components.js       공통 헤더/푸터, 상단 "질문" 버튼, 모바일 메뉴(모달), 스크롤 효과
 │   ├── bilab-chat.js       안내 챗봇 대화창 (상단 "질문" 버튼으로 열림, 상단 줄이 없는 페이지는 떠 있는 버튼)
 │   ├── home.js             홈·join.html 자동 목록과 숫자 (리포트, 논문, 과제, 소식, 학생 발표, 졸업생)
 │   ├── recruit-data.js     학부연구생 모집 상태와 조건 (여기서만 켜고 끔)
-│   ├── main.js             활동·졸업생 렌더링, 논문·구성원 탭 필터, 자동 카운트
-│   ├── news-data.js        뉴스·활동·졸업생 데이터 (여기만 수정하면 반영됨)
+│   ├── main.js             졸업생 렌더링, 논문·구성원 탭 필터, 자동 카운트
+│   ├── news-data.js        뉴스·졸업생 데이터 (여기만 수정하면 반영됨)
+│   ├── activity.js         활동 페이지: 분류, 사진 크게 보기
+│   ├── activity-admin.js   활동 관리 페이지: 사진 줄이기, GitHub에 커밋
 │   ├── lectures-data.js    강의 과목, 학기 날짜, 교과서·강의자료·게임 링크 (여기만 수정하면 반영됨)
 │   ├── lectures.js         강의 페이지 렌더링, 날짜에 맞는 학기 고르기
 │   ├── insights-data.js    트렌드 리포트·카드뉴스 목록 (매주 여기에 한 줄씩 추가)
@@ -157,11 +162,15 @@ git push -u origin main
   `CARDNEWS_DATA` 배열 **맨 위**에 항목 추가 (`date`, `title`, `author`, `summary`, `slides`).
   `slides`의 첫 장이 목록 커버가 됩니다. 4:5(1080×1350) 이미지 권장.
 - **새 소식 추가**: `js/news-data.js`의 `NEWS_DATA` 배열 맨 위에 항목 추가
-- **활동 사진/기록 추가**: `js/news-data.js`의 `ACTIVITY_DATA` 배열에 항목 추가. 사진을 넣으려면 `images/activity/` 폴더에 파일을 넣고 그 항목에 `photo: "images/activity/파일명.jpg"` 필드만 추가하면 자동으로 카드 썸네일에 표시됨 (없으면 기본 플레이스홀더 표시)
+- **활동 기록·사진 추가**: `https://mju-bilab.github.io/activity-admin.html`에서 활동을 고르거나 새로 만들고 사진을 여러 장 올립니다. 저장하면 GitHub에 바로 커밋되고 1~3분 뒤 활동 페이지에 나옵니다.
+  처음 한 번 GitHub 토큰(이 저장소 하나, Contents 읽기·쓰기 권한만)을 만들어야 하며 방법은 그 페이지에 적혀 있습니다. 토큰은 페이지가 저장하지 않습니다.
+  사진은 긴 쪽 1600px로 줄이고 촬영 위치 정보를 지운 뒤 목록용 작은 그림(`-s.jpg`)과 함께 `images/activity/<활동 id>/`에 올라갑니다. 사진 파일은 이 페이지로만 넣고 뺍니다.
+  지운 사진도 공개 저장소의 변경 기록에는 남습니다. 완전히 없애려면 저장소 기록을 다시 쓰고 GitHub 지원팀에도 요청해야 하니, 올리기 전에 동의를 받습니다.
+  **관리 페이지로 올린 뒤 이 저장소를 PC에서 고칠 때는 먼저 `git pull --ff-only`로 받습니다**
+- **활동 분류**: 분류 이름은 `data/activity.json`의 `kinds`에 있습니다(학술대회, 학위수여식, 세미나, 연구실 생활). 기록이 없는 분류는 화면에 나오지 않습니다. `activity.html#commencement`처럼 열면 그 분류만 보입니다
 - **구성원 추가/변경**: `members.html`의 `person-card` 블록 복사해서 수정
 - **논문 추가**: `publications.html`의 해당 `pub-item` 블록 복사해서 수정 (`data-pub-id`를 고유하게 지정)
 - **논문 PDF·DOI 연결**: `files/publications/index.json`에서 해당 `data-pub-id` 항목의 `pdf`(파일명) / `doi` 값을 채우면 제목이 PDF 링크가 되고 DOI 링크가 붙습니다. PDF 파일은 `files/publications/`에 넣으세요
-- **활동 사진/종류**: `ACTIVITY_DATA` 항목에 `photo`를 넣으면 사진 카드, 없으면 종류별 아이콘 카드가 표시됩니다. 종류는 제목에서 자동 추론되며(`학술대회`/`학위수여식`/`세미나`), `kind: "conference" | "commencement" | "seminar"`로 직접 지정할 수도 있습니다
 - **강의 자료 올리기**: 파일을 `files/lectures/<과목 id>/`에 넣고 `js/lectures-data.js`의 그 과목 `textbook`(교과서), `slides`(강의자료), `games`(게임)에 한 줄 추가합니다. 적는 형식은 그 파일 맨 위에 있습니다. 게임은 `games/<이름>/index.html`에 넣고 `games`에 `games/<이름>/`을 적습니다.
   GitHub는 100MB가 넘는 파일을 받지 않으니 큰 PPT는 구글 드라이브 공유 주소를 적습니다. 올린 파일은 누구나 받을 수 있으므로 출판사 자료나 허락받지 않은 그림이 든 파일은 올리지 않습니다
 - **강의 과목 변경**: 새 과목은 `COURSES`에 추가하고, 맡지 않게 된 과목은 `COURSES`에서 빼서 `PAST_COURSES` 맨 위에 적습니다. 학기는 `LECTURE_TERMS`의 날짜에 따라 바뀌며 `lectures.html?date=2027-09-10`처럼 열면 그 날짜의 화면을 볼 수 있습니다
@@ -187,7 +196,7 @@ git push -u origin main
       파비콘 `images/favicon.svg`(브라우저 다크 모드 대응), 512px PNG `images/logo.png`(apple-touch·OG·검색엔진),
       단독 파일 `images/logo.svg`(남색)·`images/logo-white.svg`(흰색). 원본 디자인: Figma "Blue Spot 카드뉴스 템플릿" Logo 페이지
       (디지털 명함 `card/`도 같은 남색·블루 톤과 bi 마크로 통일)
-- [ ] Our Lab 활동 사진 추가 (`ACTIVITY_DATA`에 `photo` 필드로)
+- [ ] Our Lab 활동 사진 추가 (`activity-admin.html`에서)
 - [ ] 실제 도메인 연결 여부 결정 (위 "배포 도메인 설정" 참고)
 - [x] 공유용 OG 이미지(1200×630) — 사이트 공통 `images/og-image.jpg`, Blue Spot·리포트 페이지 `images/og-bluespot.jpg`.
       Lumenizer·KAEDA·명함은 각자 전용 이미지를 씁니다. 검색엔진용 로고(JSON-LD)는 정사각형 `logo.png` 유지
