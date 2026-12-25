@@ -63,7 +63,10 @@
       "people": [
         "권예지"
       ],
-      "photos": []
+      "photos": [
+        "images/activity/20250820/my3191sb-1-1800x2400.jpg",
+        "images/activity/20250820/my3191sb-2-1800x2400.jpg"
+      ]
     },
     {
       "id": "20250618",
@@ -195,5 +198,5 @@
       ]
     }
   ],
-  "cover": "images/activity/20250219/my317omq-2-1800x2400.jpg"
+  "cover": "images/activity/20250820/my3191sb-1-1800x2400.jpg"
 }
