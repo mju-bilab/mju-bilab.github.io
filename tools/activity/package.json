@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild activity.jsx --bundle --minify --jsx=transform --target=safari16 --charset=utf8 --legal-comments=eof --define:process.env.NODE_ENV='\"production\"' --outfile=out/activity.js && node -e \"const f=require('fs');f.copyFileSync('out/activity.js','../../js/activity.js');f.copyFileSync('out/activity.css','../../css/activity.css')\""
+  },
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "esbuild": "^0.28.0" }
+}

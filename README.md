@@ -27,7 +27,7 @@ bilab/
 ├── css/home.css        홈과 join.html에서만 쓰는 스타일
 ├── css/bluespot.css    bluespot.html에서만 쓰는 스타일
 ├── css/lectures.css    lectures.html에서만 쓰는 스타일
-├── css/activity.css    activity.html에서만 쓰는 스타일 (관리 페이지는 css/activity-admin.css)
+├── css/activity.css    activity.html에서만 쓰는 스타일 (tools/activity에서 빌드, 관리 페이지는 css/activity-admin.css)
 ├── js/
 │   ├── components.js       공통 헤더/푸터, 상단 "질문" 버튼, 모바일 메뉴(모달), 스크롤 효과
 │   ├── bilab-chat.js       안내 챗봇 대화창 (상단 "질문" 버튼으로 열림, 상단 줄이 없는 페이지는 떠 있는 버튼)
@@ -35,7 +35,7 @@ bilab/
 │   ├── recruit-data.js     학부연구생 모집 상태와 조건 (여기서만 켜고 끔)
 │   ├── main.js             졸업생 렌더링, 논문·구성원 탭 필터, 자동 카운트
 │   ├── news-data.js        뉴스·졸업생 데이터 (여기만 수정하면 반영됨)
-│   ├── activity.js         활동 페이지: 분류, 사진 크게 보기
+│   ├── activity.js         활동 페이지 사진첩 (tools/activity에서 빌드, 직접 고치지 않음)
 │   ├── activity-admin.js   활동 관리 페이지: 사진 줄이기, GitHub에 커밋
 │   ├── lectures-data.js    강의 과목, 학기 날짜, 교과서·강의자료·게임 링크 (여기만 수정하면 반영됨)
 │   ├── lectures.js         강의 페이지 렌더링, 날짜에 맞는 학기 고르기
@@ -165,9 +165,10 @@ git push -u origin main
 - **활동 기록·사진 추가**: `https://mju-bilab.github.io/activity-admin.html`에서 활동을 고르거나 새로 만들고 사진을 여러 장 올립니다. 저장하면 GitHub에 바로 커밋되고 1~3분 뒤 활동 페이지에 나옵니다.
   처음 한 번 GitHub 토큰(이 저장소 하나, Contents 읽기·쓰기 권한만)을 만들어야 하며 방법은 그 페이지에 적혀 있습니다. 토큰은 페이지가 저장하지 않습니다.
   사진은 긴 쪽 2400px로 줄이고 촬영 위치 정보를 지운 뒤 작은 그림(긴 쪽 1280px, `-s.jpg`)과 함께 `images/activity/<활동 id>/`에 올라갑니다. 사진 파일은 이 페이지로만 넣고 뺍니다.
-  활동의 첫 사진이 대표 사진으로 크게 나오고, `표지`로 고른 한 장(`data/activity.json`의 `cover`)은 활동 페이지 맨 위에 나옵니다. 파일 이름 끝의 크기(`-2400x1600`)로 자리를 미리 잡으니 이름을 바꾸지 않습니다.
+  활동의 첫 사진이 행사와 연도 카드의 표지가 됩니다. `표지`로 고른 한 장(`data/activity.json`의 `cover`)이 있으면 그 활동과 연도의 카드에는 그 사진이 나옵니다. 파일 이름 끝의 크기(`-2400x1600`)로 자리를 미리 잡으니 이름을 바꾸지 않습니다.
   지운 사진도 공개 저장소의 변경 기록에는 남습니다. 완전히 없애려면 저장소 기록을 다시 쓰고 GitHub 지원팀에도 요청해야 하니, 올리기 전에 동의를 받습니다.
   **관리 페이지로 올린 뒤 이 저장소를 PC에서 고칠 때는 먼저 `git pull --ff-only`로 받습니다**
+- **활동 페이지 화면 고치기**: 연도, 행사, 사진 순으로 들어가는 React 사진첩입니다. `tools/activity/`의 `activity.jsx`와 `activity.css`를 고친 뒤 그 폴더에서 `npm install`, `npm run build`를 실행하면 `js/activity.js`와 `css/activity.css`가 만들어집니다. 올릴 때 `activity.html`의 `?v=` 숫자도 하나 올립니다. 사진이나 기록만 바꿀 때는 빌드가 필요 없습니다
 - **활동 분류**: 분류 이름은 `data/activity.json`의 `kinds`에 있습니다(학술대회, 학위수여식, 세미나, 연구실 생활). 기록이 없는 분류는 화면에 나오지 않습니다. `activity.html#commencement`처럼 열면 그 분류만 보입니다
 - **구성원 추가/변경**: `members.html`의 `person-card` 블록 복사해서 수정
 - **논문 추가**: `publications.html`의 해당 `pub-item` 블록 복사해서 수정 (`data-pub-id`를 고유하게 지정)

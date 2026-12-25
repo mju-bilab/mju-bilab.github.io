@@ -25,7 +25,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/activity.css?v=3">
+<link rel="stylesheet" href="css/activity.css?v=4">
 </head>
 <body data-page="activity">
 
@@ -42,14 +42,8 @@
   </section>
 
   <section class="act-page">
-    <div id="activityCover" hidden></div>
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Activity Log</span>
-        <h2>연구실 활동 아카이브</h2>
-      </div>
-      <div class="pub-tabs" id="activityTabs" role="group" aria-label="활동 분류" hidden></div>
-      <div id="activityList"><noscript><p>활동 기록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript></div>
+      <div id="activityApp"><noscript><p>활동 기록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript></div>
     </div>
   </section>
 
@@ -64,20 +58,12 @@
   </section>
 </main>
 
-<dialog class="photo-box" id="photoBox" aria-label="활동 사진">
-  <img alt="">
-  <p class="pb-text" aria-live="polite"></p>
-  <button type="button" data-step="-1">이전</button>
-  <button type="button" data-step="1">다음</button>
-  <button type="button" data-close autofocus>닫기</button>
-</dialog>
-
 <footer><div id="site-footer"></div></footer>
 
 <script src="js/theme-colors.js"></script>
 <script src="js/components.js"></script>
 <script src="js/hero-network.js"></script>
-<script src="js/activity.js?v=3"></script>
+<script src="js/activity.js?v=4"></script>
 <script src="js/bilab-chat.js" data-api="https://ttcxh3bwrc37modrr2bzwxy4440vvkza.lambda-url.ap-northeast-2.on.aws" defer></script>
 </body>
 </html>

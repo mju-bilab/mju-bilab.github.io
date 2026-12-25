@@ -1,0 +1,82 @@
+/* activity.html에서만 쓰는 스타일. tools/activity/activity.css를 고친 뒤 빌드하면 css/activity.css가 만들어집니다 */
+/* 사진이 돋보이도록 이 구역만 따뜻한 미색을 씁니다 */
+.act-page{--bg:#FBF7F0;--ink:#2E2721;--muted:#75695D;--dim:#75695D;--line:#E3D9CA;--hole:#F1E9DC;--glass:#fffc;--link:#2F55D4;--ease:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1);background:var(--bg);color:var(--ink);word-break:keep-all}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .act-page{--bg:#1C1815;--ink:#F1E9DF;--muted:#B3A698;--dim:#B3A698;--line:#3A322B;--hole:#2C2620;--glass:#3a322be0;--link:#9DB8FF}
+}
+:root[data-theme="dark"] .act-page{--bg:#1C1815;--ink:#F1E9DF;--muted:#B3A698;--dim:#B3A698;--line:#3A322B;--hole:#2C2620;--glass:#3a322be0;--link:#9DB8FF}
+.act-page{padding-bottom:40px}
+:where(.act-page) button{color:inherit;font-size:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.act-page button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.pa-seg button[aria-pressed=true]:focus-visible{outline-offset:2px}
+.pa-top{min-height:104px;margin-bottom:26px}
+.pa-back{display:inline-flex;align-items:center;gap:2px;height:44px;margin-left:-8px;padding-right:12px;color:var(--link);font-weight:600}
+.pa-top h2{font-size:2.1rem;line-height:1.25;letter-spacing:-.02em}
+.pa-top h2:focus{outline:none}
+.pa-top p{margin-top:4px}
+.act-page .pub-tabs{position:static;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin:20px 0 0}
+.pa-view{min-height:calc(100dvh - 254px);padding-bottom:40px}
+.pa-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.pa-card{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--hole);transition:scale .16s var(--out)}
+.pa-card:active{scale:.975}
+.pa-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pa-card .pa-cap{position:absolute;inset:auto 0 0;padding:56px 20px 18px;color:#fff;background:linear-gradient(transparent,#1a120bc4)}
+.pa-card b{display:block;font-size:1.25rem;line-height:1.35}
+.pa-card.pa-year b{font-size:2.1rem;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pa-card .pa-cap span{font-size:.92rem;font-variant-numeric:tabular-nums}
+.pa-card.pa-bare{padding:20px;display:flex;flex-direction:column}
+.pa-names{margin-top:auto;color:var(--muted);font-size:.95rem}
+.pa-names span{display:block;padding-top:4px}
+.pa-rest{margin-top:8px}
+.pa-rest li{padding:16px 2px;border-bottom:1px solid var(--line)}
+.pa-rest b{display:block;font-weight:600}.pa-rest span{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+.pa-sec{margin-bottom:40px}.pa-sec>h3{font-size:1.35rem;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.pa-sec>h3 small{font-size:.9rem;font-weight:500;color:var(--muted);margin-left:8px}
+.pa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:14px;overflow:hidden;max-width:860px}
+.pa-grid button{position:relative;aspect-ratio:1;background:var(--hole);overflow:hidden}
+.pa-grid button:first-child{grid-column:span 2;grid-row:span 2}
+.pa-grid.n1,.pa-grid.n2{grid-template-columns:repeat(2,1fr)}
+.pa-grid.n1{max-width:560px}.pa-grid.n2 button:first-child{grid-column:auto;grid-row:auto}
+.pa-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pa-grid :focus-visible{outline-offset:-4px}
+@media(hover:hover) and (pointer:fine){.pa-card img,.pa-grid img{transition:scale .5s var(--out)}.pa-card:hover img,.pa-grid button:hover img{scale:1.025}}
+
+/* 아이폰 사진첩의 연도·월·전체 단추 */
+.pa-seg{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;width:max-content;margin:0 auto;display:flex;padding:4px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 2px 16px #2e272126;view-transition-name:seg}
+.pa-seg button{height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:.95rem}
+.pa-seg [aria-pressed=true]{background:#0D1F38;color:#fff}
+
+/* 사진 한 장 보기 */
+.pa-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:none;color:#F6EFE6;overflow:hidden}
+.pa-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.pa-viewer::backdrop{background:none}
+.pa-viewer .pa-shade{position:absolute;inset:0;background:#14100C}
+.pa-vtop{position:relative;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.pa-vtop div{flex:1;min-width:0}.pa-vtop b{overflow-wrap:anywhere;display:block;font-size:1rem;line-height:1.35}.pa-vtop span{font-size:.86rem;font-variant-numeric:tabular-nums;color:#D8CBBB}
+.pa-vtop button{height:44px;padding:0 18px;border-radius:999px;background:#F6EFE6;color:#17130F;font-weight:700}
+.pa-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x pinch-zoom}
+.pa-track::-webkit-scrollbar{display:none}
+.pa-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:4px 88px}
+.pa-fit{width:100%;height:100%;container-type:size;display:grid;place-items:center}
+.pa-fit img{display:block;width:min(100cqw,var(--w),calc(100cqh*var(--r)));aspect-ratio:var(--r);object-fit:contain;background:center/cover no-repeat;border-radius:4px;-webkit-user-drag:none}
+.pa-go{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#F6EFE6;color:#17130F}
+.pa-go.l{left:18px}.pa-go.r{right:18px}.pa-go[aria-disabled=true]{opacity:.25;cursor:default}
+.pa-strip{position:relative;display:flex;gap:4px;justify-content:safe center;overflow-x:auto;min-height:44px;padding:14px 16px calc(18px + env(safe-area-inset-bottom));scrollbar-width:none}
+.pa-strip button{flex:none;width:36px;height:52px;border-radius:4px;overflow:hidden;opacity:.55;transition:opacity .2s ease}
+.pa-strip [aria-current=true]{opacity:1;box-shadow:0 0 0 2px #14100C,0 0 0 4px #F6EFE6;margin:0 8px}
+.pa-strip img{width:100%;height:100%;object-fit:cover;display:block}
+html.pa-locked{overflow:hidden}
+
+/* 고른 사진이 다음 화면의 자리로 이어집니다 */
+::view-transition-group(ph){animation-duration:.42s;animation-timing-function:var(--ease);z-index:2}
+::view-transition-old(ph),::view-transition-new(ph){width:100%;height:100%;object-fit:cover;animation-duration:.3s}
+::view-transition-image-pair(ph){border-radius:14px;overflow:hidden}
+::view-transition-group(seg){z-index:3}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:var(--out)}
+@media(max-width:760px){
+ .demo label{padding:10px 18px}.pa-top{min-height:92px;margin-bottom:20px}.pa-top h2{font-size:1.85rem}
+ .pa-cards{grid-template-columns:minmax(0,1fr);gap:14px}.pa-card.pa-bare{aspect-ratio:auto;min-height:150px}.pa-names{padding-top:20px}
+ .pa-grid{gap:3px;margin:0 -28px;border-radius:0;max-width:none}.pa-grid.n1{max-width:none}
+ .pa-slide{padding:0}.pa-fit img{border-radius:0}.pa-go{display:none}
+}
+@media(prefers-reduced-motion:reduce){.act-page *{transition:none!important}}
