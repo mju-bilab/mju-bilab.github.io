@@ -11,6 +11,14 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const LEFT = "M15 5l-7 7 7 7", RIGHT = "M9 5l7 7-7 7";
 
+/* 닫기나 뒤로 단추를 연달아 눌러도 한 단계만 돌아갑니다. 화면이 바뀌면 다시 받고, 바뀌지 않아도 1초 뒤에는 받습니다 */
+let leaving = -Infinity;
+function goBack() {
+  if (performance.now() - leaving < 1000) return;
+  leaving = performance.now();
+  history.back();
+}
+
 const yearOf = (a) => a.start.slice(0, 4);
 const day = (s) => `${+s.slice(5, 7)}월 ${+s.slice(8)}일`;
 const dates = (a) => a.end && a.end !== a.start
@@ -60,6 +68,7 @@ function App({ all, kinds }) {
     const viewer = !!next.photo || !!prev.photo;
     now.current.scroll[prev.d || 0] = prev.photo ? now.current.scroll[prev.d || 0] : scrollY;
     const apply = () => {
+      leaving = -Infinity;
       now.current.view = next;
       flushSync(() => setView(next));
       if (viewer) return;
@@ -93,10 +102,11 @@ function App({ all, kinds }) {
     setKind(id);
     history.replaceState(now.current.view, "", id === "all" ? location.pathname + location.search : "#" + id);
   }
+  /* 처음 한 번만 적습니다. 분류가 바뀔 때마다 적으면 뒤로 간 자리에 앞 화면이 덮어써집니다 */
+  useEffect(() => { history.replaceState(now.current.view, ""); }, []);
   useEffect(() => {
-    history.replaceState(now.current.view, "");
     /* 휴대폰의 뒤로 가기. 아이폰이 이미 화면을 밀어 보여 줬으면 움직임을 겹치지 않습니다 */
-    const pop = (e) => { history.scrollRestoration = "auto"; setKind(kindOf()); show(e.state && e.state.level ? e.state : HOME, { skip: e.hasUAVisualTransition }); };
+    const pop = (e) => { history.scrollRestoration = "auto"; if (!e.state) history.replaceState(HOME, ""); setKind(kindOf()); show(e.state && e.state.level ? e.state : HOME, { skip: e.hasUAVisualTransition }); };
     addEventListener("popstate", pop);
     return () => removeEventListener("popstate", pop);
   }, [kind]);
@@ -117,7 +127,7 @@ function App({ all, kinds }) {
   return <>
     <div className="pa-app" ref={app}>
       <div className="pa-top">
-        {view.d > 0 ? <button type="button" className="pa-back" onClick={() => history.back()}><Icon d={LEFT} />{view.from === "years" ? "연도" : view.year ? `${view.year}년` : "행사"}</button>
+        {view.d > 0 ? <button type="button" className="pa-back" onClick={goBack}><Icon d={LEFT} />{view.from === "years" ? "연도" : view.year ? `${view.year}년` : "행사"}</button>
           : <span className="eyebrow">Activity Log</span>}
         <h2 ref={title} tabIndex={-1}>{heading}</h2><p>{sub}</p>
         {!event && kinds.length > 1 && <div className="pub-tabs" role="group" aria-label="활동 분류">
@@ -211,12 +221,12 @@ function Viewer({ a, start, moved }) {
   };
   const up = (e) => {
     const d = drag.current; drag.current = null; if (!d || !d.on) return;
-    if (e.type === "pointerup" && (d.dy > 110 || (d.dy > 24 && d.dy / (e.timeStamp - d.t) > .5))) return history.back();
+    if (e.type === "pointerup" && (d.dy > 110 || (d.dy > 24 && d.dy / (e.timeStamp - d.t) > .5))) return goBack();
     const s = img().style; s.transition = "transform .3s var(--out)"; s.transform = ""; shade.current.style.opacity = "";
   };
-  return <dialog className="pa-viewer" ref={root} aria-label={`${a.title} 사진`} onCancel={(e) => { e.preventDefault(); history.back(); }}>
+  return <dialog className="pa-viewer" ref={root} aria-label={`${a.title} 사진`} onCancel={(e) => { e.preventDefault(); goBack(); }}>
     <div className="pa-shade" ref={shade} />
-    <div className="pa-vtop"><div><b>{a.title}</b><span aria-live="polite">{yearOf(a)}년 {dates(a)}, {at + 1} / {n}</span></div><button type="button" onClick={() => history.back()}>닫기</button></div>
+    <div className="pa-vtop"><div><b>{a.title}</b><span aria-live="polite">{yearOf(a)}년 {dates(a)}, {at + 1} / {n}</span></div><button type="button" onClick={goBack}>닫기</button></div>
     <div className="pa-track" ref={track} tabIndex={-1} onScroll={scrolled} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       {a.ph.map((p, k) => <div className="pa-slide" key={p.full}><div className="pa-fit"><img src={Math.abs(k - at) < 2 || seen.current.has(k) ? (seen.current.add(k), p.full) : undefined} draggable={false} alt={`${a.title} 사진 ${k + 1}`} style={{ "--r": p.r, "--w": `${p.w}px`, backgroundImage: p.sized ? `url("${encodeURI(p.src)}")` : undefined, viewTransitionName: k === at ? "ph" : undefined }} /></div></div>)}
     </div>
