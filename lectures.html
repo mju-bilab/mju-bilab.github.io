@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem('bilab-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lectures | BILAB</title>
-<meta name="description" content="한민탁 교수 강의 목록 - 학부·대학원 과목 안내.">
+<meta name="description" content="한민탁 교수 강의 - 학기별 운영 과목, 교과서와 강의자료 안내.">
 <link rel="icon" href="images/logo.png" sizes="512x512">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/logo.png">
@@ -14,17 +14,18 @@
 <meta property="og:site_name" content="BILAB · Business Intelligence Lab, Myongji University">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Lectures | BILAB">
-<meta property="og:description" content="한민탁 교수 강의 목록 - 학부·대학원 과목 안내.">
+<meta property="og:description" content="한민탁 교수 강의 - 학기별 운영 과목, 교과서와 강의자료 안내.">
 <meta property="og:url" content="https://mju-bilab.github.io/lectures.html">
 <meta property="og:image" content="https://mju-bilab.github.io/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lectures | BILAB">
-<meta name="twitter:description" content="한민탁 교수 강의 목록 - 학부·대학원 과목 안내.">
+<meta name="twitter:description" content="한민탁 교수 강의 - 학기별 운영 과목, 교과서와 강의자료 안내.">
 <meta name="twitter:image" content="https://mju-bilab.github.io/images/og-image.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lectures.css?v=1">
 </head>
 <body data-page="lectures">
 
@@ -36,79 +37,43 @@
     <div class="wrap">
       <span class="eyebrow">Teaching</span>
       <h1>Lectures</h1>
-      <p>학부·대학원 과정에서 개설한 강의 목록입니다</p>
+      <p>학기별 운영 과목과 수업 자료를 안내합니다</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
+      <div class="section-head lec-termhead" id="term" data-rail-label="이번 과목">
+        <h2 id="term-title">강의</h2>
+        <span id="term-status"></span>
+      </div>
+      <noscript><p>강의 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+      <div id="term-courses"></div>
+    </div>
+  </section>
+
+  <section class="soft-bg tight">
+    <div class="wrap">
+      <div class="section-head" id="other" data-rail-label="다른 학기 과목">
+        <h2 id="other-title">다른 학기 과목</h2>
+        <p id="other-note"></p>
+      </div>
+      <div class="lec-other" id="other-courses"></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head" id="past" data-rail-label="지난 강의">
+        <h2>지난 강의</h2>
+        <p>지금은 맡고 있지 않은 과목입니다.</p>
+      </div>
       <div class="table-scroll">
       <table class="lec-table">
         <thead>
-          <tr><th>Course Name</th><th>Level</th><th>Status</th><th>Semester</th></tr>
+          <tr><th>Course Name</th><th>Level</th><th>Semester</th></tr>
         </thead>
-        <tbody>
-          <tr>
-            <td class="cname">산업공학개론 <span class="cname-en" lang="en">(Introduction to Industrial Engineering)</span><br><small class="cname-en">@ Seoul National University</small></td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge closed">Closed</span></td>
-            <td class="sem">2017 FALL - 2019 FALL</td>
-          </tr>
-          <tr>
-            <td class="cname">인간공학 및 작업관리 <span class="cname-en" lang="en">(Ergonomics &amp; Work Design)</span></td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge closed">Closed</span></td>
-            <td class="sem">2021 SPRING - 2026 SPRING</td>
-          </tr>
-          <tr>
-            <td class="cname">산업경영공학개론 <span class="cname-en" lang="en">(Introduction to Industrial &amp; Management Engineering)</span></td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge closed">Closed</span></td>
-            <td class="sem">2021 SPRING - 2026 FALL</td>
-          </tr>
-          <tr>
-            <td class="cname">컴퓨터정보통신 및 산업경영공학 전공탐색세미나</td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge closed">Closed</span></td>
-            <td class="sem">2025 SPRING - 2026 SPRING</td>
-          </tr>
-          <tr>
-            <td class="cname">기술경영 <span class="cname-en" lang="en">(Management of Technology)</span></td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge running">Running</span></td>
-            <td class="sem">2021 FALL - Ongoing</td>
-          </tr>
-          <tr>
-            <td class="cname">스마트 서비스 공학 <span class="cname-en" lang="en">(Smart Service Engineering)</span></td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge running">Running</span></td>
-            <td class="sem">2022 FALL - Ongoing</td>
-          </tr>
-          <tr>
-            <td class="cname">기술 혁신과 비즈니스 모델 <span class="cname-en" lang="en">(Technological Innovation and Business Models)</span></td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge running">Running</span></td>
-            <td class="sem">2025 SPRING - Ongoing</td>
-          </tr>
-          <tr>
-            <td class="cname">AI 기반 디자인 의사결정 <span class="cname-en" lang="en">(AI-Augmented Design Decision-Making)</span></td>
-            <td><span class="level-badge">Undergraduate</span></td>
-            <td><span class="status-badge running">Running</span></td>
-            <td class="sem">2027 SPRING - Ongoing</td>
-          </tr>
-          <tr>
-            <td class="cname">텍스트 애널리틱스 <span class="cname-en" lang="en">(Text Analytics)</span></td>
-            <td><span class="level-badge">Graduate</span></td>
-            <td><span class="status-badge closed">Closed</span></td>
-            <td class="sem">2022 FALL 개설</td>
-          </tr>
-          <tr>
-            <td class="cname">테크놀로지 인텔리전스 <span class="cname-en" lang="en">(Technology Intelligence)</span></td>
-            <td><span class="level-badge">Graduate</span></td>
-            <td><span class="status-badge closed">Closed</span></td>
-            <td class="sem">2024 SPRING 개설</td>
-          </tr>
-        </tbody>
+        <tbody id="past-courses"></tbody>
       </table>
       </div>
     </div>
@@ -117,6 +82,8 @@
 
 <footer><div id="site-footer"></div></footer>
 
+<script src="js/lectures-data.js"></script>
+<script src="js/lectures.js?v=1"></script>
 <script src="js/theme-colors.js"></script>
 <script src="js/components.js"></script>
 <script src="js/hero-network.js"></script>

@@ -16,7 +16,7 @@ bilab/
 ├── report-view.html    Blue Spot 트렌드 리포트 PDF 뷰어 (report-view.html?w=2026-W44)
 ├── lumenizer.html        Lumenizer(연구실 AI 논문 리더) 소개 · 기능 영상
 ├── publications.html    논문(저널/진행중/학술대회)
-├── lectures.html         강의 목록
+├── lectures.html         강의: 이번(다음) 학기 과목과 자료, 다른 학기 과목, 지난 강의
 ├── bluespot.html         Blue Spot 목록: 리포트·카드뉴스, 산업 분석, 전체 목록과 검색 (아래 "Blue Spot 목록 페이지" 참고)
 ├── activity.html         Our Lab (활동 아카이브 · 세미나)
 ├── contact.html          연락처 · 지도
@@ -24,6 +24,7 @@ bilab/
 ├── css/style.css       공통 스타일
 ├── css/home.css        홈과 join.html에서만 쓰는 스타일
 ├── css/bluespot.css    bluespot.html에서만 쓰는 스타일
+├── css/lectures.css    lectures.html에서만 쓰는 스타일
 ├── js/
 │   ├── components.js       공통 헤더/푸터, 상단 "질문" 버튼, 모바일 메뉴(모달), 스크롤 효과
 │   ├── bilab-chat.js       안내 챗봇 대화창 (상단 "질문" 버튼으로 열림, 상단 줄이 없는 페이지는 떠 있는 버튼)
@@ -31,6 +32,8 @@ bilab/
 │   ├── recruit-data.js     학부연구생 모집 상태와 조건 (여기서만 켜고 끔)
 │   ├── main.js             활동·졸업생 렌더링, 논문·구성원 탭 필터, 자동 카운트
 │   ├── news-data.js        뉴스·활동·졸업생 데이터 (여기만 수정하면 반영됨)
+│   ├── lectures-data.js    강의 과목, 학기 날짜, 교과서·강의자료·게임 링크 (여기만 수정하면 반영됨)
+│   ├── lectures.js         강의 페이지 렌더링, 날짜에 맞는 학기 고르기
 │   ├── insights-data.js    트렌드 리포트·카드뉴스 목록 (매주 여기에 한 줄씩 추가)
 │   ├── insights.js         Blue Spot 목록 전체: 주제 고르기, 산업 분석(막대), 전체 목록과 검색, 카드뉴스 창, 돌아온 위치 되살리기
 │   ├── reports.js          리포트 표지·카드 공용 헬퍼 (목록·상세 페이지가 함께 사용)
@@ -159,6 +162,9 @@ git push -u origin main
 - **논문 추가**: `publications.html`의 해당 `pub-item` 블록 복사해서 수정 (`data-pub-id`를 고유하게 지정)
 - **논문 PDF·DOI 연결**: `files/publications/index.json`에서 해당 `data-pub-id` 항목의 `pdf`(파일명) / `doi` 값을 채우면 제목이 PDF 링크가 되고 DOI 링크가 붙습니다. PDF 파일은 `files/publications/`에 넣으세요
 - **활동 사진/종류**: `ACTIVITY_DATA` 항목에 `photo`를 넣으면 사진 카드, 없으면 종류별 아이콘 카드가 표시됩니다. 종류는 제목에서 자동 추론되며(`학술대회`/`학위수여식`/`세미나`), `kind: "conference" | "commencement" | "seminar"`로 직접 지정할 수도 있습니다
+- **강의 자료 올리기**: 파일을 `files/lectures/<과목 id>/`에 넣고 `js/lectures-data.js`의 그 과목 `textbook`(교과서), `slides`(강의자료), `games`(게임)에 한 줄 추가합니다. 적는 형식은 그 파일 맨 위에 있습니다. 게임은 `games/<이름>/index.html`에 넣고 `games`에 `games/<이름>/`을 적습니다.
+  GitHub는 100MB가 넘는 파일을 받지 않으니 큰 PPT는 구글 드라이브 공유 주소를 적습니다. 올린 파일은 누구나 받을 수 있으므로 출판사 자료나 허락받지 않은 그림이 든 파일은 올리지 않습니다
+- **강의 과목 변경**: 새 과목은 `COURSES`에 추가하고, 맡지 않게 된 과목은 `COURSES`에서 빼서 `PAST_COURSES` 맨 위에 적습니다. 학기는 `LECTURE_TERMS`의 날짜에 따라 바뀌며 `lectures.html?date=2027-09-10`처럼 열면 그 날짜의 화면을 볼 수 있습니다
 - **메뉴/링크 변경**: `js/components.js`의 `NAV` 배열 수정 (모든 페이지에 자동 반영).
   `children`을 가진 항목은 드롭다운이 됩니다 (현재 Research ▾ Research Areas / Publications)
 
@@ -185,12 +191,11 @@ git push -u origin main
 - [ ] 실제 도메인 연결 여부 결정 (위 "배포 도메인 설정" 참고)
 - [x] 공유용 OG 이미지(1200×630) — 사이트 공통 `images/og-image.jpg`, Blue Spot·리포트 페이지 `images/og-bluespot.jpg`.
       Lumenizer·KAEDA·명함은 각자 전용 이미지를 씁니다. 검색엔진용 로고(JSON-LD)는 정사각형 `logo.png` 유지
-- [ ] **Lectures 종료 학기 확인** — 아래 2과목은 Status가 `Closed`인데 종료 학기가
+- [ ] **Lectures 종료 학기 확인** — 아래 2과목은 지난 강의인데 종료 학기가
       기록되어 있지 않아 "YYYY SEASON 개설"로만 표시 중입니다.
       실제 종료 학기를 알려주시면 반영합니다.
       - 텍스트 애널리틱스 (2022 FALL 개설)
       - 테크놀로지 인텔리전스 (2024 SPRING 개설)
-      (참고: "AI 기반 디자인 의사결정"의 2027 SPRING – Ongoing은 의도된 표기입니다)
 - [ ] (선택) Pretendard 셀프 호스팅 — 현재 jsdelivr CDN 사용. CDN 장애 시
       `Malgun Gothic`으로 폴백되며 레이아웃이 흔들립니다
 - [x] 국제저널 7편 DOI 연결 (`files/publications/index.json`)

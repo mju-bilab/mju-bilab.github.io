@@ -1,0 +1,46 @@
+/* lectures.html에서만 쓰는 스타일 */
+.lec-termhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.lec-termhead h2{margin-bottom:0}
+.lec-en{color:var(--dim);font-size:.86rem;margin-top:4px}
+.lec-meta{color:var(--muted);font-size:.84rem;font-variant-numeric:tabular-nums}
+
+.lec-course{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 56px;
+  padding:36px 0;border-top:1px solid var(--line);scroll-margin-top:96px;
+}
+.lec-course:last-child{border-bottom:1px solid var(--line)}
+.lec-course h3{font-size:1.3rem;word-break:keep-all}
+.lec-info p:not(.lec-en):not(.lec-meta){margin-top:14px;font-size:.95rem}
+.lec-info .lec-meta{margin-top:16px}
+
+.lm-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:6px 0}
+.lm-row + .lm-row{border-top:1px solid var(--line)}
+.lm-row h4{font-size:.88rem;line-height:1.5;padding:11px 0}
+.lm-empty{color:var(--dim);font-size:.88rem;line-height:1.5;padding:11px 0}
+.lm-row a{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:44px;padding:8px 0;font-size:.92rem;
+}
+.lm-label{min-width:0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.lm-label small{display:block;color:var(--dim);font-weight:500;font-size:.78rem}
+.lm-action{flex:none;color:var(--accent);font-weight:700;font-size:.86rem}
+.lm-row summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;font-size:.86rem}
+.lm-row summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (hover:hover) and (pointer:fine){
+  .lm-row a:hover .lm-action,.lm-row a:hover .lm-label{text-decoration:underline;text-underline-offset:3px}
+  .lm-row a:hover small{text-decoration:none}
+}
+
+.lec-other{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.lec-other article{scroll-margin-top:96px}
+.lec-other h3{font-size:1.1rem;word-break:keep-all}
+.lec-other p:not(.lec-en):not(.lec-meta){margin-top:12px;font-size:.92rem}
+.lec-other .lec-meta{margin-top:14px}
+.lec-other .level-badge{background:var(--soft2)}
+
+@media (max-width:860px){
+  .lec-course,.lec-other{grid-template-columns:minmax(0,1fr)}
+}
+/* flex로 바꾸면 기본 펼침 표시가 사라져 직접 넣습니다 */
+.lm-row summary::after{content:"";width:7px;height:7px;margin:-3px 0 0 9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.lm-row details[open] summary::after{margin-top:4px;transform:rotate(225deg)}
