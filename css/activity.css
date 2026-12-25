@@ -1,28 +1,53 @@
 /* activity.html에서만 쓰는 스타일 */
+/* 사진이 돋보이도록 이 구역만 따뜻한 미색을 씁니다. 안쪽 글자·선 색도 함께 바뀝니다 */
+.act-page{--bg:#FBF7F0;--ink:#2E2721;--muted:#75695D;--dim:#75695D;--line:#E8DFD2;--hole:#EFE7DB;background:var(--bg)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .act-page{--bg:#1C1815;--ink:#F1E9DF;--muted:#B3A698;--dim:#B3A698;--line:#3A322B;--hole:#2A241F}
+}
+:root[data-theme="dark"] .act-page{--bg:#1C1815;--ink:#F1E9DF;--muted:#B3A698;--dim:#B3A698;--line:#3A322B;--hole:#2A241F}
+.act-page .pub-tabs{position:static;background:none;border:0;box-shadow:none;backdrop-filter:none;padding-left:0;padding-right:0}
 .pub-tabs[hidden]{display:none}
-.act-group + .act-group{margin-top:64px}
-main .act-group{padding:0}
-.act-group h3{font-size:1.4rem;margin-bottom:18px}
-.act-group h3 span{font-size:.86rem;font-weight:700;color:var(--dim);margin-left:6px}
-.act-item{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
-.act-item:last-child{border-bottom:1px solid var(--line)}
-.act-group ol{list-style:none}
-.act-date{color:var(--muted);font-size:.88rem;font-weight:600;line-height:1.6;font-variant-numeric:tabular-nums}
-.act-item h4{font-size:1.04rem;line-height:1.5;margin-bottom:10px;word-break:keep-all}
-.act-item .people span{border:none;font-weight:600}
-.act-item .people span[data-chip="0"]{background:var(--chip0-bg);color:var(--chip0-ink)}
-.act-item .people span[data-chip="1"]{background:var(--chip1-bg);color:var(--chip1-ink)}
-.act-item .people span[data-chip="2"]{background:var(--chip2-bg);color:var(--chip2-ink)}
-.act-item .people span[data-chip="3"]{background:var(--chip3-bg);color:var(--chip3-ink)}
-.act-item .people span[data-chip="4"]{background:var(--chip4-bg);color:var(--chip4-ink)}
+.act-page h3,.act-page h4{word-break:keep-all}
+.act-page button img{display:block;width:100%;height:100%;object-fit:cover;background:var(--hole)}
+.act-page [data-act]{padding:0;border-radius:4px;aspect-ratio:var(--r);cursor:zoom-in}
+.act-page [data-act] img{border-radius:inherit}
+.act-date{color:var(--muted);font-size:.9rem;font-weight:600;line-height:1.6;font-variant-numeric:tabular-nums}
+.act-who{margin-top:6px;font-size:.95rem}
 
-.act-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-.act-photos button{position:relative;padding:0;border-radius:10px;overflow:hidden;background:var(--soft2);aspect-ratio:4/3}
-.act-photos img{width:100%;height:100%;object-fit:cover}
-.act-photos span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,24,48,.6);color:#fff;font-weight:800;font-size:1.15rem}
-.act-photos button:focus-visible{outline-offset:3px;border-radius:10px}
+/* 표지 사진 */
+.act-page:has(#activityCover:not([hidden])){padding-top:0}
+#activityCover{margin-bottom:88px}
+.act-page .act-cover{display:block;width:100%;max-height:min(76vh,800px);border-radius:0}
+.act-page .act-cover img{object-position:50% 35%}
+.act-page .act-cover:focus-visible{outline-offset:-4px}
+#activityCover p{max-width:1180px;margin:0 auto;padding:16px 28px 0;font-size:.9rem}
+
+/* 사진이 있는 활동 */
+.act-album{padding:48px 0 64px}
+.act-album[hidden],.act-group[hidden]{display:none}
+.act-page .act-lead{display:block;width:min(100%,1080px,var(--w,1080px),calc(78vh*var(--r)));margin:0 auto;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.act-lead.wait{opacity:0;translate:0 18px}
+@media print{.act-lead.wait{opacity:1;translate:none}}
+.act-text{max-width:680px;margin:26px auto 0;text-align:center}
+.act-text h3{font-size:1.5rem;line-height:1.4;margin-top:4px}
+/* 양 끝의 auto 여백은 사진이 적을 때 가운데로 모으고, 많으면 0이 됩니다 */
+.act-strip{display:flex;gap:14px;max-width:1080px;margin:28px auto 0;padding:5px 5px 12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.act-strip button{flex:none;height:200px;scroll-snap-align:center}
+.act-strip button:first-child{margin-left:auto}
+.act-strip button:last-child{margin-right:auto}
+
+/* 사진이 없는 활동 */
+main .act-group{padding:0;margin-top:64px}
+main .act-group:first-child{margin-top:28px}
+.act-group h3{font-size:1.2rem;margin-bottom:16px}
+.act-group h3 span{font-size:.86rem;font-weight:600;color:var(--muted);margin-left:6px}
+.act-group ol{list-style:none}
+.act-item{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.act-item:last-child{border-bottom:1px solid var(--line)}
+.act-item h4{font-size:1.04rem;line-height:1.5}
 @media (hover:hover) and (pointer:fine){
-  .act-photos button:hover img{opacity:.88}
+  .act-strip button img{transition:opacity .25s ease}
+  .act-strip button:hover img{opacity:.86}
 }
 
 .photo-box{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:transparent;color:#fff}
@@ -40,7 +65,10 @@ main .act-group{padding:0}
 
 @media (max-width:640px){
   .act-item{grid-template-columns:minmax(0,1fr)}
-  .act-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #activityCover{margin-bottom:56px}
+  .act-album{padding:28px 0 44px}
+  .act-text h3{font-size:1.25rem}
+  .act-strip button{height:150px}
   /* 좁은 화면에서는 단추가 사진을 가리지 않게 설명 아래에 둡니다 */
   .pb-text{padding-bottom:84px}
   .photo-box [data-step]{top:auto;bottom:20px;margin-top:0}

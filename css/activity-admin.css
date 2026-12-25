@@ -27,7 +27,8 @@
 #photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--soft2)}
 #photos div{display:flex;gap:4px;margin-top:4px}
 #photos button{flex:1;min-height:44px;font-size:.82rem;font-weight:700;color:var(--muted);border-radius:8px}
-#photos button:not(:disabled):hover{background:var(--soft2);color:var(--ink)}
+#photos button:not(:disabled,[aria-pressed=true]):hover{background:var(--soft2);color:var(--ink)}
+#photos button[aria-pressed=true]{background:var(--accent-solid);color:#fff}
 #files{position:absolute;width:1px;height:1px;opacity:0}
 .adm .adm-drop{margin:0;padding:26px 20px;border:2px dashed var(--dim-deco);border-radius:14px;text-align:center;cursor:pointer}
 .adm-drop b{display:block;color:var(--accent);font-size:1rem}

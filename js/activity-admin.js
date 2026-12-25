@@ -10,13 +10,14 @@
   const DATA = "data/activity.json";
   const DIR = "images/activity/";
   const MAX_FILES = 20;
+  const BIG = 2400, SMALL = 1280;   // 사진 긴 쪽(px). SMALL은 js/activity.js와 같아야 합니다
 
   const $ = (id) => document.getElementById(id);
   let token = "";
   let data = null;      // activity.json 내용
   let dataSha = "";     // 불러온 때의 파일 지문. 저장 직전에 다시 비교합니다
   let head = "";
-  let photos = [];      // { path } 이미 올린 사진, { big, small, url } 새 사진
+  let photos = [];      // { path } 이미 올린 사진, { big, small, w, h, url } 새 사진. cover는 표지로 고른 사진
   let dirty = false;
   let busy = false;
 
@@ -92,7 +93,7 @@
     $("end").value = a.end || "";
     $("title").value = a.title;
     $("people").value = (a.people || []).join(", ");
-    photos = (a.photos || []).map((path) => ({ path }));
+    photos = (a.photos || []).map((path) => ({ path, cover: path === data.cover }));
     $("remove").hidden = !current();
     $("pick").dataset.last = $("pick").value;
     dirty = false;
@@ -107,7 +108,7 @@
       img.src = p.url || `https://raw.githubusercontent.com/${REPO}/${head}/${p.path.replace(/\.jpg$/, "-s.jpg")}`;
       img.alt = `사진 ${i + 1}${p.url ? " (저장 전)" : ""}`;
       const bar = document.createElement("div");
-      const button = (text, label, off, run) => {
+      const button = (text, label, off, run, at = i) => {
         const b = document.createElement("button");
         b.type = "button"; b.textContent = text; b.disabled = off;
         b.setAttribute("aria-label", `사진 ${i + 1} ${label}`);
@@ -116,14 +117,17 @@
           dirty = true;
           drawPhotos();
           /* 다시 그린 뒤에도 키보드 위치가 그 사진에 남게 합니다 */
-          const li = $("photos").children[Math.min(text === "앞으로" ? i - 1 : i, photos.length - 1)];
-          (li ? li.querySelector("button:not(:disabled)") : $("files")).focus();
+          const li = $("photos").children[Math.min(at, photos.length - 1)];
+          const same = li && [...li.querySelectorAll("button:not(:disabled)")];
+          (li ? same.find((x) => x.textContent === text) || same[0] : $("files")).focus();
         });
         return b;
       };
       bar.append(
-        button("앞으로", "앞으로 옮기기", i === 0, () => { photos.splice(i - 1, 0, photos.splice(i, 1)[0]); }),
+        button("앞으로", "앞으로 옮기기", i === 0, () => { photos.splice(i - 1, 0, photos.splice(i, 1)[0]); }, i - 1),
+        button("표지", "표지로 쓰기", false, () => { const on = !p.cover; photos.forEach((x) => { x.cover = false; }); p.cover = on; }),
         button("빼기", "빼기", false, () => { if (p.url) URL.revokeObjectURL(p.url); photos.splice(i, 1); }));
+      bar.children[1].setAttribute("aria-pressed", String(!!p.cover));
       li.append(img, bar);
       return li;
     }));
@@ -143,7 +147,7 @@
     g.drawImage(source, 0, 0, c.width, c.height);
     const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", quality));
     if (!blob) throw new Error("사진을 줄이지 못했습니다.");
-    return blob;
+    return { blob, w: c.width, h: c.height };
   }
   async function addFiles(files) {
     if (busy || !files.length) return;
@@ -155,10 +159,10 @@
       say(`사진 준비 중 ${i + 1}/${chosen.length}`);
       try {
         const bmp = await createImageBitmap(f, { imageOrientation: "from-image" });
-        const big = await shrink(bmp, 1600, 0.82);
-        const small = await shrink(bmp, 640, 0.8);
+        const big = await shrink(bmp, BIG, 0.82);
+        const small = (await shrink(bmp, SMALL, 0.8)).blob;
         bmp.close();
-        photos.push({ big, small, url: URL.createObjectURL(small) });
+        photos.push({ big: big.blob, w: big.w, h: big.h, small, url: URL.createObjectURL(small) });
         dirty = true;
       } catch (e) { failed.push(f.name); }
     }
@@ -199,6 +203,8 @@
     head = made.sha;
     dataSha = json.sha;
   }
+  /* 이 활동의 사진이 표지였으면 표지를 비웁니다. 다른 활동의 표지는 그대로 둡니다 */
+  const dropCover = (next, old) => { if (old && (old.photos || []).includes(next.cover)) delete next.cover; };
   /* 사진 한 장은 파일 둘(원본, 작은 그림)입니다. 이 폴더 밖의 파일은 지우지 않습니다 */
   const removal = (paths) => paths.filter((p) => p.startsWith(DIR) && !p.includes("..")).flatMap((p) =>
     [p, p.replace(/\.jpg$/, "-s.jpg")].map((path) => ({ path, mode: "100644", type: "blob", sha: null })));
@@ -278,13 +284,16 @@
           if (p.path) { paths.push(p.path); continue; }
           n += 1;
           say(`사진 올리는 중 ${n}/${fresh}. 창을 닫지 마세요.`);
-          const path = `${DIR}${item.id}/${stamp}-${n}.jpg`;
+          const path = `${DIR}${item.id}/${stamp}-${n}-${p.w}x${p.h}.jpg`;
           for (const [name, blob] of [[path, p.big], [path.replace(/\.jpg$/, "-s.jpg"), p.small]]) {
             const made = await api("/git/blobs", { method: "POST", body: { content: await toBase64(blob), encoding: "base64" } });
             tree.push({ path: name, mode: "100644", type: "blob", sha: made.sha });
           }
           paths.push(path);
         }
+        const top = photos.findIndex((p) => p.cover);
+        if (top >= 0) next.cover = paths[top];
+        else dropCover(next, old);
         say("저장하는 중입니다.");
         item.photos = paths;
         const at = next.items.findIndex((a) => a.id === item.id);
@@ -303,6 +312,7 @@
     say("지우는 중입니다.");
     run(() => commit(async (next) => {
       next.items = next.items.filter((a) => a.id !== old.id);
+      dropCover(next, old);
       return removal(old.photos || []);
     }, `활동 삭제: ${old.title}`), () => {
       openEditor("");
