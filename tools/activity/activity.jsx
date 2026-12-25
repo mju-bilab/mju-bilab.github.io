@@ -147,7 +147,9 @@ function App({ all, kinds }) {
       </div>
     </div>
     {view.photo && <Viewer a={all.find((x) => x.id === view.photo.id)} start={view.photo.k}
-      moved={(k) => { const v = { ...now.current.view, photo: { ...now.current.view.photo, k } }; now.current.view = v; history.replaceState(v, ""); }} />}
+      moved={(k) => { const v = { ...now.current.view, photo: { ...now.current.view.photo, k } }; now.current.view = v;
+        /* 닫는 중에 기록을 고치면 뒤로 가기가 취소될 수 있습니다 */
+        if (performance.now() - leaving > 1000) history.replaceState(v, ""); }} />}
   </>;
 }
 
@@ -179,8 +181,12 @@ function Viewer({ a, start, moved }) {
   const [at, setAt] = useState(start);
   const track = useRef(), root = useRef(), shade = useRef(), strip = useRef(), aim = useRef(start), drag = useRef(null), seen = useRef(new Set());
   const n = a.ph.length;
+  /* aim은 보려는 사진, auto는 단추나 방향키로 옮기는 중. 옮기는 동안 지나가는 사진은 세지 않습니다 */
+  const auto = useRef(false);
+  const see = (k) => { if (k !== aim.current) { aim.current = k; setAt(k); moved(k); } };
   const go = (k, how = "smooth") => {
-    aim.current = Math.max(0, Math.min(n - 1, k));
+    see(Math.max(0, Math.min(n - 1, k)));
+    auto.current = Math.abs(track.current.scrollLeft - aim.current * track.current.clientWidth) >= 2;
     track.current.scrollTo({ left: aim.current * track.current.clientWidth, behavior: calm.matches ? "instant" : how });
   };
   useLayoutEffect(() => {
@@ -192,7 +198,7 @@ function Viewer({ a, start, moved }) {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(aim.current + (e.key === "ArrowLeft" ? -1 : 1)); }
     };
     addEventListener("resize", size); addEventListener("keydown", keys);
-    return () => { removeEventListener("resize", size); removeEventListener("keydown", keys); 
+    return () => { clearTimeout(timer.current); removeEventListener("resize", size); removeEventListener("keydown", keys); 
       /* 닫으면 마지막에 보던 사진 자리로 돌아갑니다 */
       const seenLast = document.querySelector(`[data-photo="${CSS.escape(a.ph[aim.current].full)}"]`) || back;
       if (seenLast) seenLast.scrollIntoView({ block: "nearest", behavior: "instant" });
@@ -205,12 +211,16 @@ function Viewer({ a, start, moved }) {
   const timer = useRef();
   const scrolled = () => {
     const t = track.current, k = Math.round(t.scrollLeft / t.clientWidth);
-    if (k !== at && t.children[k]) { setAt(k); moved(k); }
-    clearTimeout(timer.current); timer.current = setTimeout(() => { aim.current = k; }, 120);
+    clearTimeout(timer.current);
+    if (!auto.current) { if (t.children[k]) see(k); return; }
+    if (Math.abs(t.scrollLeft - aim.current * t.clientWidth) < 2) auto.current = false;
+    /* 도중에 멈춰 버렸으면 보려던 사진으로 맞춥니다 */
+    else timer.current = setTimeout(() => { if (auto.current && track.current) go(aim.current, "instant"); }, 1000);
   };
+  const byHand = () => { auto.current = false; clearTimeout(timer.current); };
   /* 사진을 아래로 끌면 닫힙니다 */
   const img = () => track.current.children[at].querySelector("img");
-  const down = (e) => { if (e.isPrimary && e.pointerType === "touch") drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, dy: 0 }; else drag.current = null; };
+  const down = (e) => { byHand(); if (e.isPrimary && e.pointerType === "touch") drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, dy: 0 }; else drag.current = null; };
   const move = (e) => {
     const d = drag.current; if (!d || !e.isPrimary) return;
     const dy = e.clientY - d.y;
@@ -227,7 +237,7 @@ function Viewer({ a, start, moved }) {
   return <dialog className="pa-viewer" ref={root} aria-label={`${a.title} 사진`} onCancel={(e) => { e.preventDefault(); goBack(); }}>
     <div className="pa-shade" ref={shade} />
     <div className="pa-vtop"><div><b>{a.title}</b><span aria-live="polite">{yearOf(a)}년 {dates(a)}, {at + 1} / {n}</span></div><button type="button" onClick={goBack}>닫기</button></div>
-    <div className="pa-track" ref={track} tabIndex={-1} onScroll={scrolled} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+    <div className="pa-track" ref={track} tabIndex={-1} onScroll={scrolled} onWheel={byHand} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       {a.ph.map((p, k) => <div className="pa-slide" key={p.full}><div className="pa-fit"><img src={Math.abs(k - at) < 2 || seen.current.has(k) ? (seen.current.add(k), p.full) : undefined} draggable={false} alt={`${a.title} 사진 ${k + 1}`} style={{ "--r": p.r, "--w": `${p.w}px`, backgroundImage: p.sized ? `url("${encodeURI(p.src)}")` : undefined, viewTransitionName: k === at ? "ph" : undefined }} /></div></div>)}
     </div>
     {n > 1 && <><button type="button" className="pa-go l" aria-label="이전 사진" aria-disabled={at === 0} onClick={() => go(aim.current - 1)}><Icon d={LEFT} /></button>
