@@ -32,7 +32,7 @@
   /* 사진이 있는 활동: 첫 사진을 크게, 나머지는 옆으로 넘겨 봅니다 */
   const albumHTML = (a) => `
     <article class="act-album" data-kind="${esc(a.kind)}">
-      ${photo(a, 0, "act-lead", "(max-width:1136px) 94vw, 1080px")}
+      ${photo(a, 0, "act-lead", "(max-width:736px) 94vw, 680px")}
       <div class="act-text"><p class="act-date">${esc(dateText(a))}</p><h3>${esc(a.title)}</h3>${people(a)}</div>
       ${a.photos.length > 1 ? `<div class="act-strip">${a.photos.slice(1).map((_, i) => photo(a, i + 1, "")).join("")}</div>` : ""}
     </article>`;

@@ -17,7 +17,7 @@
 /* 표지 사진 */
 .act-page:has(#activityCover:not([hidden])){padding-top:0}
 #activityCover{margin-bottom:88px}
-.act-page .act-cover{display:block;width:100%;max-height:min(76vh,800px);border-radius:0}
+.act-page .act-cover{display:block;width:100%;max-height:min(54vh,560px);border-radius:0}
 .act-page .act-cover img{object-position:50% 35%}
 .act-page .act-cover:focus-visible{outline-offset:-4px}
 #activityCover p{max-width:1180px;margin:0 auto;padding:16px 28px 0;font-size:.9rem}
@@ -25,14 +25,14 @@
 /* 사진이 있는 활동 */
 .act-album{padding:48px 0 64px}
 .act-album[hidden],.act-group[hidden]{display:none}
-.act-page .act-lead{display:block;width:min(100%,1080px,var(--w,1080px),calc(78vh*var(--r)));margin:0 auto;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.act-page .act-lead{display:block;width:min(100%,680px,var(--w,680px),calc(300px*var(--r)));margin:0 auto;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
 .act-lead.wait{opacity:0;translate:0 18px}
 @media print{.act-lead.wait{opacity:1;translate:none}}
 .act-text{max-width:680px;margin:26px auto 0;text-align:center}
 .act-text h3{font-size:1.5rem;line-height:1.4;margin-top:4px}
 /* 양 끝의 auto 여백은 사진이 적을 때 가운데로 모으고, 많으면 0이 됩니다 */
-.act-strip{display:flex;gap:14px;max-width:1080px;margin:28px auto 0;padding:5px 5px 12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.act-strip button{flex:none;height:200px;scroll-snap-align:center}
+.act-strip{display:flex;gap:12px;max-width:860px;margin:24px auto 0;padding:5px 5px 12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.act-strip button{flex:none;height:150px;scroll-snap-align:center}
 .act-strip button:first-child{margin-left:auto}
 .act-strip button:last-child{margin-right:auto}
 
@@ -68,7 +68,8 @@ main .act-group:first-child{margin-top:28px}
   #activityCover{margin-bottom:56px}
   .act-album{padding:28px 0 44px}
   .act-text h3{font-size:1.25rem}
-  .act-strip button{height:150px}
+  .act-strip button{height:120px}
+  .act-page .act-lead{width:min(100%,var(--w,680px),calc(max(42vh,260px)*var(--r)))}
   /* 좁은 화면에서는 단추가 사진을 가리지 않게 설명 아래에 둡니다 */
   .pb-text{padding-bottom:84px}
   .photo-box [data-step]{top:auto;bottom:20px;margin-top:0}
