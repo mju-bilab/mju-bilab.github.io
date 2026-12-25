@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<title>식품·K-푸드 산업 지도: 가치사슬과 정책 변수</title>
+<meta name="description" content="식품 산업 7단계와 상장사 88곳, 생산·수출 통계, 제도 10개의 부분별 상태, 조건 8개와 갈림길 14개를 정리한 지도 (v1). 투자 조언이나 건강 조언이 아닙니다.">
+<meta property="og:title" content="식품·K-푸드 산업 지도: 가치사슬과 정책 변수 · BI Enterprise">
+<meta property="og:description" content="식품 산업 7단계와 상장사 88곳, 생산·수출 통계, 제도 10개의 부분별 상태, 조건 8개와 갈림길 14개를 정리한 지도 (v1). 투자 조언이나 건강 조언이 아닙니다.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg-canvas:#FFFFFF;--bg-subtle:#F8FAFC;--bg-muted:#F1F5F9;--surface:#FFFFFF;
+  --text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--link:#1D4ED8;--on-primary:#FFFFFF;
+  --border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#1E3A8A;--primary-subtle:#EFF6FF;
+  --flow:#1D4ED8;--flow-ess:#0F766E;--flow-right:#92400E;
+  --warn-bg:#FFFBEB;--warn-border:#FCD34D;--warn-text:#92400E;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;
+  --view:#B45309;--view-txt:#92400E;
+  --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-full:9999px;
+  --dur-fast:120ms;--ease:cubic-bezier(.2,0,0,1);--touch:44px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+  --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+  --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+  --flow:#93C5FD;--flow-ess:#5EEAD4;--flow-right:#FCD34D;
+  --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+  --view:#FBBF24;--view-txt:#FCD34D;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+    --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+    --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+    --flow:#93C5FD;--flow-ess:#5EEAD4;--flow-right:#FCD34D;
+    --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+    --view:#FBBF24;--view-txt:#FCD34D;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg-canvas);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+.skip{position:absolute;left:var(--s4);top:-60px;z-index:200;padding:var(--s2) var(--s4);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md)}
+.skip:focus{top:var(--s2)}
+
+.top{padding:var(--s6) 0 var(--s3)}
+.back{margin:0 0 var(--s2);font-size:var(--fs-sm);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.back-links{flex:1 1 0;min-width:0;display:flex;gap:0 var(--s4);align-items:center;flex-wrap:wrap}
+.back-links a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.pdf-pill b{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-full);background:var(--primary-subtle);border:1px solid var(--primary);color:var(--primary);font-weight:700;font-size:var(--fs-xs)}
+.back-links .pdf-pill{text-decoration:none}
+h1{font-size:var(--fs-4xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.lead{margin-top:var(--s2);max-width:860px;color:var(--text-2);font-size:var(--fs-lg);line-height:1.5}
+.meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-xs);color:var(--text-2)}
+.meta b{font-weight:600;color:var(--text)}
+.pagenav{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:var(--fs-sm)}
+.pagenav a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.btn{flex:none;min-height:var(--touch);padding:0 var(--s3);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xs);font-weight:600;color:var(--text-2);cursor:pointer}
+
+.viewbar{position:sticky;top:0;z-index:100;background:var(--bg-canvas);border-bottom:1px solid var(--border)}
+.viewbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding-top:var(--s2);padding-bottom:var(--s2)}
+.seg{display:inline-flex;gap:var(--s1);padding:var(--s1);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--bg-muted)}
+.seg button{min-height:var(--touch);padding:0 var(--s4);border:0;border-radius:var(--r-md);background:transparent;font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);border-radius:var(--r-full);background:var(--primary);vertical-align:1px}
+.now{flex:1 1 260px;min-width:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text-2)}
+.now b{color:var(--text);font-weight:600}
+
+.lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
+.lab-pub{background:var(--info-bg);border:2px solid var(--pub-border);padding:0 6px}
+.lab-calc{background:var(--bg-muted)}
+.lab-view{background:var(--warn-bg);border-color:var(--view);color:var(--view-txt)}
+.chip{display:inline-block;max-width:100%;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2)}
+a.chip{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.warn-strip{padding:var(--s2) var(--s3);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.55;color:var(--text)}
+
+.picker{margin:0 0 var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.picker h3{font-size:var(--fs-md);font-weight:700}
+.picker .hint{margin-top:2px;font-size:var(--fs-xs);color:var(--text-2)}
+.picker fieldset{margin:var(--s3) 0 0;padding:0;border:0;min-width:0}
+.picker legend{padding:0;font-size:var(--fs-xs);font-weight:700;color:var(--text-2)}
+.pk-grid{margin-top:var(--s2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.opt{position:relative;display:flex;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:block;width:100%;min-height:var(--touch);padding:var(--s2) var(--s3) var(--s2) 38px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg-canvas);font-size:var(--fs-sm);line-height:1.4}
+.opt .box::before{content:"";position:absolute;left:13px;top:12px;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:var(--r-full);background:var(--surface)}
+.opt input:checked+.box{border-color:var(--primary);background:var(--primary-subtle);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:checked+.box::before{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 4px,var(--surface) 5px)}
+.opt input:focus-visible+.box{outline:2px solid var(--focus);outline-offset:2px}
+.opt .t{display:block;font-weight:600;color:var(--text)}
+.opt .m{display:block;color:var(--text-2);font-size:var(--fs-xs)}
+
+main section{padding:var(--s10) 0 0}
+#map-sec{padding-top:var(--s5)}
+h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.sec-lead{margin-top:var(--s2);max-width:760px;color:var(--text-2);font-size:var(--fs-sm)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+.map-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg-subtle);padding:var(--s4)}
+.map-note{font-size:var(--fs-xs);color:var(--text-2);line-height:1.55;margin-bottom:var(--s3)}
+.map-card>.warn-strip{margin-bottom:var(--s3)}
+.legend-bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--s3);align-items:center}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line i{display:inline-block;width:26px;height:0;border-top:2px solid var(--flow)}
+.lg-line.ext i{width:22px;height:12px;border:1px dashed var(--border-strong);border-radius:3px}
+.map-hint{margin:0 0 var(--s2);font-size:var(--fs-xs);font-weight:600;color:var(--link)}
+.map-wrap{position:relative}
+.map-wrap.more::after{content:"";position:absolute;inset:0 0 0 auto;width:28px;background:linear-gradient(to left,var(--bg-subtle),transparent);pointer-events:none}
+.svg-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+svg.ind-map{width:100%;min-width:700px;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g.static{cursor:default}
+.node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
+.node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.5}
+.node-g.reach .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.node-g.none .box-rect{fill:var(--bg-subtle);stroke:var(--border)}
+.node-g.none text{fill:var(--text-m)}
+.node-g:focus-visible{outline:none}
+.node-g:focus-visible .box-rect{stroke:var(--focus);stroke-width:3.5}
+.out-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 3}
+.e-path{fill:none;stroke:var(--flow);stroke-width:1.6}
+
+.reach-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
+.reach-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
+.reach-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.5}
+.reach-row p{margin-top:4px;color:var(--text-2)}
+
+.detail-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5);position:sticky;top:76px;max-height:max(420px,calc(100vh - 230px));overflow-y:auto}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2)}
+.detail-head .acts{display:flex;gap:var(--s1);flex:none}
+.detail-card h3{font-size:var(--fs-xl);font-weight:700;line-height:1.3}
+.detail-sub{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--text-2)}
+.guide-list{margin-top:var(--s3);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm)}
+.guide-sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+.guide-sec h4{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.guide-sec p{font-size:var(--fs-sm);color:var(--text-2)}
+.guide-sec p+p{margin-top:var(--s1)}
+.fine{font-size:var(--fs-xs)!important}
+.only-narrow{display:none}
+
+.mini{width:100%;margin-top:var(--s2);border-collapse:collapse;font-size:var(--fs-xs)}
+.mini th,.mini td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:right}
+.mini th:first-child{text-align:left}
+.mini th{color:var(--text-2);font-weight:600}
+
+.edge-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.edge-ul li{padding:var(--s2) var(--s3);background:var(--bg-muted);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.5}
+.edge-ul b{display:block}
+
+.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.tbl-hint{display:none;margin:0 0 var(--s2);font-size:var(--fs-xs);color:var(--text-2)}
+.tbl-scroll{margin-top:var(--s3);padding:0;overflow-x:auto;overscroll-behavior-x:contain}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);line-height:1.55}
+table.tbl th,table.tbl td{padding:var(--s3);border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;background:var(--bg-muted)}
+.sub{font-size:var(--fs-xs);color:var(--text-2);margin-top:4px}
+.nw{white-space:nowrap}
+#ruleTbl th:nth-child(1){width:104px}
+#ruleTbl th:nth-child(3){width:220px}
+#ruleTbl th:nth-child(4){width:230px}
+#sourceTbl th:nth-child(2){width:220px}
+#sourceTbl th:nth-child(3){width:200px}
+#sourceTbl th:nth-child(4){width:120px}
+.url{overflow-wrap:anywhere;word-break:break-all;font-size:var(--fs-xs)}
+.fbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.fchip{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:var(--r-full);min-height:var(--touch);padding:0 var(--s4);font-size:var(--fs-xs);font-weight:600;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.read-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.read-grid h3{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-md);font-weight:700}
+.read-grid p{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.gloss-item{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4)}
+.gloss-item dt{font-weight:700;font-size:var(--fs-sm)}
+.gloss-item dd{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--text-2)}
+.notice-ul{padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.sub-h{margin-top:var(--s6);font-size:var(--fs-lg);font-weight:700}
+footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
+
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{border-color:var(--primary);color:var(--text)}
+  .fchip:hover,.opt:hover .box{border-color:var(--primary)}
+  .node-g:not(.static):not(.selected):hover .box-rect{stroke:var(--primary);stroke-width:2.25}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.fchip{transition:transform var(--dur-fast) var(--ease)}
+  .btn:active,.fchip:active{transform:scale(.96)}
+}
+@media (max-width:1024px){
+  .map-grid{grid-template-columns:minmax(0,1fr)}
+  .detail-card{position:static;max-height:none;overflow-y:visible}
+  .only-narrow{display:inline-flex;align-items:center}
+  a.chip{min-height:var(--touch)}
+}
+@media (min-width:768px) and (max-width:860px){.map-card{padding:var(--s4) var(--s1)}.r-line{font-size:11.3px}}
+@media (max-width:1023px){
+  #ruleTbl{--c2:clamp(200px,calc(100vw - 134px),400px);width:calc(494px + var(--c2));min-width:100%}
+  #ruleTbl th:nth-child(1){width:92px}
+  #ruleTbl th:nth-child(2){width:var(--c2)}
+  #ruleTbl th:nth-child(3){width:190px}
+  #ruleTbl th:nth-child(4){width:212px}
+  #sourceTbl{min-width:760px}
+  #sourceTbl th:nth-child(2){width:170px}
+  #sourceTbl th:nth-child(3){width:150px}
+  #sourceTbl th:nth-child(4){width:110px}
+  .tbl-hint{display:block}
+}
+@media (max-width:767px){
+  .wrap{padding:0 var(--s4)}
+  .top{padding:var(--s3) 0 var(--s2)}
+  h1{font-size:var(--fs-2xl)}
+  .lead{font-size:var(--fs-sm)}
+  .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+  .now{flex-basis:100%}
+  svg.ind-map{min-width:780px}
+  .map-card{padding:var(--s3)}
+  .picker,.detail-card,.card{padding:var(--s4)}
+  .card.tbl-scroll{padding:0}
+  .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt .box{padding:var(--s2) var(--s2) var(--s2) 32px}
+  .opt .box::before{left:9px}
+  .read-grid{grid-template-columns:minmax(0,1fr)}
+  html{scroll-padding-top:128px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top-notice{margin-top:var(--s3);max-width:860px;font-size:var(--fs-sm)}
+.picker>.warn-strip{margin-bottom:var(--s3)}
+.picker>.btn{margin-top:var(--s3)}
+.br-list{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.lg-none{display:inline-flex;align-items:center;gap:6px}
+.lg-none i{width:22px;height:12px;border:1px solid var(--border);border-radius:3px;background:var(--bg-subtle)}
+.st{display:inline-block;padding:1px 8px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:700;line-height:1.5;white-space:nowrap;color:var(--text);background:var(--bg-canvas)}
+.st-on{border-color:var(--primary);background:var(--primary-subtle)}
+.st-due{border-style:dashed;border-color:var(--primary)}
+.st-prop{border-style:dotted;border-width:2px}
+.st-if{border-color:var(--border-strong);background:var(--bg-muted)}
+.st-row{margin-bottom:var(--s1);line-height:1.6}
+.st-t{font-size:var(--fs-xs);font-weight:400;color:var(--text-2)}
+.date-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.5}
+.date-ul li{padding-left:var(--s2);border-left:2px solid var(--border)}
+.date-ul b{display:block}
+details{margin-top:var(--s1)}
+summary{display:inline-flex;align-items:center;min-height:var(--touch);cursor:pointer;color:var(--link);font-size:var(--fs-sm);font-weight:600}
+details p+p{margin-top:var(--s2)}
+.bars{display:flex;align-items:flex-end;gap:var(--s3);margin:var(--s3) 0}
+.bar{flex:1 1 0;min-width:0;max-width:96px;text-align:center;font-size:var(--fs-xs);color:var(--text-2)}
+.bar b{display:block;font-size:var(--fs-sm);color:var(--text)}
+.bar i{display:block;margin:2px 0 4px;border-bottom:1px solid var(--border-strong);background:var(--flow);border-radius:3px 3px 0 0}
+.guide-sec .hidden-box{margin-top:var(--s2);padding:var(--s3);border:1px dashed var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted);font-size:var(--fs-sm)}
+.name-ul{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s3);border-top:1px solid var(--border)}
+.name-ul li{padding:6px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.stat-chart{margin-top:var(--s3)}
+.stat-chart h3{font-size:var(--fs-md);font-weight:700}
+.val{margin-top:2px;font-size:var(--fs-md);font-weight:700;line-height:1.5}
+@media (min-width:1024px){
+  #ruleTbl th:nth-child(1){width:92px}
+  #ruleTbl th:nth-child(3){width:270px}
+  #ruleTbl th:nth-child(4){width:250px}
+}
+@media (max-width:767px){.br-list{grid-template-columns:minmax(0,1fr)}}
+#sourceTbl th:nth-child(4){width:210px}
+@media (max-width:1023px){#sourceTbl{min-width:860px}}
+/* 지도 상자와 목록 */
+.out-rect.on{stroke:var(--primary);stroke-width:1.25;stroke-dasharray:none}
+.rule-g.hot .out-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.grp-rect{fill:none;stroke:var(--border-strong);stroke-width:1;stroke-dasharray:5 4}
+.side-rect{fill:var(--bg-muted);stroke:var(--border)}
+.e-path.service{stroke:var(--flow-ess);stroke-dasharray:6 4}
+.e-path.right{stroke:var(--flow-right);stroke-width:5}
+.e-core{fill:none;stroke:var(--bg-subtle);stroke-width:2}
+.e-lab{fill:var(--flow)!important}
+.e-lab.service{fill:var(--flow-ess)!important}
+.e-lab.right{fill:var(--flow-right)!important}
+.e-g.hi .e-path{stroke-width:3}
+.e-g.hi .e-path.right{stroke-width:7}
+.e-g.hi .e-core{stroke-width:2.5}
+.e-g.dim .e-path,.e-g.dim .e-core{opacity:.4}
+.lg-line.ext.on i{border-style:solid;border-color:var(--primary)}
+.list-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5)}
+.list-card>h3{font-size:var(--fs-lg);font-weight:700;line-height:1.35}
+.list-note{margin-top:var(--s1);color:var(--text-2);line-height:1.6}
+.list-note b{color:var(--text)}
+.co-group{margin-top:var(--s3);padding:var(--s2) var(--s3) var(--s3);border-radius:var(--r-md)}
+.co-group.sel{background:var(--primary-subtle)}
+.co-group h4{font-size:var(--fs-sm);font-weight:700}
+.co-group h4 span{font-weight:400;font-size:var(--fs-xs);color:var(--text-2)}
+.co-group .name-ul{margin-top:var(--s1);grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));border-top:0}
+.co-group .name-ul li{padding:3px 0;border-bottom:0}
+.tbl-scroll{position:relative}
+.list-card .tbl-scroll{margin-top:var(--s3)}
+.mtx{width:100%;min-width:350px;border-collapse:collapse;font-size:var(--fs-sm)}
+.mtx th,.mtx td{border-bottom:1px solid var(--border);text-align:center;font-weight:400}
+.mtx thead th{padding:var(--s2) 0;font-size:var(--fs-md);font-weight:700;background:var(--bg-muted)}
+.mtx thead th:first-child{padding-left:var(--s2);text-align:left;font-size:var(--fs-xs)}
+.mtx td{position:relative;width:30px;color:var(--text-m)}
+.mtx td.y{color:var(--primary);font-size:var(--fs-md)}
+.mtx tr.sel>*{background:var(--primary-subtle)}
+.mtx button{display:block;width:100%;min-height:var(--touch);padding:var(--s2);border:0;background:transparent;text-align:left;line-height:1.4;cursor:pointer}
+.mtx button span{display:block;font-size:var(--fs-xs);color:var(--text-2)}
+.mtx button:focus-visible{outline-offset:-2px}
+.reach-row .lim{color:var(--text)}
+.st{white-space:normal}
+.stat-tbl th:nth-child(1){width:190px}
+.stat-tbl th:nth-child(3){width:340px}
+.stat-tbl th:nth-child(4){width:260px}
+.read-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1025px){
+  .map-grid{grid-template-rows:auto 1fr}
+  .detail-card{grid-column:2;grid-row:1 / span 2}
+  .list-card{grid-column:1;grid-row:2}
+}
+@media (min-width:560px){.mtx td{width:44px}}
+@media (hover:hover) and (pointer:fine){.mtx button:hover{color:var(--link)}}
+@media (max-width:1023px){
+  .stat-tbl{min-width:820px}
+  .stat-tbl th:nth-child(1){width:170px}
+  .stat-tbl th:nth-child(3){width:260px}
+  .stat-tbl th:nth-child(4){width:180px}
+  .read-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){.back-links{flex-basis:100%}.read-grid{grid-template-columns:minmax(0,1fr)}.list-card{padding:var(--s4)}}
+/* 상태를 부분마다 적는 상자, 회사 목록 보기 */
+.out-rect.mix{stroke:var(--primary);stroke-width:1.25;stroke-dasharray:12 3}
+.lg-line.ext.mix i{border-width:0 1.5px;border-style:solid;border-color:var(--primary);border-radius:0;background:repeating-linear-gradient(90deg,var(--primary) 0 7px,transparent 7px 10px) top/100% 1.5px no-repeat,repeating-linear-gradient(90deg,var(--primary) 0 7px,transparent 7px 10px) bottom/100% 1.5px no-repeat}
+.e-path.local{stroke:var(--flow-ess);stroke-dasharray:6 4}
+.e-lab.local{fill:var(--flow-ess)!important}
+.part-ul{display:flex;flex-direction:column;gap:var(--s2)}
+.part-ul li{font-size:var(--fs-xs);line-height:1.55}
+.part-ul b{display:block}
+.st-end{border-color:var(--border);background:var(--bg-muted);color:var(--text-2)}
+.st.mini-st{padding:0 6px;border-width:1px}
+.rule-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.55}
+.rule-ul li{padding:8px 10px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg-canvas)}
+.rule-ul .ps{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.kv{margin-top:var(--s2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px var(--s3);font-size:var(--fs-xs)}
+.kv dt{color:var(--text-2)}
+.kv dd{text-align:right;font-weight:600}
+.stage-notice{margin-top:var(--s3)}
+.co-ul{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:0 var(--s5)}
+.co-ul li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--s2);padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);line-height:1.5}
+.co-ul .no{font-size:var(--fs-xs);color:var(--text-2);line-height:1.75}
+.touch-li{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-xs);line-height:1.5}
+.touch-li li{padding:6px 8px;border:1px solid var(--border);border-radius:var(--r-md)}
+@media (max-width:480px){.seg button{padding:0 var(--s1);font-size:var(--fs-xs)}}
+@media (min-width:1025px){.map-grid.wide{grid-template-columns:minmax(0,1fr)}.map-grid.wide .list-card{grid-row:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#map-sec">지도로 바로 가기</a>
+<header class="top">
+  <div class="wrap">
+    <div class="back">
+      <div class="back-links">
+        <a href="../bluespot.html#industry">← BI Enterprise 산업 분석 목록</a>
+        <a class="pdf-pill" href="https://mju-bilab.github.io/files/industry/industry-09.pdf" target="_blank" rel="noopener"><b>9호 식품·K-푸드 보고서 (PDF) ↗</b></a>
+        <a href="./pharma-bio.html">8호 제약·바이오 편 ↗</a>
+        <a href="./k-beauty.html">7호 화장품·K-뷰티 편 ↗</a>
+        <a href="./battery-ess.html">6호 2차전지·ESS 편 ↗</a>
+        <a href="./defense-aerospace.html">5호 방산·우주항공 편 ↗</a>
+        <a href="./humanoid-robot.html">4호 휴머노이드 편 ↗</a>
+        <a href="./ai-infra.html">3호 AI 인프라 편 ↗</a>
+        <a href="./semiconductor.html">2호 반도체 편 ↗</a>
+        <a href="./automotive.html">1호 자동차 편 ↗</a>
+      </div>
+      <button type="button" class="btn" id="themeToggle">화면 테마 전환</button>
+    </div>
+    <h1>식품·K-푸드 산업 지도: 가치사슬과 정책 변수</h1>
+    <p class="lead">원료에서 외식까지 일곱 단계 사이에서 원료와 제품이 어디로 가는지 그린 지도입니다. 단계마다 하는 일, 공시에서 먼저 볼 곳과 알 수 없는 것을 보여 줍니다.</p>
+    <p class="warn-strip top-notice" id="topNotice">산업을 공부하기 위한 자료입니다. 투자 조언이나 건강 조언이 아니며, 회사나 식품을 추천하지 않습니다. 음주와 흡연을 권하지 않습니다. 식사와 건강에 관한 일은 의사나 영양사와 상의해 주세요.</p>
+    <div class="meta">
+      <span>공시·통계·제도 기준일 <b>2026-12-25</b></span>
+      <span>근거 보고서 <b>BIE-RPT-2026-032</b></span>
+      <span>무료 · 광고 없음</span>
+    </div>
+    <nav class="pagenav" aria-label="페이지 안 이동">
+      <a href="#map-sec">산업 지도</a>
+      <a href="#stats">통계</a>
+      <a href="#schedule">제도 표 (10개)</a>
+      <a href="#reading">공시 읽기 주의</a>
+      <a href="#glossary">용어 풀이</a>
+      <a href="#notice">고지와 한계</a>
+      <a href="#sources">출처</a>
+    </nav>
+  </div>
+</header>
+
+<div class="viewbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="보기 전환">
+      <button type="button" id="btnBase" aria-pressed="true">기준 지도</button>
+      <button type="button" id="btnScen" aria-pressed="false">조건 보기</button>
+      <button type="button" id="btnList" aria-pressed="false">회사 목록</button>
+    </div>
+    <div class="now" id="nowLine" role="status"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map-sec">
+    <h2 class="sr">산업 지도</h2>
+    <div class="picker" id="scenPicker" hidden>
+      <p class="warn-strip" id="scenNotice">산업을 공부하기 위한 자료입니다. 투자 조언이나 건강 조언이 아니며, 회사나 식품을 추천하지 않습니다. 음주와 흡연을 권하지 않습니다. 식사와 건강에 관한 일은 의사나 영양사와 상의해 주세요.</p>
+      <h3>조건 고르기</h3>
+      <p class="hint">조건과 갈림길을 고르면 닿는 단계가 지도에 나타나고, 설명 칸에 근거와 맞는 범위가 나옵니다. 이 보기에서는 회사 이름과 이익률을 싣지 않습니다. 제도의 상태는 2026년 12월 25일 기준입니다. '가정'은 법령이나 제안이 아니라 눈길이 놓아 본 조건이라는 뜻입니다.</p>
+      <fieldset><legend>조건 8개</legend><div class="pk-grid" id="scenOptions"></div></fieldset>
+      <fieldset><legend id="branchLegend"></legend><div class="br-list" id="branchOptions"></div></fieldset>
+      <button type="button" class="btn only-narrow" id="toDetail">설명 보기 ↓</button>
+    </div>
+
+    <div class="map-grid" id="mapGrid">
+      <div class="map-card" id="mapCard">
+        <div class="map-note" id="mapNote"></div>
+        <div class="warn-strip" id="judgeNote" hidden></div>
+        <div class="legend-bar" id="legendBar"></div>
+        <p class="map-hint" id="mapHint" hidden>지도를 옆으로 밀어 보기 →</p>
+        <div class="map-wrap" id="mapWrap"><div class="svg-scroll" id="svgMount"></div></div>
+      </div>
+      <aside class="detail-card" id="detailCard" aria-label="고른 단계 또는 조건 설명"></aside>
+      <div class="list-card" id="listCard"></div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <h2>통계로 보는 식품 생산과 수출</h2>
+    <p class="sec-lead">숫자마다 기관, 기간, 단위와 출처 주소를 적었습니다. 어느 단계의 회사가 얼마를 벌었는지는 이 통계에 없습니다.</p>
+    <div class="card stat-chart" id="exportChart"></div>
+    <h3 class="sub-h">이름이 비슷한 수출 통계 네 가지</h3>
+    <p class="sec-lead" id="exportNote"></p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="수출 통계 네 가지 표, 좌우로 스크롤"><table class="tbl stat-tbl" id="exportTbl"></table></div>
+    <h3 class="sub-h">그 밖의 통계</h3>
+    <p class="sec-lead">줄마다 재는 것과 기간이 다릅니다. 서로 더하거나 견주지 않습니다.</p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="그 밖의 통계 표, 좌우로 스크롤"><table class="tbl stat-tbl" id="statTbl"></table></div>
+  </section>
+
+  <section id="schedule">
+    <h2>제도 10개와 부분별 상태</h2>
+    <p class="sec-lead">제도의 상태는 2026년 12월 25일 기준입니다. 제도마다 부분별로 상태를 적었습니다. 모든 부분이 시행 중인 제도는 2개이고(6번, 8번), 나머지는 시행 예정, 계획, 제안인 부분이 있습니다. 닿는다는 것은 그 단계의 회사가 확인할 일이 있다는 뜻이며, 이익이 늘거나 준다는 뜻이 아닙니다.</p>
+    <div class="fbar" id="ruleFilters" role="group" aria-label="제도 영역 거르기"></div>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="제도 표, 좌우로 스크롤"><table class="tbl" id="ruleTbl"></table></div>
+  </section>
+
+  <section id="reading">
+    <h2>공시 읽기 주의</h2>
+    <p class="sec-lead">매출과 영업이익이라는 말은 같아도 회사마다 잡는 방법이 다릅니다. 이익률을 읽기 전에 여섯 가지를 확인합니다.</p>
+    <div class="read-grid" id="readGrid"></div>
+  </section>
+
+  <section id="glossary">
+    <h2>용어 풀이</h2>
+    <dl class="gloss-grid">
+      <div class="gloss-item"><dt>농식품</dt><dd>농림축산식품부 집계. 농산물, 축산물, 가공식품입니다. 수산식품과 농산업은 뺀 값입니다.</dd></div>
+      <div class="gloss-item"><dt>K-푸드 플러스</dt><dd>농림축산식품부 집계. 농식품에 농산업(농기계, 농약, 비료, 동물용의약품 등)을 더한 것입니다.</dd></div>
+      <div class="gloss-item"><dt>수산식품</dt><dd>해양수산부 집계. 김, 참치 등 수산물과 그 가공품입니다.</dd></div>
+      <div class="gloss-item"><dt>원물</dt><dd>가공하기 전의 원료</dd></div>
+      <div class="gloss-item"><dt>원초</dt><dd>가공하기 전의 김</dd></div>
+      <div class="gloss-item"><dt>주정</dt><dd>술의 원료가 되는 알코올</dd></div>
+      <div class="gloss-item"><dt>식수</dt><dd>급식의 식사 수</dd></div>
+      <div class="gloss-item"><dt>파생상품</dt><dd>환율이나 원료 값을 미리 정해 두는 계약 등</dd></div>
+      <div class="gloss-item"><dt>환불부채</dt><dd>반품을 미리 빼 둔 금액</dd></div>
+      <div class="gloss-item"><dt>할당관세</dt><dd>정부가 정한 물량까지 수입 원료의 관세를 낮춰 주는 제도</dd></div>
+      <div class="gloss-item"><dt>과불화화합물</dt><dd>물과 기름을 막는 데 쓰는 화학물질</dd></div>
+      <div class="gloss-item"><dt>중앙값</dt><dd>회사를 이익률 순서로 세웠을 때 가운데 값</dd></div>
+      <div class="gloss-item"><dt>가운데 절반의 범위</dt><dd>낮은 쪽 4분의 1과 높은 쪽 4분의 1을 뺀 범위</dd></div>
+      <div class="gloss-item"><dt>시행 중</dt><dd>기준일에 이미 적용되고 있는 것</dd></div>
+      <div class="gloss-item"><dt>시행 예정</dt><dd>법령이나 고시로 날짜가 정해졌고 아직 그날이 오지 않은 것</dd></div>
+      <div class="gloss-item"><dt>계획</dt><dd>정부가 하겠다고 밝혔으나 법령 공포를 확인하지 못한 것. 내용과 날짜가 바뀔 수 있습니다.</dd></div>
+      <div class="gloss-item"><dt>제안</dt><dd>의견을 듣는 중인 안. 내용과 날짜가 바뀔 수 있습니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="notice">
+    <h2>고지와 한계</h2>
+    <h3 class="sub-h" style="margin-top:var(--s3)">알려 드립니다</h3>
+    <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="noticeList"></ul></div>
+    <h3 class="sub-h">읽은 범위와 한계</h3>
+    <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="limitList"></ul></div>
+  </section>
+
+  <section id="sources">
+    <h2>출처</h2>
+    <p class="sec-lead">모두 2026-12-25에 조회했습니다. 보도자료는 기관과 발표일을 적고 숫자만 옮겼으며, 표와 그림은 새로 그렸습니다. 공시 주소에는 링크를 걸지 않았습니다. 전체 출처와 자료 제목은 보고서(BIE-RPT-2026-032) 30~31쪽에 있습니다.</p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="출처 표, 좌우로 스크롤"><table class="tbl" id="sourceTbl"></table></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footerLine"></div>
+</footer>
+
+<script>
+const BASE = {"industry":"k-food","issue":9,"title":"식품·K-푸드 산업 지도: 가치사슬과 정책 변수","version":"v1.0.0","as_of":"2026-12-25","report_no":"BIE-RPT-2026-032","report_pdf":"https://mju-bilab.github.io/files/industry/industry-09.pdf","median_note":"단계의 중앙값은 목록에 있는 회사 하나하나의 이익률이 아닙니다.","stages":[{"id":"s1","num":1,"name":"식품 원료·소재","short":"밀가루, 설탕, 전분당, 유지","page":11,"count":11,"role":"곡물이나 원당 같은 농산물을 다른 식품회사가 쓰는 원료로 바꿉니다. 밀가루, 설탕, 전분당, 유지, 주정(술의 원료가 되는 알코올), 장류·조미 소재, 향료 같은 일이 여기에 듭니다.","buys":"밀, 원당, 옥수수, 콩, 팜유 같은 수입 농산물","sells":"밀가루, 설탕, 전분당, 식용유지, 주정, 조미 소재, 향료","earn":"들여온 농산물 값과 파는 원료 값의 차이에서 돈을 법니다. 많은 양을 꾸준히 만들수록 공장 비용이 나뉩니다.","moves":"국제 곡물과 원당 가격, 환율, 할당관세, 유전자변형 표시","unknown":"고객사별 단가, 원료를 산 시점과 실제로 쓴 시점의 차이","first":["사업의 내용 가운데 주요 원재료: 매입액과 가격 변동표","주요 제품의 가격 변동표","파생상품(환율이나 원료 값을 미리 정해 두는 계약 등)과 외화 위험 주석","다른 식품회사에 파는 매출과 소비자에게 파는 매출의 구분"],"how":"원재료를 산 때와 제품을 판 때 사이에 시간이 있어, 국제 가격이 움직인 뒤에 이익률이 따라 움직일 수 있습니다. 가격 변동표에서 원재료와 제품의 값을 같은 기간으로 나란히 봅니다.","ask":"원재료 값이 바뀐 뒤 판매 가격이 언제 바뀌었는가?","notice":"","margin":{"years":[{"year":"2023","count":11,"median":"8.1%"},{"year":"2024","count":11,"median":"10.6%"},{"year":"2025","count":11,"median":"9.4%"}],"half":"4.4% ~ 13.5%","sales":"6조 2,498억 원","ratio":"6.2%"}},{"id":"s2","num":2,"name":"축산·수산·농산 가공","short":"도축, 육가공, 수산물, 김","page":12,"count":16,"role":"가축, 생선, 김, 곡물, 채소를 먹기 좋은 상태로 가공합니다. 도축, 육가공, 수산물·원양, 김, 곡물·채소 가공 같은 일이 여기에 듭니다.","buys":"가축, 생선, 원초(가공하기 전의 김), 채소, 수입육, 사료","sells":"고기, 햄, 생선 가공품, 조미김, 김치, 쌀 가공품","earn":"원물(가공하기 전의 원료) 값이 매출과 비용을 함께 움직입니다. 직접 키우는 회사는 살아 있는 가축을 생물자산으로 적습니다. 잡은 생선은 재고자산에서 봅니다.","moves":"원물 가격, 가축 질병과 어획량, 검역 협상, 환율","unknown":"농가나 선단과 맺은 계약 단가, 산 원물의 등급","first":["생물자산과 재고자산 주석","원재료 매입액에서 수입산의 비중","사료와 축산을 함께 하는 회사의 부문별 정보","수출과 해외 법인 매출 구분"],"how":"사료, 축산, 가공을 함께 하는 회사가 있어 부문별 정보를 먼저 봅니다. 살아 있는 가축은 결산 때 값을 다시 매기는 경우가 있어, 그 평가가 이익에 섞여 있는지 생물자산 주석에서 확인합니다. 잡은 생선은 재고자산 주석에서 봅니다.","ask":"사료와 축산, 원물과 가공품의 매출이 나뉘어 있는가?","notice":"","margin":{"years":[{"year":"2023","count":16,"median":"2.7%"},{"year":"2024","count":16,"median":"3.1%"},{"year":"2025","count":16,"median":"4.1%"}],"half":"1.5% ~ 5.2%","sales":"7조 1,184억 원","ratio":"5.2%"}},{"id":"s3","num":3,"name":"면·과자·빵","short":"라면, 스낵, 과자, 제빵","page":13,"count":8,"role":"밀가루, 유지, 설탕을 바로 먹거나 짧게 조리해 먹는 제품으로 만듭니다. 라면, 스낵, 과자, 빙과, 제빵 같은 일이 여기에 듭니다.","buys":"밀가루, 팜유, 설탕, 감자, 포장재","sells":"라면, 스낵, 과자, 아이스크림, 빵","earn":"브랜드 제품을 유통점에 팔고, 값과 판매량이 매출을 정합니다. 해외 매출은 수출한 것과 해외 공장에서 만든 것이 섞여 있어 나눠 봅니다.","moves":"밀가루와 유지 가격, 환율, 수출국의 성분·표시 규정, 관세","unknown":"제품별 판매량, 유통점에 준 할인과 장려금의 자세한 내용","first":["주요 제품의 가격 변동표: 봉지당인지 무게당인지","지역별 매출과 해외 법인 목록","공장 가동률과 새 공장 투자","광고선전비와 판매장려금"],"how":"해외 매출이 크다고 수출이 많다는 뜻은 아닙니다. 해외 공장에서 만든 몫이 섞여 있기 때문입니다. 가격 변동표의 단위가 봉지인지 무게인지도 함께 봅니다.","ask":"해외 매출 가운데 수출과 현지 생산은 각각 얼마인가?","notice":"","margin":{"years":[{"year":"2023","count":8,"median":"6.9%"},{"year":"2024","count":8,"median":"6.3%"},{"year":"2025","count":8,"median":"5.6%"}],"half":"3.2% ~ 9.1%","sales":"16조 589억 원","ratio":"9.5%"}},{"id":"s4","num":4,"name":"조미·간편식·종합식품","short":"소스, 장류, 냉동식품","page":14,"count":10,"role":"요리에 쓰거나 데워 먹는 완제품을 여러 종류로 만들어 팝니다. 소스, 장류, 즉석밥, 냉동식품, 통조림 같은 일이 여기에 듭니다.","buys":"고기, 채소, 쌀, 장류, 포장재, 다른 회사가 만든 제품","sells":"소스, 장류, 냉동식품, 즉석식품, 통조림","earn":"종류가 많은 제품을 넓은 유통망에 함께 싣습니다. 직접 만들지 않고 사다 파는 상품의 비중이 크면 이익률을 읽는 법이 달라집니다.","moves":"원재료와 물류비, 유통점 행사, 수출국 규정, 관세","unknown":"제품군별 이익, 유통점 자체 상표 제품의 납품 단가","first":["매출 구분: 제품(만든 것)과 상품(사다 파는 것)","부문별 정보: 식품 외 사업의 크기","물류비와 판매수수료"],"how":"제품과 상품을 나눠 봅니다. 사다 파는 상품은 매출이 크게 잡히고 남는 폭이 작을 수 있어, 두 비중이 다른 회사의 이익률을 바로 견주기 어렵습니다.","ask":"제품과 상품의 매출은 각각 얼마인가?","notice":"","margin":{"years":[{"year":"2023","count":10,"median":"4.4%"},{"year":"2024","count":10,"median":"4.6%"},{"year":"2025","count":10,"median":"4.3%"}],"half":"2.7% ~ 5.6%","sales":"25조 5,240억 원","ratio":"4.3%"}},{"id":"s5","num":5,"name":"음료·유제품·주류","short":"음료, 커피, 우유, 주류","page":15,"count":13,"role":"물, 원유, 커피콩, 곡물로 마실 것을 만듭니다. 음료, 커피, 우유·분유, 주류 같은 일이 여기에 듭니다.","buys":"원유, 커피콩, 당류, 주정(술의 원료가 되는 알코올), 페트병과 캔","sells":"음료, 커피, 우유, 분유, 술","earn":"무겁고 부피가 커서 용기와 운송 비용이 큽니다. 주류는 세금이 매출에 들어 있는지 먼저 봅니다.","moves":"용기 값, 원유 가격, 커피와 당류 가격, 재생원료 의무","unknown":"도매상별 거래 조건, 제품별 용기 비용","first":["매출에서 주세를 뺀 방식 설명","원재료 표의 용기(페트, 캔, 유리병) 매입액","계절에 따른 분기 매출 차이","담보나 보증을 잡은 도매상 채권"],"how":"주류 회사는 매출에 주세가 들어 있는지에 따라 이익률의 분모가 달라집니다. 주석에서 매출을 어떻게 적었는지 먼저 확인합니다. 음료는 계절에 따른 분기 매출 차이도 봅니다.","ask":"매출에서 주세를 어떻게 처리했는가?","notice":"매출과 통계만 다루며 음주를 권하지 않습니다.","margin":{"years":[{"year":"2023","count":13,"median":"4.1%"},{"year":"2024","count":13,"median":"2.6%"},{"year":"2025","count":13,"median":"1.2%"}],"half":"0.0% ~ 4.2%","sales":"9조 9,478억 원","ratio":"4.2%","loss":"4곳"}},{"id":"s6","num":6,"name":"건강기능식품","short":"자기 제품 판매와 위탁생산","page":16,"count":16,"role":"법에 따라 허가나 신고를 하고 건강기능식품을 만들고 팝니다. 자기 제품 판매와 위탁생산 같은 일이 여기에 듭니다.","buys":"기능성 원료, 캡슐과 포장재, 광고","sells":"자기 상표 제품, 다른 회사 주문 생산","earn":"자기 상표로 팔면 광고비가 크고, 주문을 받아 만들면 고객사가 광고를 맡습니다. 두 매출을 나눠 봐야 비교할 수 있습니다.","moves":"신고와 원료 인정 절차, 온라인 광고비, 수출국 등록","unknown":"고객사 이름, 제품별 재구매, 원료별 단가","first":["제품 매출과 위탁생산 매출의 구분","광고선전비와 판매수수료","반품을 미리 빼 둔 금액(환불부채)","매출의 10%가 넘는 고객 주석"],"how":"자기 상표로 파는 회사와 주문을 받아 만드는 회사는 광고비의 크기가 달라 이익률을 바로 견주기 어렵습니다. 반품을 미리 빼 둔 금액이 얼마인지도 봅니다.","ask":"자기 상표와 위탁생산의 비중은 얼마인가?","notice":"건강기능식품의 기능이나 효과를 다루지 않습니다.","margin":{"years":[{"year":"2023","count":16,"median":"4.2%"},{"year":"2024","count":16,"median":"0.3%"},{"year":"2025","count":16,"median":"2.8%"}],"half":"-7.4% ~ 5.7%","sales":"2조 4,701억 원","ratio":"2.6%","loss":"6곳"}},{"id":"s7","num":7,"name":"식자재 유통·급식·외식","short":"식자재 도매, 급식, 외식","page":17,"count":14,"role":"식재료를 식당에 배송하거나, 급식소를 운영하거나, 음식점을 직접 또는 가맹으로 엽니다. 식자재 도매, 단체급식, 외식·프랜차이즈 같은 일이 여기에 듭니다.","buys":"식재료, 인력, 물류센터, 임차 매장","sells":"식자재, 급식 서비스, 음식, 가맹점 물품과 로열티","earn":"식자재 유통은 매출이 크고 남는 폭이 작습니다. 급식은 식수(식사 수)와 단가, 외식은 매장 수와 매장당 매출, 가맹본부는 물품 공급과 로열티로 나눠 봅니다.","moves":"최저임금과 식재료비, 가맹 규정, 중량·영양 표시, 임차료","unknown":"가맹점 한 곳의 이익, 급식 계약 단가","first":["직영 매출과 가맹 매출의 구분","물품 공급과 로열티의 구분","사용권자산과 리스부채 주석","매장 수와 급식 사업장 수"],"how":"식자재 유통, 급식, 외식, 가맹본부는 매출이 잡히는 방식이 서로 다릅니다. 한 단계로 묶었지만 회사마다 무엇을 파는지 먼저 확인합니다. 매장을 빌려 쓰면 리스부채가 클 수 있습니다.","ask":"직영과 가맹, 물품 공급과 로열티가 나뉘어 있는가?","notice":"","margin":{"years":[{"year":"2023","count":14,"median":"4.1%"},{"year":"2024","count":14,"median":"3.7%"},{"year":"2025","count":14,"median":"3.8%"}],"half":"1.2% ~ 8.1%","sales":"11조 9,499억 원","ratio":"3.1%"}}],"total":{"count":88,"years":[{"year":"2023","count":88,"median":"4.3%"},{"year":"2024","count":88,"median":"3.9%"},{"year":"2025","count":88,"median":"4.2%"}],"half":"1.2% ~ 6.8%","sales":"79조 3,189억 원","ratio":"5.3%","loss":"17곳"},"companies":[{"stage":"s2","name":"CJ씨푸드","receipt":"20260323001443","fix":""},{"stage":"s7","name":"CJ프레시웨이","receipt":"20260319000895","fix":""},{"stage":"s6","name":"HEM파마","receipt":"20260729000467","fix":"정"},{"stage":"s1","name":"MH에탄올","receipt":"20260312000803","fix":""},{"stage":"s6","name":"고바이오랩","receipt":"20260319000024","fix":""},{"stage":"s7","name":"교촌에프앤비","receipt":"20260323000879","fix":""},{"stage":"s5","name":"국순당","receipt":"20260814002401","fix":"정"},{"stage":"s5","name":"나라셀라","receipt":"20260320001149","fix":""},{"stage":"s5","name":"남양유업","receipt":"20260319001235","fix":""},{"stage":"s6","name":"노바렉스","receipt":"20260319000964","fix":""},{"stage":"s3","name":"농심","receipt":"20260311003892","fix":""},{"stage":"s1","name":"농심홀딩스","receipt":"20261116001583","fix":"정"},{"stage":"s6","name":"뉴트리","receipt":"20260320001416","fix":"첨"},{"stage":"s2","name":"대산F&B","receipt":"20260323001661","fix":""},{"stage":"s4","name":"대상","receipt":"20260327000936","fix":"정"},{"stage":"s1","name":"대한제당","receipt":"20260319000542","fix":""},{"stage":"s7","name":"더본코리아","receipt":"20260323000930","fix":""},{"stage":"s7","name":"동서","receipt":"20260312000207","fix":""},{"stage":"s2","name":"동우팜투테이블","receipt":"20260319000608","fix":""},{"stage":"s4","name":"동원산업","receipt":"20260318001195","fix":""},{"stage":"s2","name":"동원수산","receipt":"20260312000830","fix":""},{"stage":"s3","name":"롯데웰푸드","receipt":"20260312000907","fix":""},{"stage":"s5","name":"롯데칠성음료","receipt":"20260311004566","fix":""},{"stage":"s2","name":"마니커","receipt":"20260313001223","fix":""},{"stage":"s2","name":"마니커에프앤지","receipt":"20260313000844","fix":""},{"stage":"s5","name":"매일유업","receipt":"20260319001065","fix":""},{"stage":"s5","name":"무학","receipt":"20260318000658","fix":""},{"stage":"s7","name":"미트박스","receipt":"20260320001342","fix":""},{"stage":"s6","name":"바이오니아","receipt":"20260324001036","fix":"정"},{"stage":"s5","name":"바이오포트","receipt":"20260318001675","fix":""},{"stage":"s7","name":"보라티알","receipt":"20260327001315","fix":"정"},{"stage":"s1","name":"보락","receipt":"20260318000334","fix":""},{"stage":"s5","name":"보해양조","receipt":"20260318000704","fix":""},{"stage":"s6","name":"비피도","receipt":"20260311003760","fix":""},{"stage":"s3","name":"빙그레","receipt":"20260318001526","fix":""},{"stage":"s4","name":"사조대림","receipt":"20260318001283","fix":""},{"stage":"s1","name":"사조동아원","receipt":"20260318001588","fix":""},{"stage":"s2","name":"사조산업","receipt":"20260318000986","fix":""},{"stage":"s7","name":"삼립","receipt":"20260318001066","fix":""},{"stage":"s1","name":"삼양사","receipt":"20260318001585","fix":""},{"stage":"s3","name":"삼양식품","receipt":"20260318001082","fix":""},{"stage":"s2","name":"삼진식품","receipt":"20260324000560","fix":"정"},{"stage":"s4","name":"샘표식품","receipt":"20260515000077","fix":"정"},{"stage":"s3","name":"서울식품공업","receipt":"20260319000927","fix":""},{"stage":"s2","name":"선진","receipt":"20260320000571","fix":""},{"stage":"s6","name":"셀로맥스사이언스","receipt":"20260629000325","fix":"정"},{"stage":"s2","name":"신라교역","receipt":"20260515001873","fix":"정"},{"stage":"s7","name":"신라에스지","receipt":"20260318001332","fix":""},{"stage":"s7","name":"신송홀딩스","receipt":"20260323000048","fix":"정"},{"stage":"s6","name":"쎌바이오텍","receipt":"20260318001687","fix":""},{"stage":"s6","name":"알피바이오","receipt":"20260323001657","fix":""},{"stage":"s4","name":"에르코스","receipt":"20260317000656","fix":""},{"stage":"s1","name":"에스앤디","receipt":"20260316001045","fix":""},{"stage":"s6","name":"에이치엘사이언스","receipt":"20260316001343","fix":""},{"stage":"s6","name":"에이치피오","receipt":"20260323001535","fix":""},{"stage":"s1","name":"엠에스씨","receipt":"20260319000368","fix":""},{"stage":"s4","name":"오뚜기","receipt":"20260318000621","fix":""},{"stage":"s3","name":"오리온","receipt":"20260318001320","fix":""},{"stage":"s2","name":"우듬지팜","receipt":"20260324000162","fix":""},{"stage":"s2","name":"우리손에프앤지","receipt":"20260316001668","fix":""},{"stage":"s4","name":"우양","receipt":"20260323001414","fix":""},{"stage":"s4","name":"인산가","receipt":"20260707000320","fix":"정"},{"stage":"s2","name":"정다운","receipt":"20260316000908","fix":""},{"stage":"s1","name":"진로발효","receipt":"20260319001276","fix":""},{"stage":"s1","name":"창해에탄올","receipt":"20260814002909","fix":"정"},{"stage":"s2","name":"체리부로","receipt":"20260323000992","fix":""},{"stage":"s6","name":"코스맥스엔비티","receipt":"20260330000011","fix":"정"},{"stage":"s6","name":"콜마비앤에이치","receipt":"20260317000761","fix":""},{"stage":"s5","name":"큐로홀딩스","receipt":"20260320000208","fix":""},{"stage":"s3","name":"크라운제과","receipt":"20260318000900","fix":""},{"stage":"s7","name":"태원물산","receipt":"20260327001530","fix":"정"},{"stage":"s6","name":"팜스빌","receipt":"20260318001701","fix":""},{"stage":"s4","name":"푸드웰","receipt":"20260324000034","fix":""},{"stage":"s4","name":"풀무원","receipt":"20260323001547","fix":"정"},{"stage":"s6","name":"프롬바이오","receipt":"20260323001651","fix":""},{"stage":"s2","name":"하림","receipt":"20260318000871","fix":""},{"stage":"s5","name":"하이트진로","receipt":"20260318000752","fix":""},{"stage":"s7","name":"한국가구","receipt":"20260311003919","fix":""},{"stage":"s5","name":"한국맥널티","receipt":"20260319000958","fix":""},{"stage":"s2","name":"한성기업","receipt":"20260318001070","fix":""},{"stage":"s5","name":"한울앤제주","receipt":"20260318001702","fix":""},{"stage":"s7","name":"한일사료","receipt":"20260312001293","fix":""},{"stage":"s1","name":"한탑","receipt":"20260227007246","fix":""},{"stage":"s3","name":"해태제과식품","receipt":"20260318001023","fix":""},{"stage":"s7","name":"현대그린푸드","receipt":"20260316001009","fix":""},{"stage":"s7","name":"현대코퍼레이션홀딩스","receipt":"20260323001454","fix":""},{"stage":"s6","name":"휴럼","receipt":"20260318000448","fix":""},{"stage":"s5","name":"흥국에프엔비","receipt":"20260323000584","fix":"첨"}],"links":[{"id":"L1","from":["s1"],"to":["s3","s4","s5"],"kind":"goods","label":"원료","head":"① → ③④⑤","desc":"밀가루, 설탕, 유지, 고기, 수산물 같은 원료가 완제품을 만드는 단계로 갑니다."},{"id":"L2","from":["s2"],"to":["s3","s4","s5"],"kind":"goods","label":"원료","head":"② → ③④⑤","desc":"밀가루, 설탕, 유지, 고기, 수산물 같은 원료가 완제품을 만드는 단계로 갑니다."},{"id":"L3","from":["s2"],"to":["s7"],"kind":"goods","label":"가공품","head":"② → ⑦","desc":"가공품과 완제품이 식자재로 식당과 급식소에 갑니다. 유통점을 거쳐 소비자에게도 갑니다."},{"id":"L4","from":["s3","s4","s5"],"to":["s7"],"kind":"goods","label":"완제품","head":"③④⑤ → ⑦","desc":"가공품과 완제품이 식자재로 식당과 급식소에 갑니다. 유통점을 거쳐 소비자에게도 갑니다."},{"id":"L5","from":["s3","s4","s5"],"to":["OVR"],"kind":"goods","label":"수출","head":"③④⑤ → 해외: 수출","desc":"세관을 지나면 수출입니다."},{"id":"L6","from":["s3","s4","s5"],"to":["OVR"],"kind":"local","label":"해외 법인","head":"③④⑤ → 해외: 해외 법인 매출","desc":"해외 공장에서 만들어 팔면 해외 법인 매출입니다. 두 길은 다르게 잡힙니다."},{"id":"L7","from":["BUY"],"to":["s6"],"kind":"goods","label":"원료","head":"원료 → ⑥","desc":"건강기능식품은 원료를 사서 소비자에게 바로 파는 길이 달라 옆줄에 두었습니다."},{"id":"L8","from":["s6"],"to":["CON"],"kind":"goods","label":"제품","head":"⑥ → 소비자","desc":"건강기능식품은 원료를 사서 소비자에게 바로 파는 길이 달라 옆줄에 두었습니다."}],"side":{"OVR":{"title":"해외","lines":["수출: 세관을 지난 물건","해외 법인 매출: 해외 공장에서","만들어 판 것"]},"BUY":{"title":"⑥이 사는 것","lines":["기능성 원료, 캡슐과 포장재,","광고"]},"CON":{"title":"소비자","lines":["⑥은 소비자에게 바로 파는","길이 있음. 가공품과 완제품은","유통점을 거쳐 감"]}},"stats":{"title":"식품산업 생산실적 (조 원)","bars":[["2022","105.0"],["2023","108.5"],["2024","114.8"],["2025","119.7"]],"bar_sources":["mfds24","mfds25"],"bar_note":"식품의약품안전처 2025년 5월 29일, 2026년 5월 29일 발표. 막대는 0에서 시작합니다. 생산실적을 보고한 업체가 만든 제품의 제조원가로 셈한 금액이며 매출이 아닙니다. 금액이라 가격이 오른 효과도 들어 있습니다.","exports_note":"이름이 비슷한 수출 통계가 네 가지 있고, 들어 있는 것이 서로 다릅니다. 네 값은 서로 겹치거나 빠지는 것이 있습니다. 그래서 더하지 않았고 한 그림에 그리지 않았습니다. 순서는 크기나 순위를 뜻하지 않습니다.","exports":[{"name":"농식품","value":"103.9억 달러","org":"농림축산식품부","period":"2025년 연간, 2026-11-19 발표","note":"수산식품과 농산업은 뺀 값입니다. 2025년 농식품 집계에 담배 제품이 들어 있습니다. 담배 제품을 농식품에 넣는 것은 정부가 쓰는 품목 분류입니다. 발표한 값이 틀렸다는 뜻이 아닙니다. 첫 발표는 104.1억 달러(잠정)였고, 그때 한 해 전보다 4.3% 늘어 농식품으로는 처음 100억 달러를 넘었다고 밝혔습니다.","sources":["exp25","exp25first","exp25q1"]},{"name":"K-푸드 플러스","value":"136.3억 달러","org":"농림축산식품부","period":"2025년 연간, 2026-11-19 발표","note":"농식품에 농산업(농기계, 농약, 비료, 동물용의약품 등)을 더한 것입니다. 식품만의 수출이 아닙니다.","sources":["exp25"]},{"name":"수산식품","value":"33.3억 달러 (잠정)","org":"해양수산부","period":"2025년 연간, 2026-01-15 발표","note":"김, 참치 등 수산물과 그 가공품입니다. 농식품 집계에는 들어 있지 않습니다. 이 가운데 김 수출은 11.3억 달러(잠정)로 한 해 전보다 13.7% 늘었습니다.","sources":["sea25"]},{"name":"식품 생산실적의 수출","value":"78.6억 달러","org":"식품의약품안전처","period":"2025년 연간, 2026-05-29 발표","note":"생산실적을 보고한 업체가 적어 낸 수출입니다. 한 해 전보다 8.3% 늘었습니다.","sources":["mfds25"]}],"rows":[{"name":"농식품 수출, 열한 달","value":"100.9억 달러 (잠정)","org":"관계부처 합동","period":"2026년 1~11월, 2026-12-10 발표","note":"한 해 전 같은 기간보다 6.7% 많았습니다. 열한 달치라 한 해 값과 바로 견주지 않습니다.","sources":["exp26"]},{"name":"농수산식품 수출","value":"2021년과 2022년에 이미 100억 달러를 넘음","org":"농림축산식품부, 해양수산부","period":"2023-01-03 함께 발표","note":"농식품에 수산식품을 더한 정부 발표 값입니다(2022년은 잠정치). 눈길이 두 집계를 더한 값이 아닙니다.","sources":["agsea22"]},{"name":"라면 수출","value":"2022년 7.65억 달러에서 2025년 15.21억 달러","org":"농림축산식품부","period":"2022년과 2025년 연간","note":"1.99배입니다(눈길 계산). 농림축산식품부 품목 분류의 값입니다. 해외 공장에서 만들어 판 것은 들어 있지 않습니다.","sources":["exp23","exp25"]},{"name":"식량자급률","value":"47.9%","org":"농림축산식품부","period":"2024년, 2026-07-20 발표","note":"2020년 49.3%, 2021년 44.1%, 2022년 49.4%, 2023년 49.3%였습니다. 곡물자급률과 다른 지표입니다.","sources":["selfsuf"]},{"name":"소비자물가","value":"가공식품 3.6%, 식료품·비주류음료 3.2% 오름","org":"국가데이터처","period":"2025년 연간, 2025-12-31 발표","note":"소비자물가 전체는 2.1% 올랐습니다. 2025년 연간의 외식만의 상승률은 확인하지 못했습니다.","sources":["cpi25"]},{"name":"가구의 식료품·비주류음료 지출","value":"한 달 평균 44.9만 원","org":"국가데이터처","period":"2025년 연간, 2026-02-26 발표","note":"금액은 1.9% 늘고, 물가를 뺀 실질은 1.1% 줄었습니다. 전국 1인 이상 가구의 평균입니다.","sources":["house25"]},{"name":"외식업체 한 곳의 평균 연 매출","value":"2020년 1억 8,054만 원, 2024년 2억 5,526만 원","org":"농림축산식품부","period":"2020년과 2024년, 2026-03-29 발표","note":"영업이익률은 12.1%와 8.7%였습니다. 작은 가게가 많은 표본조사입니다. 상장사 표본과 조사 대상이 달라 이익률을 서로 견주지 않습니다.","sources":["eatout"]},{"name":"세계 식량가격지수","value":"132.0 (잠정)","org":"FAO","period":"2026년 11월, 2014~2016년 평균 = 100","note":"2025년 11월은 125.2였습니다. 나라 사이에 거래되는 값의 지수이며 국내 소비자물가가 아닙니다.","sources":["fao"]},{"name":"원/달러 환율 월평균","value":"1,340.6원","org":"산업통상부","period":"2026년 11월, 2026-12-01 발표","note":"2025년 11월은 1,457.8원, 2026년 6월은 1,527.3원이었습니다. 앞으로의 환율을 말하지 않습니다.","sources":["fx"]}]},"reading_notes":[{"title":"수출과 해외 법인 매출","text":"해외 공장에서 만들어 현지에서 판 것은 한국의 수출 통계에 잡히지 않고, 회사의 연결 매출에는 들어갑니다. 설명을 위해 만든 숫자로 보면, 국내 판매 60, 수출 15, 현지 판매 25인 회사의 연결 매출은 100입니다. 수출 통계에는 15만 잡히고, 연결 재무제표의 해외 매출은 40입니다. 실제 회사의 값이 아닙니다.","where":"지역별 매출과 해외 법인 목록 (6쪽, 13쪽)"},{"title":"제품 매출과 상품 매출","text":"사다 파는 상품은 매출이 크게 잡히고 남는 폭이 작을 수 있어, 두 비중이 다른 회사의 이익률을 바로 견주기 어렵습니다.","where":"매출 구분: 제품(만든 것)과 상품(사다 파는 것) (14쪽)"},{"title":"가격 변동표의 단위","text":"가격 변동표의 단위가 봉지인지 무게인지 함께 봅니다. 용량이 바뀌면 봉지당 가격만으로는 알 수 없습니다.","where":"주요 제품의 가격 변동표 (13쪽, 28쪽)"},{"title":"매출과 주세","text":"주류 회사는 매출에 주세가 들어 있는지에 따라 이익률의 분모가 달라집니다. 주석에서 매출을 어떻게 적었는지 먼저 확인합니다.","where":"매출에서 주세를 뺀 방식 설명 (15쪽)"},{"title":"살아 있는 가축과 잡은 생선","text":"살아 있는 가축은 결산 때 값을 다시 매기는 경우가 있어, 그 평가가 이익에 섞여 있는지 생물자산 주석에서 확인합니다. 잡은 생선은 재고자산 주석에서 봅니다.","where":"생물자산과 재고자산 주석 (12쪽)"},{"title":"직영 매출과 가맹 매출","text":"식자재 유통, 급식, 외식, 가맹본부는 매출이 잡히는 방식이 서로 다릅니다. 한 단계로 묶었지만 회사마다 무엇을 파는지 먼저 확인합니다.","where":"직영 매출과 가맹 매출, 물품 공급과 로열티의 구분 (17쪽)"}],"notices":["산업을 공부하기 위한 자료입니다. 투자 조언이나 건강 조언이 아니며, 회사나 식품을 추천하지 않습니다. 음주와 흡연을 권하지 않습니다. 식사와 건강에 관한 일은 의사나 영양사와 상의해 주세요.","투자 조언이 아닙니다. 이 자료는 공개된 자료로 식품 산업의 구조를 설명하는 공부용 자료입니다. 특정 금융투자상품을 사거나 팔라고 권하지 않으며 투자 판단에 관한 조언을 하지 않습니다. 회사 이름은 산업 구조를 설명하는 예시로 가나다순으로 적었고, 추천이나 평가가 아닙니다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있으며 원금 손실이 생길 수 있습니다.","식품이나 건강에 관한 조언이 아닙니다. 이 자료는 식품, 원료, 건강기능식품의 효능과 안전성, 맛, 우열을 다루지 않습니다. 특정 식품이나 상품을 사거나 먹으라고 권하지 않으며, 음주와 흡연을 권하지 않습니다. 식품은 질병을 예방하거나 치료하는 의약품이 아닙니다. 질병, 알레르기, 식사 조절, 건강기능식품 섭취에 관한 일은 의사, 약사, 영양사와 상의해 주세요.","수치는 적힌 기준일과 출처의 값이며 나중에 달라질 수 있습니다. 수출액은 기관마다 집계 범위가 달라 서로 더하거나 견주지 않았습니다. 공시 수치는 공시를 제출한 회사가 작성했고, 중앙값과 비율 같은 계산값은 눈길이 계산했습니다. 정부 자료는 공공누리 제1유형 등 자료마다 정해진 이용 조건에 따라 썼으며, 출처와 조건은 출처 표에 적었습니다. 표와 그림은 눈길이 새로 만들었습니다. 정부 기관과 회사는 이 자료의 작성이나 검토에 참여하지 않았습니다.","FAO가 이 자료를 보증하거나 검토한 것이 아닙니다. 금융감독원은 공시의 정확성을 보장하지 않습니다.","이 자료는 무료이고 광고와 후원을 받지 않습니다.","사실 정정 문의: 홈페이지 Contact의 연구실 전자우편으로 알려 주세요."],"limits":["표본에 넣은 기준은 세 가지입니다. 12월에 결산하고 원화로 적은 사업보고서가 있을 것, 2025년 매출이 100억 원 이상일 것, 식품 매출이 절반을 넘을 것.","한 회사는 매출이 가장 큰 사업 한 단계에만 넣어, 익숙한 상품과 단계가 다를 수 있습니다. 이름이 익숙한 큰 식품회사가 표본에 없을 수 있습니다.","단계의 매출 합계는 순수한 식품 매출이 아닙니다. 표본 회사가 함께 하는 다른 사업의 매출이 들어 있습니다. 표본 88곳 가운데 42곳이 식품 말고 다른 사업 부문을 함께 공시했습니다.","인수나 합병으로 연결 범위가 바뀐 회사가 있습니다. 그런 회사의 3년 값은 같은 범위의 비교가 아닙니다.","영업이익률은 한 해의 결과입니다. 한 번만 생긴 비용이나 이익이 들어 있을 수 있고, 다음 해의 값을 알려 주지 않습니다.","제도의 날짜는 기준일에 확인한 것입니다. 시행 예정, 계획, 제안은 바뀔 수 있습니다.","확인하지 못한 것: 담배 제품의 한 해 금액. 2025년 농식품 집계에 들어 있다는 사실까지만 말하고 비율을 셈하지 않았습니다.","확인하지 못한 것: 2027년 할당관세의 확정된 품목 목록과 대통령령 공포. 계획과 입법예고까지 확인했습니다.","확인하지 못한 것: 가맹사업법 시행령의 확정된 단체 요건","확인하지 못한 것: 인도네시아 정부령 원문. 유럽연합 자료로 날짜를 확인했습니다.","확인하지 못한 것: 유전자변형 간장, 당류, 식용유지를 원료로 쓴 다른 가공식품의 표시 여부","김의 품목번호를 나눈 미국 세관의 결정 두 건은 세관 누리집을 열지 못해 공개 사본으로 읽었습니다. 출처 표에는 세관 누리집의 주소를 적었습니다."],"sources":[{"id":"dart","name":"금융감독원 전자공시시스템(DART)과 Open DART","url":"","used":"표본 88곳의 2025 사업연도 사업보고서. 공시를 제출한 회사가 작성한 값","published":"조회 2026-12-25","type":"공시"},{"id":"exp25","name":"농림축산식품부 보도자료(부처 누리집 원문)","url":"https://www.mafra.go.kr/bbs/home/792/582335/artclView.do","used":"2025년 농식품, K-푸드 플러스, 라면 수출","published":"발표 2026-11-19, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"exp25first","name":"농림축산식품부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156739276","used":"2025년 농식품 수출의 첫 발표","published":"발표 2026-01-12, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"agsea22","name":"농림축산식품부·해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156546143","used":"2021년과 2022년 농수산식품 수출","published":"발표 2023-01-03, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"exp26","name":"관계부처 합동 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793175","used":"2026년 1~11월 농식품 수출","published":"발표 2026-12-10, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"exp25q1","name":"농림축산식품부 보도자료(부처 누리집 원문)","url":"https://www.mafra.go.kr/bbs/home/792/573784/artclView.do","used":"농식품 집계에 담배 제품이 들어 있는 것","published":"발표 2025-04-03, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"sea25","name":"해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156739824","used":"2025년 수산식품과 김 수출","published":"발표 2026-01-15, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"mfds25","name":"식품의약품안전처 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156764282","used":"2024년과 2025년 생산실적, 수출","published":"발표 2026-05-29, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"cpi25","name":"국가데이터처 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737587","used":"2025년 연간 소비자물가","published":"발표 2025-12-31, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"house25","name":"국가데이터처 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156746238","used":"2025년 가계 지출","published":"발표 2026-02-26, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"fao","name":"FAO Food Price Index 자료 파일","url":"https://www.fao.org/worldfoodsituation/foodpricesindex/en/","used":"세계 식량가격지수","published":"조회 2026-12-25","type":"FAO 조건(비상업, 출처 표시)"},{"id":"eatout","name":"농림축산식품부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156751549","used":"외식업체 경영실태조사","published":"발표 2026-03-29, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"fx","name":"산업통상부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791678","used":"원/달러 환율 월평균","published":"발표 2026-12-01, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"exp23","name":"농림축산식품부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156611211","used":"2022년 라면 수출","published":"발표 2024-01-17, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"mfds24","name":"식품의약품안전처 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156691468","used":"2022년과 2023년 생산실적","published":"발표 2025-05-29, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"selfsuf","name":"농림축산식품부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156771413","used":"2020~2024년 식량자급률","published":"발표 2026-07-20, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r1-1","name":"강제노동 301조 최종 조치, 91 FR 47318","url":"https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf","used":"제도 1번. 현행 추가 관세","published":"조회 2026-12-25","type":"미국 연방정부 저작물"},{"id":"r1-2","name":"미국 세관 품목분류 결정 NY N314219","url":"https://rulings.cbp.gov/ruling/N314219","used":"제도 1번. 구운 김의 품목번호","published":"발표 2020-09-01, 조회 2026-12-25","type":"미국 연방정부 저작물"},{"id":"r1-3","name":"미국 세관 품목분류 결정 NY 810717","url":"https://rulings.cbp.gov/ruling/810717","used":"제도 1번. 마른김과 구운 김의 품목번호","published":"발표 1995-06-05, 조회 2026-12-25","type":"미국 연방정부 저작물"},{"id":"r1-4","name":"한국 과잉생산 301조 조치안, 91 FR 78812","url":"https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24555.htm","used":"제도 1번. 추가 조치안","published":"조회 2026-12-25","type":"미국 연방정부 저작물"},{"id":"r2-1","name":"적색 3호 허가 삭제, 90 FR 4628","url":"https://www.govinfo.gov/content/pkg/FR-2025-01-16/html/2025-00830.htm","used":"제도 2번. 규정 삭제","published":"조회 2026-12-25","type":"미국 연방정부 저작물"},{"id":"r2-2","name":"정지 해제와 시행일 확정, 91 FR 50475","url":"https://www.govinfo.gov/content/pkg/FR-2026-08-05/html/2026-15920.htm","used":"제도 2번. 시행일","published":"조회 2026-12-25","type":"미국 연방정부 저작물"},{"id":"r2-3","name":"성분 신고 의무 제안, 91 FR 51834","url":"https://www.govinfo.gov/content/pkg/FR-2026-08-11/html/2026-16296.htm","used":"제도 2번. 성분 신고 제안","published":"조회 2026-12-25","type":"미국 연방정부 저작물"},{"id":"r3-1","name":"관세법 제71조에 따른 할당관세의 적용에 관한 규정","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287543&efYd=20260701","used":"제도 3번. 2026년 적용분","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r3-2","name":"관계부처 합동 보도자료(금융위원회 전재)","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791880","used":"제도 3번. 2027년 할당관세 계획","published":"발표 2026-12-02, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r3-3","name":"관계부처 합동 보도자료(농림축산식품부 누리집 원문)","url":"https://www.mafra.go.kr/bbs/home/792/582470/artclView.do","used":"제도 3번. 2027년 할당관세 계획","published":"발표 2026-12-02, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r4-1","name":"식품위생법(법률 제21299호 시행본)","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282007&efYd=20261231","used":"제도 4번. 유전자변형식품 표시","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r4-2","name":"건강기능식품에 관한 법률(법률 제21298호 시행본)","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282005&efYd=20261231","used":"제도 4번. 유전자변형식품 표시","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r4-3","name":"유전자변형식품등의 표시기준, 식약처고시 제2026-79호","url":"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000289208","used":"제도 4번. 표시 대상과 예외","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r5-1","name":"식품 등의 표시·광고에 관한 법률 시행규칙","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292043&efYd=20261127","used":"제도 5번. 영양·알레르기 표시","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r5-2","name":"어린이 식생활안전관리 특별법 시행령","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292795&efYd=20280101","used":"제도 5번. 치킨의 영양성분 표시","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r6-1","name":"식품등의 표시기준, 식약처고시 제2026-37호","url":"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000279014","used":"제도 6번. 내용량을 줄인 사실 표시","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r6-2","name":"사업자의 부당한 소비자거래행위 지정 고시","url":"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000240184","used":"제도 6번. 용량 변경 알리기","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r6-3","name":"관계부처 합동 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156732754","used":"제도 6번. 치킨 중량 표시","published":"발표 2025-12-03, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r7-1","name":"가맹사업거래의 공정화에 관한 법률(법률 제21295호 시행본)","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281999&efYd=20261231","used":"제도 7번. 가맹점 단체의 등록과 협의","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r7-2","name":"공정거래위원회 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773129","used":"제도 7번. 시행령안 입법예고","published":"발표 2026-08-03, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r7-3","name":"공정거래위원회 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156772413","used":"제도 7번. 정보공개서 개편","published":"발표 2026-07-28, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r7-4","name":"가맹사업법 시행령 최신본","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292277&efYd=20261201","used":"제도 7번. 시행령 공포 여부 확인","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r8-1","name":"건강기능식품에 관한 법률 시행규칙","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286669&efYd=20260602","used":"제도 8번. 신고와 원료 인정 절차","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r8-2","name":"식품의약품안전처 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156765044","used":"제도 8번. 신고와 원료 인정 절차","published":"발표 2026-06-04, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r9-1","name":"EEAS, Overview of Indonesia's Regulatory Framework for Compulsory Halal Certification","url":"https://www.eeas.europa.eu/sites/default/files/2026/documents/Overview%20of%20Indonesia%27s%20Regulatory%20Framework%20for%20Compulsory%20Halal%20Certification.pdf","used":"제도 9번. 인증 의무 날짜","published":"발표 2026-12-08, 조회 2026-12-25","type":"출처를 밝히면 재사용 가능"},{"id":"r10-1","name":"유럽연합 집행위원회, New EU rules on packaging enter into application","url":"https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en","used":"제도 10번. EU 포장 규정","published":"발표 2026-08-11, 조회 2026-12-25","type":"EU 재사용 조건(CC BY 4.0)"},{"id":"r10-2","name":"농림축산식품부 등 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156758352","used":"제도 10번. EU 포장 규정","published":"발표 2026-04-28, 조회 2026-12-25","type":"공공누리 제1유형"},{"id":"r10-3","name":"자원의 절약과 재활용촉진에 관한 법률 시행령","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280523&efYd=20260101","used":"제도 10번. 페트병 재생원료 의무","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r10-4","name":"플라스틱 재생원료 사용의무에 관한 고시, 환경부고시 제2025-165호","url":"https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000266706","used":"제도 10번. 페트병 재생원료 비율","published":"조회 2026-12-25","type":"법령·고시(저작권법 제7조)"},{"id":"r10-5","name":"기후에너지환경부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792994","used":"제도 10번. 국내 비율 15% 계획","published":"발표 2026-12-09, 조회 2026-12-25","type":"공공누리 제1유형"}]};
+const RUL = {"as_of":"2026-12-25","report_as_of":"2026-12-25","count_note":"제도마다 부분별로 상태를 적었습니다. 모든 부분이 시행 중인 제도는 2개이고(6번, 8번), 나머지는 시행 예정, 계획, 제안인 부분이 있습니다.","rules":[{"id":"rule-1","num":1,"area":"미국","name":"미국 식품 관세","box":"미국 식품 관세","page":20,"law":"무역법 301조, 91 FR 47318(강제노동 조치)","summary":"미국은 2026년 7월 24일부터 한국산 수입품에 기본 관세와 합쳐 12.5%가 되도록 추가 관세를 매깁니다. 기본 관세가 12.5% 이상이면 더하지 않습니다. 커피, 차, 향신료, 소고기와 굽거나 조미한 김이 들어가는 품목번호는 예외 목록에 있습니다. 라면, 과자, 소스, 김치와 말리기만 한 김의 품목번호는 예외 목록에서 보이지 않았습니다.","extra":["예외 목록은 관보에 그림으로 실려 있어 원문 그림에서 확인했습니다. 라면(1902), 과자·빵(1905, 종교용만 예외), 소스(2103), 김치(2005.99), 마른김(1212.21)은 보이지 않았습니다. 구운 김과 조미김이 들어가는 2008.99.91은 관보 47354쪽에 있고, 추가 조치안의 목록(관보 78829쪽)에도 제한 표시 없이 있습니다."],"note":"12.5%는 기본 관세를 포함한 값이고 예외 품목이 있습니다. 김은 나눠 봅니다. 말리기만 한 김의 품목번호는 예외 목록에서 보이지 않았고, 굽거나 조미한 김이 들어가는 품목번호는 예외 목록에 있습니다. 실제 품목번호는 제품마다 미국 세관이 정하므로 어느 제품이 예외인지 이 자료는 말하지 않습니다. 추가 조치안(최대 15%, 대안 최대 25%)은 제안이며 시행 중이 아닙니다.","check":"미국 매출 가운데 수출과 현지 생산의 비중, 주요 제품의 품목번호, 관세 비용을 누가 맡는지에 대한 설명","parts":[{"short":"현행","name":"현행 추가 관세(기본 관세와 합쳐 12.5%)","status":"시행 중","when":"2026년 7월 24일"},{"short":"추가 조치안","name":"한국 대상 추가 조치안","status":"제안","when":"의견 마감 2027년 1월 5일, 공청회 2027년 1월 25일, 결정 날짜 모름"}],"dates":[{"date":"2027-01-05","label":"2027년 1월 5일","event":"한국 대상 추가 조치안의 의견과 공청회 참가 신청 마감","state":"제안"},{"date":"2027-01-25","label":"2027년 1월 25일","event":"추가 조치안 공청회. 결정 날짜는 정해지지 않음","state":"제안"}],"touch":[{"stage":"s2","note":"김치, 마른김, 수산 가공품을 미국에 수출하는 경우. 구운 김과 조미김은 예외 품목번호 확인","parts":[0,1]},{"stage":"s3","note":"라면과 과자를 미국에 수출하는 경우","parts":[0,1]},{"stage":"s4","note":"소스와 간편식을 미국에 수출하는 경우","parts":[0,1]},{"stage":"s5","note":"커피와 차는 예외 품목이 있어 품목번호 확인","parts":[0]}],"touch_note":"관세는 수입하는 쪽이 미국 세관에 냅니다. 그 비용을 누가 나누어 맡는지는 계약에 달려 있습니다. 미국 공장에서 만든 제품에는 매기지 않습니다. 한국에서 보내는 원료와 포장재에는 붙을 수 있습니다.","sources":["r1-1","r1-2","r1-3","r1-4"]},{"id":"rule-2","num":2,"area":"미국","name":"미국 식품 성분 규정","box":"미국 식품 성분 규정","page":20,"law":"90 FR 4628, 91 FR 50475(정지 해제와 시행일 확정), 91 FR 51834(제안)","summary":"미국 식품의약국(FDA)은 식품에 적색 3호 색소를 쓸 수 있게 한 규정을 없앴고, 2027년 1월 15일부터 적용합니다. 회사가 스스로 안전하다고 판단한 성분도 식품의약국에 알리게 하는 규칙은 2026년 8월에 나온 제안입니다.","extra":[],"note":"색소나 성분이 위험하다거나 안전하다는 뜻이 아닙니다. 규정이 바뀐다는 사실과 날짜만 적었습니다. 적용일 전에 이 색소를 쓴 식품은 그 까닭만으로 위반으로 보지 않습니다. 성분 신고 의무는 제안이며 확정되지 않았습니다.","check":"미국 판매 제품의 색소와 첨가물, 성분 자료를 누가 갖고 있는지, 라벨 변경 비용","parts":[{"short":"적색 3호","name":"적색 3호 사용 규정 삭제","status":"시행 예정","when":"2027년 1월 15일"},{"short":"성분 신고","name":"성분 신고 의무","status":"제안","when":"최종 규칙 날짜 모름"}],"dates":[{"date":"2027-01-15","label":"2027년 1월 15일","event":"적색 3호를 식품에 쓸 수 있게 한 규정 삭제 적용","state":"시행 예정"},{"date":"","label":"날짜 모름","event":"성분 신고 의무 최종 규칙. 의견 마감은 2026년 12월 9일에 지남","state":"제안"}],"touch":[{"stage":"s1","note":"색소와 첨가물을 파는 경우","parts":[0,1]},{"stage":"s3","note":"미국에 파는 과자","parts":[0]},{"stage":"s4","note":"미국에 파는 소스와 간편식","parts":[0]},{"stage":"s5","note":"미국에 파는 음료","parts":[0]},{"stage":"s6","note":"미국에 파는 건강기능식품의 새 원료","parts":[1]}],"touch_note":"미국에 파는 제품의 성분과 표시를 확인할 일입니다. 국내에서 파는 제품의 규정이 아닙니다.","sources":["r2-1","r2-2","r2-3"]},{"id":"rule-3","num":3,"area":"국내","name":"수입 원료 할당관세","box":"수입 원료 할당관세","page":21,"law":"관세법 제71조, 할당관세 규정(대통령령 제36450호)","summary":"정부는 정한 물량까지 수입 원료의 관세를 낮춰 줍니다. 지금 적용되는 규정은 2026년 12월 31일까지입니다. 2027년에는 모두 88개 품목에 적용할 계획이며, 그 가운데 20개는 에너지, 가공식품, 외식 물가를 위한 품목입니다. 대통령령 개정안을 2026년 12월 3일부터 11일까지 예고했고, 국무회의를 거쳐 2027년 1월 1일 시행할 예정입니다.","extra":["2026년 7월 개정으로 계란가공품 등 10개는 기간이 늘고 자몽농축액 등 9개가 새로 들어갔습니다. 모두 2026년 12월 31일까지입니다.","2027년 계획에는 커피, 코코아 같은 식품 원료가 들어 있습니다. 해바라기씨유, 냉동과일, 코코아가공품 등 지금 긴급 할당관세를 받는 먹거리 9개 품목은 기간을 6개월 더 늘릴 계획입니다."],"note":"품목마다 세율, 물량, 기간이 다릅니다. 2027년분은 계획이며 기준일까지 대통령령 공포를 확인하지 못했습니다. 88개는 식품만의 수가 아닙니다.","check":"주요 원재료와 수입 비중, 원재료 가격 변동표, 할당관세를 받는 품목인지","parts":[{"short":"2026년분","name":"2026년 적용분","status":"시행 중","when":"2026년 12월 31일까지"},{"short":"2027년분","name":"2027년 적용분","status":"계획","when":"2027년 1월 1일 시행 목표, 공포를 확인하지 못함"}],"dates":[{"date":"2026-12-31","label":"2026년 12월 31일","event":"2026년 적용분 종료","state":"시행 중","note":"이날 끝남"},{"date":"2027-01-01","label":"2027년 1월 1일","event":"2027년분 시행 목표. 12월 25일까지 대통령령 공포를 확인하지 못함","state":"계획"}],"touch":[{"stage":"s1","note":"원료를 수입해 가공하는 경우","parts":[0,1]},{"stage":"s2","note":"육류와 계란 가공품 원료","parts":[0,1]},{"stage":"s3","note":"유지 같은 원료를 사는 경우","parts":[0,1]},{"stage":"s4","note":"수입 원료를 쓰는 경우","parts":[0,1]},{"stage":"s5","note":"과일 농축액 같은 원료를 쓰는 경우","parts":[0,1]},{"stage":"s7","note":"수입 식자재를 쓰는 경우","parts":[0,1]}],"touch_note":"품목마다 세율, 물량, 기간이 다릅니다. 회사가 실제로 물량을 받았는지는 공시에 잘 나오지 않습니다.","sources":["r3-1","r3-2","r3-3"]},{"id":"rule-4","num":4,"area":"국내","name":"유전자변형식품 표시 확대","box":"유전자변형식품 표시","page":23,"law":"식품위생법 제12조의2(법률 제21299호), 건강기능식품법(법률 제21298호), 「유전자변형식품등의 표시기준」(식약처고시 제2026-79호)","summary":"지금은 유전자변형 농산물 등을 원료로 만든 식품 가운데 유전자변형 DNA나 단백질이 남아 있는 것에만 표시합니다. 2026년 12월 31일부터는 유전자변형 원료로 만든 간장, 당류, 식용유지류라면 남아 있지 않아도 표시해야 합니다. 이날 이후 만든 제품과, 수입하려고 이날 이후 배에 실은 제품부터 적용합니다.","extra":["간장에는 한식간장, 양조간장, 산분해간장, 효소분해간장, 혼합간장과 간장을 원료로 만든 혼합장·기타장류가 들어갑니다.","의도하지 않게 섞인 비율이 3% 이하이고 증명 서류를 갖추면 표시하지 않을 수 있습니다."],"note":"유전자변형식품이 위험하다거나 안전하다는 뜻이 아닙니다. 수입품은 통관한 날이 아니라 배에 실은 날이 기준입니다. 2026년 7월 고시에는 당류와 식용유지류가 2027년 12월 31일로 적혀 있었으나 12월 4일 고시가 2026년 12월 31일로 앞당겼습니다.","check":"주요 원재료의 이름과 산지, 구분유통증명서 같은 증명 서류, 표시 변경 일정","parts":[{"short":"간장, 당류, 식용유지류","name":"유전자변형 원료로 만든 간장, 당류, 식용유지류의 표시","status":"시행 예정","when":"2026년 12월 31일"}],"dates":[{"date":"2026-12-31","label":"2026년 12월 31일","event":"법률 시행. 유전자변형 원료로 만든 간장, 당류, 식용유지류가 같은 날 시작","state":"시행 예정"}],"touch":[{"stage":"s1","note":"유전자변형 원료로 당류, 식용유지류, 간장을 만드는 경우","parts":[0]},{"stage":"s3","note":"유전자변형 원료로 만든 당류나 식용유지류를 쓴 제품의 표시가 어떻게 되는지 확인","parts":[0]},{"stage":"s4","note":"유전자변형 원료로 만든 간장, 식용유 완제품을 파는 경우","parts":[0]},{"stage":"s6","note":"유전자변형 원료를 쓴 건강기능식품. 건강기능식품법에도 같은 조항이 있음","parts":[0]}],"touch_note":"원료 증명서를 갖추고 표시를 바꾸는 일입니다. 그 원료를 쓴 모든 가공식품에 표시가 붙는다는 뜻은 아닙니다.","sources":["r4-1","r4-2","r4-3"]},{"id":"rule-5","num":5,"area":"국내","name":"영양·알레르기 표시 확대","box":"영양·알레르기 표시","page":22,"law":"식품표시광고법 시행규칙(총리령 제2004호, 제2173호), 어린이 식생활안전관리 특별법 시행령(대통령령 제36965호)","summary":"영양성분 표시를 해야 하는 식품이 늘었습니다. 2022년 매출이 120억 원을 넘는 영업소는 2026년 1월 1일부터, 그 아래는 2028년 1월 1일부터입니다. 2028년 1월 1일에는 참깨, 들깨, 아몬드, 캐슈너트가 알레르기 표시 대상에 들어가고, 치킨도 영양성분을 표시하는 어린이 기호식품이 됩니다.","extra":["치킨 표시는 모든 치킨집이 아니라 직영점과 가맹점을 더해 점포가 50개 이상인 가맹사업의 영업자에게 적용됩니다(시행령 제8조).","영양표시와 알레르기 표시도 시행일 이후 만들거나, 수입하려고 배에 실은 제품부터 적용합니다."],"note":"영양표시가 건강을 좋게 한다는 뜻이 아닙니다. 120억 원은 영업소 기준이라 공시의 회사 매출만으로 적용 시기를 알 수 없습니다. 수입품은 배에 실은 날이 기준입니다.","check":"영업소별 매출, 표시를 바꿀 제품 수, 포장재 재고","parts":[{"short":"1차","name":"영양표시 1차(2022년 매출 120억 원 초과 영업소)","status":"시행 중","when":"2026년 1월 1일"},{"short":"2차","name":"영양표시 2차(120억 원 이하 영업소)","status":"시행 예정","when":"2028년 1월 1일"},{"short":"알레르기","name":"알레르기 표시 4종 추가(참깨, 들깨, 아몬드, 캐슈너트)","status":"시행 예정","when":"2028년 1월 1일"},{"short":"치킨","name":"치킨의 영양성분 표시","status":"시행 예정","when":"2028년 1월 1일"}],"dates":[{"date":"2028-01-01","label":"2028년 1월 1일","event":"매출 120억 원 이하 영업소의 영양표시, 알레르기 4종, 치킨의 영양성분 표시","state":"시행 예정"}],"touch":[{"stage":"s2","note":"표시 대상이 된 가공품","parts":[0,1]},{"stage":"s3","note":"참깨와 견과를 쓰는 과자와 빵","parts":[2]},{"stage":"s4","note":"소스와 간편식","parts":[0,1]},{"stage":"s5","note":"표시 대상 음료","parts":[0,1]},{"stage":"s7","note":"점포가 50개 이상인 가맹사업의 치킨 판매점","parts":[3]}],"touch_note":"120억 원은 회사 전체가 아니라 영업소의 업종별 또는 영업 종류별 매출입니다.","sources":["r5-1","r5-2"]},{"id":"rule-6","num":6,"area":"국내","name":"용량을 줄인 사실 알리기","box":"용량을 줄인 사실 알리기","page":22,"law":"「식품등의 표시기준」 별지 1 내용량 8)(식약처고시 제2026-37호), 식품표시광고법 시행규칙 별표 7(총리령 제2173호), 「사업자의 부당한 소비자거래행위 지정 고시」 제3조의2(공정위고시 제2024-7호)","summary":"식품의 내용량을 줄이면 바꾼 날부터 3개월 이상 내용량 표시 주위에 그 사실을 적어야 합니다. 출고가격으로 따진 단위가격이 오르지 않았거나 줄인 비율이 5% 이하이면 적지 않을 수 있습니다. 2026년 11월 26일부터는 적지 않으면 그 품목의 제조를 처음에는 15일, 두 번째는 1개월, 세 번째는 2개월 멈추게 할 수 있습니다. 공정거래위원회 고시도 정한 품목의 용량 변경을 알리도록 합니다.","extra":["다른 식품을 만드는 데 쓰는 원료용 식품, 자연 상태의 농산물과 수산물, 가게에서 바로 만들어 파는 식품, 식당과 급식소에만 납품하는 식품도 표시하지 않을 수 있습니다.","공정거래위원회 고시도 단위가격이 변하지 않거나 바뀐 비율이 5% 이하이면 뺍니다. 알리는 방법은 포장, 제조사 누리집, 판매 장소 가운데 하나이고 기간은 3개월 이상입니다. 대상 품목은 별표 1에 있으며 햄류, 우유, 라면, 과자, 빵류, 김치, 조미김, 생수 등입니다.","치킨은 2025년 12월 15일부터 가맹점 수가 많은 10개 가맹본부의 가맹점이 조리 전 무게를 메뉴판에 적습니다. 계도기간은 2026년 6월 30일에 끝났습니다."],"note":"용량을 줄이면 언제나 적어야 하는 것이 아닙니다. 예외가 있습니다. 이 자료는 어느 회사나 제품이 용량을 줄였는지 다루지 않습니다.","check":"가격 변동표의 단위가 봉지인지 무게인지, 같은 제품의 규격이 바뀌었는지","parts":[{"short":"표시 기준","name":"내용량을 줄인 사실 표시와 제조정지 기준","status":"시행 중","when":"제조정지 기준 2026년 11월 26일"},{"short":"고시","name":"공정거래위원회 고시(정한 품목의 용량 변경 알리기)","status":"시행 중","when":"2024년 8월 3일"},{"short":"치킨","name":"치킨 중량 표시","status":"시행 중","when":"2025년 12월 15일"}],"dates":[],"touch":[{"stage":"s2","note":"포장해 파는 육가공품과 김치","parts":[0,1]},{"stage":"s3","note":"라면, 과자, 빵","parts":[0,1]},{"stage":"s4","note":"소스, 간편식, 통조림","parts":[0,1]},{"stage":"s5","note":"포장 음료와 유제품","parts":[0,1]},{"stage":"s7","note":"치킨 중량 표시. 가맹점 수가 많은 10개 가맹본부의 가맹점","parts":[2]}],"touch_note":"용량을 줄이는 일 자체를 막는 제도가 아닙니다. 예외에 들지 않으면 알리라는 제도입니다.","sources":["r6-1","r6-2","r6-3"]},{"id":"rule-7","num":7,"area":"국내","name":"가맹점 단체의 등록과 협의","box":"가맹점 단체와 협의","page":23,"law":"가맹사업법 제14조의2, 제14조의3(법률 제21295호)","summary":"2026년 12월 31일부터 일정 요건을 갖춘 가맹점 단체는 공정거래위원회에 등록할 수 있습니다. 등록한 단체가 거래조건을 놓고 협의를 요청하면 가맹본부는 정해진 기준과 절차에 따라 응해야 합니다.","extra":["지금도 가맹점 단체는 협의를 요청할 수 있고 본부는 성실하게 응해야 합니다. 바뀌는 것은 등록한 단체의 요청에 정해진 절차로 응하게 한 점입니다."],"note":"시행령안의 단체 요건은 입법예고 내용이며 확정되지 않았습니다. 가맹본부가 요구를 모두 받아들여야 한다는 뜻은 아닙니다. 협의에 응할 의무입니다.","check":"가맹점 수, 가맹본부 매출 가운데 물품 공급과 로열티의 비중, 정보공개서","parts":[{"short":"법률","name":"가맹점 단체의 등록과 협의(법률)","status":"시행 예정","when":"2026년 12월 31일"},{"short":"시행령안","name":"단체 요건과 협의 횟수(시행령안)","status":"제안","when":"2026년 8월 3일 입법예고, 공포를 확인하지 못함"},{"short":"정보공개서","name":"정보공개서 개편","status":"시행 예정","when":"2028년 1월 1일"}],"dates":[{"date":"2026-12-31","label":"2026년 12월 31일","event":"법률 시행","state":"시행 예정"},{"date":"","label":"날짜 모름","event":"단체 요건과 협의 횟수를 정하는 시행령. 2026년 8월 3일 입법예고 뒤 공포를 확인하지 못함","state":"제안"},{"date":"2028-01-01","label":"2028년 1월 1일","event":"창업 희망자에게 주는 정보공개서 개편 시행(대통령령 제36561호)","state":"시행 예정"}],"touch":[{"stage":"s3","note":"제과·제빵 가맹점을 둔 경우","parts":[0,1,2]},{"stage":"s5","note":"커피 가맹점을 둔 경우","parts":[0,1,2]},{"stage":"s7","note":"가맹점을 둔 외식 회사","parts":[0,1,2]}],"touch_note":"","sources":["r7-1","r7-2","r7-3","r7-4"]},{"id":"rule-8","num":8,"area":"국내","name":"건강기능식품 신고와 원료 인정","box":"건강기능식품 신고","page":23,"law":"건강기능식품에 관한 법률 시행규칙(총리령 제2118호)","summary":"건강기능식품 판매업자가 영업신고 사항을 바꿀 때 내는 서류가 줄고, 새 원료를 인정받을 때 내는 심사 수수료가 조정됐습니다. 품목을 신고할 때는 영양성분 정보도 냅니다.","extra":[],"note":"신고와 심사 절차의 변화입니다. 제품의 기능을 인정하는 기준이 느슨해졌다는 뜻이 아닙니다. 이 자료는 건강기능식품의 기능이나 효과를 다루지 않습니다.","check":"자기 제품 판매와 위탁생산의 매출 구분, 개별인정 원료 보유 여부, 광고선전비","parts":[{"short":"신고와 원료 인정","name":"신고 서류와 원료 인정 절차","status":"시행 중","when":"2026년 6월 2일"}],"dates":[],"touch":[{"stage":"s1","note":"건강기능식품 원료를 파는 경우","parts":[0]},{"stage":"s6","note":"제조, 위탁생산, 유통전문판매","parts":[0]}],"touch_note":"","sources":["r8-1","r8-2"]},{"id":"rule-9","num":9,"area":"인도네시아","name":"인도네시아 할랄 표시 의무","box":"인도네시아 할랄 표시","page":20,"law":"인도네시아 정부령 42/2024, 40/2026(개정)","summary":"인도네시아는 이슬람 율법에 맞게 만든 식품임을 인증받거나, 그렇지 않은 식품임을 표시하게 하는 제도를 넓히고 있습니다. 수입 식품의 시작일은 2026년 10월에서 2028년 10월 18일로 미뤄졌습니다.","extra":[],"note":"수입 식품의 날짜에는 나라 사이 할랄 인증의 상호인정 협정이 마무리되는 것을 고려한다는 단서가 있어 바뀔 수 있습니다. 인도네시아어 법령 원문은 직접 확인하지 못했습니다.","check":"동남아시아 매출, 공시에 적힌 인증 현황, 생산 공장의 구분","parts":[{"short":"수입 식품","name":"수입 식품과 음료의 인증 의무","status":"시행 예정","when":"2028년 10월 18일, 바뀔 수 있음"}],"dates":[{"date":"2028-10-18","label":"2028년 10월 18일","event":"수입 식품과 음료의 인증 의무 시작","state":"시행 예정"}],"touch":[{"stage":"s2","note":"육류와 김 등을 수출하는 경우","parts":[0]},{"stage":"s3","note":"라면과 과자를 수출하는 경우","parts":[0]},{"stage":"s4","note":"소스와 간편식을 수출하는 경우","parts":[0]},{"stage":"s5","note":"음료와 유제품을 수출하는 경우","parts":[0]}],"touch_note":"허용되지 않는 원료를 쓴 식품은 그 사실을 표시하는 길이 따로 있습니다.","sources":["r9-1"]},{"id":"rule-10","num":10,"area":"EU·국내","name":"식품 포장 규정","box":"식품 포장 규정","page":21,"law":"EU 규정 2025/40, 자원재활용법 시행령 제38조, 환경부고시 제2025-165호","summary":"유럽연합의 포장 규정은 2026년 8월 12일부터 적용됐고, 정한 기준을 넘는 과불화화합물(물과 기름을 막는 데 쓰는 화학물질)이 든 식품 포장은 팔 수 없게 합니다. 국내에서는 2026년 1월 1일부터 페트병을 한 해 5천 톤 이상 쓰는 생수와 비알코올 음료 회사가 재생원료를 써야 합니다. 의무 비율은 10%입니다.","extra":[],"note":"15%는 계획이며 확정 고시를 확인하지 못했습니다. EU 규정은 2030년까지 나눠서 적용되므로 한 날짜로 읽지 않습니다. 국내 의무는 사용량이 기준을 넘는 회사만 해당합니다.","check":"유럽 매출, 포장재 매입액, 페트병 사용량이 공시나 지속가능경영보고서에 있는지","parts":[{"short":"EU 일부","name":"EU 식품 포장의 과불화화합물 제한","status":"시행 중","when":"2026년 8월 12일"},{"short":"EU 나머지","name":"EU 포장 표시와 재활용 설계 등 나머지 의무","status":"시행 예정","when":"2028년, 2030년"},{"short":"국내 10%","name":"국내 페트병 재생원료 10%","status":"시행 중","when":"2026년 1월 1일"},{"short":"국내 15%","name":"국내 비율 15%로 올리기","status":"계획","when":"2027년, 확정 고시를 확인하지 못함"}],"dates":[{"date":"2027","label":"2027년","event":"국내 의무 비율을 15%로 올리는 정부 계획. 확정 고시는 확인하지 못함","state":"계획"},{"date":"2028","label":"2028년","event":"EU 포장 표시 적용 시작 예정","state":"시행 예정"},{"date":"2030","label":"2030년","event":"EU 재활용 가능 설계 등 주요 의무 적용 예정","state":"시행 예정"}],"touch":[{"stage":"s2","note":"유럽에 수출하는 김 같은 포장 제품","parts":[0,1]},{"stage":"s3","note":"유럽에 수출하는 포장 제품","parts":[0,1]},{"stage":"s4","note":"유럽에 수출하는 포장 제품","parts":[0,1]},{"stage":"s5","note":"페트병 생수와 음료, 유럽 수출품","parts":[0,1,2,3]}],"touch_note":"국내 의무는 사용량이 기준을 넘는 회사만 해당합니다.","sources":["r10-1","r10-2","r10-3","r10-4","r10-5"]}]};
+const SCN = {"as_of":"2026-12-25","dot_note":"●는 조건이 닿는 단계입니다. 좋거나 나쁘다는 뜻이 아니며 회사의 실적이나 주가를 말하지 않습니다. 전망이나 투자 의견이 아닙니다.","not_covered":["건강기능식품 신고, 인도네시아 할랄 표시, 영양·알레르기 표시는 갈림길을 만들지 않았습니다. 제도 표에 있습니다.","환율이 앞으로 어느 쪽으로 갈지는 말하지 않습니다.","회사별 매출이나 이익이 얼마나 달라지는지는 이 표로 알 수 없습니다."],"scenarios":[{"id":"1","title":"미국 관세","rules":[1],"page":26,"sources":[],"first":["s2","s3","s4"],"path":"미국에 들어갈 때 수입자가 내는 세금입니다. 먼저 미국 매출이 수출인지 현지 생산인지 봅니다.","check":"미국 매출 가운데 수출 비중, 품목번호, 관세 비용을 누가 맡는지에 대한 설명","branches":[{"id":"1a","mark":"가","label":"지금 관세가 이어질 때","parts":[{"name":"현행 추가 관세(기본 관세와 합쳐 12.5%)","status":"시행 중","when":"2026년 7월 24일"}],"rows":[{"stages":["s2"],"basis":"기본 관세가 12.5%보다 낮으면 합쳐서 12.5%가 됩니다. 예외 목록에 김치와 마른김의 품목번호는 없고, 구운 김과 조미김이 들어가는 품목번호(2008.99.91)는 있습니다.","limit":"미국 수출분만. 실제 품목번호는 제품마다 미국 세관이 정함"},{"stages":["s3"],"basis":"기본 관세가 12.5%보다 낮으면 합쳐서 12.5%가 됩니다. 예외 목록에서 라면과 과자의 품목번호를 찾지 못했습니다.","limit":"미국 수출분만. 현지 공장 생산분은 아님"},{"stages":["s4"],"basis":"기본 관세가 12.5%보다 낮으면 합쳐서 12.5%가 됩니다. 예외 목록에서 소스의 품목번호를 찾지 못했습니다.","limit":"미국 수출분만. 고춧가루 같은 향신료는 예외"},{"stages":["s5"],"basis":"커피와 차에는 예외 품목이 있습니다.","limit":"그 밖의 음료는 품목번호 확인 필요"}],"reach":["s2","s3","s4","s5"]},{"id":"1b","mark":"나","label":"추가 조치안이 제안대로 확정될 때","parts":[{"name":"한국 대상 추가 조치안","status":"제안","when":"의견 마감 2027년 1월 5일, 공청회 2027년 1월 25일, 결정 날짜 모름"}],"rows":[{"stages":["s2"],"basis":"제안은 기본 관세와 지금의 301조 관세를 합쳐 최대 15%가 되게 합니다. 식품 예외 목록은 지금과 거의 같습니다.","limit":"제안 단계. 다른 안은 최대 25%. 공청회 2027년 1월 25일. 구운 김과 조미김이 들어가는 품목번호는 제안의 예외 목록에도 있음"},{"stages":["s3","s4"],"basis":"제안은 기본 관세와 지금의 301조 관세를 합쳐 최대 15%가 되게 합니다. 식품 예외 목록은 지금과 거의 같습니다.","limit":"제안 단계. 다른 안은 최대 25%. 미국 수출분만"}],"reach":["s2","s3","s4"]}]},{"id":"2","title":"미국 식품 성분 규정","rules":[2],"page":26,"sources":[],"first":["s3","s4","s5"],"path":"미국에 파는 제품의 배합과 표시를 확인하는 일입니다.","check":"미국 판매 제품의 색소와 첨가물, 성분 자료","branches":[{"id":"2a","mark":"가","label":"2027년 1월 15일 적색 3호 규정이 적용될 때","parts":[{"name":"적색 3호 사용 규정 삭제","status":"시행 예정","when":"2027년 1월 15일"}],"rows":[{"stages":["s1"],"basis":"식품에 적색 3호를 쓸 수 있게 한 규정이 삭제됩니다.","limit":"이 색소를 팔거나 쓰는 경우만"},{"stages":["s3"],"basis":"미국에서 파는 과자에 이 색소를 쓸 수 없게 됩니다.","limit":"이 색소를 쓰는 제품만. 적용일 전에 쓴 제품은 이 까닭만으로 위반이 아님"},{"stages":["s4"],"basis":"미국에서 파는 식품에 이 색소를 쓸 수 없게 됩니다.","limit":"이 색소를 쓰는 제품만. 적용일 전에 쓴 제품은 이 까닭만으로 위반이 아님"},{"stages":["s5"],"basis":"미국에서 파는 음료에 이 색소를 쓸 수 없게 됩니다.","limit":"이 색소를 쓰는 제품만. 적용일 전에 쓴 제품은 이 까닭만으로 위반이 아님"}],"reach":["s1","s3","s4","s5"]},{"id":"2b","mark":"나","label":"성분 신고 의무가 제안대로 확정될 때","parts":[{"name":"성분 신고 의무","status":"제안","when":"최종 규칙 날짜 모름"}],"rows":[{"stages":["s1"],"basis":"회사가 스스로 안전하다고 판단한 성분도 식품의약국에 알리게 하는 제안입니다.","limit":"제안 단계. 최종 규칙 날짜 모름"},{"stages":["s6"],"basis":"새 원료를 미국에 팔 때 같은 신고 대상이 될 수 있습니다.","limit":"제안 단계. 보충제 원료에 적용되는 범위는 확인 필요"}],"reach":["s1","s6"]}]},{"id":"3","title":"수입 원료 할당관세","rules":[3],"page":26,"sources":[],"first":["s1"],"path":"정한 물량까지 수입 원료의 관세를 낮춥니다. 품목이 맞아야 닿습니다.","check":"주요 원재료의 품목과 수입 비중","branches":[{"id":"3a","mark":"가","label":"2027년분이 계획대로 시행될 때","parts":[{"name":"2027년 적용분","status":"계획","when":"2027년 1월 1일 시행 목표, 공포를 확인하지 못함"}],"rows":[{"stages":["s1"],"basis":"2027년 계획은 88개 품목이고 그 가운데 20개가 에너지, 가공식품, 외식 물가를 위한 품목입니다.","limit":"품목과 물량이 맞을 때만. 계획 단계. 2026년 12월 3일~11일 입법예고, 2027년 1월 1일 시행 목표, 공포 확인 필요"},{"stages":["s4"],"basis":"물가안정 품목 20개에 가공식품 물가를 위한 품목이 들어 있습니다.","limit":"계획 단계. 품목 목록 확인 필요"},{"stages":["s7"],"basis":"물가안정 품목 20개에 외식 물가를 위한 품목이 들어 있습니다.","limit":"계획 단계. 품목 목록 확인 필요"}],"reach":["s1","s4","s7"]},{"id":"3b","mark":"나","label":"2026년 적용분이 2026년 12월 31일에 끝날 때","parts":[{"name":"2026년 적용분","status":"시행 중","when":"2026년 12월 31일까지"}],"rows":[{"stages":["s2"],"basis":"계란가공품 등 10개 품목의 적용 기간이 2026년 12월 31일까지입니다.","limit":"끝난다고 정해진 것은 아님. 긴급 할당관세를 받는 먹거리 9개 품목은 6개월 더 늘릴 계획이라 품목 확인 필요"},{"stages":["s5"],"basis":"자몽농축액 등 9개 품목의 적용 기간이 2026년 12월 31일까지입니다.","limit":"끝난다고 정해진 것은 아님. 긴급 할당관세를 받는 먹거리 9개 품목은 6개월 더 늘릴 계획이라 품목 확인 필요"}],"reach":["s2","s5"]}]},{"id":"4","title":"유전자변형식품 표시 확대","rules":[4],"page":27,"sources":[],"first":["s1","s4"],"path":"유전자변형 원료로 만든 간장, 당류, 식용유지류의 표시와 증명 서류를 갖추는 일입니다. 2026년 12월 31일 이후 만들거나, 수입하려고 배에 실은 제품부터입니다.","check":"원재료 이름과 산지, 구분유통증명서","branches":[{"id":"4a","mark":"가","label":"2026년 12월 31일 시행 뒤","parts":[{"name":"유전자변형 원료로 만든 간장, 당류, 식용유지류의 표시","status":"시행 예정","when":"2026년 12월 31일"}],"rows":[{"stages":["s1"],"basis":"유전자변형 원료로 만든 당류와 식용유지류는 유전자변형 DNA나 단백질이 남아 있지 않아도 표시 대상입니다.","limit":"유전자변형 원료를 쓴 경우만"},{"stages":["s4"],"basis":"유전자변형 원료로 만든 간장과, 그 간장을 원료로 한 혼합장·기타장류가 표시 대상입니다.","limit":"유전자변형 원료를 쓴 경우만"},{"stages":["s6"],"basis":"유전자변형 원료를 쓴 건강기능식품에도 같은 조항이 같은 날 시행됩니다.","limit":"고시가 정한 품목에 드는지 확인 필요"}],"reach":["s1","s4","s6"]}]},{"id":"5","title":"용량 변경과 중량 표시","rules":[6],"page":27,"sources":[],"first":["s3","s4"],"path":"용량을 줄이면 예외에 들지 않는 한 알려야 합니다. 가격 변동표를 읽을 때 단위를 함께 봅니다.","check":"제품 규격과 가격의 단위","branches":[{"id":"5a","mark":"가","label":"포장 식품의 내용량을 줄일 때","parts":[{"name":"내용량을 줄인 사실 표시와 제조정지 기준","status":"시행 중","when":"제조정지 기준 2026년 11월 26일"},{"name":"공정거래위원회 고시(정한 품목의 용량 변경 알리기)","status":"시행 중","when":"2024년 8월 3일"}],"rows":[{"stages":["s2","s3","s4","s5"],"basis":"줄인 날부터 3개월 이상 내용량 표시 주위에 적어야 하고, 적지 않으면 그 품목의 제조가 멈출 수 있습니다.","limit":"포장 제품만. 단위가격이 오르지 않았거나 줄인 비율이 5% 이하이면 예외"}],"reach":["s2","s3","s4","s5"]},{"id":"5b","mark":"나","label":"치킨을 메뉴로 팔 때","parts":[{"name":"치킨 중량 표시","status":"시행 중","when":"2025년 12월 15일"}],"rows":[{"stages":["s7"],"basis":"가맹점 수가 많은 10개 가맹본부의 가맹점은 조리 전 무게를 메뉴판에 적습니다.","limit":"다른 음식점은 아님"}],"reach":["s7"]}]},{"id":"6","title":"가맹점 단체와의 협의","rules":[7],"page":27,"sources":[],"first":["s7"],"path":"등록한 가맹점 단체가 요청하면 가맹본부가 정해진 절차로 협의에 응합니다.","check":"가맹점 수와 물품 공급 매출의 비중","branches":[{"id":"6a","mark":"가","label":"2026년 12월 31일 시행 뒤","parts":[{"name":"가맹점 단체의 등록과 협의(법률)","status":"시행 예정","when":"2026년 12월 31일"}],"rows":[{"stages":["s3"],"basis":"제과·제빵 가맹본부에도 같은 법이 적용됩니다.","limit":"가맹점을 둔 경우만"},{"stages":["s5"],"basis":"커피 가맹본부에도 같은 법이 적용됩니다.","limit":"가맹점을 둔 경우만"},{"stages":["s7"],"basis":"등록한 가맹점 단체가 협의를 요청하면 가맹본부는 정해진 기준과 절차에 따라 협의에 응해야 합니다.","limit":"세부 기준을 정할 시행령 공포 확인 필요"}],"reach":["s3","s5","s7"]}]},{"id":"7","title":"식품 포장 규정","rules":[10],"page":27,"sources":[],"first":["s5"],"path":"포장재의 재질과 재생원료 비율을 맞추는 일입니다.","check":"페트병 사용량, 유럽 매출, 포장재 매입액","branches":[{"id":"7a","mark":"가","label":"국내 페트병 재생원료 의무","parts":[{"name":"국내 페트병 재생원료 10%","status":"시행 중","when":"2026년 1월 1일"}],"rows":[{"stages":["s5"],"basis":"페트병을 한 해 5천 톤 이상 쓰는 생수와 비알코올 음료 회사는 재생원료를 써야 합니다. 비율은 10%입니다.","limit":"15%로 올리는 것은 계획"}],"reach":["s5"]},{"id":"7b","mark":"나","label":"유럽에 포장 식품을 팔 때","parts":[{"name":"EU 식품 포장의 과불화화합물 제한","status":"시행 중","when":"2026년 8월 12일"}],"rows":[{"stages":["s2","s3","s4","s5"],"basis":"유럽연합은 2026년 8월 12일부터 정한 기준을 넘는 과불화화합물(물과 기름을 막는 데 쓰는 화학물질)이 든 식품 포장은 팔 수 없게 합니다.","limit":"유럽 수출분만"}],"reach":["s2","s3","s4","s5"]}]},{"id":"8","title":"원/달러 환율","rules":[],"page":27,"sources":["fx"],"first":["s1","s2","s3"],"path":"같은 달러 값이라도 원화로 바꾸면 금액이 달라집니다. 원화가 강해지면 수입 원료와 수출 매출의 원화 금액이 함께 작아지고, 약해지면 함께 커집니다. 수입 원료는 비용이고 수출은 매출이라, 어느 쪽이 큰지는 회사마다 다릅니다.","check":"외화 자산과 부채, 원재료 수입 비중, 수출 비중","branches":[{"id":"8a","mark":"가","label":"원화가 강해질 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 두 방향을 같은 크기로 놓아 본 것"}],"rows":[{"stages":["s1"],"basis":"같은 달러 값의 수입 원료를 원화로 바꾼 금액이 작아집니다. 월평균 환율은 2025년 11월 1,457.8원에서 2026년 11월 1,340.6원이 됐습니다.","limit":"파생상품(환율이나 원료 값을 미리 정해 두는 계약 등) 계약과 재고 시점에 따라 다름"},{"stages":["s2","s3"],"basis":"같은 달러 값의 수출 매출을 원화로 바꾼 금액이 작아집니다.","limit":"달러로 파는 경우만"}],"reach":["s1","s2","s3"]},{"id":"8b","mark":"나","label":"원화가 약해질 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 두 방향을 같은 크기로 놓아 본 것"}],"rows":[{"stages":["s1"],"basis":"같은 달러 값의 수입 원료를 원화로 바꾼 금액이 커집니다. 2026년 6월 월평균은 1,527.3원이었습니다.","limit":"파생상품 계약과 재고 시점에 따라 다름"},{"stages":["s2","s3"],"basis":"같은 달러 값의 수출 매출을 원화로 바꾼 금액이 커집니다.","limit":"달러로 파는 경우만"}],"reach":["s1","s2","s3"]}]}]};
+
+const $ = id => document.getElementById(id);
+const state = { mode: "base", stage: null, scen: SCN.scenarios[0].id, branch: 0, area: "전체", pick: "전체" };
+const CIRC = ["", "①", "②", "③", "④", "⑤", "⑥", "⑦"];
+const stageOf = id => BASE.stages.find(s => s.id === id);
+const mark = id => CIRC[stageOf(id).num];
+const tag = id => `${mark(id)} ${stageOf(id).name}`;
+const compsOf = id => BASE.companies.filter(c => c.stage === id);
+const some = t => t || "적은 내용이 없습니다.";
+/* 좁은 칸에서 줄이 가운뎃점으로 시작하지 않게, 점 뒤에서만 끊는다 */
+const dot = t => t.replace(/·/g, "\u2060·\u200B");
+/* 퍼센트 기호와 뒤에 붙는 한글이 줄에서 갈라지지 않게 한다 */
+const glue = t => t.replace(/%(?=[가-힣])/g, "%\u2060");
+const srcLink = id => { const s = BASE.sources.find(x => x.id === id); return s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${dot(s.name)}</a>` : dot(s.name); };
+const narrow = () => window.matchMedia("(max-width:1024px)").matches;
+const scenNow = () => SCN.scenarios.find(x => x.id === state.scen);
+const branchNow = () => scenNow().branches[state.branch];
+const srcLinks = ids => ids.map(srcLink).join(", ");
+/* 상태는 제도마다가 아니라 부분마다 붙인다 */
+const ST = { "시행 중": "on", "시행 예정": "due", "계획": "prop", "제안": "prop", "가정": "if", "종료": "end" };
+const status = (w, t = "", c = "") => `<span class="st st-${ST[w]}${c}">${w}</span>${t ? ` <span class="st-t">${t}</span>` : ""}`;
+const partList = ps => `<ul class="part-ul">${ps.map(p => `<li>${p.name ? `<b>${dot(p.name)}</b>` : ""}${status(p.status, p.when)}</li>`).join("")}</ul>`;
+const partLine = ps => `<div class="ps">${ps.map(p => `<span>${status(p.status, dot(p.short), " mini-st")}</span>`).join("")}</div>`;
+/* 지도 상자의 글: 같은 상태인 부분을 한 줄에 모은다 */
+const boxLines = r => [...new Set(r.parts.map(p => p.status))].map(s => { const t = r.parts.filter(p => p.status === s).map(p => p.short); return r.parts.length > 1 ? `${s}: ${t.join(", ")}` : [s, r.parts[0].when.split(",")[0]]; }).flat();
+const lineKind = r => { const n = r.parts.filter(p => p.status === "시행 중").length; return n === r.parts.length ? " on" : n ? " mix" : ""; };
+
+$("themeToggle").onclick = () => {
+  const root = document.documentElement, cur = root.getAttribute("data-theme");
+  const dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme:dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+};
+
+/* 지도 배치: 위에 제도 상자 10개, 왼쪽 ①②, 가운데 ③④⑤(점선 묶음), 오른쪽 해외와 ⑦, 맨 아래 줄에 ⑥ */
+const TOP = 194, FR = { x: 288, w: 230 };
+function layout(scen){
+  const h = scen ? 84 : 114, y1 = TOP, y2 = y1 + h + 16, y3 = y2 + h + 16, low = y3 + h + 26, y4 = low + 22;
+  const box = (x, w, y) => ({ x, y, w, h });
+  return { h, y1, y2, y3, y4, low, bottom: y4 + h, frame: { x: FR.x, y: y1 - 26, w: FR.w, h: y3 + h + 10 - (y1 - 26) },
+    s1: box(4, 206, y1), s2: box(4, 206, y3), s3: box(298, 210, y1), s4: box(298, 210, y2), s5: box(298, 210, y3), OVR: box(600, 206, y1), s7: box(600, 206, y3), BUY: box(4, 206, y4), s6: box(298, 210, y4), CON: box(600, 206, y4) };
+}
+/* 제도 상자의 한 줄이 상자보다 길면 줄인다. 전체 글은 제도 표에 있다 */
+const short = t => { let w = 0, i = 0; for (; i < t.length && w <= 15; i++) w += /[가-힣]/.test(t[i]) ? 1 : 0.4; return w <= 15 ? t : t.slice(0, i - 3) + "…"; };
+const txt = (x, y, size, body, extra = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="var(--text)" ${extra}>${body}</text>`;
+const SUB = 'style="fill:var(--text-2)"';
+
+function renderSvg(){
+  const scen = state.mode === "scenario", P = layout(scen), mid = y => y + P.h / 2, H = P.bottom + 6;
+  const reach = new Set(scen ? branchNow().reach : []), hot = scen ? scenNow().rules : [];
+  const mk = (id, v, s) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${s}" markerHeight="${s}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" style="fill:var(${v})"></path></marker>`;
+  let s = `<svg class="ind-map" viewBox="0 0 810 ${H}" role="group" aria-label="식품 산업 7단계 지도"><defs>${mk("m-goods", "--flow", 10)}${mk("m-local", "--flow-ess", 10)}</defs>`;
+  RUL.rules.forEach((n, i) => {
+    const x = 4 + 161.5 * (i % 5), y = 4 + 80 * Math.floor(i / 5);
+    s += `<g class="rule-g${hot.includes(n.num) ? " hot" : ""}" data-rule="${n.num}"><title>제도 ${n.num} ${n.name}. ${n.parts.map(p => `${p.name}: ${p.status}`).join(". ")}</title><rect class="out-rect${lineKind(n)}" x="${x}" y="${y}" width="156" height="72" rx="6"></rect>${txt(x + 9, y + 18, 11.5, `${n.num} ${n.box}`, 'font-weight="700"')}${boxLines(n).map((t, k) => txt(x + 9, y + 35 + k * 15, 10.5, short(t), 'class="r-line" ' + SUB)).join("")}</g>`;
+  });
+  s += `<rect class="grp-rect" x="${P.frame.x}" y="${P.frame.y}" width="${P.frame.w}" height="${P.frame.h}" rx="10"></rect>` + txt(FR.x + FR.w / 2, P.y1 - 9, 11.5, "완제품을 만드는 단계", 'text-anchor="middle" font-weight="600" ' + SUB);
+  /* 연결선: [길, 글자 자리]. ②에서 ⑦로 가는 선은 완제품 묶음 아래로 돌아간다 */
+  const R1 = FR.x + FR.w, route = {
+    L1: [`M210 ${mid(P.y1)}H286`, 246, mid(P.y1) - 8],
+    L2: [`M210 ${mid(P.y3)}H286`, 246, mid(P.y3) - 8],
+    L3: [`M107 ${P.y3 + P.h}V${P.low}H703V${P.y3 + P.h + 2}`, 558, P.low - 6],
+    L4: [`M${R1} ${mid(P.y3)}H598`, 558, mid(P.y3) - 8],
+    L5: [`M${R1} ${mid(P.y1) - 18}H598`, 558, mid(P.y1) - 26],
+    L6: [`M${R1} ${mid(P.y1) + 24}H598`, 556, mid(P.y1) + 16],
+    L7: [`M210 ${mid(P.y4)}H296`, 252, mid(P.y4) - 8],
+    L8: [`M508 ${mid(P.y4)}H598`, 552, mid(P.y4) - 8],
+  };
+  BASE.links.forEach(l => {
+    const [d, lx, ly] = route[l.id], ends = [...l.from, ...l.to];
+    const on = scen ? l.from.some(x => reach.has(x)) && l.to.some(x => reach.has(x)) : state.stage && ends.includes(state.stage);
+    const cls = on ? " hi" : (scen || state.stage) ? " dim" : "";
+    s += `<g class="e-g${cls}"><title>${l.head}: ${l.desc}</title><path class="e-path ${l.kind}" data-link="${l.id}" data-ends="${ends.join(" ")}" d="${d}" marker-end="url(#m-${l.kind})"></path>${txt(lx, ly, 11.5, l.label, `class="e-lab ${l.kind}" text-anchor="middle" font-weight="600"`)}</g>`;
+  });
+  Object.entries(BASE.side).forEach(([id, b]) => {
+    const p = P[id];
+    s += `<g><rect class="side-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>${txt(p.x + 11, p.y + 22, 12.5, b.title, 'font-weight="700"')}` +
+      b.lines.map((t, i) => txt(p.x + 11, p.y + (scen ? 40 : 44) + i * (scen ? 16 : 18), 11.5, t, SUB)).join("") + `</g>`;
+  });
+  [["goods", ["원료와 제품이 가는 길"]], ["local", ["해외 공장에서 만들어", "현지에서 파는 길"]]].forEach(([k, l], i) => {
+    const y = P.y2 + 16 + i * 36;
+    s += `<g><path class="e-path ${k}" d="M8 ${y}H52"></path>${l.map((t, j) => txt(62, y + 4 + j * 16, 11.5, t, SUB)).join("")}</g>`;
+  });
+  BASE.stages.forEach(st => {
+    const p = P[st.id], n = compsOf(st.id).length, tx = p.x + 12;
+    let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>` + txt(tx, p.y + 22, 13, tag(st.id), 'font-weight="700"') + txt(tx, p.y + 39, 11.5, st.short, SUB);
+    if (scen) {
+      const r = reach.has(st.id);
+      inner += r ? txt(tx, p.y + 67, 13, "● 닿는 단계", 'class="sign" font-weight="700"') : txt(tx, p.y + 67, 11.5, "· 근거 없음", 'class="sign"');
+      s += `<g class="node-g static ${r ? "reach" : "none"}" data-stage="${st.id}">${inner}</g>`;
+    } else {
+      const last = st.margin.years[2];
+      inner += `<line x1="${tx}" y1="${p.y + 48}" x2="${p.x + p.w - 12}" y2="${p.y + 48}" stroke="var(--border)"></line>` + txt(tx, p.y + 65, 11.5, `표본 상장사 ${n}곳`, 'font-weight="700"') + [`${last.year}년 영업이익률`, `중앙값 ${last.median}`].map((t, i) => txt(tx, p.y + 84 + i * 17, 11.5, t, SUB)).join("");
+      const on = state.stage === st.id;
+      s += `<g class="node-g${on ? " selected" : ""}" data-stage="${st.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${st.num}단계 ${st.name}, 상장사 ${n}곳">${inner}</g>`;
+    }
+  });
+  const m = $("svgMount");
+  m.innerHTML = s + "</svg>";
+  if (!scen) m.querySelectorAll(".node-g").forEach(g => {
+    g.onclick = () => pickStage(g.dataset.stage, true);
+    g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickStage(g.dataset.stage, false); } };
+  });
+  updateHint();
+}
+
+/* 브라우저 뒤로가기: 보기 상태를 주소 끝(#view=...)에 남긴다 */
+const viewHash = () => "#view=" + (state.mode === "scenario" ? scenNow().id + "ab"[state.branch] : state.mode === "list" ? "companies" : state.stage || "map");
+const remember = push => history[push ? "pushState" : "replaceState"]({ view: viewHash() }, "", viewHash());
+function applyView(h){
+  const v = (h || "").replace("#view=", ""), sc = SCN.scenarios.find(s => s.id === v.slice(0, -1)), i = "ab".indexOf(v.slice(-1));
+  if (sc && i >= 0 && sc.branches[i]) { state.mode = "scenario"; state.scen = sc.id; state.branch = i; }
+  else if (v === "companies") state.mode = "list";
+  else { state.mode = "base"; state.stage = stageOf(v) ? v : null; }
+  renderAll();
+}
+window.addEventListener("popstate", e => {
+  if (e.state && e.state.view) applyView(e.state.view);
+  else if (location.hash.startsWith("#view=")) applyView(location.hash);
+});
+
+function pickStage(id, pointer){
+  if (state.stage !== id) { state.stage = id; remember(true); }
+  renderAll();
+  if (pointer && narrow()) return showDetail();
+  document.querySelector(`.node-g[data-stage="${id}"]`).focus({ preventScroll: true });
+  /* 넓은 화면에서 지도 아래쪽을 눌러 설명 제목이 가려졌을 때만 보이는 만큼 올린다 */
+  const gap = $("detailCard").getBoundingClientRect().top - document.querySelector(".viewbar").getBoundingClientRect().bottom - 12;
+  if (pointer && gap < 0) window.scrollBy({ top: gap, behavior: motion() });
+}
+const motion = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+const showDetail = () => $("detailCard").scrollIntoView({ block: "start", behavior: motion() });
+
+function updateHint(){
+  const m = $("svgMount"), over = m.scrollWidth > m.clientWidth + 1;
+  $("mapHint").hidden = !over;
+  $("mapWrap").classList.toggle("more", over && m.scrollLeft + m.clientWidth < m.scrollWidth - 2);
+  if (over) { m.tabIndex = 0; m.setAttribute("role", "region"); m.setAttribute("aria-label", "산업 지도, 좌우로 스크롤"); }
+  else { m.removeAttribute("tabindex"); m.removeAttribute("role"); m.removeAttribute("aria-label"); }
+}
+$("svgMount").addEventListener("scroll", updateHint, { passive: true });
+window.addEventListener("resize", updateHint);
+
+/* 막대 높이는 화면에 적은 값에 비례하고 0에서 시작한다. 이익률은 막대로 그리지 않고 표로만 적는다 */
+function bars(list, label, height){
+  const max = Math.max(...list.map(b => parseFloat(b[1])));
+  return `<div class="bars" role="img" aria-label="${label}: ${list.map(b => `${b[0]}년 ${b[1]}`).join(", ")}">${list.map(b => `<div class="bar"><b>${b[1]}</b><i style="height:${Math.round(parseFloat(b[1]) / max * height)}px"></i><span>${b[0]}</span></div>`).join("")}</div>`;
+}
+const medianTable = years => `<table class="mini"><thead><tr><th scope="col">연도</th><th scope="col">회사 수</th><th scope="col">중앙값</th></tr></thead><tbody>${years.map(y => `<tr><th scope="row">${y.year}</th><td>${y.count}곳</td><td>${y.median}</td></tr>`).join("")}</tbody></table>`;
+const MSRC = () => `출처: ${srcLink("dart")}, 2025 사업연도 사업보고서. <span class="nw">${BASE.as_of}</span> 조회, 눈길 계산.`;
+const sums = m => `<dl class="kv"><dt>2025년 가운데 절반의 범위</dt><dd>${m.half}</dd><dt>2025년 매출 합계</dt><dd>${m.sales}</dd><dt>합계로 셈한 영업이익률</dt><dd>${m.ratio}</dd>${m.loss ? `<dt>2025년 영업손실</dt><dd>${m.loss}</dd>` : ""}</dl><p class="fine" style="margin-top:6px">합계에는 표본 회사의 식품이 아닌 사업도 들어 있습니다.</p>`;
+
+function guideHtml(){
+  return `<h3 id="detailTitle">지도 읽는 법</h3>
+    <ul class="guide-list">
+      <li>왼쪽은 원료에 가깝고 오른쪽은 소비자에 가깝습니다. ①②의 원료가 ③④⑤로 가고, 가공품과 완제품이 ⑦로 갑니다. ⑥ 건강기능식품은 원료를 사서 소비자에게 바로 파는 길이 달라 옆줄에 두었습니다.</li>
+      <li>③④⑤에서 해외로 가는 길은 둘입니다. 세관을 지나면 수출, 해외 공장에서 만들어 팔면 해외 법인 매출입니다. 두 길은 다르게 잡힙니다.</li>
+      <li>단계를 누르면 하는 일, 공시에서 먼저 볼 곳, 닿는 제도가 나옵니다. 회사 이름과 접수번호는 위의 '회사 목록'에 따로 있습니다.</li>
+      <li>선은 산업 구조의 연결이며 회사 사이의 거래를 확인한 것이 아닙니다. 칸의 크기와 순서는 매출의 크기나 좋고 나쁨을 뜻하지 않습니다.</li>
+      <li>위쪽 상자 10개는 <a href="#schedule">제도</a>입니다. 한 제도 안에서도 부분마다 상태가 달라 나눠 적었습니다.</li>
+      <li>'조건 보기'에서는 조건 8개와 갈림길 14개를 골라 닿는 단계를 볼 수 있습니다.</li>
+    </ul>
+    <div class="guide-sec"><h4>표본 ${BASE.total.count}곳 전체의 영업이익률 중앙값 <span class="lab lab-calc">자체 계산</span></h4>
+      ${medianTable(BASE.total.years)}${sums(BASE.total)}
+      <p class="fine">${MSRC()}</p>
+    </div>`;
+}
+
+function statsHtml(st){
+  return `<h4>단계 영업이익률 중앙값 <span class="lab lab-calc">자체 계산</span></h4>${medianTable(st.margin.years)}${sums(st.margin)}
+    <p class="fine">표본 회사 전체의 영업이익률이며 식품 사업만의 값이 아닙니다. ${BASE.median_note} 표의 값으로 단계의 순서를 매기지 않습니다. ${MSRC()}</p>`;
+}
+
+function stageHtml(){
+  const st = stageOf(state.stage), n = compsOf(st.id).length, links = BASE.links.filter(l => [...l.from, ...l.to].includes(st.id));
+  const near = RUL.rules.map(r => [r, r.touch.find(t => t.stage === st.id)]).filter(x => x[1]);
+  return `<div class="detail-head"><h3 id="detailTitle">${dot(tag(st.id))}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button><button type="button" class="btn" id="resetStage">읽는 법</button></div></div>
+    <p class="detail-sub">${some(st.role)}</p>
+    ${st.notice ? `<p class="warn-strip stage-notice" id="stageNotice">${st.notice}</p>` : ""}
+    <div class="guide-sec"><p><b>사는 것:</b> ${some(st.buys)}</p><p><b>파는 것:</b> ${some(st.sells)}</p><p><b>값을 흔드는 것:</b> ${some(st.moves)}</p></div>
+    <div class="guide-sec"><h4>돈을 버는 방식 <span class="lab lab-view">눈길의 해석</span></h4><p>${some(st.earn)}</p></div>
+    <div class="guide-sec" id="statBlock">${statsHtml(st)}</div>
+    <div class="guide-sec"><h4>공시에서 먼저 볼 곳</h4><ul class="guide-list" style="margin-top:var(--s1)">${st.first.map(x => `<li>${x}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>읽는 법 <span class="lab lab-view">눈길의 해석</span></h4><p>${some(st.how)}</p><p><b>찾아볼 질문:</b> ${some(st.ask)}</p></div>
+    <div class="guide-sec"><h4>공시로 알 수 없는 것</h4><p>${some(st.unknown)}</p></div>
+    <div class="guide-sec"><h4>이 단계에 닿는 제도 ${near.length}개</h4><p class="fine">상태는 이 단계에 닿는 부분의 것이며 <span class="nw">${RUL.as_of}</span> 기준입니다.</p><ul class="rule-ul">${near.map(([r, t]) => `<li><a href="#${r.id}">제도 ${r.num} ${dot(r.name)}</a>${partLine(t.parts.map(i => r.parts[i]))}<div>${dot(t.note)}</div></li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>이 단계의 연결선 ${links.length}개</h4><ul class="edge-ul">${links.map(l => `<li><b>${l.head}</b>${l.desc}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>표본 상장사 ${n}곳</h4><p class="fine">이름은 위의 '회사 목록'에 있습니다. 이 단계의 자세한 설명은 <a href="${BASE.report_pdf}#page=${st.page}" target="_blank" rel="noopener">보고서 ${st.page}쪽</a>에 있습니다.</p></div>`;
+}
+
+function scenHtml(){
+  const sc = scenNow(), b = branchNow(), off = BASE.stages.filter(s => !b.reach.includes(s.id)), rules = RUL.rules.filter(r => sc.rules.includes(r.num));
+  const twin = sc.branches.length === 2 && String(sc.branches[0].reach) === String(sc.branches[1].reach);
+  return `<div class="detail-head"><h3 id="detailTitle">조건 ${sc.id}. ${dot(sc.title)}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button></div></div>
+    <p class="detail-sub">갈림길 ${b.mark}. ${b.label}</p>
+    <div class="guide-sec" id="branchState"><h4>상태</h4>${partList(b.parts)}<p class="fine" style="margin-top:6px"><span class="nw">${SCN.as_of}</span> 기준입니다.</p></div>
+    <div class="guide-sec"><h4>닿는 길</h4><p>${some(sc.path)}</p><p class="fine">먼저 볼 단계: ${sc.first.map(tag).join(", ")}</p></div>
+    <div class="guide-sec"><h4>닿는 단계 ${b.reach.length}개 <span class="lab lab-view">눈길의 해석</span></h4>
+      <div class="reach-list">${b.rows.map(r => `<div class="reach-row"><b>${r.stages.map(tag).join(", ")}</b><p>${glue(r.basis)}</p><p class="lim"><b>맞는 범위:</b> ${glue(r.limit)}</p></div>`).join("")}</div>
+      <p class="fine" style="margin-top:var(--s2)"><b>근거 없음:</b> ${off.map(s => tag(s.id)).join(", ")}. 닿지 않는다는 뜻이 아니라, 원문에서 근거 문장을 확인하지 못했다는 뜻입니다.</p>
+      ${twin ? `<p class="fine">두 갈림길은 닿는 단계가 같습니다. 닿는 정도까지 같다는 뜻은 아닙니다.</p>` : ""}
+      ${rules.length ? `<p class="fine">근거 문장이 있는 단계만 적어, 제도 표의 닿는 단계와 다를 수 있습니다.</p>` : ""}</div>
+    <div class="guide-sec"><h4>공시에서 볼 곳</h4><p>${some(sc.check)}</p></div>
+    <div class="guide-sec"><h4>근거</h4><p class="fine"><a href="${BASE.report_pdf}#page=${sc.page}" target="_blank" rel="noopener">보고서 ${sc.page}쪽</a>${sc.sources.length ? ", " + srcLinks(sc.sources) : ""}</p>${rules.length ? `<div class="chips" style="margin-top:var(--s2)">${rules.map(r => `<a class="chip" href="#${r.id}">제도 ${r.num} ${r.name}</a>`).join("")}</div>` : ""}</div>
+    <div class="guide-sec"><h4>조건 8개에서 말할 수 없는 것</h4><ul class="guide-list" style="margin-top:4px">${SCN.not_covered.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+
+function renderDetail(){
+  const card = $("detailCard");
+  card.innerHTML = state.mode === "scenario" ? scenHtml() : state.stage ? stageHtml() : guideHtml();
+  card.scrollTop = 0;
+  const reset = $("resetStage"), up = $("toMap");
+  if (reset) reset.onclick = () => { const id = state.stage; state.stage = null; remember(true); renderAll(); document.querySelector(`.node-g[data-stage="${id}"]`).focus({ preventScroll: true }); };
+  if (up) up.onclick = () => $("mapCard").scrollIntoView({ block: "start" });
+  card.querySelectorAll('a[href^="#rule-"]').forEach(a => a.addEventListener("click", () => { state.area = "전체"; renderRules(); }));
+}
+
+function listHtml(){
+  const all = BASE.companies.filter(c => state.pick === "전체" || c.stage === state.pick), fixed = { "정": "기재정정", "첨": "첨부 추가·정정" };
+  return `<h3 id="listTitle">표본 상장사 ${BASE.companies.length}곳 <span class="lab lab-pub">공시</span></h3>
+    <p class="fine list-note">가나다순(영문 이름 먼저)입니다. 산업 구조를 설명하는 예시이며 추천이나 평가가 아닙니다. 원 숫자는 매출이 가장 큰 사업 한 단계입니다. 긴 숫자는 금융감독원 전자공시시스템의 접수번호입니다. '기재정정'은 기재정정 사업보고서를 읽은 회사(16곳), '첨부 추가·정정'은 첨부 서류를 더하거나 고친 사업보고서를 읽은 회사(2곳)입니다. 2025 사업연도 사업보고서, <span class="nw">${BASE.as_of}</span> 조회.</p>
+    <div class="fbar" id="coFilters" role="group" aria-label="단계로 거르기"><button type="button" class="fchip" data-s="전체" aria-pressed="${state.pick === "전체"}">전체 ${BASE.companies.length}곳</button>${BASE.stages.map(s => `<button type="button" class="fchip" data-s="${s.id}" aria-pressed="${state.pick === s.id}">${tag(s.id)} ${compsOf(s.id).length}곳</button>`).join("")}</div>
+    ${all.length ? `<ul class="co-ul">${all.map(c => `<li><span class="co-n">${c.name} ${mark(c.stage)}</span><span class="no">${c.receipt}${c.fix ? ` ${fixed[c.fix]}` : ""}</span></li>`).join("")}</ul>` : `<p class="fine">적은 회사가 없습니다.</p>`}`;
+}
+/* 지도 아래 칸: 조건 보기에서만 갈림길 표 */
+function renderList(){
+  const card = $("listCard");
+  card.hidden = state.mode === "base";
+  if (state.mode === "base") { card.innerHTML = ""; return; }
+  if (state.mode === "list") {
+    card.innerHTML = listHtml();
+    card.querySelectorAll("[data-s]").forEach(b => { b.onclick = () => { state.pick = b.dataset.s; renderList(); card.querySelector(`[data-s="${state.pick}"]`).focus({ preventScroll: true }); }; });
+    return;
+  }
+  const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.go : null;
+  card.innerHTML = `<h3>갈림길 14개와 닿는 단계 <span class="lab lab-view">눈길의 해석</span></h3>
+    <p class="fine list-note">● 닿는 단계 · 가운뎃점(·)은 근거 문장을 확인하지 못함(닿지 않는다는 뜻이 아님). 줄을 누르면 그 갈림길이 열립니다.</p>
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="갈림길 표, 좌우로 스크롤"><table class="mtx"><thead><tr><th scope="col">조건과 갈림길</th>${BASE.stages.map(s => `<th scope="col" title="${s.name}">${CIRC[s.num]}<span class="sr"> ${s.name}</span></th>`).join("")}</tr></thead><tbody>${SCN.scenarios.map(sc => sc.branches.map((b, i) => {
+      const on = sc.id === state.scen && i === state.branch;
+      return `<tr${on ? ' class="sel"' : ""}><th scope="row"><button type="button" data-go="${b.id}"${on ? ' aria-current="true"' : ""}><b>${sc.id} ${b.mark}</b> ${sc.title}<span>${b.label}</span></button></th>${BASE.stages.map(s => b.reach.includes(s.id) ? `<td class="y"><span aria-hidden="true">●</span><span class="sr">닿는 단계</span></td>` : `<td><span aria-hidden="true">·</span><span class="sr">근거 없음</span></td>`).join("")}</tr>`; }).join("")).join("")}</tbody></table></div>`;
+  card.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { state.scen = b.dataset.go.slice(0, -1); state.branch = "ab".indexOf(b.dataset.go.slice(-1)); remember(false); renderAll(); if (narrow()) showDetail(); }; });
+  if (had) { const b = card.querySelector(`[data-go="${had}"]`); if (b) b.focus({ preventScroll: true }); }
+}
+
+function renderPicker(){
+  if (state.mode !== "scenario") return;
+  const radio = (name, value, t, m) => `<label class="opt"><input type="radio" name="${name}" value="${value}"><span class="box"><span class="m">${m}</span><span class="t">${t}</span></span></label>`;
+  const so = $("scenOptions"), bo = $("branchOptions");
+  if (!so.childElementCount) {
+    so.innerHTML = SCN.scenarios.map(s => radio("scen", s.id, s.title, `조건 ${s.id}`)).join("");
+    so.onchange = e => { state.scen = e.target.value; state.branch = 0; remember(false); renderAll(); };
+    bo.onchange = e => { state.branch = Number(e.target.value); remember(false); renderAll(); };
+  }
+  so.querySelector(`input[value="${state.scen}"]`).checked = true;
+  $("branchLegend").textContent = `조건 ${state.scen}의 갈림길 ${scenNow().branches.length}개`;
+  if (bo.dataset.scen !== state.scen) {
+    bo.dataset.scen = state.scen;
+    bo.innerHTML = scenNow().branches.map((b, i) => radio("branch", i, b.label, `갈림길 ${b.mark}`)).join("");
+  }
+  bo.querySelector(`input[value="${state.branch}"]`).checked = true;
+}
+
+function renderRules(){
+  const areas = ["전체", ...new Set(RUL.rules.flatMap(d => d.area.split("·")))], fb = $("ruleFilters");
+  if (!fb.childElementCount) fb.innerHTML = areas.map(a => `<button type="button" class="fchip" data-a="${a}">${a}</button>`).join("");
+  fb.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.a === state.area)); b.onclick = () => { state.area = b.dataset.a; renderRules(); }; });
+  const rows = RUL.rules.filter(d => state.area === "전체" || d.area.split("·").includes(state.area));
+  const late = x => x.date && x.date >= RUL.as_of.slice(0, x.date.length) && x.date !== RUL.as_of;
+  const dates = (t, l) => l.length ? `<div class="sub"><b>${t}</b></div><ul class="date-ul">${l.map(x => `<li><b class="nw">${x.label}</b> ${dot(x.event)} ${status(x.state, x.note || "", " mini-st")}</li>`).join("")}</ul>` : "";
+  $("ruleTbl").innerHTML = `<thead><tr><th scope="col">번호 · 영역</th><th scope="col">제도와 핵심 내용</th><th scope="col">부분별 상태와 날짜</th><th scope="col">닿는 단계 · 볼 곳</th></tr></thead><tbody>${rows.map(d => `<tr id="${d.id}">
+    <td><b class="nw">${d.num}</b><div class="sub">${dot(d.area)}</div></td>
+    <td><b>${dot(d.name)}</b><div style="margin-top:2px">${glue(dot(d.summary))}</div>${d.extra.length ? `<details><summary>더 읽을 내용</summary>${d.extra.map(x => `<p>${glue(dot(x))}</p>`).join("")}</details>` : ""}${d.note ? `<div class="sub"><b>읽을 때 조심할 점:</b> ${glue(dot(d.note))}</div>` : ""}<div class="sub">근거: ${dot(d.law)}</div><div class="sub">출처: ${srcLinks(d.sources)}. 보고서 ${d.page}쪽</div></td>
+    <td>${partList(d.parts)}${dates("기준일까지의 날짜", d.dates.filter(x => x.date && !late(x)))}${dates("기준일 뒤의 날짜", d.dates.filter(late))}${dates("날짜가 정해지지 않은 일", d.dates.filter(x => !x.date))}</td>
+    <td><ul class="touch-li">${d.touch.map(t => `<li><b>${tag(t.stage)}</b><div>${dot(t.note)}</div></li>`).join("")}</ul>${d.touch_note ? `<div class="sub">${d.touch_note}</div>` : ""}<div class="sub"><b>공시에서 볼 곳:</b> ${d.check}</div></td></tr>`).join("")}</tbody>`;
+}
+
+function renderStatic(){
+  renderRules();
+  const S = BASE.stats, table = rows => `<thead><tr><th scope="col">기관 · 기간</th><th scope="col">항목과 값</th><th scope="col">읽을 때 주의</th><th scope="col">출처</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r.org}</b><div class="sub">${r.period}</div></td><td>${r.name}<div class="val">${r.value}</div></td><td>${glue(r.note)}</td><td>${srcLinks(r.sources)}</td></tr>`).join("")}</tbody>`;
+  $("exportChart").innerHTML = `<h3>${S.title}</h3>${bars(S.bars, S.title, 120)}<p class="fine">${S.bar_note} 출처: ${srcLinks(S.bar_sources)}</p>`;
+  $("statTbl").innerHTML = table(S.rows);
+  $("exportTbl").innerHTML = table(S.exports);
+  $("exportNote").textContent = S.exports_note;
+  $("readGrid").innerHTML = BASE.reading_notes.map(r => `<div class="card"><h3>${r.title}</h3><p>${r.text}</p><p><b>확인할 곳:</b> ${r.where}</p></div>`).join("");
+  $("noticeList").innerHTML = BASE.notices.map(x => `<li>${x}</li>`).join("");
+  $("limitList").innerHTML = BASE.limits.map(x => `<li>${x}</li>`).join("");
+  $("sourceTbl").innerHTML = `<thead><tr><th scope="col">기관·자료와 주소</th><th scope="col">쓴 것</th><th scope="col">발표일과 조회일</th><th scope="col">구분</th></tr></thead><tbody>${BASE.sources.map(s => `<tr><td><b>${dot(s.name)}</b>${s.url ? `<br><a class="url" href="${s.url}" target="_blank" rel="noopener">${s.url}</a>` : ""}</td><td>${s.used}</td><td>${s.published.replace(", ", "<br>").replace(/\d{4}-\d{2}-\d{2}/g, '<span class="nw">$&</span>')}</td><td>${s.type}</td></tr>`).join("")}</tbody>`;
+  $("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 식품·K-푸드 산업 지도 9호(${BASE.version}) · 근거 보고서 ${BASE.report_no} · 기준일 ${BASE.as_of}${RUL.as_of === BASE.as_of ? "" : `(제도 ${RUL.as_of})`} · 무료 공개 연구·정보 · 투자 조언이나 건강 조언이 아닙니다`;
+}
+
+function renderAll(){
+  const scen = state.mode === "scenario", list = state.mode === "list";
+  [["btnBase", state.mode === "base"], ["btnScen", scen], ["btnList", list]].forEach(([id, on]) => $(id).setAttribute("aria-pressed", String(on)));
+  $("nowLine").innerHTML = list ? "회사 이름, 단계, 접수번호만 있는 목록입니다." : scen ? `지금: <b>조건 ${scenNow().id} ${branchNow().mark}</b> ${branchNow().label}` : state.stage ? `고른 단계: <b>${dot(tag(state.stage))}</b>` : "지도에서 단계를 누르면 설명이 나옵니다.";
+  $("mapGrid").classList.toggle("wide", list);
+  $("mapCard").hidden = $("detailCard").hidden = list;
+  $("scenPicker").hidden = !scen;
+  if (list) return renderList();
+  $("mapNote").innerHTML = scen ? "닿는 두 단계를 잇는 선만 진하게 보입니다. 선의 굵기는 영향의 크기가 아닙니다. 위쪽에서 진하게 보이는 상자는 고른 조건의 제도입니다."
+    : `기준일 ${BASE.as_of}. 영업이익률 중앙값은 표본 회사 전체의 값이며 식품 사업만의 값이 아닙니다. <b id="medianNote">${BASE.median_note}</b>`;
+  $("judgeNote").hidden = !scen;
+  $("judgeNote").textContent = SCN.dot_note;
+  $("legendBar").innerHTML = (scen ? `<span class="reach-pill">● 닿는 단계</span><span>눈길의 해석</span><span class="lg-none"><i></i>· 근거 문장을 확인하지 못함</span>` : "") +
+    `<span class="lg-line ext on"><i></i>모든 부분이 시행 중인 제도</span><span class="lg-line ext mix"><i></i>일부만 시행 중인 제도</span><span class="lg-line ext"><i></i>시행 중인 부분이 없는 제도</span>`;
+  renderPicker(); renderSvg(); renderDetail(); renderList();
+}
+
+const setMode = m => { if (state.mode !== m) { state.mode = m; remember(true); } renderAll(); };
+$("btnBase").onclick = () => setMode("base");
+$("btnScen").onclick = () => setMode("scenario");
+$("btnList").onclick = () => setMode("list");
+$("toDetail").onclick = showDetail;
+renderStatic();
+if (location.hash.startsWith("#view=")) applyView(location.hash); else renderAll();
+if (!location.hash || location.hash.startsWith("#view=")) remember(false);
+</script>
+</body>
+</html>
