@@ -137,8 +137,13 @@
   function goTo(n, smooth) {
     const p = pages[Math.max(1, Math.min(pages.length, n)) - 1];
     if (!p) return;
+    // Above the pages the toolbar is still on its way up to its sticky spot.
+    // Measure from that spot, or the page stops short by the distance left.
+    const docked = dockedOffset();
+    if (n <= current && stickyOffset() > docked + 1) return; // already in view: don't scroll the intro away
     const behavior = smooth ? "smooth" : "auto";
-    const dy = p.el.getBoundingClientRect().top - stickyOffset() - 12;
+    const rise = new DOMMatrixReadOnly(getComputedStyle($("#rvShell")).transform).m42; // entrance animation offset, 0 once it ends
+    const dy = p.el.getBoundingClientRect().top - rise - docked - 12;
     if (fullscreen()) $("#rvShell").scrollBy({ top: dy, behavior });
     else window.scrollTo({ top: window.scrollY + dy, behavior });
   }
@@ -147,6 +152,12 @@
   function stickyOffset() {
     const bar = $("#rvBar");
     return bar.getBoundingClientRect().bottom;
+  }
+
+  // the same edge once the toolbar has reached its sticky position
+  function dockedOffset() {
+    const bar = $("#rvBar");
+    return parseFloat(getComputedStyle(bar).top) + bar.offsetHeight;
   }
 
   function setZoom(z) {
