@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<title>조선·해운 산업 지도: 가치사슬과 정책 변수</title>
+<meta name="description" content="조선·해운 산업 다섯 단계, 선박 수출과 항만 통계, 제도 10개와 톤세의 부분별 상태, 조건 8개와 갈림길 14개를 정리한 지도 (v1). 투자 조언이 아닙니다.">
+<meta property="og:title" content="조선·해운 산업 지도: 가치사슬과 정책 변수 · BI Enterprise">
+<meta property="og:description" content="조선·해운 산업 다섯 단계, 선박 수출과 항만 통계, 제도 10개와 톤세의 부분별 상태, 조건 8개와 갈림길 14개를 정리한 지도 (v1). 투자 조언이 아닙니다.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg-canvas:#FFFFFF;--bg-subtle:#F8FAFC;--bg-muted:#F1F5F9;--surface:#FFFFFF;
+  --text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--link:#1D4ED8;--on-primary:#FFFFFF;
+  --border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#1E3A8A;--primary-subtle:#EFF6FF;
+  --flow:#1D4ED8;--flow-ess:#0F766E;
+  --warn-bg:#FFFBEB;--warn-border:#FCD34D;--warn-text:#92400E;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;
+  --view:#B45309;--view-txt:#92400E;
+  --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-full:9999px;
+  --dur-fast:120ms;--ease:cubic-bezier(.2,0,0,1);--touch:44px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+  --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+  --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+  --flow:#93C5FD;--flow-ess:#5EEAD4;
+  --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+  --view:#FBBF24;--view-txt:#FCD34D;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+    --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+    --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+    --flow:#93C5FD;--flow-ess:#5EEAD4;
+    --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+    --view:#FBBF24;--view-txt:#FCD34D;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg-canvas);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+.skip{position:absolute;left:var(--s4);top:-60px;z-index:200;padding:var(--s2) var(--s4);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md)}
+.skip:focus{top:var(--s2)}
+
+.top{padding:var(--s6) 0 var(--s3)}
+.back{margin:0 0 var(--s2);font-size:var(--fs-sm);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.back-links{flex:1 1 0;min-width:0;display:flex;gap:0 var(--s4);align-items:center;flex-wrap:wrap}
+.back-links a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.pdf-pill b{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-full);background:var(--primary-subtle);border:1px solid var(--primary);color:var(--primary);font-weight:700;font-size:var(--fs-xs)}
+.back-links .pdf-pill{text-decoration:none}
+h1{font-size:var(--fs-4xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.lead{margin-top:var(--s2);max-width:860px;color:var(--text-2);font-size:var(--fs-lg);line-height:1.5}
+.meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-xs);color:var(--text-2)}
+.meta b{font-weight:600;color:var(--text)}
+.pagenav{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:var(--fs-sm)}
+.pagenav a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.btn{flex:none;min-height:var(--touch);padding:0 var(--s3);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xs);font-weight:600;color:var(--text-2);cursor:pointer}
+
+.viewbar{position:sticky;top:0;z-index:100;background:var(--bg-canvas);border-bottom:1px solid var(--border)}
+.viewbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding-top:var(--s2);padding-bottom:var(--s2)}
+.seg{display:inline-flex;gap:var(--s1);padding:var(--s1);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--bg-muted)}
+.seg button{min-height:var(--touch);padding:0 var(--s4);border:0;border-radius:var(--r-md);background:transparent;font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);border-radius:var(--r-full);background:var(--primary);vertical-align:1px}
+.now{flex:1 1 260px;min-width:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text-2)}
+.now b{color:var(--text);font-weight:600}
+
+.lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
+.lab-pub{background:var(--info-bg);border:2px solid var(--pub-border);padding:0 6px}
+.lab-calc{background:var(--bg-muted)}
+.lab-view{background:var(--warn-bg);border-color:var(--view);color:var(--view-txt)}
+.chip{display:inline-block;max-width:100%;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2)}
+a.chip{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.warn-strip{padding:var(--s2) var(--s3);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.55;color:var(--text)}
+
+.picker{margin:0 0 var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.picker h3{font-size:var(--fs-md);font-weight:700}
+.picker .hint{margin-top:2px;font-size:var(--fs-xs);color:var(--text-2)}
+.picker fieldset{margin:var(--s3) 0 0;padding:0;border:0;min-width:0}
+.picker legend{padding:0;font-size:var(--fs-xs);font-weight:700;color:var(--text-2)}
+.pk-grid{margin-top:var(--s2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.opt{position:relative;display:flex;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:block;width:100%;min-height:var(--touch);padding:var(--s2) var(--s3) var(--s2) 38px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg-canvas);font-size:var(--fs-sm);line-height:1.4}
+.opt .box::before{content:"";position:absolute;left:13px;top:12px;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:var(--r-full);background:var(--surface)}
+.opt input:checked+.box{border-color:var(--primary);background:var(--primary-subtle);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:checked+.box::before{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 4px,var(--surface) 5px)}
+.opt input:focus-visible+.box{outline:2px solid var(--focus);outline-offset:2px}
+.opt .t{display:block;font-weight:600;color:var(--text)}
+.opt .m{display:block;color:var(--text-2);font-size:var(--fs-xs)}
+
+main section{padding:var(--s10) 0 0}
+#map-sec{padding-top:var(--s5)}
+h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.sec-lead{margin-top:var(--s2);max-width:760px;color:var(--text-2);font-size:var(--fs-sm)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+.map-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg-subtle);padding:var(--s4)}
+.map-note{font-size:var(--fs-xs);color:var(--text-2);line-height:1.55;margin-bottom:var(--s3)}
+.map-card>.warn-strip{margin-bottom:var(--s3)}
+.legend-bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--s3);align-items:center}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line i{display:inline-block;width:26px;height:0;border-top:2px solid var(--flow)}
+.lg-line.ext i{width:22px;height:12px;border:1px dashed var(--border-strong);border-radius:3px}
+svg.ind-map{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g.static{cursor:default}
+.node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
+.node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.5}
+.node-g.reach .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.node-g.none .box-rect{fill:var(--bg-subtle);stroke:var(--border)}
+.node-g.none text{fill:var(--text-m)}
+.node-g:focus-visible{outline:none}
+.node-g:focus-visible .box-rect{stroke:var(--focus);stroke-width:3.5}
+.out-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 3}
+.e-path{fill:none;stroke:var(--flow);stroke-width:1.6}
+
+.reach-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
+.reach-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
+.reach-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.5}
+.reach-row p{margin-top:4px;color:var(--text-2)}
+
+.detail-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5);position:sticky;top:76px;max-height:max(420px,calc(100vh - 230px));overflow-y:auto}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2)}
+.detail-head .acts{display:flex;gap:var(--s1);flex:none}
+.detail-card h3{font-size:var(--fs-xl);font-weight:700;line-height:1.3}
+.detail-sub{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--text-2)}
+.guide-list{margin-top:var(--s3);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm)}
+.guide-sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+.guide-sec h4{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.guide-sec p{font-size:var(--fs-sm);color:var(--text-2)}
+.guide-sec p+p{margin-top:var(--s1)}
+.fine{font-size:var(--fs-xs)!important}
+.only-narrow{display:none}
+
+.mini{width:100%;margin-top:var(--s2);border-collapse:collapse;font-size:var(--fs-xs)}
+.mini th,.mini td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:right}
+.mini th:first-child{text-align:left}
+.mini th{color:var(--text-2);font-weight:600}
+
+.edge-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.edge-ul li{padding:var(--s2) var(--s3);background:var(--bg-muted);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.5}
+.edge-ul b{display:block}
+
+.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.tbl-hint{display:none;margin:0 0 var(--s2);font-size:var(--fs-xs);color:var(--text-2)}
+.tbl-scroll{margin-top:var(--s3);padding:0;overflow-x:auto;overscroll-behavior-x:contain}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);line-height:1.55}
+table.tbl th,table.tbl td{padding:var(--s3);border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;background:var(--bg-muted)}
+.sub{font-size:var(--fs-xs);color:var(--text-2);margin-top:4px}
+.nw{white-space:nowrap}
+#ruleTbl th:nth-child(1){width:104px}
+#ruleTbl th:nth-child(3){width:220px}
+#ruleTbl th:nth-child(4){width:230px}
+#sourceTbl th:nth-child(2){width:220px}
+#sourceTbl th:nth-child(3){width:200px}
+#sourceTbl th:nth-child(4){width:120px}
+.url{overflow-wrap:anywhere;word-break:break-all;font-size:var(--fs-xs)}
+.fbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.fchip{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:var(--r-full);min-height:var(--touch);padding:0 var(--s4);font-size:var(--fs-xs);font-weight:600;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.read-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.read-grid h3{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-md);font-weight:700}
+.read-grid p{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.gloss-item{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4)}
+.gloss-item dt{font-weight:700;font-size:var(--fs-sm)}
+.gloss-item dd{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--text-2)}
+.notice-ul{padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.sub-h{margin-top:var(--s6);font-size:var(--fs-lg);font-weight:700}
+footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
+
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{border-color:var(--primary);color:var(--text)}
+  .fchip:hover,.opt:hover .box{border-color:var(--primary)}
+  .node-g:not(.static):not(.selected):hover .box-rect{stroke:var(--primary);stroke-width:2.25}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.fchip{transition:transform var(--dur-fast) var(--ease)}
+  .btn:active,.fchip:active{transform:scale(.96)}
+}
+@media (max-width:1024px){
+  .map-grid{grid-template-columns:minmax(0,1fr)}
+  .detail-card{position:static;max-height:none;overflow-y:visible}
+  .only-narrow{display:inline-flex;align-items:center}
+  a.chip{min-height:var(--touch)}
+}
+@media (min-width:768px) and (max-width:860px){.map-card{padding:var(--s4) var(--s1)}}
+@media (max-width:1023px){
+  #ruleTbl{--c2:clamp(200px,calc(100vw - 134px),400px);width:calc(494px + var(--c2));min-width:100%}
+  #ruleTbl th:nth-child(1){width:92px}
+  #ruleTbl th:nth-child(2){width:var(--c2)}
+  #ruleTbl th:nth-child(3){width:190px}
+  #ruleTbl th:nth-child(4){width:212px}
+  #sourceTbl{min-width:760px}
+  #sourceTbl th:nth-child(2){width:170px}
+  #sourceTbl th:nth-child(3){width:150px}
+  #sourceTbl th:nth-child(4){width:110px}
+  .tbl-hint{display:block}
+}
+@media (max-width:767px){
+  .wrap{padding:0 var(--s4)}
+  .top{padding:var(--s3) 0 var(--s2)}
+  h1{font-size:var(--fs-2xl)}
+  .lead{font-size:var(--fs-sm)}
+  .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+  .now{flex-basis:100%}
+  .map-card{padding:var(--s3)}
+  .picker,.detail-card,.card{padding:var(--s4)}
+  .card.tbl-scroll{padding:0}
+  .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt .box{padding:var(--s2) var(--s2) var(--s2) 32px}
+  .opt .box::before{left:9px}
+  .read-grid{grid-template-columns:minmax(0,1fr)}
+  html{scroll-padding-top:128px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top-notice{margin-top:var(--s3);max-width:860px;font-size:var(--fs-sm)}
+.picker>.warn-strip{margin-bottom:var(--s3)}
+.picker>.btn{margin-top:var(--s3)}
+.br-list{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.lg-none{display:inline-flex;align-items:center;gap:6px}
+.lg-none i{width:22px;height:12px;border:1px solid var(--border);border-radius:3px;background:var(--bg-subtle)}
+.st{display:inline-block;padding:1px 8px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:700;line-height:1.5;white-space:nowrap;color:var(--text);background:var(--bg-canvas)}
+.st-on{border-color:var(--primary);background:var(--primary-subtle)}
+.st-due{border-style:dashed;border-color:var(--primary)}
+.st-if{border-color:var(--border-strong);background:var(--bg-muted)}
+.st-row{margin-bottom:var(--s1);line-height:1.6}
+.st-t{font-size:var(--fs-xs);font-weight:400;color:var(--text-2)}
+.date-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.5}
+.date-ul li{padding-left:var(--s2);border-left:2px solid var(--border)}
+.date-ul b{display:block}
+details{margin-top:var(--s1)}
+summary{display:inline-flex;align-items:center;min-height:var(--touch);cursor:pointer;color:var(--link);font-size:var(--fs-sm);font-weight:600}
+details p+p{margin-top:var(--s2)}
+.bars{display:flex;align-items:flex-end;gap:var(--s3);margin:var(--s3) 0}
+.bar{flex:1 1 0;min-width:0;max-width:96px;text-align:center;font-size:var(--fs-xs);color:var(--text-2)}
+.bar b{display:block;font-size:var(--fs-sm);color:var(--text)}
+.bar i{display:block;margin:2px 0 4px;border-bottom:1px solid var(--border-strong);background:var(--flow);border-radius:3px 3px 0 0}
+.guide-sec .hidden-box{margin-top:var(--s2);padding:var(--s3);border:1px dashed var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted);font-size:var(--fs-sm)}
+.name-ul{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s3);border-top:1px solid var(--border)}
+.name-ul li{padding:6px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.stat-chart{margin-top:var(--s3)}
+.stat-chart h3{font-size:var(--fs-md);font-weight:700}
+.val{margin-top:2px;font-size:var(--fs-md);font-weight:700;line-height:1.5}
+@media (min-width:1024px){
+  #ruleTbl th:nth-child(1){width:92px}
+  #ruleTbl th:nth-child(3){width:270px}
+  #ruleTbl th:nth-child(4){width:250px}
+}
+@media (max-width:767px){.br-list{grid-template-columns:minmax(0,1fr)}}
+#sourceTbl th:nth-child(4){width:210px}
+@media (max-width:1023px){#sourceTbl{min-width:860px}}
+/* 지도 상자와 목록 */
+.out-rect.on{stroke:var(--primary);stroke-width:1.25;stroke-dasharray:none}
+.rule-g.hot .out-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.e-path.service{stroke:var(--flow-ess);stroke-dasharray:6 4}
+.e-lab{fill:var(--flow)!important}
+.e-lab.service{fill:var(--flow-ess)!important}
+.e-g.hi .e-path{stroke-width:3}
+.e-g.dim .e-path{opacity:.4}
+.lg-line.ext.on i{border-style:solid;border-color:var(--primary)}
+.list-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5)}
+.list-card>h3{font-size:var(--fs-lg);font-weight:700;line-height:1.35}
+.list-note{margin-top:var(--s1);color:var(--text-2);line-height:1.6}
+.list-note b{color:var(--text)}
+.co-group{margin-top:var(--s3);padding:var(--s2) var(--s3) var(--s3);border-radius:var(--r-md)}
+.co-group.sel{background:var(--primary-subtle)}
+.co-group h4{font-size:var(--fs-sm);font-weight:700}
+.co-group h4 span{font-weight:400;font-size:var(--fs-xs);color:var(--text-2)}
+.co-group .name-ul{margin-top:var(--s1);grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));border-top:0}
+.co-group .name-ul li{padding:3px 0;border-bottom:0}
+.tbl-scroll{position:relative}
+.list-card .tbl-scroll{margin-top:var(--s3)}
+.mtx{width:100%;min-width:246px;border-collapse:collapse;font-size:var(--fs-sm)}
+.mtx th,.mtx td{border-bottom:1px solid var(--border);text-align:center;font-weight:400}
+.mtx thead th{padding:var(--s2) 0;font-size:var(--fs-md);font-weight:700;background:var(--bg-muted)}
+.mtx thead th:first-child{padding-left:var(--s2);text-align:left;font-size:var(--fs-xs)}
+.mtx td{position:relative;width:25px;color:var(--text-m)}
+.mtx td.y{color:var(--primary);font-size:var(--fs-md)}
+.mtx tr.sel>*{background:var(--primary-subtle)}
+.mtx button{display:block;width:100%;min-height:var(--touch);padding:var(--s2);border:0;background:transparent;text-align:left;line-height:1.4;cursor:pointer}
+.mtx button span{display:block;font-size:var(--fs-xs);color:var(--text-2)}
+.mtx button:focus-visible{outline-offset:-2px}
+.reach-row .lim{color:var(--text)}
+.st{white-space:normal}
+.stat-tbl th:nth-child(1){width:190px}
+.stat-tbl th:nth-child(3){width:340px}
+.stat-tbl th:nth-child(4){width:260px}
+.read-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1025px){
+  .map-grid{grid-template-rows:auto 1fr}
+  .detail-card{grid-column:2;grid-row:1 / span 2}
+  .list-card{grid-column:1;grid-row:2}
+}
+@media (min-width:560px){.mtx td{width:44px}}
+@media (hover:hover) and (pointer:fine){.mtx button:hover{color:var(--link)}}
+@media (max-width:1023px){
+  .stat-tbl{min-width:820px}
+  .stat-tbl th:nth-child(1){width:170px}
+  .stat-tbl th:nth-child(3){width:260px}
+  .stat-tbl th:nth-child(4){width:180px}
+  .read-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){.back-links{flex-basis:100%}.read-grid{grid-template-columns:minmax(0,1fr)}.list-card{padding:var(--s4)}}
+/* 상태를 부분마다 적는 상자, 이익률과 회사 목록 보기 */
+.st-hold{border-style:double;border-width:3px;border-color:var(--view)}
+.st-prop{border-style:dotted;border-width:2px}
+.st-done{background:var(--bg-muted)}
+.st-open{border-style:dotted;border-color:var(--border-strong);background:var(--bg-muted)}
+.st.st-hold.mini-st{border-width:3px;padding:0 5px}
+.lg-line.service i{border-top:2px dashed var(--flow-ess)}
+.ship path,.ship rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:1.25;stroke-linejoin:round}
+.node-g.none .ship path,.node-g.none .ship rect{fill:var(--bg-muted);stroke:var(--border-strong)}
+.step{stroke:var(--border-strong);stroke-width:1}
+.step-dot{fill:var(--border-strong)}
+.must{color:var(--text)!important;font-weight:500}
+.val span{display:block}
+.rule-ul .must,.guide-sec p.must{margin-top:4px;padding-left:var(--s2);border-left:2px solid var(--border-strong)}
+.rule-ul .must{font-size:var(--fs-xs)}
+.guide-sec .imo{margin-top:var(--s2)}
+.stage-notice p+p{margin-top:var(--s1)}
+.plan-card{margin-top:var(--s3)}
+.plan-ul{display:grid;gap:0 var(--s6);grid-template-columns:repeat(2,minmax(0,1fr));font-size:var(--fs-sm)}
+.plan-ul li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s2) 0;border-bottom:1px solid var(--border)}
+.plan-ul .st{justify-self:end}
+.mg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s8);margin-top:var(--s2)}
+.mg-grid h4{font-size:var(--fs-md);font-weight:700}
+.mg-grid p{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.mg-grid .mini{font-size:var(--fs-sm)}
+.mg-grid .mini th[scope="row"]{white-space:nowrap}
+@media (max-width:360px){.mg-grid .mini th,.mg-grid .mini td{padding-left:2px;padding-right:2px}.mg-grid .mini td{padding-left:8px}}
+#medianNote{margin-top:var(--s2)}
+.br-list.one{grid-template-columns:minmax(0,1fr)}
+.out-rect.mix{stroke:var(--primary);stroke-width:1.25;stroke-dasharray:12 3}
+.lg-line.ext.mix i{border-width:0 1.5px;border-style:solid;border-color:var(--primary);border-radius:0;background:repeating-linear-gradient(90deg,var(--primary) 0 7px,transparent 7px 10px) top/100% 1.5px no-repeat,repeating-linear-gradient(90deg,var(--primary) 0 7px,transparent 7px 10px) bottom/100% 1.5px no-repeat}
+.part-ul{display:flex;flex-direction:column;gap:var(--s2)}
+.part-ul li{font-size:var(--fs-xs);line-height:1.55}
+.part-ul b{display:block}
+.st-end{border-color:var(--border);background:var(--bg-muted);color:var(--text-2)}
+.st.mini-st{padding:0 6px;border-width:1px}
+.rule-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.55}
+.rule-ul li{padding:8px 10px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg-canvas)}
+.rule-ul .ps{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.kv{margin-top:var(--s2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px var(--s3);font-size:var(--fs-xs)}
+.kv dt{color:var(--text-2)}
+.kv dd{text-align:right;font-weight:600}
+.stage-notice{margin-top:var(--s3)}
+.co-ul{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:0 var(--s5)}
+.co-ul li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--s2);padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);line-height:1.5}
+.co-ul .no{font-size:var(--fs-xs);color:var(--text-2);line-height:1.75}
+.touch-li{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-xs);line-height:1.5}
+.touch-li li{padding:6px 8px;border:1px solid var(--border);border-radius:var(--r-md)}
+@media (max-width:480px){
+  .seg button{flex:1 1 auto;padding:0 2px;font-size:var(--fs-xs)}
+  .seg button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary)}
+  .seg button[aria-pressed="true"]::before{display:none}
+}
+@media (max-width:900px){.plan-ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){
+  .plan-ul li{grid-template-columns:minmax(0,1fr) auto}
+  .plan-ul li>span:nth-child(2){grid-column:1/-1;grid-row:2}
+  .mg-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:1025px){.map-grid.wide{grid-template-columns:minmax(0,1fr)}.map-grid.wide .list-card{grid-row:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#map-sec">지도로 바로 가기</a>
+<header class="top">
+  <div class="wrap">
+    <div class="back">
+      <div class="back-links">
+        <a href="../bluespot.html#industry">← BI Enterprise 산업 분석 목록</a>
+        <a class="pdf-pill" href="https://mju-bilab.github.io/files/industry/industry-10.pdf" target="_blank" rel="noopener"><b>10호 조선·해운 보고서 (PDF) ↗</b></a>
+        <a href="./k-food.html">9호 식품·K-푸드 편 ↗</a>
+        <a href="./pharma-bio.html">8호 제약·바이오 편 ↗</a>
+        <a href="./k-beauty.html">7호 화장품·K-뷰티 편 ↗</a>
+        <a href="./battery-ess.html">6호 2차전지·ESS 편 ↗</a>
+        <a href="./defense-aerospace.html">5호 방산·우주항공 편 ↗</a>
+        <a href="./humanoid-robot.html">4호 휴머노이드 편 ↗</a>
+        <a href="./ai-infra.html">3호 AI 인프라 편 ↗</a>
+        <a href="./semiconductor.html">2호 반도체 편 ↗</a>
+        <a href="./automotive.html">1호 자동차 편 ↗</a>
+      </div>
+      <button type="button" class="btn" id="themeToggle">화면 테마 전환</button>
+    </div>
+    <h1>조선·해운 산업 지도: 가치사슬과 정책 변수</h1>
+    <p class="lead">엔진에서 항만까지 다섯 단계를 잇는 지도입니다. 만든 것과 배가 어디로 가는지 그렸습니다. 단계마다 하는 일, 공시에서 먼저 볼 곳과 알 수 없는 것을 보여 줍니다.</p>
+    <p class="warn-strip top-notice" id="topNotice">산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사를 추천하거나 평가하지 않습니다. 수주잔고와 운임지수는 앞으로의 이익을 뜻하지 않습니다.</p>
+    <div class="meta">
+      <span>공시·통계·제도 기준일 <b>2026년 12월 26일</b></span>
+      <span>근거 보고서 <b>BIE-RPT-2026-041</b></span>
+      <span>무료 · 광고 없음</span>
+    </div>
+    <nav class="pagenav" aria-label="페이지 안 이동">
+      <a href="#map-sec">산업 지도</a>
+      <a href="#stats">통계</a>
+      <a href="#schedule">제도 표</a>
+      <a href="#reading">공시 읽기 주의</a>
+      <a href="#glossary">용어 풀이</a>
+      <a href="#notice">고지와 한계</a>
+      <a href="#sources">출처</a>
+    </nav>
+  </div>
+</header>
+
+<div class="viewbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="보기 전환">
+      <button type="button" id="btnBase" aria-pressed="true">기준 지도</button>
+      <button type="button" id="btnScen" aria-pressed="false">조건 보기</button>
+      <button type="button" id="btnProfit" aria-pressed="false">이익률</button>
+      <button type="button" id="btnList" aria-pressed="false">회사 목록</button>
+    </div>
+    <div class="now" id="nowLine" role="status"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map-sec">
+    <h2 class="sr">산업 지도</h2>
+    <div class="picker" id="scenPicker" hidden>
+      <p class="warn-strip" id="scenNotice">산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사를 추천하거나 평가하지 않습니다. 수주잔고와 운임지수는 앞으로의 이익을 뜻하지 않습니다.</p>
+      <h3>조건 고르기</h3>
+      <p class="hint">조건과 갈림길을 고르면 닿는 단계가 지도에 나타나고, 설명 칸에 근거와 적용 범위가 나옵니다. 이 보기에서는 회사 이름과 이익률을 싣지 않습니다. 제도의 상태는 2026년 12월 26일 기준입니다. '가정'은 법령이나 제안이 아니라 눈길이 놓아 본 조건이라는 뜻입니다. 앞으로 어느 쪽으로 갈지는 말하지 않습니다.</p>
+      <fieldset><legend>조건 8개</legend><div class="pk-grid" id="scenOptions"></div></fieldset>
+      <fieldset><legend id="branchLegend"></legend><div class="br-list" id="branchOptions"></div></fieldset>
+      <button type="button" class="btn only-narrow" id="toDetail">설명 보기 ↓</button>
+    </div>
+
+    <div class="map-grid" id="mapGrid">
+      <div class="map-card" id="mapCard">
+        <div class="map-note" id="mapNote"></div>
+        <div class="warn-strip" id="judgeNote" hidden></div>
+        <div class="legend-bar" id="legendBar"></div>
+        <div id="svgMount"></div>
+      </div>
+      <aside class="detail-card" id="detailCard" aria-label="고른 단계 또는 조건 설명"></aside>
+      <div class="list-card" id="listCard"></div>
+    </div>
+    <p class="fine" id="awayNote" style="margin-top:var(--s3)" hidden>통계, 제도 표, 용어 풀이, 출처는 이 보기에 싣지 않았습니다. 위의 '기준 지도'를 누르면 나옵니다.</p>
+  </section>
+
+  <section id="stats" data-away>
+    <h2>통계로 보는 선박 수출과 항만</h2>
+    <p class="sec-lead">숫자마다 기관, 기간, 단위와 출처 주소를 적었습니다. 재는 것이 서로 달라 하나로 다른 하나를 설명하지 않습니다.</p>
+    <div class="card stat-chart" id="exportChart"></div>
+    <h3 class="sub-h">해운, 항만, 일하는 사람</h3>
+    <p class="sec-lead">줄마다 재는 것, 단위, 기간이 다릅니다. 서로 더하거나 견주지 않습니다.</p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="통계 표, 좌우로 스크롤"><table class="tbl stat-tbl" id="statTbl"></table></div>
+  </section>
+
+  <section id="schedule" data-away>
+    <h2>제도 10개와 톤세, 부분별 상태</h2>
+    <p class="sec-lead">제도의 상태는 2026년 12월 26일 기준입니다. 제도마다 부분별로 상태를 적었습니다. 제도 10개 가운데 모든 부분이 시행 중인 것은 2개입니다(7번, 8번). 닿는다는 것은 그 단계의 회사가 확인할 일이 있다는 뜻이며, 이익이 늘거나 준다는 뜻이 아닙니다.</p>
+    <h3 class="sub-h">앞으로의 일정</h3>
+    <p class="sec-lead">상태는 제도 전체가 아니라 그 일의 상태입니다. 적힌 날짜가 지난 뒤에 읽는다면 달라졌는지 먼저 확인해 주세요.</p>
+    <div class="card plan-card"><ul class="plan-ul" id="planList"></ul></div>
+    <h3 class="sub-h">제도 표</h3>
+    <div class="fbar" id="ruleFilters" role="group" aria-label="제도 영역 거르기"></div>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="제도 표, 좌우로 스크롤"><table class="tbl" id="ruleTbl"></table></div>
+  </section>
+
+  <section id="reading" data-away>
+    <h2>공시 읽기 주의</h2>
+    <p class="sec-lead">수주, 매출, 수출은 세는 때와 단위가 다릅니다. 무엇을 센 숫자인지 먼저 봅니다.</p>
+    <div class="read-grid" id="readGrid"></div>
+  </section>
+
+  <section id="glossary" data-away>
+    <h2>용어 풀이</h2>
+    <p class="sec-lead">GT, DWT, CGT, TEU는 재는 것이 달라 서로 더하거나 바꿔 쓸 수 없습니다.</p>
+    <dl class="gloss-grid">
+      <div class="gloss-item"><dt>GT(총톤수)</dt><dd>배 안쪽 공간의 크기. 이름에 톤이 있지만 무게가 아닙니다.</dd></div>
+      <div class="gloss-item"><dt>DWT(재화중량톤수)</dt><dd>배에 실을 수 있는 무게. 배 자체의 무게가 아닙니다.</dd></div>
+      <div class="gloss-item"><dt>CGT(표준선환산톤수)</dt><dd>배를 짓는 일의 양. 같은 GT라도 만들기 어려운 배가 더 큽니다.</dd></div>
+      <div class="gloss-item"><dt>TEU</dt><dd>길이 20피트 컨테이너로 환산한 수. 40피트 하나는 2TEU입니다. 무게를 말하지 않습니다.</dd></div>
+      <div class="gloss-item"><dt>톤(물동량)</dt><dd>항만이 다룬 짐의 양. GT, DWT의 톤과 뜻이 다릅니다.</dd></div>
+      <div class="gloss-item"><dt>수주</dt><dd>배를 지어 달라는 계약을 맺은 것. 금액은 계약한 값입니다.</dd></div>
+      <div class="gloss-item"><dt>수주잔고</dt><dd>아직 넘기지 않은 계약입니다. 취소되거나 바뀔 수 있습니다.</dd></div>
+      <div class="gloss-item"><dt>계약자산</dt><dd>지은 만큼 매출로 잡았지만 아직 청구하지 않은 금액</dd></div>
+      <div class="gloss-item"><dt>계약부채</dt><dd>일하기 전에 먼저 받은 금액</dd></div>
+      <div class="gloss-item"><dt>공사손실충당부채</dt><dd>손해가 예상되는 계약의 손실을 미리 잡아 둔 금액</dd></div>
+      <div class="gloss-item"><dt>후판</dt><dd>두꺼운 철판. 배를 만드는 재료입니다.</dd></div>
+      <div class="gloss-item"><dt>용선료</dt><dd>배를 빌리는 값</dd></div>
+      <div class="gloss-item"><dt>화주</dt><dd>짐을 맡긴 쪽</dd></div>
+      <div class="gloss-item"><dt>환적</dt><dd>다른 배로 갈아 싣는 것. 국내 육상 운송으로 이어지지 않습니다.</dd></div>
+      <div class="gloss-item"><dt>KCCI</dt><dd>부산항에서 나가는 13개 항로의 컨테이너 운임을 묶은 주간 지수. 운임의 움직임을 나타낸 지수이며 회사의 매출이나 이익이 아닙니다.</dd></div>
+      <div class="gloss-item"><dt>온실가스 집약도</dt><dd>쓴 에너지 한 단위에 나오는 온실가스의 양</dd></div>
+      <div class="gloss-item"><dt>평형수</dt><dd>배의 균형을 잡으려고 싣는 물</dd></div>
+      <div class="gloss-item"><dt>시행 중</dt><dd>기준일에 이미 적용되는 것</dd></div>
+      <div class="gloss-item"><dt>시행 예정</dt><dd>날짜가 정해졌고 기준일에 아직 오지 않은 것. 국제 규칙의 '발효 예상'도 여기에 적었습니다.</dd></div>
+      <div class="gloss-item"><dt>유예·중단</dt><dd>정한 날까지 멈추기로 한 것</dd></div>
+      <div class="gloss-item"><dt>제안·계획</dt><dd>논의하거나 의견을 듣는 중인 안, 정부가 하겠다고 밝힌 것. 내용과 날짜가 바뀔 수 있습니다.</dd></div>
+      <div class="gloss-item"><dt>공포, 결정함</dt><dd>법이나 조치를 정해 알린 것</dd></div>
+      <div class="gloss-item"><dt>기한 지남</dt><dd>기준일 전에 끝난 기한</dd></div>
+      <div class="gloss-item"><dt>정해지지 않음</dt><dd>기준일에 정한 것이 없는 것</dd></div>
+    </dl>
+  </section>
+
+  <section id="notice">
+    <h2>고지와 한계</h2>
+    <h3 class="sub-h" style="margin-top:var(--s3)">알려 드립니다</h3>
+    <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="noticeList"></ul></div>
+    <div data-away>
+      <h3 class="sub-h">읽은 범위와 한계</h3>
+      <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="limitList"></ul></div>
+    </div>
+  </section>
+
+  <section id="sources" data-away>
+    <h2>출처</h2>
+    <p class="sec-lead">조회일은 2026년 12월 26일이고, 연방관보의 2025년 문서 세 건만 2026년 12월 27일입니다. 보도자료는 기관과 발표일을 적고 숫자만 옮겼으며, 표와 그림은 새로 그렸습니다. 공시 주소에는 링크를 걸지 않았습니다. 전체 출처와 자료 제목은 보고서(BIE-RPT-2026-041) 31쪽에 있습니다.</p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="출처 표, 좌우로 스크롤"><table class="tbl" id="sourceTbl"></table></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footerLine"></div>
+</footer>
+
+<script>
+const BASE = {"industry":"shipbuilding-shipping","issue":10,"title":"조선·해운 산업 지도: 가치사슬과 정책 변수","version":"v1.0.0","as_of":"2026-12-26","report_no":"BIE-RPT-2026-041","doc_no":"없음","report_pdf":"https://mju-bilab.github.io/files/industry/industry-10.pdf","imo":"눈길이 요약·번역했습니다. 이 번역은 국제해사기구(IMO)가 만들지 않았으며, IMO는 번역의 내용과 정확성에 책임을 지지 않습니다.","stages":[{"id":"s1","num":1,"name":"엔진·추진","short":"엔진과 프로펠러","when":"엔진을 조선소에 넘길 때","extra_title":"","extra":[],"page":11,"role":"배를 움직이는 엔진과 추진 장치를 만듭니다.","buys":"쇳물로 만든 큰 부품, 강재, 전자 제어 장치","sells":"선박용 엔진, 엔진 부품, 프로펠러와 축","earn":"조선소가 배를 지을 때 엔진을 주문합니다. 엔진 설계를 가진 외국 회사에 기술료를 내고 만드는 경우가 있습니다.","moves":"조선소의 건조 일정, 연료 규칙, 강재 값","unknown":"연료 종류별 산업 전체 매출은 공공 자료에서 찾지 못했습니다.","first":["수주잔고와 납품 시기","연료 종류별 제품","원재료 매입액","기술료와 연구개발비"],"how":"엔진은 주문을 받고 만들어 조선소에 넘깁니다. 수주잔고를 보면 앞으로 넘길 일이 남아 있는지 알 수 있지만 이익은 알 수 없습니다. 새 엔진과 부품·정비 매출이 나뉘어 있는지도 봅니다.","ask":"어떤 연료를 쓰는 엔진인가? 기술료를 내는가?","notices":["수주잔고: 아직 넘기지 않은 계약입니다. 취소되거나 바뀔 수 있습니다."]},{"id":"s2","num":2,"name":"기자재·선박 서비스","short":"배관, 갑판·전기 장비, 수리","when":"장비를 넘기거나 수리를 마칠 때","extra_title":"","extra":[],"page":12,"role":"엔진을 뺀 배의 장비와 부품을 만들고, 다니는 배를 고치고 관리합니다.","buys":"강관, 스테인리스, 단열재, 전자 부품, 작업 인력","sells":"배관 이음쇠, 밸브, 보냉재, 갑판과 선실 장비, 전기와 항해 장비, 수리와 개조, 부품 공급, 선박 관리","earn":"장비는 조선소나 다른 기자재 회사에 납품합니다. 수리와 관리는 다니는 배를 가진 회사에서 주문을 받습니다. 두 일은 주문이 들어오는 때가 다릅니다.","moves":"배의 종류, 건조 일정, 원재료 값, 다니는 배의 수와 나이","unknown":"같은 부품을 발전소나 석유화학 공장에도 파는 회사가 있어 선박용 몫은 공시를 봐야 압니다. 수리와 서비스만 따로 센 산업 통계는 찾지 못했습니다.","first":["선박용 매출 비중","큰 거래처 비중","제품 매출과 서비스 매출의 구분","원재료 값 추이와 재고자산"],"how":"새 배에 다는 장비와 다니는 배의 수리는 주문이 들어오는 때가 다릅니다. 한 회사가 둘 다 하면 매출을 나눠 봅니다. 발전소나 공장에 파는 몫이 섞여 있는지도 확인합니다.","ask":"배에 쓰는 제품이 매출의 얼마인가? 서비스 매출은 따로 적는가?","notices":[]},{"id":"s3","num":3,"name":"선체 블록·구조물","short":"선체 덩어리와 구조물","when":"블록을 조선소에 넘길 때","extra_title":"","extra":[],"page":13,"role":"배의 몸통을 나눈 큰 덩어리와 구조물을 만듭니다.","buys":"두꺼운 철판(후판), 용접 재료, 도료","sells":"선체 블록, 상부 구조물, 선박용 탱크","earn":"조선소가 철판을 대 주고 만드는 일만 맡기는 경우와 재료까지 회사가 사는 경우가 있습니다. 두 경우는 매출의 크기가 다릅니다.","moves":"조선소의 외주 물량, 인건비, 임금 지급 제도","unknown":"비상장 협력업체가 많아 상장사만으로 단계 전체를 볼 수 없습니다.","first":["재료를 받아 만드는지(사급), 사서 만드는지","외주비와 인건비","큰 거래처 비중","설비 가동률"],"how":"철판을 받아서 만들면 매출에 재료 값이 빠지고, 사서 만들면 들어갑니다. 같은 일을 해도 이익률의 분모가 달라집니다. 이익률을 견주기 전에 이 구분부터 봅니다.","ask":"철판을 받아서 만드는가, 사서 만드는가?","notices":[]},{"id":"s4","num":4,"name":"선박 건조","short":"설계하고 지어서 넘김","when":"배를 짓는 동안 나눠서","extra_title":"배 한 척을 짓는 순서","extra":["주문","설계","강재 절단","블록 조립","물에 띄우기","시운전","인도"],"page":14,"role":"배를 설계하고 지어서 넘깁니다.","buys":"후판(두꺼운 철판), 엔진, 기자재, 블록, 외주 작업","sells":"컨테이너선, 가스선, 탱커, 해양플랜트, 군함","earn":"계약을 맺고 여러 해에 걸쳐 짓습니다. 대금은 나눠 받고, 매출은 짓는 동안 진행률에 따라 잡는 일이 많습니다.","moves":"환율, 후판 값, 인건비, 건조 일정","unknown":"산업 전체의 수주와 수주잔량은 이용 조건이 분명한 공공 자료를 찾지 못해 싣지 않습니다.","first":["수주잔고와 기준일","계약자산(지은 만큼 매출로 잡았지만 아직 청구하지 않은 금액)","계약부채(일하기 전에 먼저 받은 금액)","공사손실충당부채(손해가 예상되는 계약의 손실을 미리 잡아 둔 금액)","파생상품(환율 같은 값을 미리 정해 두는 계약 등)과 환율"],"how":"진행률은 회사가 어림한 총비용으로 셈합니다. 어림이 바뀌면 한 해의 이익이 크게 달라집니다. 계약자산이 커졌는지, 공사손실충당부채가 새로 생겼는지 함께 봅니다.","ask":"짓는 데 들 비용의 예상이 바뀌면 어느 계정에 나타나는가?","notices":["군함과 잠수함 매출이 들어 있습니다. 성능이나 사업 전망은 다루지 않습니다.","수주잔고: 아직 넘기지 않은 계약입니다. 취소되거나 바뀔 수 있습니다."]},{"id":"s5","num":5,"name":"해운·항만 물류","short":"나르고, 내리고, 보관함","when":"짐을 나르거나 내릴 때","extra_title":"나르는 배와 항만에서 하는 일","extra":["컨테이너선, 벌크선, 탱커","부두에 내림","보관","다음 길로"],"page":15,"role":"배로 화물과 사람을 나르고, 항만에서 짐을 내려 보관하고 다음 길로 넘깁니다.","buys":"배, 빌린 배, 연료, 선원, 부두 사용 권리, 하역 장비, 창고","sells":"화물과 여객 운송, 배 빌려주기, 하역, 터미널 운영, 보관, 해상 화물 주선","earn":"정해진 날에 정해진 항로를 도는 정기선과, 화물이 있을 때 계약해 다니는 부정기선이 있습니다. 하역은 처리한 양에 따라 요금을 받고, 주선은 해운 회사의 운임을 사서 화주(짐을 맡긴 쪽)에게 팝니다.","moves":"운임, 연료 값, 환율, 환경 규칙, 항만 물동량과 환적(다른 배로 갈아 싣는 것)","unknown":"국적 선대의 크기는 이용 조건과 원출처가 분명한 값을 확인하지 못했습니다. 터미널별 값은 운영 회사가 드러나므로 싣지 않습니다.","first":["배 종류별 매출","운임 계약 기간","리스부채(빌려 쓰는 배와 설비에 앞으로 낼 돈)","연료비","용선료(배를 빌리는 값)","하역과 주선의 매출 구분"],"how":"배로 나르는 회사와 짐을 내리는 회사가 한 단계에 있습니다. 나르는 회사는 운임이, 짐을 내리는 회사는 처리한 양이 매출을 정합니다. 배를 가졌는지 빌렸는지에 따라 비용이 잡히는 항목도 다릅니다.","ask":"배를 가졌는가, 빌렸는가? 운임을 받는가, 하역료를 받는가?","notices":[]}],"margin":{"head":"단계의 중앙값은 목록에 있는 회사 하나하나의 이익률이 아닙니다.","count":34,"total":[{"year":"2023","sales":"50조 9,420억 원","median":"7.2%"},{"year":"2024","sales":"64조 2,437억 원","median":"9.9%"},{"year":"2025","sales":"70조 5,768억 원","median":"10.5%"}],"total_note":"표본 34곳의 사업 전체를 더한 값이라 조선·해운이 아닌 사업도 들어 있고, 국내 조선·해운업 전체의 값이 아닙니다.","loss":"34곳 가운데 2025년에 영업손실을 낸 회사는 5곳입니다.","few":"회사가 적어 한 곳의 값이 바뀌어도 중앙값이 크게 달라질 수 있습니다. 다른 단계와 견주지 않습니다. 단계별로는 중앙값만 싣기로 정했습니다.","how":["영업이익률은 영업이익을 매출로 나눈 값입니다. 한 해의 결과이며 다음 해의 값을 알려 주지 않습니다. 한 번 생긴 비용이나 이익이 들어 있을 수 있습니다.","중앙값은 회사를 이익률 순서로 세웠을 때 가운데 값입니다. 큰 회사 하나에 끌려가지 않지만, 회사가 적으면 한 곳만 바뀌어도 크게 달라집니다.","단계마다 회사 수와 일이 달라 단계끼리 견주거나 순서를 매기지 않습니다."],"stages":{"s1":{"count":5,"years":[{"year":"2023","median":"7%"},{"year":"2024","median":"11%"},{"year":"2025","median":"12%"}],"note":""},"s2":{"count":10,"years":[{"year":"2023","median":"3%"},{"year":"2024","median":"6%"},{"year":"2025","median":"6%"}],"note":""},"s3":{"count":5,"years":[{"year":"2023","median":"8%"},{"year":"2024","median":"10%"},{"year":"2025","median":"12%"}],"note":""},"s4":{"count":5,"years":[{"year":"2023","median":"3%"},{"year":"2024","median":"5%"},{"year":"2025","median":"9%"}],"note":"국내 조선업 전체가 아닙니다. 선박 건조 단계의 세 해는 같은 범위의 비교가 아닐 수 있습니다. 군함과 잠수함 매출이 들어 있습니다. 성능이나 사업 전망은 다루지 않습니다."},"s5":{"count":9,"years":[{"year":"2023","median":"15%"},{"year":"2024","median":"19%"},{"year":"2025","median":"13%"}],"note":""}}},"companies":[{"stage":"s2","name":"HD현대마린솔루션","receipt":"20260316001512","fix":""},{"stage":"s1","name":"HD현대마린엔진","receipt":"20260316001327","fix":""},{"stage":"s4","name":"HD현대중공업","receipt":"20260320000859","fix":""},{"stage":"s5","name":"HMM","receipt":"20260318001444","fix":""},{"stage":"s5","name":"KSS해운","receipt":"20260318001401","fix":""},{"stage":"s2","name":"KS인더스트리","receipt":"20260622000085","fix":"정"},{"stage":"s4","name":"SK오션플랜트","receipt":"20260323000486","fix":""},{"stage":"s5","name":"STX그린로지스","receipt":"20260319000949","fix":""},{"stage":"s2","name":"대양전기공업","receipt":"20260323001662","fix":""},{"stage":"s4","name":"대한조선","receipt":"20260323000620","fix":""},{"stage":"s5","name":"대한해운","receipt":"20260320001138","fix":""},{"stage":"s5","name":"동방","receipt":"20260319001296","fix":""},{"stage":"s2","name":"동성케미컬","receipt":"20260318001381","fix":""},{"stage":"s4","name":"삼성중공업","receipt":"20260312001037","fix":""},{"stage":"s2","name":"삼영이엔씨","receipt":"20260324000001","fix":""},{"stage":"s5","name":"선광","receipt":"20260529000793","fix":"정"},{"stage":"s3","name":"세진중공업","receipt":"20260323001183","fix":""},{"stage":"s1","name":"에스앤더블류","receipt":"20260320000704","fix":""},{"stage":"s2","name":"에스엔시스","receipt":"20260320000971","fix":""},{"stage":"s2","name":"엔케이","receipt":"20260323001528","fix":""},{"stage":"s3","name":"오리엔탈정공","receipt":"20260316000206","fix":""},{"stage":"s5","name":"와이엔텍","receipt":"20260320000662","fix":""},{"stage":"s2","name":"인텔리안테크","receipt":"20260320001337","fix":""},{"stage":"s1","name":"인화정공","receipt":"20260407001497","fix":"정"},{"stage":"s3","name":"제일테크노스","receipt":"20260320000688","fix":""},{"stage":"s3","name":"중앙오션","receipt":"20260324000120","fix":""},{"stage":"s1","name":"케이에스피","receipt":"20260312000684","fix":""},{"stage":"s2","name":"티엠씨","receipt":"20260318000642","fix":""},{"stage":"s5","name":"팬오션","receipt":"20260319001097","fix":""},{"stage":"s2","name":"한라IMS","receipt":"20260318000522","fix":""},{"stage":"s1","name":"한화엔진","receipt":"20260318000939","fix":""},{"stage":"s4","name":"한화오션","receipt":"20260317000644","fix":"정"},{"stage":"s3","name":"현대힘스","receipt":"20260318000236","fix":""},{"stage":"s5","name":"흥아해운","receipt":"20260318000745","fix":""}],"list_note":"회사 이름은 산업 구조를 설명하는 예시로 가나다순으로 적었고, 추천이나 평가가 아닙니다.","links":[{"id":"L1","from":"s1","to":"s4","kind":"goods","label":"엔진","head":"① → ④ 엔진","desc":"①②③이 만든 것이 ④로 모이고, ④가 넘긴 배가 ⑤로 갑니다."},{"id":"L2","from":"s2","to":"s4","kind":"goods","label":"기자재","head":"② → ④ 기자재","desc":"①②③이 만든 것이 ④로 모이고, ④가 넘긴 배가 ⑤로 갑니다."},{"id":"L3","from":"s3","to":"s4","kind":"goods","label":"블록","head":"③ → ④ 블록","desc":"①②③이 만든 것이 ④로 모이고, ④가 넘긴 배가 ⑤로 갑니다."},{"id":"L4","from":"s4","to":"s5","kind":"goods","label":"배를 넘김","head":"④ → ⑤ 배를 넘김","desc":"①②③이 만든 것이 ④로 모이고, ④가 넘긴 배가 ⑤로 갑니다."},{"id":"L5","from":"s5","to":"s2","kind":"service","label":"다니는 배의 수리와 부품 주문","head":"⑤ → ② 수리와 부품 주문","desc":"다니는 배의 수리와 부품 주문은 ⑤에서 ②로 돌아옵니다."}],"stats":{"title":"선박 수출 (억 달러, 산업통상부, 통관 기준)","bars":[["2021","229.9"],["2022","181.8"],["2023","217.9"],["2024","256.4"],["2025","318.2"]],"bar_sources":["exp22","exp23","exp24","exp25","exp11"],"bar_note":"배, 해양플랜트, 선박용 부품을 합한 값이며 막대는 0에서 시작합니다. 2025년은 한 해 전보다 24.1% 늘었습니다(증감률은 눈길이 계산). 금액이라 배 값이 오르거나 비싼 배가 많아도 커집니다. 배의 수나 그해에 받은 주문을 말하지 않습니다.","rows":[{"name":"수상운송업 매출","value":"52.1조 원 (잠정)","org":"국가데이터처","period":"2025년 연간, 2026-12-22 발표","note":"국내 수상운송업 기업 전체를 조사한 값이고 상장사 합계가 아닙니다. 2021년 46.5조 원, 2022년 63.4조 원, 2023년 44.2조 원, 2024년 52.0조 원이었습니다.","sources":["sea25"]},{"name":"항만 화물","value":"15억 7,101만 톤 (잠정)","org":"해양수산부","period":"2025년 연간, 2026-01-29 발표","note":"톤으로 센 값입니다. 한 해 전 15억 8,565만 톤보다 0.9% 적었습니다(증감률은 눈길이 계산). 선박 수출과는 원인과 결과가 아닙니다.","sources":["port25"]},{"name":"컨테이너","value":"3,211만 TEU (잠정)","org":"해양수산부","period":"2025년 연간, 2026-01-29 발표","note":"TEU는 20피트 컨테이너로 환산한 수입니다. 한 해 전 3,174만 TEU보다 1.2% 많았고(증감률은 눈길이 계산), 해양수산부는 지금까지 가장 많은 양이라고 밝혔습니다. 톤으로 센 항만 화물과 더하거나 바꿔 쓸 수 없습니다.","sources":["port25"]},{"name":"환적 컨테이너","value":"1,441만 TEU (잠정)","org":"해양수산부","period":"2025년 연간, 2026-01-29 발표","note":"컨테이너에 들어 있는 값입니다. 다른 배로 갈아 싣는 화물이며 국내 육상 운송으로 이어지지 않습니다. 그래서 항만의 처리량을 한국 무역의 크기로 읽지 않습니다.","sources":["port25"]},{"name":"항만 화물, 석 달","value":"4억 691만 톤 (잠정)","org":"해양수산부","period":"2026년 3분기, 2026-10-29 발표","note":"한 해 전 같은 분기보다 1.4% 늘었습니다(해양수산부 발표값). 석 달의 값으로 한 해를 말하지 않습니다.","sources":["port26q3"]},{"name":"컨테이너 운임지수 KCCI","value":"2025년 12월 22일 1,806 / 2026년 12월 21일 4,508","org":"한국해양진흥공사","period":"두 날짜, 2026-12-26 조회","note":"운임의 움직임을 나타낸 지수이며 회사의 매출이나 이익이 아닙니다. 부산항에서 나가는 13개 항로의 컨테이너 운임을 묶은 주간 지수입니다. 두 날짜만 견준 값이며, 왜 바뀌었는지는 이 지수로 알 수 없습니다.","sources":["kcci"]},{"name":"원/달러 환율 월평균","value":"2025년 11월 1,457.8원 / 2026년 6월 1,527.3원 / 2026년 11월 1,340.6원","org":"산업통상부","period":"세 시점, 2026-12-01 발표","note":"세 시점의 월평균입니다. 사이의 달은 생략했고 앞으로의 환율을 말하지 않습니다.","sources":["exp11"]},{"name":"조선 업종 고용보험 가입자","value":"12만 명","org":"한국고용정보원","period":"2026년 상반기, 2026-08-19 발표","note":"고용보험에 들지 않은 사람은 빠집니다. 한 해 전 같은 기간보다 2.9% 많았습니다(한국고용정보원 발표값). 아래 두 통계와 세는 범위가 달라 더하지 않습니다.","sources":["job26"]},{"name":"수상운송업 종사자","value":"2만 6,003명 (잠정)","org":"국가데이터처","period":"2025년, 2026-12-22 발표","note":"국내 수상운송업 기업에서 일하는 사람입니다. 선원 통계와 범위가 다릅니다.","sources":["sea25"]},{"name":"취업 선원","value":"6만 543명","org":"해양수산부","period":"2025년 말, 2026-07-05 발표","note":"배에서 일하는 선원이며 어선을 포함합니다. 화물을 나르는 해운업만의 수가 아닙니다.","sources":["crew25"]}]},"reading_notes":[{"title":"수주, 매출, 수출이 잡히는 때","text":"배는 주문하고 몇 해 뒤에 넘깁니다. 수주는 계약한 때, 매출은 짓는 동안, 수출은 통관한 때 잡힙니다. 같은 배가 세 통계에 서로 다른 해로 나옵니다.","where":"계약한 날, 진행률, 넘기는 때 (18쪽)"},{"title":"수주잔고","text":"아직 넘기지 않은 계약입니다. 취소되거나 바뀔 수 있습니다. 수주잔고가 크면 앞으로 할 일이 남아 있다는 뜻이지만, 앞으로의 매출이나 이익을 뜻하지 않습니다. 표본 34곳 가운데 사업보고서에 원화 금액으로 된 수주잔고 표가 있고 조선·해운 사업분이 들어 있는 회사는 22곳, 그렇지 않은 회사는 12곳입니다.","where":"기준일, 통화, 들어 있는 사업, 남은 몫, 넘기는 때, 바뀔 가능성 (20쪽)"},{"title":"진행률과 총비용","text":"진행률은 회사가 어림한 총비용으로 셈합니다. 어림이 바뀌면 한 해의 이익이 크게 달라집니다.","where":"계약자산, 계약부채, 공사손실충당부채 (14쪽, 19쪽)"},{"title":"재료를 받는지, 사는지","text":"철판을 받아서 만들면 매출에 재료 값이 빠지고, 사서 만들면 들어갑니다. 같은 일을 해도 매출의 크기가 다릅니다.","where":"재료를 받아 만드는지(사급), 사서 만드는지 (13쪽)"},{"title":"운임지수와 해운 회사의 매출","text":"지수가 올랐다고 해운 회사의 매출이 같은 만큼 늘지는 않습니다. 기간을 두고 맺은 계약은 바로 바뀌지 않고, 컨테이너가 아닌 배는 다른 시장입니다.","where":"운임 계약 기간, 배 종류별 매출 (21쪽)"},{"title":"나르는 회사와 내리는 회사","text":"나르는 회사는 운임이, 짐을 내리는 회사는 처리한 양이 매출을 정합니다. 배를 가졌는지 빌렸는지에 따라 비용이 잡히는 항목도 다릅니다.","where":"하역과 주선의 매출 구분, 용선료, 리스부채 (15쪽, 22쪽)"}],"notices":["산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사를 추천하거나 평가하지 않습니다. 수주잔고와 운임지수는 앞으로의 이익을 뜻하지 않습니다.","투자 조언이 아닙니다. 이 자료는 공개된 자료로 조선·해운 산업의 구조를 설명하는 공부용 자료입니다. 특정 금융투자상품을 사거나 팔라고 권하지 않으며 투자 판단에 관한 조언을 하지 않습니다. 회사 이름은 산업 구조를 설명하는 예시로 가나다순으로 적었고, 추천이나 평가가 아닙니다. 수주잔고와 운임지수는 앞으로의 매출이나 이익을 뜻하지 않습니다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있으며 원금 손실이 생길 수 있습니다.","수치는 적힌 기준일과 출처의 값이며 나중에 달라질 수 있습니다. 수주, 건조, 인도, 수출은 세는 때와 단위가 달라 서로 더하거나 바꿔 쓰지 않았습니다. 공시 수치는 공시를 제출한 회사가 작성했고, 중앙값과 비율 같은 계산값은 눈길이 계산했습니다. 정부와 국제기구 자료는 자료마다 정해진 이용 조건에 따라 썼으며, 출처와 조건은 출처 표에 적었습니다. 외국어 자료는 눈길이 요약하고 번역했습니다. 표와 그림은 눈길이 새로 만들었습니다. 정부 기관, 국제기구, 회사는 이 자료의 작성이나 검토에 참여하지 않았습니다.","눈길이 요약·번역했습니다. 이 번역은 국제해사기구(IMO)가 만들지 않았으며, IMO는 번역의 내용과 정확성에 책임을 지지 않습니다.","군함과 잠수함은 공시와 정부가 공개한 자료의 범위에서만 다룹니다. 금융감독원은 공시의 정확성을 보장하지 않습니다.","이 자료는 무료이고 광고와 후원을 받지 않습니다.","사실 정정 문의: 홈페이지 Contact의 연구실 전자우편으로 알려 주세요."],"limits":["표본에 넣은 기준은 세 가지입니다. 2025년 매출에서 다섯 단계에 드는 사업이 절반을 넘을 것, 매출이 100억 원 이상일 것, 12월에 결산하고 원화로 적은 사업보고서가 있을 것.","표본은 국내 조선업 전체가 아닙니다. 이름이 익숙한 회사가 표본에 없을 수 있습니다.","단계의 흐름만 그렸습니다. 실제 항만과 조선소의 위치, 배가 다니는 길은 넣지 않았습니다.","제도의 날짜는 기준일에 확인한 것입니다. 시행 예정과 제안·계획은 바뀔 수 있습니다.","확인하지 못한 것: 산업 전체의 수주, 건조, 남은 일감, 국적 선대의 크기.","확인하지 못한 것: 임금구분지급제의 조선업 금액 기준이 공포됐는지.","확인하지 못한 것: 유럽연합 해운 연료 규정의 원문. 집행위원회 누리집의 설명으로 확인했습니다."],"sources":[{"id":"dart","name":"금융감독원 전자공시시스템(DART)과 Open DART","url":"","used":"표본 34곳의 2025 사업연도 사업보고서. 공시를 제출한 회사가 작성한 값","published":"조회 2026-12-26","type":"공시"},{"id":"exp22","name":"산업통상부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156545873","used":"선박 수출","published":"발표 2023-01-01, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"exp23","name":"산업통상부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156608689","used":"선박 수출","published":"발표 2024-01-01, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"exp24","name":"산업통상부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156668577","used":"선박 수출","published":"발표 2025-01-01, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"exp25","name":"산업통상부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737804","used":"선박 수출","published":"발표 2026-01-01, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"exp11","name":"산업통상부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791678","used":"선박 수출의 고친 값, 11월 선박 수출, 원/달러 환율 월평균","published":"발표 2026-12-01, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"sea25","name":"국가데이터처 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794908","used":"수상운송업 매출과 종사자","published":"발표 2026-12-22, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"port25","name":"해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156741955","used":"2024년과 2025년 항만 화물, 컨테이너, 환적","published":"발표 2026-01-29, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"port26q3","name":"해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787025","used":"2026년 3분기 항만 화물과 환적","published":"발표 2026-10-29, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"job26","name":"한국고용정보원 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774844","used":"조선 업종 고용보험 가입자","published":"발표 2026-08-19, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"crew25","name":"해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769554","used":"취업 선원","published":"발표 2026-07-05, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"kcci","name":"한국해양진흥공사 KCCI","url":"https://kobc.or.kr/ebz/shippinginfo/timeseries/gridList.do?mId=0304000000","used":"컨테이너 운임지수 두 날짜의 값","published":"조회 2026-12-26","type":"이용허락범위 제한 없음"},{"id":"r1-1","name":"연방관보 2026-22867, 91 FR 72608","url":"https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22867.htm","used":"제도 1번. 중단을 늘린 조치","published":"발표 2026-11-10, 조회 2026-12-26","type":"미국 연방정부 문서"},{"id":"r1-2","name":"연방관보 2025-06927, 90 FR 17114","url":"https://www.govinfo.gov/content/pkg/FR-2025-04-23/html/2025-06927.htm","used":"제도 1번. 조치 결정","published":"발표 2025-04-23, 조회 2026-12-27","type":"미국 연방정부 문서"},{"id":"r1-3","name":"연방관보 2025-19568, 90 FR 48320","url":"https://www.govinfo.gov/content/pkg/FR-2025-10-16/html/2025-19568.htm","used":"제도 1번. 조치 고침","published":"발표 2025-10-16, 조회 2026-12-27","type":"미국 연방정부 문서"},{"id":"r1-4","name":"연방관보 2025-19873, 90 FR 50947","url":"https://www.govinfo.gov/content/pkg/FR-2025-11-13/html/2025-19873.htm","used":"제도 1번. 1년 중단","published":"발표 2025-11-13, 조회 2026-12-27","type":"미국 연방정부 문서"},{"id":"r2-1","name":"유럽연합 집행위원회, 해운 부문 배출 줄이기","url":"https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector_en","used":"제도 2번. 눈길이 요약·번역","published":"조회 2026-12-26","type":"CC BY 4.0"},{"id":"r2-2","name":"유럽연합 집행위원회, 해운 배출권거래제 질문과 답","url":"https://climate.ec.europa.eu/areas-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en","used":"제도 2번. 눈길이 요약·번역","published":"조회 2026-12-26","type":"CC BY 4.0"},{"id":"r3-1","name":"유럽연합 집행위원회, FuelEU Maritime","url":"https://transport.ec.europa.eu/transport-modes/maritime/decarbonising-maritime-transport-fueleu-maritime_en","used":"제도 3번. 눈길이 요약·번역","published":"조회 2026-12-26","type":"CC BY 4.0"},{"id":"r3-2","name":"유럽연합 집행위원회, FuelEU Maritime 질문과 답","url":"https://transport.ec.europa.eu/transport-modes/maritime/decarbonising-maritime-transport-fueleu-maritime/questions-and-answers-regulation-eu-20231805-use-renewable-and-low-carbon-fuels-maritime-transport_en","used":"제도 3번. 눈길이 요약·번역","published":"조회 2026-12-26","type":"CC BY 4.0"},{"id":"r4-1","name":"국제해사기구 보도자료","url":"https://www.imo.org/en/mediacentre/pressbriefings/pages/mepc-85-imo-moves-towards-convergence-on-new-rules-to-cut-ship-emissions.aspx","used":"제도 4번. 2026년 12월 회의 결과. 눈길이 요약·번역했습니다. 이 번역은 국제해사기구(IMO)가 만들지 않았으며, IMO는 번역의 내용과 정확성에 책임을 지지 않습니다.","published":"발표 2026-12-04, 조회 2026-12-26","type":"IMO 누리집 조건(비상업, 출처 표시)"},{"id":"r5-1","name":"해운법","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291467&efYd=20261027","used":"제도 5번. 부칙 법률 제21825호","published":"조회 2026-12-26","type":"법령(저작권법 제7조)"},{"id":"r5-2","name":"해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156764651","used":"제도 5번. 공영항로","published":"발표 2026-06-01, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"r6-1","name":"근로기준법","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286771&efYd=20261210","used":"제도 6번. 부칙 법률 제21533호","published":"조회 2026-12-26","type":"법령(저작권법 제7조)"},{"id":"r6-2","name":"고용노동부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156774814","used":"제도 6번. 시행령안","published":"발표 2026-08-19, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"r7-1","name":"노동조합 및 노동관계조정법","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273667&efYd=20260310","used":"제도 7번. 제2조, 제3조","published":"조회 2026-12-26","type":"법령(저작권법 제7조)"},{"id":"r8-1","name":"항만운송사업법 시행령","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292679&efYd=20261215","used":"제도 8번. 부칙 대통령령 제36727호","published":"조회 2026-12-26","type":"법령(저작권법 제7조)"},{"id":"r8-2","name":"해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156782849","used":"제도 8번. 등록 기준과 특례","published":"발표 2026-09-22, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"r9-1","name":"녹색해운항로 구축 지원 특별법","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285163&efYd=20270401","used":"제도 9번. 법률 제21513호","published":"조회 2026-12-26","type":"법령(저작권법 제7조)"},{"id":"r9-2","name":"산업통상부·해양수산부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156775741","used":"제도 9번. 배 전환 지원 계획","published":"발표 2026-08-27, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"r10-1","name":"대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284615&efYd=20260618","used":"제도 10번. 법률 제21486호","published":"조회 2026-12-26","type":"법령(저작권법 제7조)"},{"id":"r10-2","name":"산업통상부 보도자료","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156768079","used":"제도 10번. 조선 협력투자","published":"발표 2026-06-25, 조회 2026-12-26","type":"공공누리 제1유형"},{"id":"r11-1","name":"조세특례제한법","url":"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284389&efYd=20260918","used":"톤세. 제104조의10","published":"조회 2026-12-26","type":"법령(저작권법 제7조)"}]};
+const RUL = {"as_of":"2026-12-26","report_as_of":"2026-12-26","count_note":"제도마다 부분별로 상태를 적었습니다. 제도 10개 가운데 모든 부분이 시행 중인 것은 2개입니다(7번, 8번).","rules":[{"id":"rule-1","num":1,"tag":"1","area":"미국","outside":true,"name":"미국의 중국 해운·조선 관련 항만 수수료","box":"미국 항만 수수료","page":24,"law":"무역법 301조, 연방관보 90 FR 17114, 90 FR 48320, 90 FR 50947, 91 FR 72608(문서번호 2026-22867)","summary":"미국은 2025년에 중국의 해운, 물류, 조선 정책을 이유로 항만 수수료를 정했습니다. 중국 회사가 가졌거나 운항하는 배, 중국에서 지은 배, 미국 밖에서 지은 자동차 운반선이 주요 대상입니다. 미국 무역대표부는 이 조치를 2027년 1월 9일까지 중단하기로 했습니다. 중단 기간에는 수수료를 낼 책임이 생기지 않습니다. 그 뒤를 어떻게 할지는 이 문서에 정해져 있지 않습니다.","note":"대상은 배의 소유, 지은 나라, 종류로 정해집니다. 한국 회사 모두가 대상이라는 뜻이 아닙니다. 끝나는 때는 미국 동부 시각이고, 한국 시각으로는 2027년 1월 10일 오후 1시 59분입니다. 그 뒤에는 새 문서가 나왔는지 연방관보에서 확인해야 합니다.","check":"연방관보의 새 문서, 회사 공시의 미국 항로와 배를 지은 나라","must":"2027년 1월 9일까지 중단하기로 했습니다(미국 동부 시각 오후 11시 59분). 그 뒤는 정해지지 않았습니다. 주요 대상은 중국 회사의 배, 중국에서 지은 배, 미국 밖에서 지은 자동차 운반선입니다. 한국 회사 모두가 대상이라는 뜻이 아닙니다.","imo":false,"parts":[{"short":"2027년 1월 9일까지","name":"항만 수수료와 일부 크레인 관세의 중단","status":"유예·중단","when":"미국 동부 시각 2027년 1월 9일 오후 11시 59분까지"},{"short":"그 뒤의 처리","name":"2027년 1월 10일부터의 처리","status":"정해지지 않음","when":""}],"dates":[{"date":"2025-04-17","label":"2025년 4월 17일","event":"조치 결정","state":"결정함"},{"date":"2025-10-16","label":"2025년 10월 16일","event":"조치 고침","state":"결정함"},{"date":"2025-11-10","label":"2025년 11월 10일","event":"1년 중단 시작","state":"유예·중단"},{"date":"2026-11-09","label":"2026년 11월 9일","event":"두 달 더 중단 시작","state":"유예·중단"},{"date":"2027-01-09","label":"2027년 1월 9일","event":"미국 항만 수수료 중단이 끝나는 날(동부 시각 오후 11시 59분)","state":"유예·중단"}],"touch":[{"stage":"s4","note":"지은 나라와 자동차 운반선 여부가 대상 조건에 들어 있습니다.","parts":[0,1]},{"stage":"s5","note":"중단이 끝난 뒤 다시 매기면 미국 항만에 들어가는 대상 배의 운항 회사가 수수료를 냅니다. 중국산 안벽 크레인 등에 매기는 관세도 같은 날까지 중단하기로 했습니다.","parts":[0,1]}],"touch_note":"","sources":["r1-1","r1-2","r1-3","r1-4"]},{"id":"rule-2","num":2,"tag":"2","area":"유럽연합","outside":true,"name":"유럽연합 배출권거래제의 해운 적용","box":"유럽연합 배출권거래제","page":25,"law":"지침 2003/87/EC와 규정 (EU) 2015/757","summary":"유럽연합 항구에 들어가는 5,000GT 이상 배는 깃발을 어느 나라에 두었든 온실가스 배출량만큼 배출권을 내야 합니다. 유럽연합 안을 오가거나 항구에 머물 때 나온 배출량은 전부, 밖을 오간 배출량은 절반이 대상입니다. 2025년 배출량은 70%를 2026년 9월 30일까지 내도록 했습니다. 2026년 배출량은 100%를 2027년 9월 30일까지 냅니다.","note":"'100%'만 읽으면 유럽 밖을 오간 배출량도 모두 내는 것으로 읽힙니다. 밖을 오간 배출량은 절반만 대상입니다. 비율이 바뀌는 날은 1월 1일이 아니라 배출한 해로 나뉩니다.","check":"유럽 항로 비중, 배출부채(내야 할 배출권을 빚으로 잡은 금액)와 관련 비용","must":"5,000GT 이상 배가 대상입니다. 2026년 배출량의 100%를 2027년 9월 30일까지 냅니다. 유럽 밖을 오간 배출량은 절반만 대상입니다. 개정안은 제안입니다.","imo":false,"parts":[{"short":"배출권 제출","name":"5,000GT 이상 배의 배출권 제출","status":"시행 중","when":"2024년 1월 1일부터"},{"short":"2026년 제출분","name":"2026년 제출분(2025년 배출량의 70%)","status":"기한 지남","when":"2026년 9월 30일까지 제출"},{"short":"메탄 등","name":"메탄과 아산화질소 포함","status":"시행 중","when":"2026년 1월 1일부터"},{"short":"2027년 제출분","name":"2027년 이후 제출분(배출량의 100%)","status":"시행 예정","when":"2026년 배출량분은 2027년 9월 30일까지 제출"},{"short":"해양 작업선","name":"5,000GT 이상 해양 작업선 포함","status":"시행 예정","when":"2027년 보고분부터"},{"short":"개정안","name":"제도 개정안","status":"제안·계획","when":"2026년 7월 17일 제안"}],"dates":[{"date":"2027-09-30","label":"2027년 9월 30일","event":"2026년 배출량의 100%에 해당하는 유럽연합 배출권을 내는 기한","state":"시행 예정"}],"touch":[{"stage":"s1","note":"2026년부터 메탄과 아산화질소도 세므로 엔진이 내보내는 이 기체의 양도 신고에 들어갑니다.","parts":[2]},{"stage":"s5","note":"유럽 항로를 다니는 배의 운항 회사가 배출권을 사서 냅니다.","parts":[0,1,2,3,4,5]}],"touch_note":"한국 법이 아닙니다. 유럽연합 항구에 들어가는 배에만 적용됩니다.","sources":["r2-1","r2-2"]},{"id":"rule-3","num":3,"tag":"3","area":"유럽연합","outside":true,"name":"유럽연합 해운 연료 규정(FuelEU Maritime)","box":"유럽연합 해운 연료 규정","page":25,"law":"규정 (EU) 2023/1805","summary":"유럽연합 항구에 들어가는 5,000GT 초과 배는 쓰는 에너지의 온실가스 집약도(쓴 에너지 한 단위에 나오는 온실가스의 양)를 정해진 만큼 낮춰야 합니다. 줄일 비율은 2025년 2%, 2030년 6%, 2035년 14.5%이고 2050년에는 80%입니다. 2030년부터 컨테이너선과 여객선은 정해진 항구에 머무는 동안 육상 전기를 쓰거나 배출이 없는 다른 기술을 써야 합니다.","note":"기준은 2020년의 평균 집약도에서 얼마나 낮추는지입니다. 배출권거래제와 다른 규정이라 둘 다 지켜야 합니다. 대상 크기도 '5,000GT 이상'과 '5,000GT 초과'로 조금 다릅니다.","check":"배의 연료 종류, 육상 전기 장비 투자","must":"5,000GT 초과 배가 대상이고, 기준은 2020년의 평균 집약도에서 얼마나 낮추는지입니다. 2% 감축은 시행 중이고 6% 감축은 2030년 시행 예정입니다. 육상 전기는 컨테이너선과 여객선이 정해진 항구에 머물 때의 일이며, 배출이 없는 다른 기술도 됩니다.","imo":false,"parts":[{"short":"2% 감축","name":"온실가스 집약도 2% 감축","status":"시행 중","when":"2025년 1월 1일부터"},{"short":"6% 감축","name":"온실가스 집약도 6% 감축","status":"시행 예정","when":"2030년부터"},{"short":"육상 전기 등","name":"컨테이너선과 여객선의 육상 전기 등 사용","status":"시행 예정","when":"2030년 1월 1일부터"},{"short":"2035년 확대","name":"육상 전기 등 의무를 설비가 있는 모든 유럽연합 항구로 넓힘","status":"시행 예정","when":"2035년 1월 1일부터"}],"dates":[{"date":"2030-01-01","label":"2030년 1월 1일","event":"유럽연합 컨테이너선과 여객선의 육상 전기 등 의무","state":"시행 예정"}],"touch":[{"stage":"s1","note":"배가 쓰는 연료의 종류가 엔진과 이어집니다.","parts":[0,1]},{"stage":"s2","note":"육상 전기를 받는 방법을 고르면 배에 전기 장비가 있어야 합니다.","parts":[2,3]},{"stage":"s5","note":"유럽 항구에 들어가는 배의 회사가 연료의 집약도를 맞춰야 합니다.","parts":[0,1,2,3]}],"touch_note":"한국 법이 아닙니다. 고기잡이배 등 예외가 있습니다.","sources":["r3-1","r3-2"]},{"id":"rule-4","num":4,"tag":"4","area":"국제 규칙","outside":true,"name":"국제해사기구의 온실가스 새 규칙과 평형수(배의 균형을 잡으려고 싣는 물) 협약 개정","box":"국제해사기구 규칙","page":25,"law":"해양오염방지협약(MARPOL) 부속서 6, 평형수관리협약","summary":"국제해사기구는 2026년 12월 회의에서 온실가스 새 규칙의 주요 내용을 정리했습니다. 합의된 문안이 아니며 채택되지 않았습니다. 다음 회의는 2027년 4월 8일입니다. 같은 회의에서 평형수관리협약 부속서 개정은 채택했고 2029년 5월 1일 발효할 것으로 봅니다. 질소산화물 기술규칙 개정도 채택됐고 2028년 7월 1일 발효할 것으로 봅니다.","note":"온실가스 새 규칙은 정해지지 않았습니다. 2029년과 2030년이라는 날짜가 나오지만 논의 중인 날짜입니다. 채택된 두 개정도 아직 발효하지 않았습니다.","check":"국제해사기구의 2027년 4월과 10월 회의 결과","must":"온실가스 새 규칙은 논의 중이며 채택되지 않았습니다. 다음 회의는 2027년 4월 8일입니다. 평형수관리협약 부속서 개정(2029년 5월 1일)과 질소산화물 기술규칙 개정(2028년 7월 1일)은 채택됐고, 괄호의 날짜에 발효할 것으로 봅니다.","imo":true,"parts":[{"short":"온실가스 새 규칙","name":"온실가스 중기 조치","status":"제안·계획","when":"2027년 4월 8일 회의에서 이어 논의"},{"short":"평형수","name":"평형수관리협약 부속서 개정","status":"시행 예정","when":"2029년 5월 1일 발효 예상"},{"short":"질소산화물","name":"질소산화물 기술규칙 개정","status":"시행 예정","when":"2028년 7월 1일 발효 예상"}],"dates":[{"date":"2026-12-04","label":"2026년 12월 4일","event":"새 규칙의 주요 내용 정리","state":"제안·계획"},{"date":"2027-04-08","label":"2027년 4월 8일","event":"국제해사기구 해양환경보호위원회(MEPC 86)","state":"제안·계획"},{"date":"2027-10-11","label":"2027년 10월 11일","event":"그다음 위원회(MEPC 87, 14일까지)","state":"제안·계획"},{"date":"2027-10-15","label":"2027년 10월 15일","event":"국제해사기구 임시회의를 다시 열 수 있는 날(10월 11~14일 위원회가 정하면)","state":"제안·계획"},{"date":"2028-07-01","label":"2028년 7월 1일","event":"질소산화물 기술규칙 개정 발효 예상일","state":"시행 예정"},{"date":"2029-05-01","label":"2029년 5월 1일","event":"평형수관리협약 부속서 개정 발효 예상일","state":"시행 예정"}],"touch":[{"stage":"s1","note":"논의 대상이 배가 쓰는 연료의 온실가스입니다. 질소산화물 기술규칙은 엔진의 규칙입니다.","parts":[0,2]},{"stage":"s2","note":"평형수 처리 설비는 배에 다는 장비입니다.","parts":[1]},{"stage":"s4","note":"채택되면 새 배를 설계할 때 맞출 기준이 됩니다.","parts":[0]},{"stage":"s5","note":"채택되면 국제 항해를 하는 배에 적용됩니다.","parts":[0,1]}],"touch_note":"새 규칙의 날짜(2029년 발효, 2030년 첫 이행 기간)는 논의 중인 가능한 날짜입니다.","sources":["r4-1"]},{"id":"rule-5","num":5,"tag":"5","area":"국내","outside":false,"name":"여객선 보조항로를 공영항로로 바꾸는 해운법 개정","box":"해운법 공영항로","page":24,"law":"해운법(법률 제21825호) 부칙 제1조","summary":"나라가 손실을 보태 주는 섬 여객선 항로의 이름이 보조항로에서 공영항로로 바뀝니다. 민간 회사에 맡기던 운영을 공공기관에 맡기는 방식으로 바꿉니다. 2027년 1월 1일부터 시행합니다.","note":"해운업 전체의 제도가 아닙니다. 나라가 손실을 보태 주는 섬 여객선 항로에만 해당합니다.","check":"여객 운송 매출과 정부 보조금","must":"나라가 손실을 보태 주는 섬 여객선 항로에만 해당합니다. 화물선 회사에는 적용되지 않습니다.","imo":false,"parts":[{"short":"공영항로","name":"공영항로로 이름을 바꾸고 공공기관에 맡김","status":"시행 예정","when":"2027년 1월 1일"},{"short":"일부 조항","name":"제5조 제1항과 제15조 제1항 후단","status":"시행 중","when":"2026년 6월 16일부터"}],"dates":[{"date":"2027-01-01","label":"2027년 1월 1일","event":"해운법 공영항로 조항 시행","state":"시행 예정"}],"touch":[{"stage":"s5","note":"섬을 오가는 여객선의 운영 방식이 바뀝니다. 화물선 회사에는 적용되지 않습니다.","parts":[0,1]}],"touch_note":"","sources":["r5-1","r5-2"]},{"id":"rule-6","num":6,"tag":"6","area":"국내","outside":false,"name":"임금구분지급제(조선업 도급 포함)","box":"임금구분지급제","page":24,"law":"근로기준법 제44조의4(법률 제21533호) 부칙 제1조 단서, 제2조","summary":"시행령으로 정하는 업종, 금액, 기간에 드는 사업에서 도급을 준 쪽이 공사 대금 가운데 임금에 해당하는 돈을 따로 나눠 지급하고, 받은 쪽은 그 돈을 임금으로만 쓰게 하는 제도입니다. 2027년 1월 1일 이후 맺는 도급계약부터 적용합니다. 시행령안에 따르면 조선업은 30일을 넘는 선박 건조와 수리 도급이 대상이고, 배 한 척의 처음 발주금액이 500억 원 이상인 사업부터 시작해 240억 원, 120억 원으로 세 해에 걸쳐 넓힙니다.","note":"시행 전에 맺은 계약에는 적용하지 않습니다. 금액 기준은 시행령안의 내용이며 기준일까지 공포를 확인하지 못했습니다.","check":"공포된 시행령의 금액 기준, 외주비와 도급계약","must":"시행령으로 정하는 업종, 금액, 기간에 드는 사업에서 2027년 1월 1일 이후 맺는 도급계약부터 적용합니다. 조선업의 금액과 30일은 시행령안이며 공포를 확인하지 못했습니다.","imo":false,"parts":[{"short":"법","name":"근로기준법 제44조의4","status":"시행 예정","when":"2027년 1월 1일"},{"short":"조선업 금액","name":"조선업 적용 금액(시행령안)","status":"제안·계획","when":"2026년 9월 29일 입법예고 끝"}],"dates":[{"date":"2026-04-07","label":"2026년 4월 7일","event":"법 공포","state":"공포"},{"date":"2026-08-20","label":"2026년 8월 20일","event":"시행령안 입법예고 시작","state":"제안·계획"},{"date":"2026-09-29","label":"2026년 9월 29일","event":"입법예고 끝","state":"제안·계획"},{"date":"2027-01-01","label":"2027년 1월 1일","event":"근로기준법 임금구분지급 조항 시행","state":"시행 예정"}],"touch":[{"stage":"s2","note":"30일을 넘는 수리 도급도 시행령안의 대상입니다.","parts":[0,1]},{"stage":"s3","note":"대상 사업이면 블록과 구조물을 도급으로 만드는 회사는 임금 몫을 따로 받게 됩니다.","parts":[0,1]},{"stage":"s4","note":"대상 사업이면 배를 짓는 일을 도급으로 줄 때 대금 지급 방법이 바뀝니다.","parts":[0,1]}],"touch_note":"","sources":["r6-1","r6-2"]},{"id":"rule-7","num":7,"tag":"7","area":"국내","outside":false,"name":"노동조합법의 사용자 범위","box":"노동조합법 사용자 범위","page":26,"law":"노동조합 및 노동관계조정법 제2조, 제3조(법률 제21045호)","summary":"근로계약을 직접 맺지 않았어도 근로조건을 실질적이고 구체적으로 지배하거나 결정할 수 있으면 그 범위에서 사용자로 봅니다. 도급을 준 회사가 사용자인지는 근로조건마다 따집니다. 법원이 단체교섭이나 쟁의행위로 생긴 손해의 책임을 노동자에게 인정할 때는, 노동조합에서의 지위와 역할, 참여한 정도 등에 따라 책임 비율을 정해야 합니다.","note":"도급을 준 회사가 모두 사용자라는 뜻이 아닙니다. 근로조건마다 따집니다. 이 자료는 어느 회사가 해당하는지 다루지 않습니다.","check":"도급계약의 설명","must":"근로조건을 실질적이고 구체적으로 지배하거나 결정할 수 있으면 그 범위에서 사용자로 봅니다. 도급을 준 회사가 모두 사용자라는 뜻이 아닙니다.","imo":false,"parts":[{"short":"사용자 범위","name":"제2조 제2호 사용자의 범위","status":"시행 중","when":"2026년 3월 10일부터"},{"short":"","name":"제3조 손해배상 책임 비율","status":"시행 중","when":"2026년 3월 10일부터"}],"dates":[],"touch":[{"stage":"s3","note":"도급을 준 회사를 사용자로 보는 범위가 달라졌습니다. 근로조건마다 따집니다.","parts":[0]},{"stage":"s4","note":"도급이 많은 단계라 어떤 근로조건에서 사용자로 보는지를 따로 따집니다.","parts":[0]}],"touch_note":"","sources":["r7-1"]},{"id":"rule-8","num":8,"tag":"8","area":"국내","outside":false,"name":"친환경 선박 연료 공급업을 따로 나눔","box":"친환경 선박 연료 공급업","page":26,"law":"항만운송사업법 시행령 제2조 제3호(대통령령 제36727호)","summary":"항만에서 배에 연료를 넣는 사업을 친환경 연료와 일반 연료로 나눴습니다. 액화천연가스 같은 친환경 연료를 넣는 회사는 새 등록기준을 따릅니다. 이미 등록한 회사는 3년 안에 기준을 갖춰야 합니다. 화물선으로 연료를 공급하는 것은 메탄올은 2028년까지, 암모니아는 2030년까지 허용하고 액화천연가스는 기간 제한이 없습니다.","note":"연료를 만드는 회사의 제도가 아니라 항만에서 배에 넣는 회사의 제도입니다.","check":"연료 공급 사업의 등록, 설비 투자","must":"항만에서 배에 연료를 넣는 회사의 제도입니다. 이미 등록한 회사는 3년 안에 기준을 갖춰야 합니다. 화물선을 쓰는 특례는 메탄올 2028년까지, 암모니아 2030년까지이고 액화천연가스는 기간 제한이 없습니다.","imo":false,"parts":[{"short":"공급업 신설","name":"친환경선박연료공급업 신설","status":"시행 중","when":"2026년 9월 29일부터"},{"short":"기준 맞추기","name":"이미 등록한 회사의 기준 맞추기","status":"시행 중","when":"2026년 9월 29일부터 3년 안"},{"short":"화물선 특례","name":"화물선을 쓰는 특례","status":"시행 중","when":"메탄올 2028년까지, 암모니아 2030년까지, 액화천연가스는 기간 제한 없음"}],"dates":[],"touch":[{"stage":"s5","note":"항만에서 배에 연료를 공급하는 사업의 등록 기준이 바뀌었습니다. 배가 국내 항만에서 받을 수 있는 연료와 이어집니다.","parts":[0,1,2]}],"touch_note":"","sources":["r8-1","r8-2"]},{"id":"rule-9","num":9,"tag":"9","area":"국내","outside":false,"name":"녹색해운항로 특별법과 친환경선박 계획","box":"녹색해운항로 특별법","page":26,"law":"녹색해운항로 구축 지원 특별법(법률 제21513호)","summary":"저탄소나 무탄소 연료를 쓰는 배가 다니는 항로를 정부가 지정하고 비용을 지원할 수 있게 한 법입니다. 2027년 4월 1일부터 시행합니다. 이와 별도로 정부는 2035년까지 민간과 공공의 배 889척을 친환경선박으로 바꾸도록 지원한다는 계획을 냈습니다.","note":"889척은 지원하겠다는 계획의 수이며 이미 바꾼 배의 수가 아닙니다. 지원 금액과 대상은 예산과 하위법령에 따라 정해집니다.","check":"하위법령의 공포, 친환경선박 투자 계획","must":"법은 2027년 4월 1일 시행 예정이고 하위법령은 제안입니다. 889척은 특별법이 정한 수가 아니라 정부가 따로 낸 계획의 수입니다. 2035년까지 지원하겠다는 수이며 이미 바꾼 배의 수가 아닙니다.","imo":false,"parts":[{"short":"법","name":"녹색해운항로 구축 지원 특별법","status":"시행 예정","when":"2027년 4월 1일"},{"short":"하위법령","name":"시행령과 시행규칙","status":"제안·계획","when":"2026년 10월 입법예고 끝"},{"short":"별도 계획인 배 전환 지원","name":"친환경선박 889척 전환 지원","status":"제안·계획","when":"2035년까지"}],"dates":[{"date":"2027-04-01","label":"2027년 4월 1일","event":"녹색해운항로 특별법 시행","state":"시행 예정"}],"touch":[{"stage":"s4","note":"친환경선박으로 바꾸는 계획은 배를 새로 짓거나 고치는 일과 이어집니다.","parts":[0,2]},{"stage":"s5","note":"지정된 항로를 다니는 배의 회사가 지원 대상이 될 수 있습니다. 연료나 전기를 공급할 수 있는 항만이 항로의 조건입니다.","parts":[0,1,2]}],"touch_note":"","sources":["r9-1","r9-2"]},{"id":"rule-10","num":10,"tag":"10","area":"국내·미국","outside":false,"name":"한미 전략적 투자 특별법의 조선 협력투자","box":"한미 전략적 투자 특별법","page":26,"law":"대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법(약칭 한미전략투자법, 법률 제21486호)","summary":"한국과 미국 정부가 2025년 11월에 맺은 투자 양해각서를 이행하려고 만든 법입니다. 조선 분야에는 민간 투자, 보증, 선박금융을 포함한 1,500억 달러 규모의 협력투자가 들어 있습니다. 이 금액은 계획이며 이미 쓴 돈이 아닙니다.","note":"1,500억 달러는 계획한 투자 규모이며, 어느 회사의 계약이나 매출을 뜻하지 않습니다.","check":"공식 발표로 확정된 사업이 있는지","must":"법은 시행 중입니다. 1,500억 달러는 계획한 투자 규모이며, 어느 회사의 계약이나 매출을 뜻하지 않습니다.","imo":false,"parts":[{"short":"법","name":"한미 전략적 투자 특별법","status":"시행 중","when":"2026년 6월 18일부터"},{"short":"투자 규모","name":"조선 협력투자 1,500억 달러","status":"제안·계획","when":"양해각서 2025년 11월 14일"}],"dates":[],"touch":[{"stage":"s4","note":"법이 조선을 투자 분야의 하나로 적었습니다.","parts":[0,1]}],"touch_note":"","sources":["r10-1","r10-2"]},{"id":"rule-11","num":11,"tag":"톤세","area":"국내","outside":false,"name":"톤세","box":"톤세","page":15,"law":"조세특례제한법 제104조의10","summary":"외항 해운 회사는 이익이 아니라 배의 순톤수(짐과 사람을 싣는 공간의 크기)와 운항일수로 법인세 과세표준을 셈할 수 있습니다.","note":"","check":"","must":"2029년 12월 31일까지입니다.","imo":false,"parts":[{"short":"","name":"조세특례제한법 제104조의10","status":"시행 중","when":"2029년 12월 31일까지"}],"dates":[],"touch":[{"stage":"s5","note":"외항 해운 회사는 이익이 아니라 배의 순톤수(짐과 사람을 싣는 공간의 크기)와 운항일수로 법인세 과세표준을 셈할 수 있습니다.","parts":[0]}],"touch_note":"","sources":["r11-1"]}]};
+const SCN = {"as_of":"2026-12-26","dot_note":"●는 조건이 닿는 단계입니다. 좋거나 나쁘다는 뜻이 아니며 회사의 실적이나 주가를 말하지 않습니다. 전망이나 투자 의견이 아닙니다.","not_covered":["앞으로 어느 쪽으로 갈지는 말하지 않습니다.","후판(두꺼운 철판) 값은 이용 조건을 확인한 가격 자료를 찾지 못해 조건으로 만들지 않았습니다.","해운법 공영항로, 노동조합법의 사용자 범위, 친환경 선박 연료 공급업, 녹색해운항로, 한미 전략적 투자 특별법, 톤세는 갈림길을 만들지 않았습니다. 제도 표에 있습니다."],"scenarios":[{"id":"1","title":"원/달러 환율","rules":[],"page":27,"sources":[],"first":["s4","s5"],"path":"배 값과 국제 운임은 달러로 정하는 일이 많습니다. 같은 달러 값도 원화로 바꾸면 금액이 달라집니다. 환율을 미리 정해 둔 계약이 있으면 바뀌는 폭이 다릅니다.","check":"파생상품(환율 같은 값을 미리 정해 두는 계약 등), 외화 자산과 부채, 기능통화(장부의 바탕으로 쓰는 통화)","must":"앞으로의 환율을 말하지 않습니다.","imo":false,"branches":[{"id":"1a","mark":"가","label":"원화가 강해질 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rows":[{"stage":"s4","basis":"달러로 맺은 배 값을 원화로 바꾼 금액이 작아집니다.","limit":"환율을 미리 정한 계약은 다름. 정한 비율은 공시에서 확인"},{"stage":"s5","basis":"달러로 받는 운임과 달러로 내는 비용의 원화 금액이 함께 작아집니다.","limit":"기능통화를 달러로 쓰는 회사는 다르게 적음"}],"reach":["s4","s5"]},{"id":"1b","mark":"나","label":"원화가 약해질 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rows":[{"stage":"s4","basis":"달러로 맺은 배 값을 원화로 바꾼 금액이 커집니다.","limit":"환율을 미리 정한 계약은 다름. 정한 비율은 공시에서 확인"},{"stage":"s5","basis":"달러로 받는 운임과 달러로 내는 비용의 원화 금액이 함께 커집니다.","limit":"기능통화를 달러로 쓰는 회사는 다르게 적음"}],"reach":["s4","s5"]}]},{"id":"2","title":"컨테이너 운임","rules":[],"page":27,"sources":["kcci"],"first":["s5"],"path":"운임은 주마다 달라집니다. KCCI는 2025년 12월 22일 1,806에서 2026년 12월 21일 4,508이 됐습니다. 지수가 매출로 옮겨 가는 때는 계약 기간에 따라 다릅니다. 운임의 움직임을 나타낸 지수이며 회사의 매출이나 이익이 아닙니다.","check":"운임 계약 기간, 배 종류별 매출","must":"KCCI는 한국해양진흥공사가 내는 지수로, 부산항에서 나가는 13개 항로의 컨테이너 운임을 묶었습니다. 두 날짜만 견준 값이라 한 해 동안의 평균이 아니며, 왜 바뀌었는지는 이 지수로 알 수 없습니다.","imo":false,"branches":[{"id":"2a","mark":"가","label":"운임이 오를 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rows":[{"stage":"s5","basis":"부산항에서 나가는 컨테이너의 운임지수가 오르면 새로 정하는 운임도 달라집니다. 화물 주선 회사가 해운 회사에서 사는 운임도 함께 달라집니다.","limit":"컨테이너선 이야기. 벌크선, 탱커, 가스선은 다른 시장. 긴 계약은 바로 바뀌지 않음. 화주(짐을 맡긴 쪽)에게 받는 값도 바뀌므로 남는 금액은 알 수 없음"}],"reach":["s5"]},{"id":"2b","mark":"나","label":"운임이 내릴 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rows":[{"stage":"s5","basis":"부산항에서 나가는 컨테이너의 운임지수가 내리면 새로 정하는 운임도 달라집니다. 화물 주선 회사가 해운 회사에서 사는 운임도 함께 달라집니다.","limit":"컨테이너선 이야기. 벌크선, 탱커, 가스선은 다른 시장. 긴 계약은 바로 바뀌지 않음. 화주에게 받는 값도 바뀌므로 남는 금액은 알 수 없음"}],"reach":["s5"]}]},{"id":"3","title":"배를 넘기는 때","rules":[],"page":27,"sources":["exp11"],"first":["s4"],"path":"선박 수출은 배를 넘기고 통관할 때 잡힙니다. 넘기는 날이 달을 넘기면 한 달 수출이 크게 달라집니다. 회사 매출은 배를 짓는 동안 나눠 잡는 일이 많아 수출과 때가 다릅니다.","check":"수주잔고, 계약자산(지은 만큼 매출로 잡았지만 아직 청구하지 않은 금액)과 계약부채(일하기 전에 먼저 받은 금액), 진행률","must":"수주잔고: 아직 넘기지 않은 계약입니다. 취소되거나 바뀔 수 있습니다. 달마다의 수출은 산업통상부가 통관 기준으로 셈한 값이고 배, 해양플랜트, 선박용 부품을 합했습니다.","imo":false,"branches":[{"id":"3a","mark":"가","label":"넘기는 날이 늦어질 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rows":[{"stage":"s4","basis":"수출로 잡히는 달이 뒤로 밀립니다. 2025년 11월 18.5억 달러, 2026년 11월 25.0억 달러(잠정)처럼 달마다 차이가 큽니다.","limit":"두 달의 차이가 늦어진 인도 때문이라는 뜻이 아님"},{"stage":"s5","basis":"새 배를 받아 항로에 넣는 때가 늦어집니다.","limit":"여기서 쓴 선박 수출 통계는 배를 누가 받았는지 나눠 보여 주지 않음. 이 값으로 한국 해운 회사가 받은 배를 알 수 없음"}],"reach":["s4","s5"]}]},{"id":"4","title":"항만 화물의 구성","rules":[],"page":27,"sources":["port25","port26q3"],"first":["s5"],"path":"항만 물동량은 톤으로, 컨테이너는 TEU로 셉니다. 두 값이 서로 다른 쪽으로 움직일 수 있습니다. 2025년에는 전체 톤수가 0.9% 줄고 컨테이너는 1.2% 늘었습니다(잠정).","check":"항만과 화물 종류별 처리량, 수출입과 환적(다른 배로 갈아 싣는 것)","must":"항만 화물과 컨테이너의 양은 해양수산부가 발표한 값이고, 0.9%와 1.2%는 눈길이 계산했습니다. TEU는 20피트 컨테이너로 환산한 수입니다. 톤과 TEU는 서로 더하거나 바꿔 쓸 수 없습니다. 환적은 다른 배로 갈아 싣는 화물이며 국내 육상 운송으로 이어지지 않습니다.","imo":false,"branches":[{"id":"4a","mark":"가","label":"환적 화물이 늘 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rows":[{"stage":"s5","basis":"한국 항만에서 갈아 싣는 화물의 양이 달라집니다. 터미널에서 옮겨 싣는 컨테이너가 늘어납니다. 2026년 3분기 환적은 419만 TEU(잠정)였습니다.","limit":"외국 해운 회사의 화물도 들어 있음. 환적은 국내 육상 운송으로 이어지지 않음"}],"reach":["s5"]},{"id":"4b","mark":"나","label":"수출입 화물이 줄 때","parts":[{"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rows":[{"stage":"s5","basis":"하역과 보관에 더해 육상 운송으로 이어지는 화물이 줄어듭니다.","limit":"화물 종류에 따라 다름"}],"reach":["s5"]}]},{"id":"5","title":"유럽의 배출 규제","rules":[2,3],"page":28,"sources":[],"first":["s5"],"path":"유럽연합 항구에 들어가는 큰 배는 배출권을 내고 연료의 온실가스 집약도(쓴 에너지 한 단위에 나오는 온실가스의 양)를 맞춰야 합니다. 2026년 배출량은 100%를 2027년 9월 30일까지 냅니다. 유럽 밖을 오간 배출량은 절반만 셉니다.","check":"유럽 항로 비중, 배출부채(내야 할 배출권을 빚으로 잡은 금액)와 관련 비용","must":"배출권거래제: 5,000GT 이상 배가 대상입니다. 2026년 배출량의 100%를 2027년 9월 30일까지 냅니다. 유럽 밖을 오간 배출량은 절반만 대상입니다. 개정안은 제안입니다.\n해운 연료 규정: 5,000GT 초과 배가 대상이고, 기준은 2020년의 평균 집약도에서 얼마나 낮추는지입니다. 2% 감축은 시행 중이고 6% 감축은 2030년 시행 예정입니다. 육상 전기는 컨테이너선과 여객선이 정해진 항구에 머물 때의 일이며, 배출이 없는 다른 기술도 됩니다.","imo":false,"branches":[{"id":"5a","mark":"가","label":"제출 비율이 100%가 될 때","parts":[{"name":"2027년 이후 제출분(배출량의 100%)","status":"시행 예정","when":"2026년 배출량분은 2027년 9월 30일까지 제출"}],"rows":[{"stage":"s5","basis":"2026년 배출량부터 100%를 냅니다. 같은 양을 내보내도 유럽 항로의 배가 낼 배출권은 70%를 내던 때보다 많습니다.","limit":"유럽 항구에 들어가지 않는 배는 해당하지 않음"}],"reach":["s5"]},{"id":"5b","mark":"나","label":"집약도 기준이 높아질 때(2030년)","parts":[{"name":"온실가스 집약도 6% 감축","status":"시행 예정","when":"2030년부터"},{"name":"컨테이너선과 여객선의 육상 전기 등 사용","status":"시행 예정","when":"2030년 1월 1일부터"}],"rows":[{"stage":"s1","basis":"배가 쓸 연료에 맞는 엔진인지 따지게 됩니다.","limit":"이미 다니는 배는 연료를 섞거나 다른 배와 묶는 방법도 있음"},{"stage":"s2","basis":"컨테이너선과 여객선에 육상 전기를 받는 장비가 있어야 합니다.","limit":"정해진 유럽 항구에 머물 때. 배출이 없는 다른 기술을 쓰는 배는 다름"},{"stage":"s5","basis":"유럽 항로의 배가 쓰는 연료를 바꾸거나 부담금을 냅니다.","limit":"5,000GT를 넘는 배만"}],"reach":["s1","s2","s5"]}]},{"id":"6","title":"미국 항만 수수료","rules":[1],"page":28,"sources":[],"first":["s5"],"path":"미국은 이 수수료를 2027년 1월 9일까지 중단하기로 했습니다. 그 뒤는 정해지지 않았습니다. 주요 대상은 중국 회사의 배, 중국에서 지은 배, 미국 밖에서 지은 자동차 운반선입니다.","check":"미국 항로, 배를 지은 나라, 자동차 운반선","must":"2027년 1월 9일까지 중단하기로 했습니다(미국 동부 시각 오후 11시 59분). 그 뒤는 정해지지 않았습니다. 한국 회사 모두가 대상이라는 뜻이 아닙니다.","imo":false,"branches":[{"id":"6a","mark":"가","label":"중단이 끝나고 다시 매길 때","parts":[{"name":"항만 수수료와 일부 크레인 관세의 중단","status":"유예·중단","when":"미국 동부 시각 2027년 1월 9일 오후 11시 59분까지"},{"name":"2027년 1월 10일부터의 처리","status":"정해지지 않음","when":""}],"rows":[{"stage":"s4","basis":"배를 지은 나라가 대상 조건에 들어 있어 주문하는 쪽이 살피는 항목이 됩니다.","limit":"주문이 한국으로 온다는 뜻이 아님"},{"stage":"s5","basis":"대상인 배가 미국 항만에 들어갈 때 수수료를 냅니다. 중국산 안벽 크레인 등의 관세가 다시 매겨집니다.","limit":"배마다 대상인지 다름. 대상에서 빠지는 조건이 있음. 관세는 미국 항만이 사들이는 장비에 관한 것"}],"reach":["s4","s5"]},{"id":"6b","mark":"나","label":"중단을 더 늘릴 때","parts":[{"name":"항만 수수료와 일부 크레인 관세의 중단","status":"유예·중단","when":"미국 동부 시각 2027년 1월 9일 오후 11시 59분까지"},{"name":"2027년 1월 10일부터의 처리","status":"정해지지 않음","when":""}],"rows":[{"stage":"s5","basis":"늘린 기간에는 수수료를 내지 않습니다.","limit":"늘리는 결정이 났을 때만"}],"reach":["s5"]}]},{"id":"7","title":"도급 임금의 지급 방법","rules":[6],"page":28,"sources":[],"first":["s3","s4"],"path":"시행령으로 정하는 사업에서는 도급 대금 가운데 임금 몫을 따로 나눠 지급합니다. 2027년 1월 1일 이후 맺는 도급계약부터 적용합니다. 조선업에 적용할 금액은 시행령안에 있고 공포는 확인하지 못했습니다.","check":"외주비, 도급계약, 시행령","must":"시행령으로 정하는 업종, 금액, 기간에 드는 사업에서 2027년 1월 1일 이후 맺는 도급계약부터 적용합니다. 조선업의 금액과 30일은 시행령안이며 공포를 확인하지 못했습니다.","imo":false,"branches":[{"id":"7a","mark":"가","label":"새 도급계약에 적용될 때","parts":[{"name":"근로기준법 제44조의4","status":"시행 예정","when":"2027년 1월 1일"},{"name":"조선업 적용 금액(시행령안)","status":"제안·계획","when":"2026년 9월 29일 입법예고 끝"}],"rows":[{"stage":"s2","basis":"30일을 넘는 선박 수리 도급도 시행령안의 대상입니다.","limit":"짧은 수리와 부품 판매는 해당하지 않음"},{"stage":"s3","basis":"대상 사업이면 도급으로 블록을 만드는 회사는 임금 몫을 따로 받고 그 돈을 임금에만 씁니다.","limit":"스스로 만들어 파는 제품 매매는 도급인지 따져야 함"},{"stage":"s4","basis":"대상 사업이면 외주 대금에서 임금 몫을 나눠 지급하고 확인하는 절차가 생깁니다.","limit":"시행령안은 배 한 척의 처음 발주금액 500억 원 이상부터"}],"reach":["s2","s3","s4"]}]},{"id":"8","title":"국제해사기구의 온실가스 규칙","rules":[4],"page":28,"sources":[],"first":["s5"],"path":"국제해사기구는 온실가스 새 규칙을 논의하고 있습니다. 아직 채택하지 않았습니다. 다음 회의는 2027년 4월 8일이고 멈춘 임시회의는 10월 11~14일 위원회가 정하면 2027년 10월 15일에 다시 열 수 있습니다.","check":"새 배의 연료 종류, 배의 나이","must":"온실가스 새 규칙은 논의 중이며 채택되지 않았습니다. 다음 회의는 2027년 4월 8일입니다. 평형수관리협약 부속서 개정(2029년 5월 1일)과 질소산화물 기술규칙 개정(2028년 7월 1일)은 채택됐고, 괄호의 날짜에 발효할 것으로 봅니다.","imo":true,"branches":[{"id":"8a","mark":"가","label":"새 규칙을 채택할 때","parts":[{"name":"온실가스 중기 조치","status":"제안·계획","when":"2027년 4월 8일 회의에서 이어 논의"}],"rows":[{"stage":"s1","basis":"엔진이 쓸 연료의 기준이 분명해집니다.","limit":"어느 연료가 쓰일지는 정해지지 않음"},{"stage":"s4","basis":"새 배를 설계할 때 맞출 기준이 정해집니다.","limit":"주문이 늘거나 준다는 뜻이 아님"},{"stage":"s5","basis":"국제 항해를 하는 배가 지킬 연료 기준이 정해집니다.","limit":"발효까지 시간이 걸림"}],"reach":["s1","s4","s5"]},{"id":"8b","mark":"나","label":"결정이 미뤄질 때","parts":[{"name":"온실가스 중기 조치","status":"제안·계획","when":"2027년 4월 8일 회의에서 이어 논의"}],"rows":[{"stage":"s5","basis":"유럽연합처럼 지역마다 다른 규칙을 따로 지켜야 합니다.","limit":"유럽 항로의 배만"}],"reach":["s5"]}]}]};
+
+const $ = id => document.getElementById(id);
+const state = { mode: "base", stage: null, scen: SCN.scenarios[0].id, branch: 0, area: "전체", pick: "전체", profit: "전체" };
+const CIRC = ["", "①", "②", "③", "④", "⑤"];
+const stageOf = id => BASE.stages.find(s => s.id === id);
+const mark = id => CIRC[stageOf(id).num];
+const tag = id => `${mark(id)} ${stageOf(id).name}`;
+const compsOf = id => BASE.companies.filter(c => c.stage === id);
+const some = t => t || "적은 내용이 없습니다.";
+/* 좁은 칸에서 줄이 가운뎃점으로 시작하지 않게, 점 뒤에서만 끊는다 */
+const dot = t => t.replace(/·/g, "\u2060·\u200B");
+const days = t => t.replace(/\d{4}-\d{2}-\d{2}/g, '<span class="nw">$&</span>');
+/* 문장 안의 날짜는 '2026년 12월 26일'처럼 쓴다 */
+const kday = d => d.replace(/(\d{4})-(\d{2})-(\d{2})/, (m, a, b, c) => `${a}년 ${+b}월 ${+c}일`);
+/* 퍼센트 기호와 뒤에 붙는 한글이 줄에서 갈라지지 않게 한다 */
+const glue = t => t.replace(/%(?=[가-힣])/g, "%\u2060");
+const srcLink = id => { const s = BASE.sources.find(x => x.id === id); return s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${dot(s.name)}</a>` : dot(s.name); };
+const narrow = () => window.matchMedia("(max-width:1024px)").matches;
+const scenNow = () => SCN.scenarios.find(x => x.id === state.scen);
+const branchNow = () => scenNow().branches[state.branch];
+const srcLinks = ids => ids.map(srcLink).join(", ");
+const ruleTag = r => r.num === 11 ? r.name : `제도 ${r.num} ${r.name}`;
+/* 상태는 제도마다가 아니라 부분마다 붙인다 */
+const ST = { "시행 중": "on", "시행 예정": "due", "유예·중단": "hold", "제안·계획": "prop", "공포": "done", "결정함": "done", "기한 지남": "end", "정해지지 않음": "open", "가정": "if" };
+const status = (w, t = "", c = "") => `<span class="st st-${ST[w]}${c}">${w}</span>${t ? ` <span class="st-t">${t}</span>` : ""}`;
+const partList = ps => `<ul class="part-ul">${ps.map(p => `<li>${p.name ? `<b>${dot(p.name)}</b>` : ""}${status(p.status, p.when)}</li>`).join("")}</ul>`;
+const partLine = ps => `<div class="ps">${ps.map(p => `<span>${status(p.status, dot(p.short || p.when), " mini-st")}</span>`).join("")}</div>`;
+/* 지도 상자의 글: 같은 상태인 부분을 한 줄에 모은다. 짧은 이름이 없는 부분은 제도 표에만 적는다 */
+const boxLines = r => [...new Set(r.parts.map(p => p.status))].flatMap(s => { const l = r.parts.filter(p => p.status === s), t = l.map(p => p.short.length <= 8 ? p.short.replace(/ /g, "\u00A0") : p.short).filter(Boolean); return r.parts.length > 1 ? (t.length ? [`${s}: ${t.join(", ")}`] : []) : [s, l[0].when]; });
+const lineKind = r => { const n = r.parts.filter(p => p.status === "시행 중").length; return n === r.parts.length ? " on" : n ? " mix" : ""; };
+const motion = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+
+$("themeToggle").onclick = () => {
+  const root = document.documentElement, cur = root.getAttribute("data-theme");
+  const dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme:dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+};
+
+/* 화면은 숫자를 같은 너비로 그려서, 숫자를 모두 0으로 바꾸고 조금 넉넉하게 잰다 */
+/* 글자 너비를 재서 상자 안에서 줄을 바꾼다. 낱말 사이에서만 끊고, 정한 줄 수를 넘으면 줄인다 */
+const pen = document.createElement("canvas").getContext("2d");
+const wide = (t, size, bold) => { pen.font = `${bold ? 700 : 400} ${size}px ${getComputedStyle(document.body).fontFamily}`; return pen.measureText(t.replace(/\d/g, "0")).width * 1.03; };
+function wrapText(t, size, w, max = 9, bold = false){
+  const out = [""], cut = x => { while (x && wide(x + "…", size, bold) > w) x = x.slice(0, -1); return x + "…"; };
+  for (const word of t.split(" ")) {
+    const next = out[out.length - 1] ? out[out.length - 1] + " " + word : word;
+    if (wide(next, size, bold) <= w || !out[out.length - 1]) out[out.length - 1] = next; else out.push(word);
+  }
+  return out.slice(0, max).map((x, i) => wide(x, size, bold) > w || i === max - 1 && out.length > max ? cut(x) : x);
+}
+const txt = (x, y, size, body, extra = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="var(--text)" ${extra}>${body}</text>`;
+const SUB = 'style="fill:var(--text-2)"';
+
+/* 지도 배치. 넓은 화면: 위에 나라 밖 제도 4개, 가운데 다섯 단계, 아래에 나라 안 제도 7개. 좁은 화면: 다섯 단계를 위에서 아래로 쌓고 그 아래에 제도를 둔다 */
+const mapWidth = () => { const w = $("svgMount").clientWidth; return w >= 690 ? 810 : Math.max(240, Math.round(w)); };
+const ruleHeight = (r, w) => 26 + 15.5 * ruleLines(r, w).length + 6;
+const ruleLines = (r, w) => boxLines(r).flatMap(t => wrapText(t, 11.5, w - 20, 3)).slice(0, 5);
+function ruleRows(list, x, y, W, cols, gap){
+  const out = [];
+  for (let i = 0; i < list.length; i += cols) {
+    const row = list.slice(i, i + cols), w = (W - gap * (row.length - 1)) / row.length, h = Math.max(...row.map(r => ruleHeight(r, w)));
+    row.forEach((r, k) => out.push({ r, x: x + k * (w + gap), y, w, h }));
+    y += h + gap;
+  }
+  return [out, y - gap];
+}
+function layout(W){
+  const out = RUL.rules.filter(r => r.outside), inn = RUL.rules.filter(r => !r.outside), heads = [];
+  if (W === 810) {
+    const [top, y0] = ruleRows(out, 4, 24, 802, 4, 8), y = y0 + 18, h = 92, g = 12, H = 3 * h + 2 * g, low = y + H + 24;
+    const box = (x, w, i, k = 1) => ({ x, w, y: y + i * (h + g), h: k === 3 ? H : h });
+    const P = { s1: box(26, 212, 0), s2: box(26, 212, 1), s3: box(26, 212, 2), s4: box(316, 200, 0, 3), s5: box(606, 200, 0, 3) }, mid = b => b.y + b.h / 2;
+    const [bot, end] = ruleRows(inn, 4, low + 44, 802, 4, 8);
+    heads.push(["나라 밖의 제도", 4, 15], ["나라 안의 제도", 4, low + 35]);
+    const X = P.s4.x - 2;
+    const lines = { L1: [`M238 ${mid(P.s1)}H${X}`, 276, mid(P.s1) - 8], L2: [`M238 ${mid(P.s2)}H${X}`, 276, mid(P.s2) - 8], L3: [`M238 ${mid(P.s3)}H${X}`, 276, mid(P.s3) - 8],
+      L4: [`M516 ${mid(P.s2)}H604`, 560, mid(P.s2) - 8], L5: [`M706 ${y + H}V${low}H10V${mid(P.s2)}H24`, 360, low - 7] };
+    return { P, lines, rules: [...top, ...bot], heads, H: end + 6 };
+  }
+  /* 좁은 화면 */
+  const x = 20, w = W - 40, P = {}, h = 92; let y = 4;
+  for (const id of ["s1", "s2", "s3"]) { P[id] = { x, y, w, h }; y += h + 10; }
+  const tall = id => 96 + (stageOf(id).extra.length ? 26 + 16 * wrapText(stageOf(id).extra.join(", "), 11.5, w - 24).length : 0);
+  y += 24; P.s4 = { x, y, w, h: tall("s4") }; y += P.s4.h + 34; P.s5 = { x, y, w, h: tall("s5") }; y += P.s5.h + 22;
+  const mid = b => b.y + b.h / 2, r = x + w, T = W - 6, into = P.s4.y + 24;
+  const lines = { L1: [`M${r} ${mid(P.s1)}H${T}V${into}H${r + 2}`, 0, 0], L2: [`M${r} ${mid(P.s2)}H${T}V${into}H${r + 2}`, 0, 0], L3: [`M${r} ${mid(P.s3)}H${T}V${into}H${r + 2}`, W / 2, P.s4.y - 12, "①②③이 만든 것이 ④로"],
+    L4: [`M${x + 24} ${P.s4.y + P.s4.h}V${P.s5.y - 2}`, W / 2 + 10, P.s5.y - 12, "④가 넘긴 배가 ⑤로"], L5: [`M${x} ${mid(P.s5)}H6V${mid(P.s2)}H${x - 2}`, W / 2, P.s5.y + P.s5.h + 17, "수리와 부품 주문은 ⑤에서 ②로"] };
+  const cols = W >= 520 ? 2 : 1;
+  heads.push(["나라 밖의 제도", 4, y + 20]);
+  const [top, y1] = ruleRows(out, 4, y + 30, W - 8, cols, 8);
+  heads.push(["나라 안의 제도", 4, y1 + 24]);
+  const [bot, end] = ruleRows(inn, 4, y1 + 34, W - 8, cols, 8);
+  return { P, lines, rules: [...top, ...bot], heads, H: end + 6 };
+}
+
+/* 단순한 도형으로 그린 배. 짓는 배는 선체를 덩어리로 나눠 그린다. 실제 배의 모양이나 크기가 아니다 */
+const ship = (x, y, built) => built ? `<g class="ship" aria-hidden="true"><path d="M${x} ${y + 26}H${x + 84}L${x + 76} ${y + 40}H${x + 9}Z"></path><path d="M${x + 24} ${y + 26}V${y + 40}M${x + 43} ${y + 26}V${y + 40}M${x + 62} ${y + 26}V${y + 40}"></path><rect x="${x + 8}" y="${y + 6}" width="13" height="18"></rect></g>` : `<g class="ship" aria-hidden="true"><path d="M${x} ${y + 26}H${x + 84}L${x + 76} ${y + 40}H${x + 9}Z"></path><rect x="${x + 8}" y="${y + 6}" width="13" height="18"></rect>${[26, 41, 56].flatMap(a => [6, 16].map(b => a === 56 && b === 6 ? "" : `<rect x="${x + a}" y="${y + b}" width="13" height="8"></rect>`)).join("")}</g>`;
+
+let drawn = 0;
+function renderSvg(){
+  const scen = state.mode === "scenario", W = drawn = mapWidth(), G = layout(W), big = W === 810;
+  const reach = new Set(scen ? branchNow().reach : []), hot = scen ? scenNow().rules : [];
+  const mk = (id, v) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" style="fill:var(${v})"></path></marker>`;
+  let s = `<svg class="ind-map" viewBox="0 0 ${W} ${Math.ceil(G.H)}" data-w="${W}" role="group" aria-label="조선·해운 산업 다섯 단계 지도"><defs>${mk("m-goods", "--flow")}${mk("m-service", "--flow-ess")}</defs>`;
+  s += G.heads.map(([t, x, y]) => txt(x, y, 12, t, 'class="head" font-weight="700" ' + SUB)).join("");
+  G.rules.forEach(({ r, x, y, w, h }) => {
+    s += `<g class="rule-g${hot.includes(r.num) ? " hot" : ""}" data-rule="${r.num}"><title>${ruleTag(r)}. ${r.parts.filter(p => p.short || r.parts.length === 1).map(p => `${p.name}: ${p.status}`).join(". ")}</title><rect class="out-rect${lineKind(r)}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"></rect>${txt(x + 10, y + 18, 12, wrapText(r.num === 11 ? r.box : `${r.num} ${r.box}`, 12, w - 20, 1, true)[0], 'font-weight="700"')}${ruleLines(r, w).map((t, k) => txt(x + 10, y + 35 + k * 15.5, 11.5, t, 'class="r-line" ' + SUB)).join("")}</g>`;
+  });
+  BASE.links.forEach(l => {
+    const [d, lx, ly, own] = G.lines[l.id], ends = [l.from, l.to];
+    const on = scen ? ends.every(x => reach.has(x)) : ends.includes(state.stage);
+    const cls = on ? " hi" : (scen || state.stage) ? " dim" : "";
+    s += `<g class="e-g${cls}"><title>${l.head}. ${l.desc}</title><path class="e-path ${l.kind}" data-link="${l.id}" data-ends="${ends.join(" ")}" d="${d}" marker-end="url(#m-${l.kind})"></path>${lx ? txt(lx, ly, 11.5, own || l.label, `class="e-lab ${l.kind}" text-anchor="middle" font-weight="600"`) : ""}</g>`;
+  });
+  BASE.stages.forEach(st => {
+    const p = G.P[st.id], tx = p.x + 12, inW = p.w - 24, r = reach.has(st.id), rule = y => `<line x1="${tx}" y1="${y}" x2="${p.x + p.w - 12}" y2="${y}" stroke="var(--border)"></line>`;
+    let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>` + txt(tx, p.y + 22, 13, wrapText(tag(st.id), 13, inW, 1, true)[0], 'font-weight="700"') + txt(tx, p.y + 39, 11.5, wrapText(st.short, 11.5, inW, 1)[0], SUB) + rule(p.y + 48);
+    if (scen) inner += txt(tx, p.y + 72, r ? 13 : 11.5, r ? "● 닿는 단계" : "· 근거 확인 못함", `class="sign"${r ? ' font-weight="700"' : ""}`);
+    else inner += txt(tx, p.y + 65, 11.5, "돈이 들어오는 때", 'font-weight="700"') + txt(tx, p.y + 81, 11.5, wrapText(st.when || "적은 내용 없음", 11.5, inW, 1)[0], SUB);
+    if (st.extra.length) {
+      inner += rule(p.y + 93) + txt(tx, p.y + 111, 11.5, st.extra_title, 'font-weight="700"');
+      if (big) inner += st.extra.map((t, i) => { const y = p.y + 131 + i * 20; return (i ? `<line class="step" x1="${tx + 4}" y1="${y - 20}" x2="${tx + 4}" y2="${y - 8}"></line>` : "") + `<circle class="step-dot" cx="${tx + 4}" cy="${y - 4}" r="3"></circle>` + txt(tx + 16, y, 11.5, wrapText(t, 11.5, inW - 16, 1)[0], SUB); }).join("") + ship(p.x + p.w - 98, p.y + p.h - 50, st.id === "s4");
+      else inner += wrapText(st.extra.join(", "), 11.5, inW).map((t, i) => txt(tx, p.y + 128 + i * 16, 11.5, t, SUB)).join("");
+    }
+    const on = state.stage === st.id;
+    s += scen ? `<g class="node-g static ${r ? "reach" : "none"}" data-stage="${st.id}">${inner}</g>` : `<g class="node-g${on ? " selected" : ""}" data-stage="${st.id}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${st.num}단계 ${st.name}">${inner}</g>`;
+  });
+  const m = $("svgMount");
+  m.innerHTML = s + "</svg>";
+  if (!scen) m.querySelectorAll(".node-g").forEach(g => {
+    g.onclick = () => pickStage(g.dataset.stage, true);
+    g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickStage(g.dataset.stage, false); } };
+  });
+}
+window.addEventListener("resize", () => {
+  if ($("mapCard").hidden || mapWidth() === drawn) return;
+  const id = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.stage : null;
+  renderSvg();
+  if (id) document.querySelector(`.node-g[data-stage="${id}"]`).focus({ preventScroll: true });
+});
+/* 글꼴이 늦게 준비되면 줄바꿈을 다시 잰다 */
+if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (!$("mapCard").hidden) renderSvg(); });
+
+/* 브라우저 뒤로가기: 보기 상태를 주소 끝(#view=...)에 남긴다 */
+const viewHash = () => "#view=" + (state.mode === "scenario" ? scenNow().id + "ab"[state.branch] : state.mode === "list" ? "companies" : state.mode === "profit" ? "margin" : state.stage || "map");
+const remember = push => history[push ? "pushState" : "replaceState"]({ view: viewHash() }, "", viewHash());
+function applyView(h){
+  const v = (h || "").replace("#view=", ""), sc = SCN.scenarios.find(s => s.id === v.slice(0, -1)), i = "ab".indexOf(v.slice(-1));
+  if (sc && i >= 0 && sc.branches[i]) { state.mode = "scenario"; state.scen = sc.id; state.branch = i; }
+  else if (v === "companies") state.mode = "list";
+  else if (v === "margin") state.mode = "profit";
+  else { state.mode = "base"; state.stage = stageOf(v) ? v : null; }
+  renderAll();
+}
+window.addEventListener("popstate", e => {
+  if (e.state && e.state.view) applyView(e.state.view);
+  else if (location.hash.startsWith("#view=")) applyView(location.hash);
+  else showTarget();
+});
+/* 회사 목록과 이익률 보기에서는 통계, 제도, 용어, 출처가 숨는다. 그 자리로 가는 링크를 누르면 기준 지도로 바꾼 뒤 옮긴다 */
+function showTarget(){
+  const t = location.hash.length > 1 && !location.hash.startsWith("#view=") && $(location.hash.slice(1));
+  if (!t || !(state.mode === "list" || state.mode === "profit") || !t.closest("[data-away]")) return;
+  state.mode = "base"; renderAll(); t.scrollIntoView();
+}
+
+function pickStage(id, pointer){
+  if (state.stage !== id) { state.stage = id; remember(true); }
+  renderAll();
+  if (pointer && narrow()) return showDetail();
+  document.querySelector(`.node-g[data-stage="${id}"]`).focus({ preventScroll: true });
+  /* 넓은 화면에서 지도 아래쪽을 눌러 설명 제목이 가려졌을 때만 보이는 만큼 올린다 */
+  const gap = $("detailCard").getBoundingClientRect().top - document.querySelector(".viewbar").getBoundingClientRect().bottom - 12;
+  if (pointer && gap < 0) window.scrollBy({ top: gap, behavior: motion() });
+}
+const showDetail = () => $("detailCard").scrollIntoView({ block: "start", behavior: motion() });
+
+/* 막대 높이는 화면에 적은 값에 비례하고 0에서 시작한다 */
+function bars(list, label, height){
+  const max = Math.max(...list.map(b => parseFloat(b[1])));
+  return `<div class="bars" role="img" aria-label="${label}: ${list.map(b => `${b[0]}년 ${b[1]}`).join(", ")}">${list.map(b => `<div class="bar"><b>${b[1]}</b><i style="height:${Math.round(parseFloat(b[1]) / max * height)}px"></i><span>${b[0]}</span></div>`).join("")}</div>`;
+}
+
+function guideHtml(){
+  return `<h3 id="detailTitle">지도 읽는 법</h3>
+    <ul class="guide-list">
+      <li>①②③이 만든 것이 ④로 모이고, ④가 넘긴 배가 ⑤로 갑니다. 다니는 배의 수리와 부품 주문은 ⑤에서 ②로 돌아옵니다.</li>
+      <li>단계를 누르면 하는 일, 공시에서 먼저 볼 곳, 닿는 제도가 나옵니다.</li>
+      <li>단계마다 돈이 들어오는 때가 다릅니다. 수주는 계약한 때, 매출은 짓는 동안, 수출은 통관한 때 잡힙니다.</li>
+      <li>선은 산업 구조의 연결이며 회사 사이의 거래를 확인한 것이 아닙니다. 칸의 크기와 순서는 매출의 크기나 좋고 나쁨을 뜻하지 않습니다. 실제 항만, 조선소, 항로의 위치는 넣지 않았습니다.</li>
+      <li>'나라 밖의 제도', '나라 안의 제도' 아래의 상자는 <a href="#schedule">제도</a>입니다. 한 제도 안에서도 부분마다 상태가 달라 나눠 적었습니다.</li>
+      <li>'조건 보기'에서는 조건 8개와 갈림길 14개를 골라 닿는 단계를 볼 수 있습니다.</li>
+      <li>표본 회사의 영업이익률 중앙값과 회사 이름은 '이익률', '회사 목록' 보기에 따로 있습니다.</li>
+    </ul>`;
+}
+
+const IMO = `<p class="fine imo">국제해사기구 자료: ${BASE.imo}</p>`;
+function stageHtml(){
+  const st = stageOf(state.stage), links = BASE.links.filter(l => l.from === st.id || l.to === st.id);
+  const near = RUL.rules.map(r => [r, r.touch.find(t => t.stage === st.id)]).filter(x => x[1]);
+  return `<div class="detail-head"><h3 id="detailTitle">${dot(tag(st.id))}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button><button type="button" class="btn" id="resetStage">지도 읽는 법</button></div></div>
+    <p class="detail-sub">${some(st.role)}</p>
+    ${st.notices.length ? `<div class="warn-strip stage-notice" id="stageNotice">${st.notices.map(x => `<p>${x}</p>`).join("")}</div>` : ""}
+    <div class="guide-sec"><p><b>사는 것:</b> ${some(st.buys)}</p><p><b>파는 것:</b> ${some(st.sells)}</p><p><b>값에 영향을 주는 것:</b> ${some(st.moves)}</p></div>
+    <div class="guide-sec"><h4>돈을 버는 방식 <span class="lab lab-view">눈길의 해석</span></h4><p>${some(st.earn)}</p><p><b>돈이 들어오는 때:</b> ${some(st.when)}</p></div>
+    <div class="guide-sec"><h4>공시에서 먼저 볼 곳</h4><ul class="guide-list" style="margin-top:var(--s1)">${st.first.map(x => `<li>${x}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>읽는 법 <span class="lab lab-view">눈길의 해석</span></h4><p>${some(st.how)}</p><p><b>찾아볼 질문:</b> ${some(st.ask)}</p></div>
+    <div class="guide-sec"><h4>알 수 없는 것</h4><p>${some(st.unknown)}</p></div>
+    <div class="guide-sec"><h4>이 단계에 닿는 제도 ${near.filter(x => x[0].num < 11).length}개${near.some(x => x[0].num === 11) ? "와 톤세" : ""}</h4><p class="fine">상태는 이 단계에 닿는 부분의 것이며 <span class="nw">${kday(RUL.as_of)}</span> 기준입니다.</p><ul class="rule-ul">${near.map(([r, t]) => `<li><a href="#${r.id}">${dot(ruleTag(r))}</a>${partLine(t.parts.map(i => r.parts[i]))}<div>${dot(t.note)}</div><div class="must">${glue(dot(r.must))}</div></li>`).join("")}</ul>${near.some(x => x[0].imo) ? IMO : ""}</div>
+    <div class="guide-sec"><h4>이 단계의 연결선 ${links.length}개</h4><ul class="edge-ul">${links.map(l => `<li><b>${l.head}</b>${l.desc}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><p class="fine">자세한 설명은 <a href="${BASE.report_pdf}#page=${st.page}" target="_blank" rel="noopener">보고서 ${st.page}쪽</a>에 있습니다.</p></div>`;
+}
+
+function scenHtml(){
+  const sc = scenNow(), b = branchNow(), off = BASE.stages.filter(s => !b.reach.includes(s.id)), rules = RUL.rules.filter(r => sc.rules.includes(r.num));
+  const twin = sc.branches.length === 2 && String(sc.branches[0].reach) === String(sc.branches[1].reach);
+  return `<div class="detail-head"><h3 id="detailTitle">조건 ${sc.id}. ${dot(sc.title)}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button></div></div>
+    <p class="detail-sub">갈림길 ${b.mark}. ${b.label}</p>
+    <div class="guide-sec" id="branchState"><h4>상태</h4>${partList(b.parts)}<p class="fine" style="margin-top:6px"><span class="nw">${kday(SCN.as_of)}</span> 기준입니다.</p></div>
+    <div class="guide-sec"><h4>닿는 길</h4><p>${some(sc.path)}</p>${sc.must ? sc.must.split("\n").map(x => `<p class="must">${glue(dot(x))}</p>`).join("") : ""}<p class="fine">먼저 볼 단계: ${sc.first.map(tag).join(", ")}</p>${sc.imo ? IMO : ""}</div>
+    <div class="guide-sec"><h4>닿는 단계 ${b.reach.length}개 <span class="lab lab-view">눈길의 해석</span></h4>
+      <div class="reach-list">${b.rows.map(r => `<div class="reach-row"><b>${tag(r.stage)}</b><p>${glue(r.basis)}</p><p class="lim"><b>적용 범위:</b> ${glue(r.limit)}</p></div>`).join("")}</div>
+      ${off.length ? `<p class="fine" style="margin-top:var(--s2)"><b>근거 확인 못함:</b> ${off.map(s => tag(s.id)).join(", ")}. 닿지 않는다는 뜻이 아니라 근거 문장을 확인하지 못했다는 뜻입니다.</p>` : ""}
+      ${twin ? `<p class="fine">두 갈림길은 닿는 단계가 같습니다. 닿는 정도까지 같다는 뜻은 아닙니다.</p>` : ""}
+      ${rules.length ? `<p class="fine">근거 문장이 있는 단계만 적어, 제도 표의 닿는 단계와 다를 수 있습니다.</p>` : ""}</div>
+    <div class="guide-sec"><h4>공시에서 볼 곳</h4><p>${some(sc.check)}</p></div>
+    <div class="guide-sec"><h4>근거</h4><p class="fine"><a href="${BASE.report_pdf}#page=${sc.page}" target="_blank" rel="noopener">보고서 ${sc.page}쪽</a>${sc.sources.length ? ", " + srcLinks(sc.sources) : ""}</p>${rules.length ? `<div class="chips" style="margin-top:var(--s2)">${rules.map(r => `<a class="chip" href="#${r.id}">${dot(ruleTag(r))}</a>`).join("")}</div>` : ""}</div>
+    <div class="guide-sec"><h4>조건 8개에서 말할 수 없는 것</h4><ul class="guide-list" style="margin-top:4px">${SCN.not_covered.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+
+function renderDetail(){
+  const card = $("detailCard");
+  card.innerHTML = state.mode === "scenario" ? scenHtml() : state.stage ? stageHtml() : guideHtml();
+  card.scrollTop = 0;
+  const reset = $("resetStage"), up = $("toMap");
+  if (reset) reset.onclick = () => { const id = state.stage; state.stage = null; remember(true); renderAll(); document.querySelector(`.node-g[data-stage="${id}"]`).focus({ preventScroll: true }); };
+  if (up) up.onclick = () => $("mapCard").scrollIntoView({ block: "start" });
+  card.querySelectorAll('a[href^="#rule-"]').forEach(a => a.addEventListener("click", () => { state.area = "전체"; renderRules(); }));
+}
+
+const chipRow = (id, all, now, n) => `<div class="fbar" id="${id}" role="group" aria-label="단계로 거르기"><button type="button" class="fchip" data-s="전체" aria-pressed="${now === "전체"}">${all}</button>${BASE.stages.map(s => `<button type="button" class="fchip" data-s="${s.id}" aria-pressed="${now === s.id}">${dot(tag(s.id))}${n ? ` ${compsOf(s.id).length}곳` : ""}</button>`).join("")}</div>`;
+function listHtml(){
+  const all = BASE.companies.filter(c => state.pick === "전체" || c.stage === state.pick);
+  return `<h3 id="listTitle">표본 상장사 ${BASE.companies.length}곳 <span class="lab lab-pub">공시</span></h3>
+    <p class="list-note"><b>${BASE.list_note}</b></p>
+    <p class="fine list-note">영문 이름을 먼저 적었습니다. 동그라미 숫자는 2025년 매출이 가장 큰 사업의 단계 한 곳입니다. 긴 숫자는 금융감독원 전자공시시스템의 접수번호이고, '기재정정'은 내용을 고쳐 다시 낸 사업보고서를 읽은 회사입니다. 2025 사업연도 사업보고서, <span class="nw">${kday(BASE.as_of)}</span> 수집. 국내 조선업 전체가 아닙니다.</p>
+    ${chipRow("coFilters", `전체 ${BASE.companies.length}곳`, state.pick, true)}
+    ${all.length ? `<ul class="co-ul">${all.map(c => `<li><span class="co-n">${c.name} ${mark(c.stage)}</span><span class="no">${c.receipt}${c.fix ? " 기재정정" : ""}</span></li>`).join("")}</ul>` : `<p class="fine">적은 회사가 없습니다.</p>`}`;
+}
+/* 이익률 보기: 표본 전체나 한 단계만 보인다. 단계를 나란히 놓지 않는다 */
+function profitHtml(){
+  const M = BASE.margin, one = state.profit === "전체" ? null : M.stages[state.profit];
+  const table = one ? `<table class="mini"><thead><tr><th scope="col">연도</th><th scope="col">회사 수</th><th scope="col">영업이익률 중앙값</th></tr></thead><tbody>${one.years.map(y => `<tr><th scope="row">${y.year}년</th><td>${one.count}곳</td><td>${y.median}</td></tr>`).join("")}</tbody></table>`
+    : `<table class="mini"><thead><tr><th scope="col">연도</th><th scope="col">매출 합계</th><th scope="col">영업이익률 중앙값</th></tr></thead><tbody>${M.total.map(y => `<tr><th scope="row">${y.year}년</th><td${y.sales.length < 15 ? ' class="nw"' : ""}>${y.sales}</td><td>${y.median}</td></tr>`).join("")}</tbody></table>`;
+  return `<h3 id="profitTitle">표본 회사의 영업이익률 중앙값 <span class="lab lab-calc">자체 계산</span></h3>
+    <p class="warn-strip" id="medianNote">${M.head}</p>
+    ${chipRow("mgFilters", `표본 전체 ${M.count}곳`, state.profit, false)}
+    <div class="mg-grid"><div id="mgBlock"><h4>${one ? dot(tag(state.profit)) : `표본 전체 ${M.count}곳`}</h4>${table}
+      ${one ? `<p>${M.few}</p>${one.note ? `<p>${one.note}</p>` : ""}` : `<p>${M.total_note}</p><p>${M.loss}</p>`}
+      <p class="fine">출처: 금융감독원 전자공시시스템, 2025 사업연도 사업보고서, <span class="nw">${kday(BASE.as_of)}</span> 수집, 눈길이 계산. 회사의 사업 전체로 셈한 값입니다.</p></div>
+    <div><h4>이익률을 읽는 법 <span class="lab lab-view">눈길의 해석</span></h4><ul class="guide-list">${M.how.map(x => `<li>${x}</li>`).join("")}</ul></div></div>`;
+}
+/* 지도 아래 칸: 조건 보기의 갈림길 표, 이익률 보기, 회사 목록 보기 */
+function renderList(){
+  const card = $("listCard");
+  card.hidden = state.mode === "base";
+  if (state.mode === "base") { card.innerHTML = ""; return; }
+  if (state.mode === "list" || state.mode === "profit") {
+    const key = state.mode === "list" ? "pick" : "profit";
+    card.innerHTML = state.mode === "list" ? listHtml() : profitHtml();
+    card.querySelectorAll("[data-s]").forEach(b => { b.onclick = () => { state[key] = b.dataset.s; renderList(); card.querySelector(`[data-s="${state[key]}"]`).focus({ preventScroll: true }); }; });
+    return;
+  }
+  const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.go : null;
+  card.innerHTML = `<h3>갈림길 14개와 닿는 단계 <span class="lab lab-view">눈길의 해석</span></h3>
+    <p class="fine list-note">${SCN.dot_note} ●가 없는 칸은 닿지 않는다는 뜻이 아니라 근거 문장을 확인하지 못했다는 뜻입니다. 줄을 누르면 그 갈림길이 열립니다.</p>
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="갈림길 표, 좌우로 스크롤"><table class="mtx"><thead><tr><th scope="col">조건과 갈림길</th>${BASE.stages.map(s => `<th scope="col" title="${s.name}">${CIRC[s.num]}<span class="sr"> ${s.name}</span></th>`).join("")}</tr></thead><tbody>${SCN.scenarios.map(sc => sc.branches.map((b, i) => {
+      const on = sc.id === state.scen && i === state.branch;
+      return `<tr${on ? ' class="sel"' : ""}><th scope="row"><button type="button" data-go="${b.id}"${on ? ' aria-current="true"' : ""}><b>${sc.id} ${b.mark}</b> ${sc.title}<span>${b.label}</span></button></th>${BASE.stages.map(s => b.reach.includes(s.id) ? `<td class="y"><span aria-hidden="true">●</span><span class="sr">닿는 단계</span></td>` : `<td><span aria-hidden="true">·</span><span class="sr">근거 확인 못함</span></td>`).join("")}</tr>`; }).join("")).join("")}</tbody></table></div>`;
+  card.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { state.scen = b.dataset.go.slice(0, -1); state.branch = "ab".indexOf(b.dataset.go.slice(-1)); remember(false); renderAll(); if (narrow()) showDetail(); }; });
+  if (had) { const b = card.querySelector(`[data-go="${had}"]`); if (b) b.focus({ preventScroll: true }); }
+}
+
+function renderPicker(){
+  if (state.mode !== "scenario") return;
+  const radio = (name, value, t, m) => `<label class="opt"><input type="radio" name="${name}" value="${value}"><span class="box"><span class="m">${m}</span><span class="t">${t}</span></span></label>`;
+  const so = $("scenOptions"), bo = $("branchOptions");
+  if (!so.childElementCount) {
+    so.innerHTML = SCN.scenarios.map(s => radio("scen", s.id, s.title, `조건 ${s.id}`)).join("");
+    so.onchange = e => { state.scen = e.target.value; state.branch = 0; remember(false); renderAll(); };
+    bo.onchange = e => { state.branch = Number(e.target.value); remember(false); renderAll(); };
+  }
+  so.querySelector(`input[value="${state.scen}"]`).checked = true;
+  $("branchLegend").textContent = `조건 ${state.scen}의 갈림길 ${scenNow().branches.length}개`;
+  if (bo.dataset.scen !== state.scen) {
+    bo.dataset.scen = state.scen;
+    bo.innerHTML = scenNow().branches.map((b, i) => radio("branch", i, b.label, `갈림길 ${b.mark}`)).join("");
+    bo.classList.toggle("one", scenNow().branches.length === 1);
+  }
+  bo.querySelector(`input[value="${state.branch}"]`).checked = true;
+}
+
+/* 기준일 뒤의 날짜만 모은다. 상태는 제도가 아니라 그 일의 것이다 */
+const ahead = x => x.date > RUL.as_of;
+function renderRules(){
+  const areas = ["전체", ...new Set(RUL.rules.flatMap(d => d.area.split("·")))], fb = $("ruleFilters");
+  if (!fb.childElementCount) fb.innerHTML = areas.map(a => `<button type="button" class="fchip" data-a="${a}">${a}</button>`).join("");
+  fb.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.a === state.area)); b.onclick = () => { state.area = b.dataset.a; renderRules(); }; });
+  const rows = RUL.rules.filter(d => state.area === "전체" || d.area.split("·").includes(state.area));
+  const dates = (t, l) => l.length ? `<div class="sub"><b>${t}</b></div><ul class="date-ul">${l.map(x => `<li><b class="nw">${x.label}</b> ${dot(x.event)} ${status(x.state, "", " mini-st")}</li>`).join("")}</ul>` : "";
+  $("ruleTbl").innerHTML = `<thead><tr><th scope="col">번호 · 영역</th><th scope="col">제도와 핵심 내용</th><th scope="col">부분별 상태와 날짜</th><th scope="col">닿는 단계 · 볼 곳</th></tr></thead><tbody>${rows.map(d => `<tr id="${d.id}">
+    <td><b class="nw">${d.tag}</b><div class="sub">${dot(d.area)}</div></td>
+    <td><b>${dot(d.name)}</b><div style="margin-top:2px">${glue(dot(d.summary))}</div>${d.note ? `<div class="sub"><b>읽을 때 조심할 점:</b> ${glue(dot(d.note))}</div>` : ""}${d.imo ? `<div class="sub">${BASE.imo}</div>` : ""}<div class="sub">근거: ${dot(d.law)}</div><div class="sub">출처: ${srcLinks(d.sources)}. 보고서 ${d.page}쪽</div></td>
+    <td>${partList(d.parts)}${dates("기준일까지의 날짜", d.dates.filter(x => !ahead(x)))}${dates("기준일 뒤의 날짜", d.dates.filter(ahead))}</td>
+    <td><ul class="touch-li">${d.touch.map(t => `<li><b>${dot(tag(t.stage))}</b><div>${dot(t.note)}</div></li>`).join("")}</ul>${d.touch_note ? `<div class="sub">${d.touch_note}</div>` : ""}${d.check ? `<div class="sub"><b>확인할 곳:</b> ${d.check}</div>` : ""}</td></tr>`).join("")}</tbody>`;
+}
+
+function renderStatic(){
+  renderRules();
+  const S = BASE.stats, plan = RUL.rules.flatMap(r => r.dates.filter(ahead).map(d => [d, r])).sort((a, b) => a[0].date < b[0].date ? -1 : a[0].date > b[0].date ? 1 : a[1].num - b[1].num);
+  $("planList").innerHTML = plan.map(([d, r]) => `<li><b class="nw">${d.label}</b><span>${dot(d.event)} <a href="#${r.id}">${r.num === 11 ? r.name : `제도 ${r.num}`}</a></span>${status(d.state, "", " mini-st")}</li>`).join("");
+  /* 거르기에서 숨은 제도로도 갈 수 있게 전체로 되돌린 뒤 옮긴다 */
+  $("planList").onclick = e => { if (e.target.closest('a[href^="#rule-"]')) { state.area = "전체"; renderRules(); } };
+  $("exportChart").innerHTML = `<h3>${S.title}</h3>${bars(S.bars, S.title, 120)}<p class="fine">${S.bar_note} 출처: ${S.bar_sources.map(id => `${srcLink(id)}(<span class="nw">${kday(BASE.sources.find(x => x.id === id).published.slice(3, 13))}</span>)`).join(", ")}</p>`;
+  $("statTbl").innerHTML = `<thead><tr><th scope="col">기관 · 기간</th><th scope="col">항목과 값</th><th scope="col">읽을 때 주의</th><th scope="col">출처</th></tr></thead><tbody>${S.rows.map(r => `<tr><td><b>${r.org}</b><div class="sub">${days(r.period)}</div></td><td>${r.name}<div class="val">${r.value.split(" / ").map(v => `<span>${v}</span>`).join("")}</div></td><td>${glue(r.note)}</td><td>${srcLinks(r.sources)}</td></tr>`).join("")}</tbody>`;
+  $("readGrid").innerHTML = BASE.reading_notes.map(r => `<div class="card"><h3>${r.title}</h3><p>${r.text}</p><p><b>확인할 곳:</b> ${r.where}</p></div>`).join("");
+  $("noticeList").innerHTML = BASE.notices.map(x => `<li>${x}</li>`).join("");
+  $("limitList").innerHTML = BASE.limits.map(x => `<li>${x}</li>`).join("");
+  $("sourceTbl").innerHTML = `<thead><tr><th scope="col">기관·자료와 주소</th><th scope="col">쓴 것</th><th scope="col">발표일과 조회일</th><th scope="col">구분</th></tr></thead><tbody>${BASE.sources.map(s => `<tr><td><b>${dot(s.name)}</b>${s.url ? `<br><a class="url" href="${s.url}" target="_blank" rel="noopener">${s.url}</a>` : ""}</td><td>${s.used}</td><td>${days(s.published.replace(", ", "<br>"))}</td><td>${s.type === "CC BY 4.0" ? `<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">${s.type}</a>` : s.type}</td></tr>`).join("")}</tbody>`;
+  $("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 조선·해운 산업 지도 10호(${BASE.version}) · 출처: 눈길의 질문 #10(${BASE.report_no}) · 기준일 ${kday(BASE.as_of)}${RUL.as_of === BASE.as_of ? "" : `(제도 ${kday(RUL.as_of)})`} · 무료 공개 연구·정보 · 투자 조언이 아닙니다`;
+}
+
+function renderAll(){
+  const m = state.mode, scen = m === "scenario", only = m === "list" || m === "profit";
+  [["btnBase", "base"], ["btnScen", "scenario"], ["btnProfit", "profit"], ["btnList", "list"]].forEach(([id, k]) => $(id).setAttribute("aria-pressed", String(m === k)));
+  $("nowLine").innerHTML = m === "list" ? "회사 이름, 단계, 접수번호만 있는 목록입니다." : m === "profit" ? "표본 회사의 매출 합계와 영업이익률 중앙값이 있는 보기입니다." : scen ? `지금: <b>조건 ${scenNow().id} ${branchNow().mark}</b> ${branchNow().label}` : state.stage ? `고른 단계: <b>${dot(tag(state.stage))}</b>` : "지도에서 단계를 누르면 설명이 나옵니다.";
+  $("mapGrid").classList.toggle("wide", only);
+  $("mapCard").hidden = $("detailCard").hidden = only;
+  $("scenPicker").hidden = !scen;
+  document.querySelectorAll("[data-away]").forEach(e => { e.hidden = only; });
+  $("awayNote").hidden = !only;
+  if (only) return renderList();
+  $("mapNote").innerHTML = scen ? "닿는 두 단계를 잇는 선만 진하게 보입니다. 선의 굵기는 영향의 크기가 아닙니다. 진하게 보이는 제도 상자는 고른 조건의 제도입니다."
+    : `상태는 ${kday(RUL.as_of)} 기준입니다. 단계 상자에는 돈이 들어오는 때를 적었습니다. ${BASE.imo.replace("눈길이", "국제해사기구 자료는 눈길이")}`;
+  $("judgeNote").hidden = !scen;
+  $("judgeNote").textContent = SCN.dot_note;
+  $("legendBar").innerHTML = (scen ? `<span class="reach-pill">● 닿는 단계</span><span class="lg-none"><i></i>· 근거 확인 못함</span>` : "") +
+    `<span class="lg-line"><i></i>만든 것과 배가 가는 길</span><span class="lg-line service"><i></i>수리와 부품 주문이 오는 길</span><span class="lg-line ext on"><i></i>모든 부분이 시행 중인 제도</span><span class="lg-line ext mix"><i></i>일부만 시행 중인 제도</span><span class="lg-line ext"><i></i>시행 중인 부분이 없는 제도</span>`;
+  renderPicker(); renderSvg(); renderDetail(); renderList();
+}
+
+const setMode = m => { if (state.mode !== m) { state.mode = m; remember(true); } renderAll(); };
+$("btnBase").onclick = () => setMode("base");
+$("btnScen").onclick = () => setMode("scenario");
+$("btnProfit").onclick = () => setMode("profit");
+$("btnList").onclick = () => setMode("list");
+$("toDetail").onclick = showDetail;
+renderStatic();
+if (location.hash.startsWith("#view=")) applyView(location.hash); else renderAll();
+if (!location.hash || location.hash.startsWith("#view=")) remember(false);
+</script>
+</body>
+</html>
