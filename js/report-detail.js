@@ -7,7 +7,7 @@
   const $ = (sel) => document.querySelector(sel);
   const esc = B.esc;
 
-  const { list, index, report, isIndustry, home } = B.findReport(new URLSearchParams(location.search).get("w"));
+  const { list, report, isIndustry, home } = B.findReport(new URLSearchParams(location.search).get("w"));
   const label = isIndustry ? "산업 분석" : "Blue Spot Magazine";
   B.hideChat(isIndustry); // 산업 분석 페이지에는 챗봇 단추를 두지 않는다(고지의 "개별 질의응답을 하지 않습니다"와 맞춤)
 
@@ -36,7 +36,7 @@
     if (isIndustry) back.textContent = "← 산업 분석 목록";
     $("#rdTitle").textContent = report.title;
 
-    const facts = [["작성", B.authorOf(report)], ["발행일", report.date], ["분량", report.pages ? `${report.pages}쪽` : ""], ["읽는 시간", report.minutes ? `약 ${report.minutes}분` : ""], ["기준 지도 자료 기준일", report.as_of], ["형식", report.pdf ? "PDF" : report.page ? "웹 페이지" : ""]];
+    const facts = [["작성", B.authorOf(report)], ["발행일", report.date], ["분량", report.pages ? `${report.pages}쪽` : ""], ["읽는 시간", report.minutes ? `약 ${report.minutes}분` : ""], ["자료 기준일", report.as_of], ["형식", report.pdf ? "PDF" : report.page ? "웹 페이지" : ""]];
     $("#rdFacts").innerHTML = facts
       .filter((f) => f[1])
       .map((f) => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`)
@@ -107,7 +107,10 @@
     // REPORT_DATA is newest first
     const link = (r, label) =>
       r ? `<a class="rv-sib" href="${B.detailURL(r)}"><small>${label}</small><b>${esc(r.title)}</b><span>${esc(r.date)}</span></a>` : "<span></span>";
-    $("#rdSiblings").innerHTML = link(list[index + 1], "← 이전 호") + link(list[index - 1], "다음 호 →");
+    // 산업 분석 목록에는 보고서와 지도가 섞여 있어, 같은 종류끼리 앞뒤를 잇는다
+    const same = isIndustry ? list.filter((r) => !!r.pdf === !!report.pdf) : list;
+    const at = same.indexOf(report);
+    $("#rdSiblings").innerHTML = link(same[at + 1], "← 이전 호") + link(same[at - 1], "다음 호 →");
     $("#rdRelatedSection").hidden = false;
   }
 

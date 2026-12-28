@@ -15,7 +15,7 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  const { list, index, report, isIndustry, home } = window.BlueSpot.findReport(new URLSearchParams(location.search).get("w"));
+  const { list, report, isIndustry, home } = window.BlueSpot.findReport(new URLSearchParams(location.search).get("w"));
   window.BlueSpot.hideChat(isIndustry); // 산업 분석 PDF를 볼 때는 챗봇 단추를 숨긴다
 
   let doc, pages = [], zoom = 1, current = 1;
@@ -52,7 +52,10 @@
   function fillSiblings() {
     const link = (r, label) =>
       r ? `<a class="rv-sib" href="report.html?w=${encodeURIComponent(r.week)}"><small>${label}</small><b>${esc(r.title)}</b><span>${esc(r.date)}</span></a>` : "<span></span>";
-    $("#rvSiblings").innerHTML = link(list[index + 1], "← 이전 리포트") + link(list[index - 1], "다음 리포트 →");
+    // 산업 분석 목록에는 보고서와 지도가 섞여 있어, 보고서끼리 앞뒤를 잇는다
+    const same = isIndustry ? list.filter((r) => r.pdf) : list;
+    const at = same.indexOf(report);
+    $("#rvSiblings").innerHTML = link(same[at + 1], "← 이전 리포트") + link(same[at - 1], "다음 리포트 →");
   }
 
   function showError(title, text, withFile) {
