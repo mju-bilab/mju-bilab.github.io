@@ -22,11 +22,11 @@
   const opens = (year, season) => `${year}년 ${Number(LECTURE_TERMS[season].start.slice(0, 2))}월`;
   const cname = (c) => `${esc(c.name)}${c.en ? ` <span class="cname-en" lang="en">(${esc(c.en)})</span>` : ""}`;
 
-  function item(kind, m) {
+  function item(m) {
     const external = /^https?:\/\//i.test(m.file);
     const ext = (m.file.split(/[?#]/)[0].match(/\.(pdf|pptx?|zip)$/i) || [])[1];
-    const download = kind !== "games" && !external;
-    const action = kind === "games" ? "게임 열기" : download ? "다운로드" : "자료 열기";
+    const download = !external;
+    const action = download ? "다운로드" : "자료 열기";
     const meta = [ext && ext.toUpperCase().replace("PPTX", "PPT"), m.size, m.note].filter(Boolean).join(" · ");
     return `<li><a href="${esc(m.file)}"${download ? " download" : ' target="_blank" rel="noopener"'}>
       <span class="lm-label">${esc(m.label)}${meta ? `<small>${esc(meta)}</small>` : ""}</span>
@@ -34,15 +34,12 @@
   }
 
   function materials(course) {
-    return [["textbook", "교과서"], ["slides", "강의자료"], ["games", "게임"]].map(([kind, title]) => {
-      const list = (course[kind] || []).filter((m) => m && m.file);
-      const li = list.map((m) => item(kind, m));
-      const rest = li.slice(5);
-      const body = !li.length ? '<p class="lm-empty">준비 중</p>'
-        : `<ul>${li.slice(0, 5).join("")}</ul>` +
-          (rest.length ? `<details><summary>나머지 ${rest.length}개 보기</summary><ul>${rest.join("")}</ul></details>` : "");
-      return `<div class="lm-row"><h4>${title}</h4><div>${body}</div></div>`;
-    }).join("");
+    const li = (course.slides || []).filter((m) => m && m.file).map(item);
+    const rest = li.slice(5);
+    const body = !li.length ? '<p class="lm-empty">준비 중</p>'
+      : `<ul>${li.slice(0, 5).join("")}</ul>` +
+        (rest.length ? `<details><summary>나머지 ${rest.length}개 보기</summary><ul>${rest.join("")}</ul></details>` : "");
+    return `<div class="lm-row"><h4>강의자료</h4><div>${body}</div></div>`;
   }
 
   const term = currentTerm();

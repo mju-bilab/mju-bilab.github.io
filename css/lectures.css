@@ -14,7 +14,6 @@
 .lec-info .lec-meta{margin-top:16px}
 
 .lm-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:6px 0}
-.lm-row + .lm-row{border-top:1px solid var(--line)}
 .lm-row h4{font-size:.88rem;line-height:1.5;padding:11px 0}
 .lm-empty{color:var(--dim);font-size:.88rem;line-height:1.5;padding:11px 0}
 .lm-row a{

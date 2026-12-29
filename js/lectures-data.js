@@ -5,18 +5,12 @@
    미리 보기: lectures.html?date=2027-09-10
 
    ── 자료 올리기 ──
-   textbook(교과서), slides(강의자료), games(게임)에 한 줄씩 적습니다.
+   slides(강의자료)에 한 줄씩 적습니다.
    비워 두면 "준비 중"으로 나옵니다.
 
-     textbook: [
-       { label: "전체 교재", file: "files/lectures/design-decision/textbook.pdf", size: "10MB" },
-     ],
      slides: [   // 새 자료를 맨 위에. 5개가 넘으면 나머지는 접힙니다
        { label: "2주차 문제 정의", file: "files/lectures/design-decision/w02.pptx", size: "4MB" },
        { label: "1주차 오리엔테이션", file: "https://drive.google.com/..." },
-     ],
-     games: [
-       { label: "게임 이름", file: "games/게임-폴더/", note: "팀 활동, 50분" },
      ],
 
    file에는 이 저장소 안의 경로나 https:// 주소를 적습니다. size와 note는 없어도 됩니다.
@@ -39,9 +33,7 @@ const COURSES = [
     level: "Undergraduate",
     since: "2025 SPRING",
     desc: "기술혁신의 개념과 모형을 배우고, 기술을 수익 구조로 바꾸는 비즈니스 모델을 가치사슬형과 플랫폼형으로 나누어 분석하고 설계합니다.",
-    textbook: [],
     slides: [],
-    games: [],
   },
   {
     id: "design-decision",
@@ -51,9 +43,7 @@ const COURSES = [
     level: "Undergraduate",
     since: "2027 SPRING",
     desc: "AI가 만든 여러 안을 비교하고, 어떤 근거로 하나를 골랐는지 설명하는 방법을 배웁니다. 문제 정의부터 선택과 검증까지 개인 실습으로 진행합니다.",
-    textbook: [],
     slides: [],
-    games: [],
   },
   {
     id: "ie-intro",
@@ -63,9 +53,7 @@ const COURSES = [
     level: "Undergraduate",
     since: "2021 SPRING",
     desc: "산업경영공학이 다루는 분야를 처음 배우는 과목입니다. 경영, 제조, 서비스 시스템의 설계와 경제성, 수리, 통계 분석, 자원과 품질 관리의 기초를 다룹니다.",
-    textbook: [],
     slides: [],
-    games: [],
   },
   {
     id: "mot",
@@ -75,9 +63,7 @@ const COURSES = [
     level: "Undergraduate",
     since: "2021 FALL",
     desc: "기술을 기업의 전략 자산으로 다루는 방법을 배웁니다. 전략 분석과 기획, 프로젝트 평가, 기술지식의 창출과 확산을 다룹니다.",
-    textbook: [],
     slides: [],
-    games: [],
   },
   {
     id: "smart-service",
@@ -87,9 +73,7 @@ const COURSES = [
     level: "Undergraduate",
     since: "2022 FALL",
     desc: "서비스 전략 수립부터 설계, 개발, 운영, 평가까지의 과정과 여기에 쓰는 분석 기법을 배웁니다.",
-    textbook: [],
     slides: [],
-    games: [],
   },
 ];
 
