@@ -151,6 +151,9 @@ h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02e
 .lg-line.accent i{border-top:2px solid var(--primary)}
 .svg-scroll{width:100%;overflow-x:auto}
 svg.ind-map{width:100%;min-width:700px;height:auto;display:block}
+.st-band{fill:#DBEAFE}.side-zone{fill:var(--bg-muted);stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 3}
+:root[data-theme="dark"] .st-band{fill:#1E3A8A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .st-band{fill:#1E3A8A}}
 .node-g{cursor:pointer}
 .node-g.static{cursor:default}
 .node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25;transition:stroke var(--dur-fast) var(--ease),fill var(--dur-fast) var(--ease),stroke-width var(--dur-fast) var(--ease)}
@@ -276,21 +279,21 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     <div class="top-row">
       <div>
         <h1>반도체 산업 지도: 가치사슬과 정책 변수</h1>
-        <p class="lead">반도체가 소재·부품·장비에서 설계·제조·후공정을 거쳐 유통과 최종 수요에 닿기까지를 일곱 단계로 나눠 그린 지도입니다. 그 위에 정책·관세·수출규제·환율 변수가 어느 단계에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
+        <p class="lead">반도체가 설계·제조·후공정을 거쳐 유통과 최종 수요에 닿기까지의 네 단계와, 옆에서 대는 소재·부품·장비 업종을 그린 지도입니다. 그 위에 정책·관세·수출규제·환율 변수가 어느 업종에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
         <p class="lead-sub">'눈길'은 이 연구실이 펴내는 산업 분석 시리즈의 이름입니다. 이 페이지의 수치는 모두 2025 사업보고서 공시와 공식 정부·중앙은행 통계를 원천으로 하며 회사별 이익률과 종목코드는 싣지 않았습니다.</p>
         <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
       </div>
     </div>
 
     <ol class="steps3">
-      <li>지도에서 단계를 누르면 그 단계가 하는 일, 사 오는 것, 파는 것, 단계 이익률 범위와 확정 상장사가 나옵니다.</li>
-      <li>'시나리오 보기'에서 정책·관세·환율 변수 하나를 고르면 전 단계의 회사 목록이 접히고, 그 변수가 닿는 단계와 연결선이 지도에 표시됩니다.</li>
-      <li>갈림길에서는 결정이 어떻게 갈릴 수 있는지 그 조건을 봅니다. 닿는 단계는 갈림길을 바꿔도 그대로입니다.</li>
+      <li>지도에서 업종을 누르면 그 업종이 하는 일, 사 오는 것, 파는 것, 업종 이익률 범위와 확정 상장사가 나옵니다.</li>
+      <li>'시나리오 보기'에서 정책·관세·환율 변수 하나를 고르면 모든 업종의 회사 목록이 접히고, 그 변수가 닿는 업종과 연결선이 지도에 표시됩니다.</li>
+      <li>갈림길에서는 결정이 어떻게 갈릴 수 있는지 그 조건을 봅니다. 닿는 업종은 갈림길을 바꿔도 그대로입니다.</li>
     </ol>
 
     <details class="more">
       <summary>이 페이지 소개 더 읽기</summary>
-      <p>본 지도는 스페셜 리포트 '눈길의 질문 #2 반도체 편'의 7단계·40개 상장사 자료와 한국은행 ECOS 원/달러 환율 실측값을 바탕으로, 1호(자동차 편)와 같은 공개 원칙(회사별 수치 미노출, 표본 3곳 이하 중앙값 제외, 시나리오 시 회사명 접기, DART 링크 미노출·접수번호 텍스트 표기)에 따라 만들었습니다. 2025 사업보고서 원문의 설비투자(CAPEX)·가동률 변수(SC-DR-09)와 시나리오(SC-006)는 단계 단위로 요약해 실었습니다.</p>
+      <p>본 지도는 스페셜 리포트 '눈길의 질문 #2 반도체 편'의 일곱 업종·40개 상장사 자료와 한국은행 ECOS 원/달러 환율 실측값을 바탕으로, 1호(자동차 편)와 같은 공개 원칙(회사별 수치 미노출, 표본 3곳 이하 중앙값 제외, 시나리오 시 회사명 접기, DART 링크 미노출·접수번호 텍스트 표기)에 따라 만들었습니다. 2025 사업보고서 원문의 설비투자(CAPEX)·가동률 변수(SC-DR-09)와 시나리오(SC-006)는 업종 단위로 요약해 실었습니다.</p>
     </details>
 
     <div class="meta">
@@ -326,7 +329,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="pk-head">
         <div>
           <h3>정책·관세·환율 시나리오 고르기</h3>
-          <p class="hint" id="pkHint">변수를 고르면 닿는 단계와 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
+          <p class="hint" id="pkHint">변수를 고르면 닿는 업종과 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
         </div>
         <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
       </div>
@@ -342,13 +345,13 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     <div class="map-grid">
       <div class="map-card">
         <div class="map-note" id="mapNote">
-          화살표는 물건과 서비스가 팔려 가는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>
+          화살표는 물건과 서비스가 팔려 가는 방향입니다. 업종을 누르면 오른쪽 칸에 설명이 나옵니다.<br>
           상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.
         </div>
         <div class="legend-bar" id="legendBar">
           <span class="lg-line"><i></i>팔려 가는 방향 (공시 근거 13개)</span>
           <span class="lg-line dash"><i></i>앞단·외부 수요 연결</span>
-          <span class="lg-line accent"><i></i>선택 단계·시나리오 도달 경로</span>
+          <span class="lg-line accent"><i></i>선택 업종·시나리오 도달 경로</span>
         </div>
         <div class="svg-scroll" id="svgMount"></div>
       </div>
@@ -387,11 +390,11 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     <h2>용어 풀이</h2>
     <p class="sec-lead">반도체 가치사슬과 공시 표에서 자주 나오는 말을 짧게 풀었습니다.</p>
     <dl class="gloss-grid">
-      <div class="gloss-item"><dt>설계 (팹리스 · 디자인하우스 · IP)</dt><dd>직접 공장(팹)을 두지 않고 칩 회로를 설계하거나 설계 용역·설계 블록을 공급하고, 생산은 파운드리·후공정에 맡기는 단계입니다.</dd></div>
-      <div class="gloss-item"><dt>제조 (메모리 IDM · 파운드리)</dt><dd>웨이퍼 위에 미세 회로를 새기는 단계입니다. 메모리 설계·제조를 함께 하는 종합반도체기업과 남의 설계를 위탁 생산하는 파운드리를 포함합니다.</dd></div>
-      <div class="gloss-item"><dt>후공정 (OSAT · 패키징 · 테스트)</dt><dd>가공이 끝난 웨이퍼를 칩 단위로 자르고 보호 포장(패키징)한 뒤 전기적 동작을 검사(테스트)하는 단계입니다.</dd></div>
+      <div class="gloss-item"><dt>설계 (팹리스 · 디자인하우스 · IP)</dt><dd>직접 공장(팹)을 두지 않고 칩 회로를 설계하거나 설계 용역·설계 블록을 공급하고, 생산은 파운드리·후공정에 맡기는 업종입니다.</dd></div>
+      <div class="gloss-item"><dt>제조 (메모리 IDM · 파운드리)</dt><dd>웨이퍼 위에 미세 회로를 새기는 업종입니다. 메모리 설계·제조를 함께 하는 종합반도체기업과 남의 설계를 위탁 생산하는 파운드리를 포함합니다.</dd></div>
+      <div class="gloss-item"><dt>후공정 (OSAT · 패키징 · 테스트)</dt><dd>가공이 끝난 웨이퍼를 칩 단위로 자르고 보호 포장(패키징)한 뒤 전기적 동작을 검사(테스트)하는 업종입니다.</dd></div>
       <div class="gloss-item"><dt>소부장 (소재 · 부품 · 장비)</dt><dd>공정에 투입·소모되는 화학·가스·기판(소재), 장비 안에서 교체·검사에 쓰이는 소모품(부품), 공정 설비 본체(장비)를 나눈 표현입니다.</dd></div>
-      <div class="gloss-item"><dt>단계 이익률 표기 ((가)·(나)·(다))</dt><dd>(가) 단계 매출 100%, (나) 부문 영업이익 별도 공시, (다) 단계 비중 95% 이상 100% 미만 전사 이익률 대용을 뜻합니다. 표본 3곳 이하는 중앙값을 싣지 않습니다.</dd></div>
+      <div class="gloss-item"><dt>업종 이익률 표기 ((가)·(나)·(다))</dt><dd>(가) 업종 매출 100%, (나) 부문 영업이익 별도 공시, (다) 업종 비중 95% 이상 100% 미만 전사 이익률 대용을 뜻합니다. 표본 3곳 이하는 중앙값을 싣지 않습니다.</dd></div>
       <div class="gloss-item"><dt>MTI 기준 vs ICT 기준 수출</dt><dd>관세청 통관 원자료는 같으나 품목 묶음 기준이 다릅니다. 총수출 비중은 MTI 기준, 메모리·시스템·지역별 세부 수치는 ICT 기준으로 나눠 봅니다.</dd></div>
     </dl>
   </section>
@@ -415,14 +418,14 @@ const BASE_DATA = {
   "industry": "semiconductor",
   "industry_name": "반도체",
   "as_of": "2026-12-21",
-  "criteria_line": "회사 선정 기준: 유가증권·코스닥 상장사 중 2025 사업보고서에 해당 단계 매출이 금액으로 분리 공시되고 비중 20% 이상·금액 500억 원 이상인 회사, 단계당 6곳 이하(가나다순·순서에 뜻 없음).",
+  "criteria_line": "회사 선정 기준: 유가증권·코스닥 상장사 중 2025 사업보고서에 해당 업종 매출이 금액으로 분리 공시되고 비중 20% 이상·금액 500억 원 이상인 회사, 업종마다 6곳 이하(가나다순·순서에 뜻 없음).",
   "source_line": "출처: 금융감독원 전자공시(DART) 각 사 2025 사업보고서(텍스트 표기), 산업통상부 수출입 동향(MTI·ICT 분리), 한국은행 ECOS. 자료 기준일 2026-12-21.",
   "stages": [
     {
       "id": "ST1",
       "order": 1,
       "name": "설계",
-      "does": "칩을 설계한다. 팹리스, 디자인하우스, 설계자산(IP) 회사를 한 단계로 묶는다.",
+      "does": "칩을 설계한다. 팹리스, 디자인하우스, 설계자산(IP) 회사를 한 업종으로 묶는다.",
       "buys": "웨이퍼 생산(제조)·패키징·테스트(후공정) 용역, 설계 도구·IP",
       "sells": "완성 칩, 설계 용역, IP 라이선스",
       "sample_count_2025": 6,
@@ -449,7 +452,7 @@ const BASE_DATA = {
       "sells": "패키징·테스트 용역, 완성 칩",
       "sample_count_2025": 6,
       "year_discontinuity": true,
-      "discontinuity_note": "3·5·7단계는 연도별 표본 구성이 달라 연도 간 이익률 단순 비교에 주의가 필요하다."
+      "discontinuity_note": "③⑤⑦은 연도별 표본 구성이 달라 연도 간 이익률 단순 비교에 주의가 필요하다."
     },
     {
       "id": "ST4",
@@ -471,7 +474,7 @@ const BASE_DATA = {
       "sells": "장비·팹용 부품, 검사용 부품",
       "sample_count_2025": 6,
       "year_discontinuity": true,
-      "discontinuity_note": "3·5·7단계는 연도별 표본 구성이 달라 연도 간 이익률 단순 비교에 주의가 필요하다."
+      "discontinuity_note": "③⑤⑦은 연도별 표본 구성이 달라 연도 간 이익률 단순 비교에 주의가 필요하다."
     },
     {
       "id": "ST6",
@@ -493,7 +496,7 @@ const BASE_DATA = {
       "sells": "칩·전자부품 상품",
       "sample_count_2025": 6,
       "year_discontinuity": true,
-      "discontinuity_note": "3·5·7단계는 연도별 표본 구성이 달라 연도 간 이익률 단순 비교에 주의가 필요하다."
+      "discontinuity_note": "③⑤⑦은 연도별 표본 구성이 달라 연도 간 이익률 단순 비교에 주의가 필요하다."
     }
   ],
   "outside_nodes": [
@@ -1269,7 +1272,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST4",
@@ -1291,7 +1294,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST4",
@@ -1313,7 +1316,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST5",
@@ -1335,7 +1338,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 2곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 2곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST5",
@@ -1357,7 +1360,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST5",
@@ -1379,7 +1382,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST6",
@@ -1627,8 +1630,8 @@ const BASE_DATA = {
   },
   "limitations": [
     "비상장사(세메스, SK실트론 등), 해외 기업(TSMC, ASML 등), 지주회사, 신규 상장으로 2025 사업보고서가 없는 20곳, 원재료 채굴, 해외 EDA·IP는 조사 범위 밖이다.",
-    "회사별 이익률·해외 매출 비중·단계 매출/비중 및 종목코드는 공개 화면에 싣지 않는다.",
-    "반도체 편은 (다) 대용 규칙을 포함하므로 1호(자동차 편)와 단계 이익률을 나란히 비교하지 않는다.",
+    "회사별 이익률·해외 매출 비중·업종 매출/비중 및 종목코드는 공개 화면에 싣지 않는다.",
+    "반도체 편은 (다) 대용 규칙을 포함하므로 1호(자동차 편)와 업종 이익률을 나란히 비교하지 않는다.",
     "본 지도는 무료 공개 연구·정보 서비스이며 투자 자문·주가 전망·회사 서열 평가가 아니다."
   ]
 };
@@ -1756,7 +1759,7 @@ const DRIVERS_DATA = {
       "area": "거시·환율",
       "name": "원/미국달러 환율 (한국은행 ECOS 매매기준율)",
       "status": "실측 반영 (2026-12-01~14: 1,315.2~1,333.7원)",
-      "summary": "확정 40개 상장사 중 38곳이 해외 매출을 공시하고 다수 단계가 달러 결제·수입 원재료에 노출돼 있어, 원/달러 변동은 매출 환산과 원가 양쪽에 닿는다.",
+      "summary": "확정 40개 상장사 중 38곳이 해외 매출을 공시하고 다수 업종이 달러 결제·수입 원재료에 노출돼 있어, 원/달러 변동은 매출 환산과 원가 양쪽에 닿는다.",
       "next_event": "매월 말·분기 말 한국은행 ECOS 공식 시계열 갱신",
       "touches": [
         "ST1",
@@ -1799,9 +1802,9 @@ const DRIVERS_DATA = {
     {
       "id": "SC-DR-09",
       "area": "설비투자·가동률",
-      "name": "주요 단계 설비투자(CAPEX)·가동률 (2025 사업보고서 원문 반영)",
+      "name": "주요 업종 설비투자(CAPEX)·가동률 (2025 사업보고서 원문 반영)",
       "status": "제조 4/4·후공정 6/6 가동률 공시, 장비 4/6 수주생산으로 미산정",
-      "summary": "2단계 제조(4/4)와 3단계 후공정(6/6)은 전원 생산능력·가동률·생산설비를 공시하나 산정 기준(가동시간·투입량·제품믹스)이 상이하다. 6단계 장비는 4/6가 주문 생산이라는 이유로 가동률을 적지 않았다. 전방 팹의 증설·CAPEX 집행 일정은 장비 발주에 닿는다.",
+      "summary": "② 제조(4/4)와 ③ 후공정(6/6)은 전원 생산능력·가동률·생산설비를 공시하나 산정 기준(가동시간·투입량·제품믹스)이 상이하다. ⑥ 장비는 4/6가 주문 생산이라는 이유로 가동률을 적지 않았다. 전방 팹의 증설·CAPEX 집행 일정은 장비 발주에 닿는다.",
       "next_event": "분기·반기보고서 시설투자 집행 및 2026 사업보고서(2027년 3월 말) 갱신",
       "touches": [
         "ST2",
@@ -1810,14 +1813,14 @@ const DRIVERS_DATA = {
         "ST5",
         "ST6"
       ],
-      "primary_source": "DART 2025 사업보고서 II. 사업의 내용 > 3. 원재료 및 생산설비 (2단계 제조 4곳 · 3단계 후공정 6곳 · 6단계 장비 6곳 원문 확인, 개별 회사 수치 비노출)"
+      "primary_source": "DART 2025 사업보고서 II. 사업의 내용 > 3. 원재료 및 생산설비 (② 제조 4곳 · ③ 후공정 6곳 · ⑥ 장비 6곳 원문 확인, 개별 회사 수치 비노출)"
     },
     {
       "id": "SC-DR-10",
       "area": "원재료·수급",
       "name": "원재료 가격 변동 및 재고자산 흐름",
       "status": "공시 기반 추적 (원재료 22곳 · 재고 40곳)",
-      "summary": "웨이퍼·화학·귀금속 등 원재료 가격과 재고자산 회전은 회사별 정의·단위가 달라 단계 단위 구조 설명으로만 참고한다.",
+      "summary": "웨이퍼·화학·귀금속 등 원재료 가격과 재고자산 회전은 회사별 정의·단위가 달라 업종 단위 구조 설명으로만 참고한다.",
       "next_event": "2026 사업보고서 공시 시점(2027년 3월 말) 갱신",
       "touches": [
         "ST1",
@@ -1880,7 +1883,7 @@ const SCENARIOS_DATA = {
         "L-ST1-ST7",
         "L-ST2-ST7"
       ],
-      "mechanism": "232조 반도체 관세의 1차 조치는 첨단 컴퓨팅 칩에 25%를 매기고 미국 내 데이터센터·소비자 기기 등을 예외로 두었다. 2차 조치가 범용 칩·웨이퍼까지 넓어지면 대미 직접·우회 수출의 관세와 예외 심사 절차가 설계·제조 단계에 닿는다.",
+      "mechanism": "232조 반도체 관세의 1차 조치는 첨단 컴퓨팅 칩에 25%를 매기고 미국 내 데이터센터·소비자 기기 등을 예외로 두었다. 2차 조치가 범용 칩·웨이퍼까지 넓어지면 대미 직접·우회 수출의 관세와 예외 심사 절차가 설계·제조 업종에 닿는다.",
       "branches": [
         {
           "id": "SC-001-A",
@@ -1969,7 +1972,7 @@ const SCENARIOS_DATA = {
       ],
       "unknowns": [
         "고시 별표의 상세 사양 기준과 향후 추가 지정 품목은 고시 본문 개정 시점에 확인해야 한다.",
-        "갈림길 B의 조건에 나오는 후공정 장비와 소재가 어느 단계에 닿는지는 지도에 따로 표시하지 않았습니다."
+        "갈림길 B의 조건에 나오는 후공정 장비와 소재가 어느 업종에 닿는지는 지도에 따로 표시하지 않았습니다."
       ],
       "primary_source": "대외무역법 제19조, 산업통상부 보도자료(2025-02-24, 2026-09-01)"
     },
@@ -1992,7 +1995,7 @@ const SCENARIOS_DATA = {
         "L-ST6-ST2",
         "L-ST2-ST3"
       ],
-      "mechanism": "대규모 전력·용수를 쓰는 제조·후공정 단계의 신규 팹 가동 일정은 송전망·용수망 구축 시점에 직접 묶이며, 이는 소재·부품·장비 단계의 납품 시기와도 연결된다.",
+      "mechanism": "대규모 전력·용수를 쓰는 제조·후공정 업종의 신규 팹 가동 일정은 송전망·용수망 구축 시점에 직접 묶이며, 이는 소재·부품·장비 업종의 납품 시기와도 연결된다.",
       "branches": [
         {
           "id": "SC-004-A",
@@ -2072,23 +2075,23 @@ const SCENARIOS_DATA = {
         "L-ST2-ST3",
         "L-ST3-ST2"
       ],
-      "mechanism": "제조 단계의 첨단공정 증설·전환과 가동률 변화는 장비 발주와 후공정 위탁, 소재·부품 주문에 닿는다. 6단계 장비는 4/6가 주문 생산이라는 이유로 가동률을 적지 않았고, 3단계 후공정은 가동률 산정 기준이 회사마다 다르다.",
+      "mechanism": "제조 업종의 첨단공정 증설·전환과 가동률 변화는 장비 발주와 후공정 위탁, 소재·부품 주문에 닿는다. ⑥ 장비는 4/6가 주문 생산이라는 이유로 가동률을 적지 않았고, ③ 후공정은 가동률 산정 기준이 회사마다 다르다.",
       "branches": [
         {
           "id": "SC-006-A",
           "label": "갈림길 A · 팹 증설·가동률 확대 국면",
-          "condition": "제조·후공정 단계의 첨단공정 증설·보완투자가 계획대로 집행되고 라인 가동률이 높은 수준을 유지·확대하는 경우"
+          "condition": "제조·후공정 업종의 첨단공정 증설·보완투자가 계획대로 집행되고 라인 가동률이 높은 수준을 유지·확대하는 경우"
         },
         {
           "id": "SC-006-B",
           "label": "갈림길 B · CAPEX 속도 조절·가동률 조정 국면",
-          "condition": "수요 둔화나 투자 효율화 기조로 제조·후공정 단계의 설비투자 집행이 이연되고 가동률이 하향 조정되는 경우"
+          "condition": "수요 둔화나 투자 효율화 기조로 제조·후공정 업종의 설비투자 집행이 이연되고 가동률이 하향 조정되는 경우"
         }
       ],
       "unknowns": [
         "개별 기업의 연도별 CAPEX 금액과 세부 가동률 수치는 공개 원칙상 비노출하며, 회사별 가동률 산정 기준(시간·수량·금액)이 달라 단순 합산·비교하지 않는다."
       ],
-      "primary_source": "DART 2025 사업보고서 원재료 및 생산설비 (2단계 제조 4곳 · 3단계 후공정 6곳 · 6단계 장비 6곳 원문 확인)"
+      "primary_source": "DART 2025 사업보고서 원재료 및 생산설비 (② 제조 4곳 · ③ 후공정 6곳 · ⑥ 장비 6곳 원문 확인)"
     }
   ]
 };
@@ -2114,6 +2117,12 @@ const state = {
   });
 })();
 
+const STEP = {
+  ST1: { n: 1, d: "칩의 회로를 정하고, 만드는 일을 2단계에 맡깁니다." },
+  ST2: { n: 2, d: "웨이퍼 위에 회로를 새겨 3단계에 넘깁니다." },
+  ST3: { n: 3, d: "자르고 포장하고 시험한 칩을 일을 맡긴 회사에 돌려줍니다." },
+  ST7: { n: 4, d: "완성 칩을 사서 전자기기 제조사 등에 넘깁니다." },
+}; // 여기에 없는 ST4, ST5, ST6은 옆에서 대는 업종이다
 const SHORT_DOES = {
   ST1: "칩을 설계한다",
   ST2: "웨이퍼 위에 회로를 만든다",
@@ -2149,7 +2158,7 @@ const POS_SCEN = {
 
 function stageTitle(id){
   const s = BASE_DATA.stages.find(x => x.id === id);
-  return s ? `${s.order}단계 ${s.name}` : id;
+  return s ? `${CIRC[s.order]} ${s.name}` : id;
 }
 
 const CHANNEL_OFFSET = {
@@ -2196,11 +2205,15 @@ function renderSvg(){
   const hitS = new Set(sc ? sc.reach_stages : []);
   const hitL = new Set(sc ? sc.reach_links : []);
 
-  let svg = `<svg class="ind-map" viewBox="0 0 824 ${vbH}" role="img" aria-label="반도체 7단계 가치사슬 지도">`;
+  let svg = `<svg class="ind-map" viewBox="0 0 824 ${vbH}" role="img" aria-label="반도체 네 단계와 일곱 업종의 가치사슬 지도">`;
   svg += `<defs>
     <marker id="m-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--border-strong)"></path></marker>
     <marker id="m-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--primary)"></path></marker>
   </defs>`;
+
+  // 옆에서 대는 업종의 칸 (④⑤⑥)
+  svg += `<rect class="side-zone" x="112" y="${P.ST4.y-26}" width="191" height="${P.ST6.y+P.ST6.h+8-(P.ST4.y-26)}" rx="10"></rect>
+    <text x="124" y="${P.ST4.y-9}" font-size="12" font-weight="700" fill="var(--text)">옆에서 대는 업종</text>`;
 
   // 왼쪽 앞단 바깥 칸 (원료 → 소재·부품) 및 상단 앞단 칸 (해외 EDA/IP → ① 설계, P1 교정!)
   const upY1 = P.ST4.y + 8, upY2 = P.ST5.y + 8;
@@ -2225,7 +2238,7 @@ function renderSvg(){
   const demY = isScen ? 236 : 346;
   svg += `<rect class="out-rect" x="636" y="${demY}" width="172" height="68" rx="18"></rect>
     <text x="722" y="${demY+27}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">서버·모바일·가전</text>
-    <text x="722" y="${demY+44}" text-anchor="middle" font-size="10.5" fill="var(--text-2)">최종 수요 (단계 밖)</text>
+    <text x="722" y="${demY+44}" text-anchor="middle" font-size="10.5" fill="var(--text-2)">최종 수요 (업종 밖)</text>
     <text x="722" y="${demY+58}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">자동차·전장(1호 연계)</text>
     <path class="e-path dash" d="M ${P.ST7.x+P.ST7.w/2} ${P.ST7.y+P.ST7.h} L ${P.ST7.x+P.ST7.w/2} ${demY}" marker-end="url(#m-def)"></path>`;
 
@@ -2238,14 +2251,14 @@ function renderSvg(){
   });
 
   // P1: 주요 연결선 짧은 라벨 (겹침 없는 고정 좌표)
-  svg += `<text class="e-lbl" x="306" y="${P.ST4.y+82}">소재</text>`;
-  svg += `<text class="e-lbl" x="306" y="${P.ST5.y+82}">부품</text>`;
+  svg += `<text class="e-lbl" x="${isScen?331:306}" y="${P.ST4.y+82}">소재</text>`;
+  svg += `<text class="e-lbl" x="323" y="${P.ST5.y+(isScen?82:111)}">부품</text>`;
   svg += `<text class="e-lbl" x="306" y="${P.ST6.y+74}">설비</text>`;
   svg += `<text class="e-lbl" x="480" y="${(P.ST1.y+P.ST1.h+P.ST2.y)/2+4}">위탁생산</text>`;
   svg += `<text class="e-lbl" x="494" y="${(P.ST2.y+P.ST2.h+P.ST3.y)/2+4}">임가공↔</text>`;
-  svg += `<text class="e-lbl" x="572" y="${P.ST7.y+36}">칩 유통</text>`;
+  svg += `<text class="e-lbl" x="597" y="${P.ST7.y+36}">칩 유통</text>`;
 
-  // 7단계 상자 (P0-5: 시나리오 모드에서는 static 클래스 적용, role="button"/tabindex 제거)
+  // 일곱 업종 상자 (P0-5: 시나리오 모드에서는 static 클래스 적용, role="button"/tabindex 제거)
   BASE_DATA.stages.forEach(st => {
     const p = P[st.id];
     const reached = hitS.has(st.id);
@@ -2254,7 +2267,9 @@ function renderSvg(){
     if (isScen) cls += reached ? " hit" : " dim";
     const comps = BASE_DATA.companies.filter(c => c.stage_id === st.id);
     let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>`;
-    inner += `<text x="${p.x+12}" y="${p.y+23}" font-size="13.5" font-weight="700" fill="var(--text)">${CIRC[st.order]} ${st.name}</text>`;
+    if (STEP[st.id]) inner += `<path class="st-band" d="M${p.x+1} ${p.y+29} V${p.y+8} Q${p.x+1} ${p.y+1} ${p.x+8} ${p.y+1} H${p.x+p.w-8} Q${p.x+p.w-1} ${p.y+1} ${p.x+p.w-1} ${p.y+8} V${p.y+29} Z"></path>
+      <text x="${p.x+p.w-12}" y="${p.y+20}" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--text)">${STEP[st.id].n}단계</text>`;
+    inner += `<text x="${p.x+12}" y="${p.y+(STEP[st.id]?20:23)}" font-size="13.5" font-weight="700" fill="var(--text)">${CIRC[st.order]} ${st.name}</text>`;
     const shortDoes = SHORT_DOES[st.id] || st.does.split(".")[0];
     inner += `<text x="${p.x+12}" y="${p.y+40}" font-size="10.5" fill="var(--text-2)">${shortDoes}</text>`;
 
@@ -2265,11 +2280,11 @@ function renderSvg(){
         inner += `<text x="${p.x+12}" y="${p.y+67 + idx*17}" font-size="11" fill="var(--text)">${nm}</text>`;
       });
     } else {
-      const tag = reached ? "닿는 단계" : "— 닿는 단계로 적지 않음";
+      const tag = reached ? "닿는 업종" : "— 닿는 업종으로 적지 않음";
       inner += `<text x="${p.x+12}" y="${p.y+68}" font-size="11" font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}">${tag}</text>`;
     }
 
-    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.order}단계 ${st.name}"`;
+    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="업종 ${st.order} ${st.name}, ${STEP[st.id] ? STEP[st.id].n + "단계" : "옆에서 대는 업종"}"`;
     svg += `<g class="${cls}" data-stage="${st.id}"${a11y}>${inner}</g>`;
   });
 
@@ -2302,15 +2317,15 @@ function renderDetail(){
         <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
       </div>
       <div class="guide-sec">
-        <h4>닿는 단계 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
+        <h4>닿는 업종 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
         <div class="reach-list">${sc.reach_stages.map(id => `<span class="reach-pill">${CIRC[Number(id.slice(2))]} ${BASE_DATA.stages.find(s => s.id === id).name}</span>`).join("")}</div>
-        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 단계가 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 단계는 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 단계에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
+        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 업종이 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 업종은 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 업종에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
       </div>
       <div class="guide-sec">
         <h4>작동 경로 <span class="lab lab-view">눈길의 해석</span></h4>
         <p style="margin-top:6px;">${sc.mechanism}</p>
       </div>
-      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 단계를 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 업종을 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
       <div class="guide-sec">
         <h4>1차 출처</h4>
         <p>${sc.primary_source}</p>
@@ -2324,18 +2339,21 @@ function renderDetail(){
     card.innerHTML = `
       <h3>지도 읽는 법</h3>
       <ul class="guide-list">
+        <li>이름 옆에 1단계부터 4단계까지 적은 네 칸이 칩이 지나는 단계이고, 소재·부품·장비는 옆에서 대는 업종입니다. 화살표는 파는 쪽에서 사는 쪽으로 향하므로 단계의 순서와 다를 수 있습니다.</li>
+        <li>동그라미 숫자 ①~⑦은 업종을 가리키는 표시이고 단계의 번호와 다릅니다. ⑦ 유통은 4단계입니다.</li>
+        <li>네 단계와 일곱 업종은 눈길이 나눈 것이며 공식 분류가 아닙니다.</li>
         <li>물건과 서비스는 왼쪽 소재·부품·장비에서 가운데 설계·제조·후공정을 거쳐 오른쪽 유통·최종 수요로 넘어갑니다. 제조와 후공정은 IDM 위탁으로 양방향입니다.</li>
-        <li>단계를 누르면 하는 일, 사 오는 것과 파는 것, 연도별 단계 이익률 범위, 속한 회사, 공시 근거 연결선이 이 칸에 나옵니다.</li>
-        <li>위의 '시나리오 보기'에서 정책·관세·환율 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
-        <li>표본이 3곳 이하인 단계는 중앙값을 비워 두고 범위(최소~최대)만 적었습니다.</li>
+        <li>업종을 누르면 하는 일, 사 오는 것과 파는 것, 연도별 업종 이익률 범위, 속한 회사, 공시 근거 연결선이 이 칸에 나옵니다.</li>
+        <li>위의 '시나리오 보기'에서 정책·관세·환율 변수를 고르면 모든 업종의 회사 목록이 접히고 닿는 업종과 연결선이 지도에 표시됩니다.</li>
+        <li>표본이 3곳 이하인 업종은 중앙값을 비워 두고 범위(최소~최대)만 적었습니다.</li>
       </ul>
       <div class="guide-sec">
         <h4>회사 목록 안내</h4>
-        <p>선정 기준(2025 사업보고서 분리 공시 · 비중 20% 이상 · 500억 원 이상 · 단계당 6곳 이하)에 든 상장사만 가나다순으로 적었습니다. 회사별 이익률·해외 비중·종목코드는 싣지 않습니다.</p>
+        <p>선정 기준(2025 사업보고서 분리 공시 · 비중 20% 이상 · 500억 원 이상 · 업종마다 6곳 이하)에 든 상장사만 가나다순으로 적었습니다. 회사별 이익률·해외 비중·종목코드는 싣지 않습니다.</p>
       </div>
       <div class="guide-sec">
         <h4>앞단 · 외부 수요 안내</h4>
-        <p>원재료 채굴·해외 EDA/IP와 최종 수요(서버·모바일·자동차)는 별도 단계로 세우지 않았습니다. 차량용 반도체는 1호(자동차 편)와 참고 연계합니다.</p>
+        <p>원재료 채굴·해외 EDA/IP와 최종 수요(서버·모바일·자동차)는 단계나 업종으로 세우지 않았습니다. 차량용 반도체는 1호(자동차 편)와 참고 연계합니다.</p>
       </div>
     `;
     return;
@@ -2362,6 +2380,7 @@ function renderDetail(){
       <h3>${CIRC[st.order]} ${st.name}</h3>
       <button type="button" class="theme-btn" id="resetStage">지도 읽는 법</button>
     </div>
+    <p class="detail-sub"><b>${STEP[st.id] ? `${STEP[st.id].n}단계 ${st.name}` : "옆에서 대는 업종"}</b>: ${STEP[st.id] ? STEP[st.id].d : "제조와 후공정에 재료, 부품, 기계를 댑니다."}</p>
     <p class="detail-sub">${st.does}</p>
     <div class="guide-sec" style="margin-top:var(--s3);padding-top:var(--s3);">
       <p><b>사 오는 것:</b> ${st.buys}</p>
@@ -2370,7 +2389,7 @@ function renderDetail(){
 
     <div class="guide-sec">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h4>단계 이익률 요약 (표본 ${sum ? sum.sample_n : 0}곳) <span class="lab lab-calc">자체 계산</span></h4>
+        <h4>업종 이익률 요약 (표본 ${sum ? sum.sample_n : 0}곳) <span class="lab lab-calc">자체 계산</span></h4>
       </div>
       <div class="yr-bar">
         ${["2025","2024","2023"].map(y => `<button type="button" class="yr-btn ${y===state.selectedYear?"active":""}" data-yr="${y}">${y}</button>`).join("")}
@@ -2391,7 +2410,7 @@ function renderDetail(){
     </div>
 
     <div class="guide-sec">
-      <h4>공시 근거 연결선 (${links.length}건 · 단계 일반화)</h4>
+      <h4>공시 근거 연결선 (${links.length}건 · 업종 일반화)</h4>
       <ul class="edge-ul">
         ${links.map(l => `<li><b>${stageTitle(l.from)} → ${stageTitle(l.to)}</b><div>${l.what}</div><div style="color:var(--text-2);margin-top:2px;">접수번호: ${l.receipts.join(", ")}</div></li>`).join("")}
       </ul>
@@ -2463,7 +2482,7 @@ function renderStaticTables(){
 
   const rows = state.driverArea === "전체" ? DRIVERS_DATA.drivers : DRIVERS_DATA.drivers.filter(d => d.area === state.driverArea);
   document.getElementById("driverTbl").innerHTML = `
-    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 단계</th></tr></thead>
+    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 업종</th></tr></thead>
     <tbody>
       ${rows.map(d => {
         const ecos = d.ecos_series ? `<div class="ecos-strip">${d.ecos_series.map(p=>`<div class="ecos-item"><div>${p.date.slice(5)}</div><b>${p.display}</b></div>`).join("")}</div>` : "";
@@ -2478,15 +2497,16 @@ function renderStaticTables(){
   `;
 
   // 고지와 출처
-  const capexLine = "설비투자(CAPEX)·가동률(SC-DR-09)은 단계 단위로 요약해 실었습니다. 회사별 CAPEX 금액과 가동률 수치는 싣지 않습니다.";
+  const capexLine = "설비투자(CAPEX)·가동률(SC-DR-09)은 업종 단위로 요약해 실었습니다. 회사별 CAPEX 금액과 가동률 수치는 싣지 않습니다.";
   document.getElementById("noticeList").innerHTML = [
+    "이 판(v2.0, 2026-12-30)에서 고친 것: 처음 판은 옆에서 대는 소재·부품·장비까지 모두 묶어 일곱 단계라고 적었습니다. 이번 판에서는 네 단계와 옆에서 대는 세 업종으로 나눠 적었습니다. 지도에 단계의 이름과 옆에서 대는 칸을 표시했습니다. 회사를 묶은 방법과 숫자, 연결선은 그대로입니다.",
     BASE_DATA.criteria_line,
     BASE_DATA.source_line,
     capexLine,
     ...DRIVERS_DATA.excluded_by_policy,
     ...BASE_DATA.limitations,
   ].map(x => `<li>${x.replace(/(비상장사|해외 기업)(\([^)]*\))/g, "$1<span class=\"co-names\">$2</span>")}</li>`).join("");
-  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 반도체 산업 지도 2호(v1.1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 반도체 산업 지도 2호(v2.0) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
 }
 
 function renderAll(){
@@ -2496,17 +2516,17 @@ function renderAll(){
   document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
   const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
   document.getElementById("nowLine").innerHTML = isScen
-    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
-    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
+    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (모든 업종의 회사 목록 접힘)`
+    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 업종: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
   document.getElementById("mapNote").innerHTML = isScen
-    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 변수가 닿는 단계와 연결선을 표시합니다. 닿는 단계는 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다. (회사별 주가·실적 판정 아님)"
-    : "화살표는 물건과 서비스가 팔려 가는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
+    ? "시나리오 보기에서는 모든 업종의 회사 이름 목록을 접고, 고른 변수가 닿는 업종과 연결선을 표시합니다. 닿는 업종은 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다. (회사별 주가·실적 판정 아님)"
+    : "화살표는 물건과 서비스가 팔려 가는 방향입니다. 업종을 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
   document.getElementById("legendBar").innerHTML = isScen
-    ? `<span class="reach-pill">닿는 단계</span>
-       <span class="chip">— 닿는 단계로 적지 않음</span><span style="flex-basis:100%">적지 않은 단계는 닿지 않는다고 확인한 것이 아닙니다.</span>`
+    ? `<span class="reach-pill">닿는 업종</span>
+       <span class="chip">— 닿는 업종으로 적지 않음</span><span style="flex-basis:100%">적지 않은 업종은 닿지 않는다고 확인한 것이 아닙니다.</span>`
     : `<span class="lg-line"><i></i>팔려 가는 방향 (공시 근거 13개)</span>
        <span class="lg-line dash"><i></i>앞단·외부 수요 연결</span>
-       <span class="lg-line accent"><i></i>선택 단계·시나리오 도달 경로</span>`;
+       <span class="lg-line accent"><i></i>선택 업종·시나리오 도달 경로</span>`;
 
   renderScenarioPicker();
   renderSvg();

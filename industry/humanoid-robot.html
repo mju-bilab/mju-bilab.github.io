@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <title>휴머노이드 로봇 산업 지도: 가치사슬과 정책 변수</title>
-<meta name="description" content="휴머노이드 로봇 7단계·49개 상장사 가치사슬과 정책·국제표준·EU 기계규정·관세·배터리·CAPEX·환율 변수 및 시나리오 지도 (v1)">
+<meta name="description" content="휴머노이드 로봇의 세 단계와 쓰는 곳, 일곱 업종 49개 상장사와 정책·국제표준·EU 기계규정·관세·배터리·CAPEX·환율 변수 및 시나리오 지도 (v2)">
 <meta property="og:title" content="휴머노이드 로봇 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
-<meta property="og:description" content="휴머노이드 로봇 7단계·49개 상장사 가치사슬과 정책·국제표준·EU 기계규정·관세·배터리·CAPEX·환율 변수 및 시나리오 지도 (v1)">
+<meta property="og:description" content="휴머노이드 로봇의 세 단계와 쓰는 곳, 일곱 업종 49개 상장사와 정책·국제표준·EU 기계규정·관세·배터리·CAPEX·환율 변수 및 시나리오 지도 (v2)">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -118,6 +118,7 @@ h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02e
 .lg-line{display:inline-flex;align-items:center;gap:6px}
 .lg-line i{display:inline-block;width:24px;height:0;border-top:1.5px solid var(--border-strong)}
 .lg-line.dash i{border-top-style:dashed}
+.lg-line.loop i{width:34px;height:2px;border-top:0;background:repeating-linear-gradient(90deg,var(--text-2) 0 9px,transparent 9px 14px)}
 .lg-line.accent i{border-top:2px solid var(--primary)}
 .svg-scroll{width:100%;overflow-x:auto}
 svg.ind-map{width:100%;min-width:720px;height:auto;display:block}
@@ -133,6 +134,11 @@ svg.ind-map{width:100%;min-width:720px;height:auto;display:block}
 .out-rect{fill:var(--bg-canvas);stroke:var(--border);stroke-width:1;stroke-dasharray:4 3}
 .e-path{fill:none;stroke:var(--border-strong);stroke-width:1.25}
 .e-path.dash{stroke-dasharray:4 3;opacity:.75}
+.e-path.loop{stroke:var(--text-2);stroke-width:1.6;stroke-dasharray:9 5}
+.zone-rect{fill:var(--bg-muted);stroke:var(--border);stroke-width:1}
+.zone-rect.use{fill:var(--secondary-subtle)}
+.zone-no{fill:var(--link)}
+.e-lab{font-size:9.6px;font-weight:600;fill:var(--text-2)}
 .e-path.hi{stroke:var(--primary);stroke-width:2.2}
 .e-path.dim{opacity:.16}
 .e-lbl{font-size:10.5px;fill:var(--text-2);font-weight:500}
@@ -225,23 +231,23 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
     </div>
     <h1>휴머노이드 로봇 산업 지도: 가치사슬과 정책 변수</h1>
-    <p class="lead">정밀 구동기·감속기·센서·배터리에서 피지컬 AI·휴머노이드 완제품·로봇 SI·제조/물류 현장 수요까지 일곱 단계로 나눠 그린 지도입니다. K-휴머노이드 연합, ISO 10218:2025·ISO 25785-1, EU 기계규정(2027-01), 미국 301조 관세·FCC/NDAA, 전고체 배터리, 현장 양산 CAPEX, 환율 변수가 어느 단계에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
+    <p class="lead">부품·소프트웨어, 로봇 완제품, 현장 설치의 세 단계와 로봇을 쓰는 곳을 일곱 업종으로 나눠 그린 지도입니다. K-휴머노이드 연합, ISO 10218:2025·ISO 25785-1, EU 기계규정(2027-01), 미국 301조 관세·FCC/NDAA, 전고체 배터리, 현장 양산 CAPEX, 환율 변수가 어느 업종에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
     <p class="lead-sub">온디바이스 AI 칩은 2호(반도체 편), 학습 클라우드·데이터센터는 3호(AI 인프라 편), 완성차 공장 실증은 1호(자동차 편)와 상호 연결했습니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
     <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
 
     <ol class="steps3">
-      <li>지도에서 단계를 누르면 하는 일, 사 오는 것·파는 것, 연도별 단계 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
-      <li>'시나리오 보기'에서 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
-      <li>성장기 로봇 산업 특성을 반영해 2025 매출 100억 원 이상·핵심 사업 충족 49개 상장사를 수록했으며, 표본 3곳 이하 단계는 중앙값을 비워 둡니다.</li>
+      <li>지도에서 업종을 누르면 하는 일, 사 오는 것·파는 것, 연도별 업종 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
+      <li>'시나리오 보기'에서 변수를 고르면 모든 업종의 회사 목록이 접히고 닿는 업종과 연결선이 지도에 표시됩니다.</li>
+      <li>성장기 로봇 산업 특성을 반영해 2025 매출 100억 원 이상·핵심 사업 충족 49개 상장사를 수록했으며, 표본 3곳 이하 업종은 중앙값을 비워 둡니다.</li>
     </ol>
 
     <details class="more">
       <summary>이 페이지 소개 더 읽기</summary>
-      <p>유가증권·코스닥 후보 65개사의 Open DART 2025 사업보고서를 직접 조회(65/65 성공)해 2025 매출 100억 원 이상·단계 핵심 사업 기준을 충족한 49개 상장사를 확정했습니다. 1~3호와 같은 공개 원칙을 적용했습니다.</p>
+      <p>유가증권·코스닥 후보 65개사의 Open DART 2025 사업보고서를 직접 조회(65/65 성공)해 2025 매출 100억 원 이상·업종별 핵심 사업 기준을 충족한 49개 상장사를 확정했습니다. 1~3호와 같은 공개 원칙을 적용했습니다.</p>
     </details>
 
     <div class="meta">
-      <span>기준 지도 자료 <b>2026-12-21</b> 기준 (v1)</span>
+      <span>기준 지도 자료 <b>2026-12-21</b> 기준 (v2)</span>
       <span>Open DART 2025 사업보고서 실조회 <b>49곳</b> 확정</span>
       <span>무료 · 광고 없음</span>
     </div>
@@ -271,7 +277,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="pk-head">
         <div>
           <h3>정책·안전표준·관세·양산·환율 시나리오 고르기</h3>
-          <p class="hint">변수를 고르면 닿는 단계와 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
+          <p class="hint">변수를 고르면 닿는 업종과 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
         </div>
         <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
       </div>
@@ -307,8 +313,8 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="gloss-item"><dt>피지컬 AI · VLA</dt><dd>시각(Vision)·언어(Language)·행동(Action)을 통합해 로봇이 물리적 환경을 인식하고 스스로 작업을 수행하게 하는 AI 모델입니다.</dd></div>
       <div class="gloss-item"><dt>ISO 10218:2025 · ISO 25785-1</dt><dd>산업·협동로봇 안전 표준(ISO 10218:2025)과 이족보행 휴머노이드의 동적 안정성(전도·낙상)을 다루는 신규 국제표준(ISO 25785-1)입니다.</dd></div>
       <div class="gloss-item"><dt>EU 기계규정 (EU 2023/1230)</dt><dd>2027년 1월 20일 전면 시행되는 유럽 기계류 법규로, 로봇 수출 시 사이버보안·AI 안전성·개정 ISO 정합 CE 인증을 요구합니다.</dd></div>
-      <div class="gloss-item"><dt>로봇 SI (System Integration)</dt><dd>완성된 로봇에 그리퍼·비전·안전펜스·제어망을 결합해 실제 자동차·반도체·물류 공정에 통합 설치하는 엔지니어링 단계입니다.</dd></div>
-      <div class="gloss-item"><dt>2025 매출 100억 원 선정 기준</dt><dd>성장 초기 단계인 국내 로봇 전문 상장사 생태계를 빠짐없이 반영하기 위해 1~3호(500억 원)와 달리 100억 원 이상 기준을 적용했습니다.</dd></div>
+      <div class="gloss-item"><dt>로봇 SI (System Integration)</dt><dd>완성된 로봇에 그리퍼·비전·안전펜스·제어망을 결합해 실제 자동차·반도체·물류 공정에 통합 설치하는 일입니다. 이 지도의 3단계입니다.</dd></div>
+      <div class="gloss-item"><dt>2025 매출 100억 원 선정 기준</dt><dd>성장 초기인 국내 로봇 전문 상장사 생태계를 빠짐없이 반영하기 위해 1~3호(500억 원)와 달리 100억 원 이상 기준을 적용했습니다.</dd></div>
     </dl>
   </section>
 
@@ -329,8 +335,8 @@ const BASE_DATA = {
   "industry": "humanoid-robot",
   "title": "휴머노이드 로봇 산업 지도: 가치사슬과 정책 변수",
   "as_of": "2026-12-21",
-  "version": "v1",
-  "selection_rule": "유가증권·코스닥 후보 65개사의 Open DART 2025 사업보고서를 직접 조회해, 성장기 로봇 산업 특성을 반영한 2025 매출 100억 원 이상·단계 핵심 사업 기준을 충족한 49개 상장사를 확정했다. 표본이 3곳 이하인 단계는 중앙값을 비워 두고 범위만 표기한다.",
+  "version": "v2",
+  "selection_rule": "유가증권·코스닥 후보 65개사의 Open DART 2025 사업보고서를 직접 조회해, 성장기 로봇 산업 특성을 반영한 2025 매출 100억 원 이상·업종별 핵심 사업 기준을 충족한 49개 상장사를 확정했다. 표본이 3곳 이하인 업종은 중앙값을 비워 두고 범위만 표기한다.",
   "external_nodes": [
     {
       "id": "EXT-PART",
@@ -1148,11 +1154,12 @@ const BASE_DATA = {
     }
   ],
   "notices": [
+    "이 판(v2, 2026-12-30)에서 고친 것: 처음 판은 나란한 업종과 로봇을 쓰는 곳까지 모두 묶어 일곱 단계라고 적었습니다. 부품·소프트웨어, 로봇 완제품, 현장 설치의 세 단계와 쓰는 곳으로 나누고, 일곱 묶음은 업종으로 고쳐 적었습니다. 지도에서 겹쳐 보이던 선을 떼어 그리고, 본문에 근거가 없는 해외 완제품사의 화살표를 뺐습니다. 현장 데이터가 돌아가는 길은 점선으로 바꿨습니다. 회사를 묶은 방법과 숫자는 그대로입니다.",
     "이 페이지는 공개된 1차 자료(Open DART 2025 사업보고서·정부 발표·국제표준·한국은행 ECOS)를 바탕으로 휴머노이드 로봇 산업의 가치사슬과 정책·규제·환율 변수를 설명하기 위한 자료입니다.",
     "특정 금융투자상품의 매수·매도를 권유하거나 투자 판단에 관한 조언을 제공하지 않습니다. 앞날을 말하는 자료가 아닙니다.",
     "지도에 실린 49개 상장사는 2025 매출 100억 원 이상·핵심 사업 기준에 든 회사를 산업 구조의 예시로 가나다순 나열한 것이며 추천이 아닙니다. 회사별 이익률·매출액·종목코드·외부 공시 링크는 싣지 않았습니다.",
     "국내 휴머노이드·로봇 전문 상장사는 초기 성장 단계라 1~3호(500억 원 기준)와 달리 2025 매출 100억 원 이상을 기준으로 삼았으며, 100억 원 미만 후보는 본 지도에서 제외했습니다.",
-    "시나리오 보기에서는 전 단계 회사 목록을 접으며, 닿는 단계 표시는 공개 자료에 근거한 단계 단위 구조 해석이지 특정 회사의 실적이나 주가에 관한 내용이 아닙니다."
+    "시나리오 보기에서는 모든 업종의 회사 목록을 접으며, 닿는 업종 표시는 공개 자료에 근거한 업종 단위 구조 해석이지 특정 회사의 실적이나 주가에 관한 내용이 아닙니다."
   ]
 };
 const DRIVERS_DATA = {
@@ -1261,7 +1268,7 @@ const DRIVERS_DATA = {
       "area": "설비·양산",
       "name": "국내외 제조·물류 현장의 휴머노이드 실증(PoC)→양산 배치(CAPEX) 속도",
       "status": "완성차·물류센터 파일럿 실증 진행 중 (본격 양산 전환 시점 검증 국면)",
-      "summary": "글로벌 완성차·물류·전자 현장에서 휴머노이드 파일럿 실증이 진행되고 있다. 작업 속도·유지보수 비용·안전 인증을 확인한 뒤 대규모 배치(CAPEX)로 넘어가는 일정은 부품·완제품·SI 전 단계의 발주와 납품 일정에 닿는다.",
+      "summary": "글로벌 완성차·물류·전자 현장에서 휴머노이드 파일럿 실증이 진행되고 있다. 작업 속도·유지보수 비용·안전 인증을 확인한 뒤 대규모 배치(CAPEX)로 넘어가는 일정은 부품·완제품·SI 모든 업종의 발주와 납품 일정에 닿는다.",
       "next_event": "완성차·물류 주요 수요처의 로봇 도입 CAPEX 공시 및 분기별 로봇 수주잔고 확인 (분기)",
       "touches": [
         "ST1",
@@ -1348,7 +1355,7 @@ const SCENARIOS_DATA = {
         "L-ST6-ST7",
         "L-ST7-ST4"
       ],
-      "mechanism": "K-휴머노이드 연합의 민관 공동 R&D와 부품 국산화(80% 목표), 국가로봇테스트필드 구축 일정은 국내 구동기·센서·피지컬 AI·완제품·SI 단계와 실증 현장의 검증 일정에 닿는다.",
+      "mechanism": "K-휴머노이드 연합의 민관 공동 R&D와 부품 국산화(80% 목표), 국가로봇테스트필드 구축 일정은 국내 구동기·센서·피지컬 AI·완제품·SI 업종과 실증 현장의 검증 일정에 닿는다.",
       "branches": [
         {
           "id": "SC-001-A",
@@ -1459,7 +1466,7 @@ const SCENARIOS_DATA = {
         "L-ST3-ST5",
         "L-ST5-ST6"
       ],
-      "mechanism": "미국은 중국산 로봇·부품·통신 모듈에 관세와 안보 규제를 적용하고 있다. 이 규제는 한국 구동기·센서·배터리·완제품 단계의 판로와 원산지 검증 절차, 부품 조달처에 닿는다.",
+      "mechanism": "미국은 중국산 로봇·부품·통신 모듈에 관세와 안보 규제를 적용하고 있다. 이 규제는 한국 구동기·센서·배터리·완제품 업종의 판로와 원산지 검증 절차, 부품 조달처에 닿는다.",
       "branches": [
         {
           "id": "SC-004-A",
@@ -1534,7 +1541,7 @@ const SCENARIOS_DATA = {
         "L-ST6-ST7",
         "L-ST7-ST4"
       ],
-      "mechanism": "완성차·전자·물류 현장의 휴머노이드 실증(PoC)이 양산 배치로 넘어가는 일정은 부품·피지컬 AI·완제품·SI 전 단계의 발주와 납품 일정에 닿는다.",
+      "mechanism": "완성차·전자·물류 현장의 휴머노이드 실증(PoC)이 양산 배치로 넘어가는 일정은 부품·피지컬 AI·완제품·SI 모든 업종의 발주와 납품 일정에 닿는다.",
       "branches": [
         {
           "id": "SC-006-A",
@@ -1614,89 +1621,85 @@ document.getElementById("themeToggle").addEventListener("click", () => {
 
 const CIRC = {1:"①",2:"②",3:"③",4:"④",5:"⑤",6:"⑥",7:"⑦"};
 
-// 3열 직교 흐름도: 열1(구동기·센서·배터리) → 열2(피지컬AI·완제품) → 열3(로봇SI·현장수요)
-const POS_BASE = {
-  ST1: { x: 18,  y: 70,  w: 192, h: 204 },
-  ST2: { x: 18,  y: 294, w: 192, h: 188 },
-  ST3: { x: 18,  y: 502, w: 192, h: 170 },
-  ST4: { x: 288, y: 70,  w: 192, h: 188 },
-  ST5: { x: 288, y: 294, w: 192, h: 188 },
-  ST6: { x: 558, y: 70,  w: 192, h: 204 },
-  ST7: { x: 558, y: 314, w: 192, h: 170 },
-};
-const POS_SCEN = {
-  ST1: { x: 18,  y: 70,  w: 192, h: 88 },
-  ST2: { x: 18,  y: 186, w: 192, h: 88 },
-  ST3: { x: 18,  y: 302, w: 192, h: 88 },
-  ST4: { x: 288, y: 70,  w: 192, h: 88 },
-  ST5: { x: 288, y: 186, w: 192, h: 88 },
-  ST6: { x: 558, y: 70,  w: 192, h: 88 },
-  ST7: { x: 558, y: 186, w: 192, h: 88 },
-};
+// 큰 칸 셋이 단계(①②③④ / ⑤ / ⑥), 끝 칸이 쓰는 곳(⑦). 보고서 4쪽과 같은 구조
+function layout(isScen){
+  const h = isScen ? [72, 72, 72, 72] : [124, 124, 107, 124], gap = 10, y0 = 148, tall = isScen ? 158 : 262;
+  const P = {}; let y = y0;
+  h.forEach((k, i) => { P["ST" + (i + 1)] = { x: 26, y, w: 230, h: k }; y += k + gap; });
+  P.ST5 = { x: 290, y: y0, w: 134, h: tall }; P.ST6 = { x: 458, y: y0, w: 134, h: tall }; P.ST7 = { x: 626, y: y0, w: 134, h: tall };
+  const e1 = y - gap + 8, e2 = y0 + tall + 8;
+  P.zones = [
+    { x: 4, w: 258, b: e1, no: "1단계", name: "부품·소프트웨어", d: ["로봇에 들어가는 부품과 소프트웨어를 만듭니다.", "네 업종은 앞뒤 순서가 아닙니다."] },
+    { x: 284, w: 146, b: e2, no: "2단계", name: "로봇 완제품", d: ["부품과 소프트웨어를", "모아 로봇을 조립합니다."] },
+    { x: 452, w: 146, b: e2, no: "3단계", name: "현장 설치", d: ["로봇을 공장과 물류", "현장에 맞게 설치합니다."] },
+    { x: 620, w: 146, b: e2, no: "", name: "쓰는 곳", d: ["로봇을 들여와 씁니다.", "단계로 세지 않습니다."] },
+  ];
+  P.top = 80; P.back = e1 + 20; P.vb = e1 + 32;
+  return P;
+}
+const WRAP = { ST5: ["휴머노이드·협동로봇", "완제품", "휴머노이드·협동로봇", "본체를 조립한다"], ST6: ["로봇 SI·자동화·", "스마트팩토리", "공장·물류 현장에 로봇을", "통합·설치한다"], ST7: ["제조·물류·서비스", "현장 수요", "제조·물류 현장에", "도입해 운영한다"] };
 
 function stageTitle(id){
   const s = BASE_DATA.stages.find(x => x.id === id);
-  return s ? `${s.num}단계 ${s.name}` : id;
+  return s ? `${CIRC[s.num]} ${s.name}` : id;
 }
 
-const CH_OFF = {
-  "L-ST1-ST5": -16, "L-ST2-ST5": 0, "L-ST2-ST4": -8, "L-ST3-ST5": 16,
-  "L-ST4-ST6": -12, "L-ST5-ST6": 0, "L-ST5-ST7": 14,
-};
-
-function orthoPath(lk, P){
-  const a = P[lk.from], b = P[lk.to];
-  const ar = a.x + a.w, bl = b.x;
-  const amx = a.x + a.w/2, amy = a.y + a.h/2;
-  const bmx = b.x + b.w/2, bmy = b.y + b.h/2;
-  if (lk.id === "L-ST7-ST4") {
-    const botY = Math.max(a.y + a.h, b.y + b.h) + 26;
-    return `M ${amx} ${a.y+a.h} L ${amx} ${botY} L ${bmx} ${botY} L ${bmx} ${P.ST5.y+P.ST5.h+12} L ${P.ST4.x-14} ${P.ST5.y+P.ST5.h+12} L ${P.ST4.x-14} ${bmy} L ${b.x} ${bmy}`;
-  }
-  if (Math.abs(a.x - b.x) < 10) {
-    return a.y < b.y ? `M ${amx} ${a.y+a.h} L ${bmx} ${b.y}` : `M ${amx} ${a.y} L ${bmx} ${b.y+b.h}`;
-  }
-  if (a.x < b.x) {
-    const midX = (ar + bl)/2 + (CH_OFF[lk.id] || 0);
-    return `M ${ar} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${bl} ${bmy}`;
-  }
-  const midX = (a.x + b.x + b.w)/2;
-  return `M ${a.x} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${b.x+b.w} ${bmy}`;
+// 연결선: 길, 글자, 글자 자리. 선끼리 겹치지 않게 칸 사이로만 지난다
+function routes(P, isScen){
+  const mid = id => P[id].y + P[id].h / 2, in5 = isScen ? [mid("ST1"), 238, 264, 288] : [mid("ST1"), mid("ST2"), 368, 390];
+  const f = isScen ? P.ST4.y + 14 : P.ST4.y + 18, s = isScen ? P.ST4.y + 34 : P.ST4.y + 48, m = isScen ? 226 : 262;
+  return {
+    "L-ST1-ST5": [`M 256 ${in5[0]} H 289`], "L-ST2-ST5": [`M 256 ${in5[1]} H 289`],
+    "L-ST3-ST5": [`M 256 ${mid("ST3")} H 267 V ${in5[2]} H 289`], "L-ST4-ST5": [`M 256 ${f} H 276 V ${in5[3]} H 289`],
+    "L-ST2-ST4": [`M 26 ${mid("ST2") + 8} H 14 V ${mid("ST4")} H 25`],
+    "L-ST4-ST6": [`M 256 ${s} H 525 V ${P.ST6.y + P.ST6.h + 1}`, "관제·통합 SW", 400, s - 6],
+    "L-ST5-ST6": [`M 424 ${m} H 457`], "L-ST6-ST7": [`M 592 ${m} H 625`],
+    "L-ST5-ST7": [`M 424 172 H 441 V 70 H 609 V 172 H 625`, "직접 실증·납품", 525, 64],
+    "L-ST7-ST4": [`M 693 ${P.ST7.y + P.ST7.h} V ${P.back} H 130 V ${P.ST4.y + P.ST4.h + 1}`, "현장 작업 데이터", 610, P.back - 6],
+  };
 }
 
 function renderSvg(){
   const isScen = state.mode === "scenario";
-  const P = isScen ? POS_SCEN : POS_BASE;
-  const vbH = isScen ? 426 : 700;
+  const P = layout(isScen), R = routes(P, isScen);
+  const vbH = P.vb;
   const sc = isScen ? SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen) : null;
   const hitS = new Set(sc ? sc.reach_stages : []);
   const hitL = new Set(sc ? sc.reach_links : []);
 
-  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="휴머노이드 로봇 7단계 가치사슬 지도">`;
+  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="휴머노이드 로봇 세 단계와 쓰는 곳, 일곱 업종 지도">`;
   svg += `<defs>
     <marker id="m-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--border-strong)"></path></marker>
     <marker id="m-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--primary)"></path></marker>
   </defs>`;
 
-  svg += `<rect class="out-rect" x="18" y="8" width="218" height="40" rx="6"></rect>
-    <text x="127" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">해외 정밀 부품·센서 (일본·독일 등)</text>
-    <text x="127" y="40" text-anchor="middle" font-size="9.2" fill="var(--text-2)">감속기·힘/토크 센서 원천 공급</text>
-    <path class="e-path dash" d="M 114 48 L 114 ${P.ST1.y}" marker-end="url(#m-def)"></path>`;
+  const ay = P.ST4.y + P.ST4.h - (isScen ? 33 : 36);
+  P.zones.forEach(z => {
+    svg += `<rect class="zone-rect${z.no ? "" : " use"}" x="${z.x}" y="${P.top}" width="${z.w}" height="${z.b - P.top}" rx="10"></rect>
+    <text x="${z.x+9}" y="${P.top+18}" font-size="12.6" font-weight="700" fill="var(--text)">${z.no ? `<tspan class="zone-no">${z.no}</tspan> ` : ""}${z.name}</text>`;
+    z.d.forEach((d, i) => { svg += `<text x="${z.x+9}" y="${P.top+33+i*12.5}" font-size="9.6" fill="var(--text-2)">${d}</text>`; });
+  });
 
-  svg += `<a href="./ai-infra.html"><rect class="out-rect" x="260" y="8" width="248" height="40" rx="6"></rect>
-    <text x="384" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--link)">해외 피지컬 AI·칩 · 2·3호 연계 ↗</text>
-    <text x="384" y="40" text-anchor="middle" font-size="9.2" fill="var(--text-2)">${isScen ? "로봇용 AI 플랫폼 · 학습 클라우드" : "NVIDIA Isaac·GR00T · 학습 클라우드"}</text></a>
-    <path class="e-path dash" d="M 384 48 L 384 ${P.ST4.y}" marker-end="url(#m-def)"></path>`;
+  svg += `<rect class="out-rect" x="4" y="8" width="258" height="40" rx="6"></rect>
+    <text x="133" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">해외 정밀 부품·센서 (일본·독일 등)</text>
+    <text x="133" y="40" text-anchor="middle" font-size="9.2" fill="var(--text-2)">감속기·힘/토크 센서 원천 공급</text>
+    <path class="e-path dash" d="M 236 48 V ${P.ST1.y - 1}" marker-end="url(#m-def)"></path>`;
 
-  svg += `<rect class="out-rect" x="532" y="8" width="218" height="40" rx="6"></rect>
-    <text x="641" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">글로벌 휴머노이드 완제품사</text>
-    <text x="641" y="40" text-anchor="middle" font-size="9.2" fill="var(--text-2)">${isScen ? "해외 완제품 제조사 (단계 밖)" : "Tesla · Figure · Boston Dynamics 등"}</text>
-    <path class="e-path dash" d="M 641 48 L 641 ${P.ST6.y}" marker-end="url(#m-def)"></path>`;
+  svg += `<a href="./ai-infra.html"><rect class="out-rect" x="304" y="${ay}" width="248" height="40" rx="6"></rect>
+    <text x="428" y="${ay+17}" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--link)">해외 피지컬 AI·칩 · 2·3호 연계 ↗</text>
+    <text x="428" y="${ay+32}" text-anchor="middle" font-size="9.2" fill="var(--text-2)">${isScen ? "로봇용 AI 플랫폼 · 학습 클라우드" : "NVIDIA Isaac·GR00T · 학습 클라우드"}</text></a>
+    <path class="e-path dash" d="M 304 ${P.ST4.y + P.ST4.h - 14} H 257" marker-end="url(#m-def)"></path>`;
+
+  svg += `<rect class="out-rect" x="532" y="8" width="234" height="40" rx="6"></rect>
+    <text x="649" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">글로벌 휴머노이드 완제품사</text>
+    <text x="649" y="40" text-anchor="middle" font-size="9.2" fill="var(--text-2)">${isScen ? "해외 완제품 제조사 (표본 밖)" : "Tesla · Figure · Boston Dynamics 등"}</text>`;
 
   BASE_DATA.links.forEach(lk => {
     const hi = isScen ? hitL.has(lk.id) : (state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
-    const cls = isScen ? (hi ? "e-path hi" : "e-path dim") : (hi ? "e-path hi" : "e-path");
-    svg += `<path class="${cls}" d="${orthoPath(lk, P)}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.desc}</title></path>`;
+    const cls = (isScen ? (hi ? "e-path hi" : "e-path dim") : (hi ? "e-path hi" : "e-path")) + (lk.id === "L-ST7-ST4" ? " loop" : "");
+    const [d, lab, lx, ly] = R[lk.id];
+    svg += `<path class="${cls}" d="${d}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.desc}</title></path>`;
+    if (lab) svg += `<text class="e-lab" x="${lx}" y="${ly}" text-anchor="middle"${isScen && !hi ? ' opacity=".45"' : ""}>${lab}</text>`;
   });
 
   BASE_DATA.stages.forEach(st => {
@@ -1707,18 +1710,21 @@ function renderSvg(){
     if (isScen) cls += reached ? " hit" : " dim";
     const comps = BASE_DATA.companies.filter(c => c.stage_id === st.id);
     let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>`;
-    inner += `<text x="${p.x+11}" y="${p.y+22}" font-size="12.2" font-weight="700" fill="var(--text)">${CIRC[st.num]} ${st.name}</text>`;
-    inner += `<text x="${p.x+11}" y="${p.y+38}" font-size="9.8" fill="var(--text-2)">${st.short}</text>`;
+    const wr = WRAP[st.id], px = p.x + (wr ? 9 : 11), tx = (y, size, s, ex) => `<text x="${px}" y="${p.y+y}" font-size="${size}" ${ex}>${s}</text>`;
+    const HD = 'font-weight="700" fill="var(--text)"', SB = 'fill="var(--text-2)"', top = wr ? 74 : 47;
+    inner += wr ? tx(21, 11.6, `${CIRC[st.num]} ${wr[0]}`, HD) + tx(36, 11.6, wr[1], HD) + tx(52, 9.6, wr[2], SB) + tx(65, 9.6, wr[3], SB)
+      : tx(22, 12.2, `${CIRC[st.num]} ${st.name}`, HD) + tx(38, 9.8, st.short, SB);
     if (!isScen) {
-      inner += `<line x1="${p.x+11}" y1="${p.y+47}" x2="${p.x+p.w-11}" y2="${p.y+47}" stroke="var(--border)" stroke-width="1"></line>`;
-      comps.forEach((c, idx) => {
-        inner += `<text x="${p.x+11}" y="${p.y+63 + idx*17}" font-size="11" fill="var(--text)">${c.name}</text>`;
+      inner += `<line x1="${px}" y1="${p.y+top}" x2="${p.x+p.w-(px-p.x)}" y2="${p.y+top}" stroke="var(--border)" stroke-width="1"></line>`;
+      comps.forEach((c, i) => {
+        inner += wr ? `<text x="${px}" y="${p.y+top+18+i*21}" font-size="11.4" fill="var(--text)">${c.name}</text>`
+          : `<text x="${px + (i % 2) * 108}" y="${p.y+top+17+Math.floor(i/2)*17}" font-size="11" fill="var(--text)">${c.name}</text>`;
       });
     } else {
-      const tag = reached ? "닿는 단계" : "— 닿는 단계로 적지 않음";
-      inner += `<text x="${p.x+11}" y="${p.y+67}" font-size="11" font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}">${tag}</text>`;
+      const tag = reached ? ["닿는 업종"] : wr ? ["— 닿는 업종으로", "적지 않음"] : ["— 닿는 업종으로 적지 않음"];
+      tag.forEach((g, i) => { inner += tx((wr ? 94 : 59) + i * 15, 11, g, `font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}"`); });
     }
-    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.num}단계 ${st.name}"`;
+    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="업종 ${st.num}, ${st.name}"`;
     svg += `<g class="${cls}" data-stage="${st.id}"${a11y}>${inner}</g>`;
   });
 
@@ -1748,12 +1754,12 @@ function renderDetail(){
         <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
       </div>
       <div class="guide-sec">
-        <h4>닿는 단계 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
+        <h4>닿는 업종 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
         <div class="reach-list">${sc.reach_stages.map(id => `<span class="reach-pill">${CIRC[Number(id.slice(2))]} ${BASE_DATA.stages.find(s => s.id === id).name}</span>`).join("")}</div>
-        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 단계가 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 단계는 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 단계에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
+        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 업종이 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 업종은 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 업종에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
       </div>
       <div class="guide-sec"><h4>작동 경로 <span class="lab lab-view">눈길의 해석</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
-      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 단계를 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 업종을 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
       <div class="guide-sec"><h4>1차 출처</h4><p>${sc.primary_source}</p></div>
     `;
     return;
@@ -1763,9 +1769,10 @@ function renderDetail(){
     card.innerHTML = `
       <h3>지도 읽는 법</h3>
       <ul class="guide-list">
-        <li>왼쪽 핵심 부품(정밀 구동기·센서·배터리)이 가운데 피지컬 AI·휴머노이드 완제품으로 모이고, 오른쪽 로봇 SI를 거쳐 제조·물류 현장 수요로 이어지며 현장 데이터가 다시 피지컬 AI로 환류됩니다.</li>
-        <li>단계를 누르면 하는 일, 연도별 단계 영업이익률 범위, Open DART 2025 사업보고서 검증 상장사, 연결선이 이 칸에 나옵니다.</li>
-        <li>위의 '시나리오 보기'에서 K-휴머노이드 정책·ISO/EU 안전표준·미국 관세·전고체 배터리·양산 CAPEX·환율 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
+        <li>큰 칸 셋이 단계이고, 끝의 ⑦은 로봇을 쓰는 곳입니다. 1단계의 부품과 소프트웨어는 2단계의 완제품 회사로 모입니다. 완제품은 3단계의 설치 회사를 거치거나 쓰는 곳으로 바로 갑니다. 관제 소프트웨어(④)는 설치 회사로도 갑니다. 긴 점선은 현장의 데이터가 ④로 돌아가는 길입니다. 번호는 업종을 가리키는 표시이며 앞뒤 순서가 아닙니다.</li>
+        <li>단계는 앞에서 만든 것을 뒤로 넘기는 큰 순서이고, 업종은 하는 일이 비슷한 회사를 묶은 것입니다. 세 단계와 일곱 업종은 눈길이 나눈 것이며 공식 분류가 아닙니다.</li>
+        <li>업종을 누르면 하는 일, 연도별 업종 영업이익률 범위, Open DART 2025 사업보고서 검증 상장사, 연결선이 이 칸에 나옵니다.</li>
+        <li>위의 '시나리오 보기'에서 K-휴머노이드 정책·ISO/EU 안전표준·미국 관세·전고체 배터리·양산 CAPEX·환율 변수를 고르면 모든 업종의 회사 목록이 접히고 닿는 업종과 연결선이 지도에 표시됩니다.</li>
       </ul>
       <div class="guide-sec"><h4>1~3호 상호 연계</h4><p>상단 링크로 1호 자동차(공장 실증·배터리), 2호 반도체(온디바이스 AI 칩), 3호 AI 인프라(학습 클라우드) 지도로 바로 이동할 수 있습니다.</p></div>
     `;
@@ -1784,13 +1791,13 @@ function renderDetail(){
       <h3>${CIRC[st.num]} ${st.name}</h3>
       <button type="button" class="theme-btn" id="resetStage">지도 읽는 법</button>
     </div>
-    <p class="detail-sub">${st.role}</p>
+    <p class="detail-sub"><b>${st.num < 5 ? "1단계 부품·소프트웨어" : st.num === 5 ? "2단계 로봇 완제품" : st.num === 6 ? "3단계 현장 설치" : "쓰는 곳 (단계로 세지 않음)"}</b><br>${st.role}</p>
     <div class="guide-sec" style="margin-top:var(--s3);padding-top:var(--s3);">
       <p><b>사 오는 것:</b> ${st.buys}</p>
       <p style="margin-top:4px;"><b>파는 것:</b> ${st.sells}</p>
     </div>
     <div class="guide-sec">
-      <h4>단계 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
+      <h4>업종 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
       <div class="yr-bar">${["2025","2024","2023"].map(y=>`<button type="button" class="yr-btn ${y===state.selectedYear?"active":""}" data-yr="${y}">${y}</button>`).join("")}</div>
       <div class="stat3">
         <div class="stat-box"><small>최소</small><strong class="${sum&&isNeg(sum.min)?"neg":""}">${sum?sum.min_display:"-"}</strong></div>
@@ -1803,7 +1810,7 @@ function renderDetail(){
       <ul class="comp-ul">${comps.map(c=>`<li><div><b>${c.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${c.market} · ${c.report_nm}</div></div><div class="r">${c.fs_basis}<br>접수 ${c.rcept_no}</div></li>`).join("")}</ul>
     </div>
     <div class="guide-sec">
-      <h4>단계 연결선 (${links.length}건 · 일반화)</h4>
+      <h4>업종 연결선 (${links.length}건 · 일반화)</h4>
       <ul class="edge-ul">${links.map(l=>`<li><b>${stageTitle(l.from)} → ${stageTitle(l.to)} (${l.label})</b><div>${l.desc}</div></li>`).join("")}</ul>
     </div>
   `;
@@ -1839,7 +1846,7 @@ function renderStatic(){
 
   const rows = state.driverArea === "전체" ? DRIVERS_DATA.drivers : DRIVERS_DATA.drivers.filter(d => d.area === state.driverArea);
   document.getElementById("driverTbl").innerHTML = `
-    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 단계</th></tr></thead>
+    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 업종</th></tr></thead>
     <tbody>${rows.map(d => {
       const ecos = d.ecos_series ? `<div class="ecos-strip">${d.ecos_series.map(p=>`<div class="ecos-item"><div>${p.date.slice(5)}</div><b>${p.display}</b></div>`).join("")}</div>` : "";
       return `<tr><td><b>${d.id}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${d.area}</div></td><td><b>${d.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);margin-top:2px;">${d.status} — ${d.summary}</div>${ecos}<div style="font-size:var(--fs-xs);color:var(--text-m);margin-top:4px;">출처: ${d.primary_source}</div></td><td style="font-size:var(--fs-xs);">${d.next_event}</td><td><div style="display:flex;flex-wrap:wrap;gap:4px;">${d.touches.map(t=>`<span class="chip">${stageTitle(t)}</span>`).join("")}</div></td></tr>`;
@@ -1849,7 +1856,7 @@ function renderStatic(){
   document.getElementById("noticeList").innerHTML = [
     BASE_DATA.selection_rule, ...(DRIVERS_DATA.excluded_by_policy || []), ...BASE_DATA.notices,
   ].map(x => `<li>${x}</li>`).join("");
-  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 휴머노이드 로봇 산업 지도 4호(v1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 휴머노이드 로봇 산업 지도 4호(v2) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
 }
 
 function renderAll(){
@@ -1858,14 +1865,14 @@ function renderAll(){
   document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
   const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
   document.getElementById("nowLine").innerHTML = isScen
-    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
-    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
+    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (모든 업종의 회사 목록 접힘)`
+    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 업종: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
   document.getElementById("mapNote").innerHTML = isScen
-    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 변수가 닿는 단계와 연결선을 표시합니다. 닿는 단계는 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다."
-    : "화살표는 부품·SW·로봇이 공급되고 현장 데이터가 환류되는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
+    ? "시나리오 보기에서는 모든 업종의 회사 이름 목록을 접고, 고른 변수가 닿는 업종과 연결선을 표시합니다. 닿는 업종은 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다."
+    : "화살표는 부품·SW·로봇이 공급되고 현장 데이터가 환류되는 방향입니다. 업종을 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
   document.getElementById("legendBar").innerHTML = isScen
-    ? `<span class="reach-pill">닿는 단계</span><span class="chip">— 닿는 단계로 적지 않음</span><span style="flex-basis:100%">적지 않은 단계는 닿지 않는다고 확인한 것이 아닙니다.</span>`
-    : `<span class="lg-line"><i></i>공급·환류 방향 (10개)</span><span class="lg-line dash"><i></i>해외 원천·연계 노드</span><span class="lg-line accent"><i></i>선택 단계 연결선</span>`;
+    ? `<span class="reach-pill">닿는 업종</span><span class="chip">— 닿는 업종으로 적지 않음</span><span style="flex-basis:100%">적지 않은 업종은 닿지 않는다고 확인한 것이 아닙니다.</span>`
+    : `<span class="lg-line"><i></i>공급·환류 방향 (10개)</span><span class="lg-line loop"><i></i>그 가운데 현장 데이터가 돌아가는 길</span><span class="lg-line dash"><i></i>해외 원천·연계 노드</span><span class="lg-line accent"><i></i>고른 업종의 연결선</span>`;
   renderScenarioPicker();
   renderSvg();
   renderDetail();

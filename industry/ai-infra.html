@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <title>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</title>
-<meta name="description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 지도 (v1.1)">
+<meta name="description" content="AI 인프라·클라우드 네 단계, 일곱 업종·34개 상장사와 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 지도 (v2.0)">
 <meta property="og:title" content="AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
-<meta property="og:description" content="AI 인프라·클라우드 7단계·34개 상장사 가치사슬과 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 지도 (v1.1)">
+<meta property="og:description" content="AI 인프라·클라우드 네 단계, 일곱 업종·34개 상장사와 정책·전력·CAPEX·PUE·규제·환율 변수 및 시나리오 지도 (v2.0)">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -130,6 +130,8 @@ svg.ind-map{width:100%;min-width:720px;height:auto;display:block}
 .node-g.dim{opacity:.32}
 .reach-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
 .reach-list{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:6px}
+.zone-rect{fill:var(--bg-muted);stroke:var(--border);stroke-width:1.2}
+.e-gap{fill:none;stroke:var(--bg-subtle);stroke-width:4}
 .out-rect{fill:var(--bg-canvas);stroke:var(--border);stroke-width:1;stroke-dasharray:4 3}
 .e-path{fill:none;stroke:var(--border-strong);stroke-width:1.25}
 .e-path.dash{stroke-dasharray:4 3;opacity:.75}
@@ -225,23 +227,23 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
     </div>
     <h1>AI 인프라·클라우드 산업 지도: 가치사슬과 정책 변수</h1>
-    <p class="lead">전력기기·냉각·네트워크에서 데이터센터(IDC)·클라우드 인프라(IaaS)·AI 플랫폼(MSP)·보안 SW까지 일곱 단계로 나눠 그린 지도입니다. 국가 AI 컴퓨팅센터, 전력계통영향평가, CSAP·망분리, AI 기본법, 수출통제, 환율, CAPEX·수주잔고, PUE·액침/수랭 냉각 변수가 어느 단계에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
+    <p class="lead">전력기기·냉각·네트워크에서 데이터센터(IDC)·클라우드 인프라(IaaS)·AI 플랫폼(MSP)·보안 SW까지 네 단계와 일곱 업종으로 나눠 그린 지도입니다. 국가 AI 컴퓨팅센터, 전력계통영향평가, CSAP·망분리, AI 기본법, 수출통제, 환율, CAPEX·수주잔고, PUE·액침/수랭 냉각 변수가 어느 업종에 닿는지를 1차 자료를 읽고 눈길이 판단해 표시했습니다.</p>
     <p class="lead-sub">반도체 칩 설계·제조는 2호(반도체 편) 영역으로 분리해 상호 연결했으며, 해외 칩사<span class="co-names">(NVIDIA·AMD 등)</span>와 글로벌 하이퍼스케일러<span class="co-names">(AWS·Azure·GCP 등)</span>는 외부 노드로 구분했습니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
     <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
 
     <ol class="steps3">
-      <li>지도에서 단계를 누르면 하는 일, 사 오는 것·파는 것, 연도별 단계 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
-      <li>'시나리오 보기'에서 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
-      <li>표본이 3곳 이하인 단계(4단계 IDC · 5단계 IaaS)는 중앙값을 비워 두고 범위만 표기하며, v1.1에서 CAPEX·수주잔고와 PUE·액침/수랭 규제를 추가했습니다.</li>
+      <li>지도에서 업종을 누르면 하는 일, 사 오는 것·파는 것, 연도별 업종 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
+      <li>'시나리오 보기'에서 변수를 고르면 모든 업종의 회사 목록이 접히고 닿는 업종과 연결선이 지도에 표시됩니다.</li>
+      <li>표본이 3곳 이하인 업종(④ IDC · ⑤ IaaS)은 중앙값을 비워 두고 범위만 표기하며, v1.1에서 CAPEX·수주잔고와 PUE·액침/수랭 규제를 추가했습니다.</li>
     </ol>
 
     <details class="more">
       <summary>이 페이지 소개 더 읽기</summary>
-      <p>유가증권·코스닥 후보 77개사의 Open DART 2025 사업보고서를 직접 조회해 2025 매출 500억 원 이상·단계 핵심 사업 기준을 충족한 34개 상장사를 확정했습니다. 1·2호와 같은 공개 원칙을 적용했습니다.</p>
+      <p>유가증권·코스닥 후보 77개사의 Open DART 2025 사업보고서를 직접 조회해 2025 매출 500억 원 이상, 해당 업종이 핵심 사업이라는 기준을 충족한 34개 상장사를 확정했습니다. 1·2호와 같은 공개 원칙을 적용했습니다.</p>
     </details>
 
     <div class="meta">
-      <span>기준 지도 자료 <b>2026-12-21</b> 기준 (v1.1)</span>
+      <span>기준 지도 자료 <b>2026-12-21</b> 기준 (v2.0)</span>
       <span>Open DART 2025 사업보고서 실조회 <b>34곳</b> 확정</span>
       <span>무료 · 광고 없음</span>
     </div>
@@ -271,7 +273,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="pk-head">
         <div>
           <h3>정책·전력·규제·환율 시나리오 고르기</h3>
-          <p class="hint">변수를 고르면 닿는 단계와 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
+          <p class="hint">변수를 고르면 닿는 업종과 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
         </div>
         <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
       </div>
@@ -309,7 +311,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="gloss-item"><dt>MSP · MLOps</dt><dd>기업의 클라우드 이관·최적화·운영을 대행하는 관리 서비스(MSP)와 AI 모델의 학습·배포·모니터링 체계(MLOps)입니다.</dd></div>
       <div class="gloss-item"><dt>CSAP · N2SF</dt><dd>공공기관에 클라우드를 공급하기 위한 보안인증(CSAP)과 국가망보안체계(N2SF) 등급 기반 망분리 개편 프레임워크입니다.</dd></div>
       <div class="gloss-item"><dt>PUE · 액침/수랭 냉각</dt><dd>PUE는 데이터센터 전체 전력 소비를 IT 장비 전력으로 나눈 효율 지표(1.0에 가까울수록 고효율)이며, 고발열 AI 랙 대응을 위해 직접칩냉각(DLC)·액침냉각 전환이 진행 중입니다.</dd></div>
-      <div class="gloss-item"><dt>표본 3곳 이하 중앙값 제외</dt><dd>4단계(IDC 3곳)·5단계(IaaS 3곳)처럼 확정 표본이 3곳 이하이면 중앙값을 싣지 않고 최소~최대 범위만 표기합니다.</dd></div>
+      <div class="gloss-item"><dt>표본 3곳 이하 중앙값 제외</dt><dd>④(IDC 3곳)·⑤(IaaS 3곳)처럼 확정 표본이 3곳 이하이면 중앙값을 싣지 않고 최소~최대 범위만 표기합니다.</dd></div>
     </dl>
   </section>
 
@@ -330,7 +332,7 @@ const BASE_DATA = {
   "industry": "ai-infra",
   "industry_name": "AI 인프라·클라우드",
   "as_of": "2026-12-21",
-  "criteria_line": "회사 선정 기준: 유가증권·코스닥 상장사 중 2025 사업보고서 기준 해당 단계 핵심 사업을 영위하고 매출 500억 원 이상인 회사, 단계당 6곳 이하(가나다순·순서에 뜻 없음).",
+  "criteria_line": "회사 선정 기준: 유가증권·코스닥 상장사 중 2025 사업보고서 기준 해당 업종 핵심 사업을 영위하고 매출 500억 원 이상인 회사, 업종당 6곳 이하(가나다순·순서에 뜻 없음).",
   "source_line": "출처: 금융감독원 전자공시(Open DART) 각 사 2025 사업보고서(텍스트 표기), 과학기술정보통신부·산업통상부·금융위원회 1차 발표, 한국은행 ECOS. 자료 기준일 2026-12-21.",
   "stages": [
     {
@@ -375,11 +377,11 @@ const BASE_DATA = {
       "name": "데이터센터 구축·운영(IDC)",
       "short": "데이터센터 상면·전력·회선을 운영한다",
       "does": "데이터센터(IDC) 상면 임대, 인터넷 연동(IX), 데이터센터 구축·IT 인프라 운영 서비스를 제공한다.",
-      "buys": "전력기기(1단계), 냉각·공조(2단계), 네트워크 장비(3단계)",
+      "buys": "전력기기(①), 냉각·공조(②), 네트워크 장비(③)",
       "sells": "데이터센터 코로케이션 상면, IX 회선, IDC 구축·운영",
       "sample_count_2025": 3,
       "year_discontinuity": false,
-      "discontinuity_note": "4단계(데이터센터 구축·운영(IDC))는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 중앙값은 비워 두고 범위만 표기한다."
+      "discontinuity_note": "④(데이터센터 구축·운영(IDC))는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 중앙값은 비워 두고 범위만 표기한다."
     },
     {
       "id": "ST5",
@@ -387,11 +389,11 @@ const BASE_DATA = {
       "name": "클라우드 인프라(IaaS)·GPUaaS",
       "short": "클라우드 서버·호스팅 인프라를 제공한다",
       "does": "가상서버, 클라우드 인프라(IaaS), 호스팅 및 GPU 컴퓨팅 인프라 자원을 기업·기관에 제공한다.",
-      "buys": "IDC 상면·회선(4단계), 서버·네트워크(3단계), 해외 AI 칩",
+      "buys": "IDC 상면·회선(④), 서버·네트워크(③), 해외 AI 칩",
       "sells": "클라우드 컴퓨팅(IaaS), 호스팅·GPUaaS 인프라",
       "sample_count_2025": 3,
       "year_discontinuity": false,
-      "discontinuity_note": "5단계(클라우드 인프라(IaaS)·GPUaaS)는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 중앙값은 비워 두고 범위만 표기한다."
+      "discontinuity_note": "⑤(클라우드 인프라(IaaS)·GPUaaS)는 통신·포털 등 타 사업 비중이 큰 복합 상장사를 제외해 표본이 3곳이며, 중앙값은 비워 두고 범위만 표기한다."
     },
     {
       "id": "ST6",
@@ -399,7 +401,7 @@ const BASE_DATA = {
       "name": "클라우드 관리(MSP)·AI 플랫폼",
       "short": "클라우드 전환·AI 플랫폼을 구축한다",
       "does": "기업·공공기관의 클라우드 전환·운영(MSP), 생성형 AI 플랫폼, 시스템 통합(SI) 및 데이터·MLOps 구축을 수행한다.",
-      "buys": "클라우드 인프라(5단계), 글로벌 하이퍼스케일러 자원",
+      "buys": "클라우드 인프라(⑤), 글로벌 하이퍼스케일러 자원",
       "sells": "클라우드 MSP, 기업용 AI 플랫폼, 시스템 통합·운영",
       "sample_count_2025": 6,
       "year_discontinuity": false,
@@ -482,7 +484,7 @@ const BASE_DATA = {
       "id": "L-ST5-ST7",
       "from": "ST5",
       "to": "ST7",
-      "what": "클라우드 워크로드·보안 관제 대상 인프라 연계"
+      "what": "보안 제품을 돌리는 클라우드 실행 환경 제공"
     },
     {
       "id": "L-ST7-ST4",
@@ -1016,7 +1018,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST4",
@@ -1033,7 +1035,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST4",
@@ -1050,7 +1052,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST5",
@@ -1067,7 +1069,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST5",
@@ -1084,7 +1086,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST5",
@@ -1101,7 +1103,7 @@ const BASE_DATA = {
         "is_negative": false
       },
       "median": null,
-      "median_hidden_reason": "표본 3곳 이하 단계는 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
+      "median_hidden_reason": "표본 3곳 이하 업종은 중앙값을 공개하지 않고 범위(최소~최대)만 표기한다."
     },
     {
       "stage_id": "ST6",
@@ -1231,9 +1233,10 @@ const BASE_DATA = {
     }
   ],
   "limitations": [
+    "이 판(v2, 2026-12-30)에서 고친 것: 처음 판은 나란한 업종과 보안까지 모두 묶어 일곱 단계라고 적었습니다. 네 단계와 일곱 업종으로 나눠 적었습니다. 바깥 칸의 점선도 고쳤습니다. 해외 AI 칩은 ①에서 ③⑤로, 글로벌 하이퍼스케일러는 ④에서 ⑥으로 옮겼습니다. ⑤에서 ⑦로 가는 선의 설명도 고쳤습니다. 실선 11개와 회사를 묶은 방법, 숫자는 그대로입니다.",
     "해외 AI 칩 공급사(NVIDIA·AMD 등), 글로벌 하이퍼스케일러(AWS·Azure·GCP 등), 국내 비상장 IDC·클라우드 사업자 및 2025 매출 500억 원 미만 기업은 국내 상장사 본편 범위 밖이다.",
     "회사별 이익률·매출액·해외 비중 및 종목코드는 공개 화면에 싣지 않는다.",
-    "표본이 3곳 이하인 단계(4단계 IDC 3곳 · 5단계 클라우드 IaaS 3곳)는 중앙값을 비워 두고 범위만 표기한다.",
+    "표본이 3곳 이하인 업종(④ IDC 3곳 · ⑤ 클라우드 IaaS 3곳)은 중앙값을 비워 두고 범위만 표기한다.",
     "본 지도는 무료 공개 연구·정보 서비스이며 투자 자문·주가 전망·회사 서열 평가가 아니다.",
     "2026년 12월 24일 정정: '비수도권 50MW 이하 AI 데이터센터 평가 면제'가 작동 중이라는 글을 뺐습니다. 계통영향평가 고시에 그런 규정이 없고, 비수도권 특례는 2027년 3월 10일 시행 예정인 AIDC 특별법 제19조에 있습니다. AIDC 특별법의 국회 통과가 확정 전이라고 적은 것도 잘못이어서 고쳤습니다(2026년 5월 7일 의결, 6월 9일 공포). 통과 기준이 '70점에서 75점으로' 바뀌었다는 글은 이전 값을 확인하지 못해 지금의 점수(수도권 75점, 비수도권 70점)로 고쳤고, 근거를 찾지 못한 'PUE 보완 입법 논의'를 뺐습니다. 산업 보고서 3호에 있던 같은 내용도 고쳤습니다."
   ]
@@ -1401,7 +1404,7 @@ const DRIVERS_DATA = {
       "area": "설비·수주",
       "name": "국내 AI 인프라 CAPEX 및 전력기기·IDC 수주잔고",
       "status": "34개 상장사 2025 사업보고서 실조회 · 관세청·산업부 초고압 변압기 수출·수주잔고 통계 확인",
-      "summary": "확정 34개 상장사의 2025 사업보고서(Open DART 실조회)와 관세청·산업통상자원부·한국무역협회 공식 통계로 초고압 변압기 수출·수주잔고와 국내 IDC·클라우드 설비투자(CAPEX)를 확인한다. 설비투자의 집행 일정은 전력기기·냉각·서버·네트워크·데이터센터·클라우드 단계의 발주와 납품 일정에 닿는다.",
+      "summary": "확정 34개 상장사의 2025 사업보고서(Open DART 실조회)와 관세청·산업통상자원부·한국무역협회 공식 통계로 초고압 변압기 수출·수주잔고와 국내 IDC·클라우드 설비투자(CAPEX)를 확인한다. 설비투자의 집행 일정은 전력기기·냉각·서버·네트워크·데이터센터·클라우드 업종의 발주와 납품 일정에 닿는다.",
       "next_event": "2026년 4분기·2026 사업보고서 설비투자·수주잔고 공시 및 관세청 월별 전력기기 수출 통계 갱신 (분기)",
       "touches": [
         "ST1",
@@ -1455,7 +1458,7 @@ const SCENARIOS_DATA = {
         "L-ST3-ST5",
         "L-ST4-ST5"
       ],
-      "mechanism": "국가 AI 컴퓨팅센터 착공과 정부 첨단 GPU 확보 사업은 초대규모 AI 데이터센터 상면 구축과 연산 클러스터 가동 일정을 결정한다. 전력·냉각·서버 납품에서 IDC 건설과 국내 GPUaaS 운영까지 물리·클라우드 인프라 5개 단계에 연쇄적으로 닿는다.",
+      "mechanism": "국가 AI 컴퓨팅센터 착공과 정부 첨단 GPU 확보 사업은 초대규모 AI 데이터센터 상면 구축과 연산 클러스터 가동 일정을 결정한다. 전력·냉각·서버 납품에서 IDC 건설과 국내 GPUaaS 운영까지 물리·클라우드 인프라 다섯 업종에 연쇄적으로 닿는다.",
       "branches": [
         {
           "id": "SC-001-A",
@@ -1525,7 +1528,7 @@ const SCENARIOS_DATA = {
         "L-ST7-ST5",
         "L-ST7-ST6"
       ],
-      "mechanism": "공공 부문의 CSAP·보안검증 단일화 및 N2SF 전환과 금융권의 물리적 망분리 완화·자율보안 체계 이행은 공공·금융기관의 클라우드·생성형 AI 도입 범위를 결정한다. 클라우드 인프라(IaaS), 전환·운영(MSP/AI 플랫폼), 보안·관제 SW 3단계가 직접 맞물린다.",
+      "mechanism": "공공 부문의 CSAP·보안검증 단일화 및 N2SF 전환과 금융권의 물리적 망분리 완화·자율보안 체계 이행은 공공·금융기관의 클라우드·생성형 AI 도입 범위를 결정한다. 클라우드 인프라(IaaS), 전환·운영(MSP/AI 플랫폼), 보안·관제 SW 세 업종이 직접 맞물린다.",
       "branches": [
         {
           "id": "SC-003-A",
@@ -1559,7 +1562,7 @@ const SCENARIOS_DATA = {
         "L-ST5-ST7",
         "L-ST7-ST6"
       ],
-      "mechanism": "AI 기본법 시행으로 고영향 AI의 위험관리·사람 감독 의무와 생성형 AI의 사전 고지·식별 표시 의무가 법제화됐다. 하위 가이드라인의 내용과 집행 방식은 클라우드·AI 플랫폼·보안·관제 SW 단계가 지켜야 할 절차에 닿는다.",
+      "mechanism": "AI 기본법 시행으로 고영향 AI의 위험관리·사람 감독 의무와 생성형 AI의 사전 고지·식별 표시 의무가 법제화됐다. 하위 가이드라인의 내용과 집행 방식은 클라우드·AI 플랫폼·보안·관제 SW 업종이 지켜야 할 절차에 닿는다.",
       "branches": [
         {
           "id": "SC-004-A",
@@ -1675,7 +1678,7 @@ const SCENARIOS_DATA = {
         "L-ST3-ST5",
         "L-ST4-ST5"
       ],
-      "mechanism": "글로벌 빅테크와 국내 데이터센터 사업자의 설비투자(CAPEX) 집행 속도는 전력기기·냉각·서버·네트워크 단계의 수주잔고 매출 전환 시점과 공장 가동률, IDC·클라우드 단계의 상면 증설과 감가상각에 닿는다.",
+      "mechanism": "글로벌 빅테크와 국내 데이터센터 사업자의 설비투자(CAPEX) 집행 속도는 전력기기·냉각·서버·네트워크 업종의 수주잔고 매출 전환 시점과 공장 가동률, IDC·클라우드 업종의 상면 증설과 감가상각에 닿는다.",
       "branches": [
         {
           "id": "SC-007-A",
@@ -1710,7 +1713,7 @@ const SCENARIOS_DATA = {
         "L-ST2-ST4",
         "L-ST4-ST5"
       ],
-      "mechanism": "한국형 녹색분류체계(신축 PUE 1.4 미만·기축 1.5 미만)와 온실가스 배출권거래제·에너지사용계획 규율은 데이터센터의 효율을 따지는 기준이다. 이 기준은 수랭(DLC·CDU)·액침냉각과 전력 설비를 고르는 조건을 거쳐 전력기기·냉각·데이터센터·클라우드 단계에 닿는다.",
+      "mechanism": "한국형 녹색분류체계(신축 PUE 1.4 미만·기축 1.5 미만)와 온실가스 배출권거래제·에너지사용계획 규율은 데이터센터의 효율을 따지는 기준이다. 이 기준은 수랭(DLC·CDU)·액침냉각과 전력 설비를 고르는 조건을 거쳐 전력기기·냉각·데이터센터·클라우드 업종에 닿는다.",
       "branches": [
         {
           "id": "SC-008-A",
@@ -1750,99 +1753,92 @@ document.getElementById("themeToggle").addEventListener("click", () => {
 
 const CIRC = {1:"①",2:"②",3:"③",4:"④",5:"⑤",6:"⑥",7:"⑦"};
 
-// 3열 직교 흐름도: 열1(전력·냉각·네트워크) → 열2(IDC·IaaS·MSP) → 열3(보안·최종수요)
-const POS_BASE = {
-  ST1: { x: 10,  y: 70,  w: 184, h: 174 },
-  ST2: { x: 10,  y: 272, w: 184, h: 146 },
-  ST3: { x: 10,  y: 446, w: 184, h: 174 },
-  ST4: { x: 280, y: 70,  w: 206, h: 132 },
-  ST5: { x: 280, y: 244, w: 206, h: 132 },
-  ST6: { x: 280, y: 422, w: 206, h: 174 },
-  ST7: { x: 572, y: 70,  w: 184, h: 174 },
+// 네 단계와 일곱 업종의 자리. 보고서 4쪽 그림과 같은 구조다
+// 1단계(①②③)는 왼쪽, 2·3·4단계(④, ⑤, ⑥)는 가운데에서 위에서 아래로, 옆에서 대는 일(⑦)은 오른쪽
+const col = (x, w, rows) => Object.fromEntries(rows.map(([id, y, h]) => [id, { x, y, w, h }]));
+const GEO = {
+  base: {
+    H: 742, out: 694, dem: 540,
+    P: { ...col(12, 182, [["ST1",70,174],["ST2",254,146],["ST3",410,174]]), ...col(280, 206, [["ST4",52,120],["ST5",258,120],["ST6",478,174]]), ...col(574, 182, [["ST7",52,174]]) },
+    Z: { 1: [4,8,198,584], 2: [272,8,222,172], 3: [272,214,222,172], 4: [272,420,222,240], side: [566,8,198,226] },
+    R: { "L-ST1-ST4": "M194 100H272", "L-ST2-ST4": "M194 327H214V126H272", "L-ST3-ST4": "M194 480H226V152H272", "L-ST3-ST5": "M194 510H240V300H272",
+      "L-ST4-ST5": "M383 180V214", "L-ST5-ST6": "M383 386V420", "L-ST4-ST6": "M494 156H506V452H494",
+      "L-ST7-ST4": "M566 100H494", "L-ST7-ST5": "M566 140H519V250H494", "L-ST5-ST7": "M494 290H532V172H566", "L-ST7-ST6": "M566 206H545V490H494" },
+    D: { "chip-ST3": "M103 694V584", "chip-ST5": "M202 714H254V346H272", "cloud-ST6": "M383 694V660", "ST6-demand": "M494 576H572" },
+    gap: "M506 244V256M506 284V296",
+    L: [[233,95,"전력"],[243,121,"냉각"],[247,147,"네트워크"],[256,295,"서버"],[391,201,"상면·전력·회선","start"],[391,407,"IaaS·GPU 연산","start"],[530,94,"보안·관제"]],
+  },
+  scenario: {
+    H: 592, out: 544, dem: 420,
+    P: { ...col(12, 182, [["ST1",70,88],["ST2",168,88],["ST3",266,88]]), ...col(280, 206, [["ST4",52,88],["ST5",226,88],["ST6",414,88]]), ...col(574, 182, [["ST7",52,88]]) },
+    Z: { 1: [4,8,198,354], 2: [272,8,222,140], 3: [272,182,222,140], 4: [272,356,222,154], side: [566,8,198,140] },
+    R: { "L-ST1-ST4": "M194 84H272", "L-ST2-ST4": "M194 212H214V108H272", "L-ST3-ST4": "M194 295H226V132H272", "L-ST3-ST5": "M194 325H240V232H272",
+      "L-ST4-ST5": "M383 148V182", "L-ST5-ST6": "M383 322V356", "L-ST4-ST6": "M494 130H506V382H494",
+      "L-ST7-ST4": "M566 76H494", "L-ST7-ST5": "M566 98H519V212H494", "L-ST5-ST7": "M494 246H532V118H566", "L-ST7-ST6": "M566 138H545V412H494" },
+    D: { "chip-ST3": "M103 544V354", "chip-ST5": "M202 564H254V290H272", "cloud-ST6": "M383 544V510", "ST6-demand": "M494 456H572" },
+    gap: "M506 206V218M506 240V252",
+    L: [[233,79,"전력"],[243,103,"냉각"],[247,127,"네트워크"],[256,227,"서버"],[391,169,"상면·전력·회선","start"],[391,343,"IaaS·GPU 연산","start"],[530,70,"보안·관제"]],
+  },
 };
-const POS_SCEN = {
-  ST1: { x: 10,  y: 70,  w: 184, h: 88 },
-  ST2: { x: 10,  y: 190, w: 184, h: 88 },
-  ST3: { x: 10,  y: 310, w: 184, h: 88 },
-  ST4: { x: 280, y: 70,  w: 206, h: 88 },
-  ST5: { x: 280, y: 190, w: 206, h: 88 },
-  ST6: { x: 280, y: 310, w: 206, h: 88 },
-  ST7: { x: 572, y: 70,  w: 184, h: 88 },
-};
+const ZONES = [
+  ["1", "1단계", "설비", ["전기, 냉각, 서버·네트워크 장비를", "만듭니다. 세 업종은 나란합니다"]],
+  ["2", "2단계", "데이터센터", ["서버를 둘 자리와 전력, 회선을 댑니다"]],
+  ["3", "3단계", "클라우드 인프라", ["서버와 GPU를 빌려줍니다"]],
+  ["4", "4단계", "전환·구축", ["기업의 클라우드 전환과", "AI 플랫폼을 맡습니다"]],
+  ["side", "옆에서 대는 일 ·", "보안", ["④⑤⑥에 보안과 관제를 댑니다"]],
+];
 
 function stageTitle(id){
   const s = BASE_DATA.stages.find(x => x.id === id);
-  return s ? `${s.order}단계 ${s.name}` : id;
-}
-
-const CH_OFF = {
-  "L-ST1-ST4": -14, "L-ST2-ST4": 0, "L-ST3-ST4": 14, "L-ST3-ST5": 20,
-  "L-ST5-ST7": -14, "L-ST7-ST4": -6, "L-ST7-ST5": 6, "L-ST7-ST6": 18,
-};
-
-function orthoPath(lk, P){
-  const a = P[lk.from], b = P[lk.to];
-  const ar = a.x + a.w, bl = b.x;
-  const amx = a.x + a.w/2, amy = a.y + a.h/2;
-  const bmx = b.x + b.w/2, bmy = b.y + b.h/2;
-  if (Math.abs(a.x - b.x) < 10) {
-    if (lk.from === "ST4" && lk.to === "ST6") {
-      const lx = a.x - 18;
-      return `M ${a.x} ${amy+18} L ${lx} ${amy+18} L ${lx} ${bmy-16} L ${b.x} ${bmy-16}`;
-    }
-    return a.y < b.y ? `M ${amx} ${a.y+a.h} L ${bmx} ${b.y}` : `M ${amx} ${a.y} L ${bmx} ${b.y+b.h}`;
-  }
-  if (a.x < b.x) {
-    const midX = (ar + bl)/2 + (CH_OFF[lk.id] || 0);
-    return `M ${ar} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${bl} ${bmy}`;
-  }
-  const midX = (a.x + b.x + b.w)/2 + (CH_OFF[lk.id] || 0);
-  return `M ${a.x} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${b.x+b.w} ${bmy}`;
+  return s ? `${CIRC[s.order]} ${s.name}` : id;
 }
 
 function renderSvg(){
   const isScen = state.mode === "scenario";
-  const P = isScen ? POS_SCEN : POS_BASE;
-  const vbH = isScen ? 430 : 650;
+  const G = isScen ? GEO.scenario : GEO.base;
+  const P = G.P;
+  const vbH = G.H;
   const sc = isScen ? SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen) : null;
   const hitS = new Set(sc ? sc.reach_stages : []);
   const hitL = new Set(sc ? sc.reach_links : []);
 
-  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="AI 인프라·클라우드 7단계 가치사슬 지도">`;
+  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="AI 인프라·클라우드 네 단계, 일곱 업종 지도">`;
   svg += `<defs>
     <marker id="m-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--border-strong)"></path></marker>
     <marker id="m-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--primary)"></path></marker>
   </defs>`;
 
-  // 상단 외부 노드 (해외 AI 칩 NVIDIA·AMD + 2호 반도체 편 상호 링크 / 글로벌 하이퍼스케일러 AWS·Azure·GCP)
-  svg += `<a href="./semiconductor.html"><rect class="out-rect" x="10" y="8" width="248" height="40" rx="6"></rect>
-    <text x="134" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--link)">${isScen ? "해외 AI 칩 · 2호 반도체 편 ↗" : "해외 AI 칩 (NVIDIA·AMD 등) · 2호 반도체 편 ↗"}</text>
-    <text x="134" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">칩 설계·제조는 2호 연계 (단계 밖)</text></a>
-    <path class="e-path dash" d="M 102 48 L 102 ${P.ST1.y}" marker-end="url(#m-def)"></path>`;
-
-  svg += `<rect class="out-rect" x="280" y="8" width="246" height="40" rx="6"></rect>
-    <text x="403" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${isScen ? "글로벌 하이퍼스케일러" : "글로벌 하이퍼스케일러 (AWS·Azure·GCP 등)"}</text>
-    <text x="403" y="40" text-anchor="middle" font-size="9.5" fill="var(--text-2)">해외 클라우드 원천 · 국내 MSP·IDC 연계</text>
-    <path class="e-path dash" d="M 383 48 L 383 ${P.ST4.y}" marker-end="url(#m-def)"></path>`;
-
-  // 우측 하단 최종 수요
-  const demY = isScen ? 260 : 340;
-  svg += `<rect class="out-rect" x="572" y="${demY}" width="184" height="72" rx="18"></rect>
-    <text x="664" y="${demY+28}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">공공 · 금융 · 기업 AX</text>
-    <text x="664" y="${demY+46}" text-anchor="middle" font-size="10.5" fill="var(--text-2)">최종 수요 (단계 밖)</text>
-    <text x="664" y="${demY+60}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">생성형 AI·클라우드 도입처</text>
-    <path class="e-path dash" d="M ${P.ST6.x+P.ST6.w} ${P.ST6.y+44} L 572 ${demY+36}" marker-end="url(#m-def)"></path>`;
-
-  BASE_DATA.links.forEach(lk => {
-    const hi = isScen ? hitL.has(lk.id) : (state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
-    const cls = isScen ? (hi ? "e-path hi" : "e-path dim") : (hi ? "e-path hi" : "e-path");
-    svg += `<path class="${cls}" d="${orthoPath(lk, P)}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.what}</title></path>`;
+  // 단계 칸
+  ZONES.forEach(([id, no, name, desc]) => {
+    const [x, y, w, h] = G.Z[id];
+    svg += `<g data-zone="${id}"><rect class="zone-rect" x="${x}" y="${y}" width="${w}" height="${h}" rx="11"></rect><text x="${x+10}" y="${y+20}" font-size="12.8" font-weight="700" fill="var(--text)"><tspan fill="var(--primary)">${no}</tspan> ${name}</text>${desc.map((d, i) => `<text x="${x+10}" y="${y+36+i*14}" font-size="10.5" fill="var(--text-2)">${d}</text>`).join("")}</g>`;
   });
 
-  svg += `<text class="e-lbl" x="202" y="${P.ST1.y+72}">전력</text>`;
-  svg += `<text class="e-lbl" x="202" y="${P.ST2.y+56}">냉각</text>`;
-  svg += `<text class="e-lbl" x="202" y="${P.ST3.y+66}">네트워크</text>`;
-  svg += `<text class="e-lbl" x="494" y="${P.ST7.y+56}">보안·관제</text>`;
+  // 바깥 칸: 해외 AI 칩(2호 반도체 편 링크), 글로벌 하이퍼스케일러, 사는 쪽
+  svg += `<a href="./semiconductor.html"><rect class="out-rect" x="4" y="${G.out}" width="198" height="40" rx="6"></rect>
+    <text x="103" y="${G.out+17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--link)">${isScen ? "해외 AI 칩 · 2호 반도체 편 ↗" : "해외 AI 칩 (NVIDIA·AMD 등) · 2호 ↗"}</text>
+    <text x="103" y="${G.out+32}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">칩 설계·제조는 2호 연계 (단계 밖)</text></a>`;
+  svg += `<rect class="out-rect" x="272" y="${G.out}" width="222" height="40" rx="6"></rect>
+    <text x="383" y="${G.out+17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${isScen ? "글로벌 하이퍼스케일러" : "글로벌 하이퍼스케일러 (AWS·Azure·GCP 등)"}</text>
+    <text x="383" y="${G.out+32}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">해외 클라우드 원천 · 국내 MSP·IDC 연계</text>`;
+  const demY = G.dem;
+  svg += `<rect class="out-rect" x="572" y="${demY}" width="184" height="78" rx="18"></rect>
+    <text x="664" y="${demY+18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-2)">사는 쪽</text>
+    <text x="664" y="${demY+36}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">공공 · 금융 · 기업 AX</text>
+    <text x="664" y="${demY+53}" text-anchor="middle" font-size="10.5" fill="var(--text-2)">최종 수요 (단계 밖)</text>
+    <text x="664" y="${demY+67}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">생성형 AI·클라우드 도입처</text>`;
+  Object.entries(G.D).forEach(([id, d]) => { svg += `<path class="e-path dash" data-e="${id}" d="${d}" marker-end="url(#m-def)"></path>`; });
+
+  // ④→⑥을 먼저 그리고, 다른 선이 지나는 자리만 틔운다
+  const order = [...BASE_DATA.links].sort((a, b) => (b.id === "L-ST4-ST6") - (a.id === "L-ST4-ST6"));
+  order.forEach((lk, i) => {
+    const hi = isScen ? hitL.has(lk.id) : (state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
+    const cls = isScen ? (hi ? "e-path hi" : "e-path dim") : (hi ? "e-path hi" : "e-path");
+    svg += `<path class="${cls}" data-e="${lk.id}" d="${G.R[lk.id]}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.what}</title></path>`;
+    if (i === 0) svg += `<path class="e-gap" d="${G.gap}"></path>`;
+  });
+
+  G.L.forEach(([x, y, s, at]) => { svg += `<text class="e-lbl" text-anchor="${at || "middle"}" x="${x}" y="${y}">${s}</text>`; });
 
   BASE_DATA.stages.forEach(st => {
     const p = P[st.id];
@@ -1860,10 +1856,10 @@ function renderSvg(){
         inner += `<text x="${p.x+12}" y="${p.y+67 + idx*17}" font-size="11" fill="var(--text)">${c.name}</text>`;
       });
     } else {
-      const tag = reached ? "닿는 단계" : "— 닿는 단계로 적지 않음";
+      const tag = reached ? "닿는 업종" : "— 닿는 업종으로 적지 않음";
       inner += `<text x="${p.x+12}" y="${p.y+68}" font-size="11" font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}">${tag}</text>`;
     }
-    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.order}단계 ${st.name}"`;
+    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="업종 ${st.order} ${st.name}"`;
     svg += `<g class="${cls}" data-stage="${st.id}"${a11y}>${inner}</g>`;
   });
 
@@ -1893,12 +1889,12 @@ function renderDetail(){
         <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
       </div>
       <div class="guide-sec">
-        <h4>닿는 단계 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
+        <h4>닿는 업종 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
         <div class="reach-list">${sc.reach_stages.map(id => `<span class="reach-pill">${CIRC[Number(id.slice(2))]} ${BASE_DATA.stages.find(s => s.id === id).name}</span>`).join("")}</div>
-        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 단계가 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 단계는 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 단계에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
+        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 업종이 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 업종은 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 업종에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
       </div>
       <div class="guide-sec"><h4>작동 경로 <span class="lab lab-view">눈길의 해석</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
-      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 단계를 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 업종을 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
       <div class="guide-sec"><h4>1차 출처</h4><p>${sc.primary_source}</p></div>
     `;
     return;
@@ -1908,12 +1904,14 @@ function renderDetail(){
     card.innerHTML = `
       <h3>지도 읽는 법</h3>
       <ul class="guide-list">
-        <li>왼쪽 물리 인프라(전력기기·냉각·네트워크)가 가운데 데이터센터(IDC)·클라우드(IaaS)·AI 플랫폼(MSP)으로 공급되고, 오른쪽 보안·관제 SW가 전 층을 감싸 최종 수요(공공·금융·기업 AX)로 이어집니다.</li>
-        <li>단계를 누르면 하는 일, 연도별 단계 영업이익률 범위, Open DART 2025 사업보고서 검증 상장사, 연결선이 이 칸에 나옵니다.</li>
-        <li>위의 '시나리오 보기'에서 정책·전력·규제·환율 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
+        <li>큰 칸 넷이 단계입니다. 1단계는 왼쪽에 있고, 2·3·4단계는 가운데에서 위에서 아래로 이어집니다. 그 안의 ①~⑦은 업종이며 번호는 앞뒤 순서가 아닙니다.</li>
+        <li>③ 서버·네트워크는 데이터센터와 클라우드 인프라 두 곳으로 갑니다. ⑦ 보안은 세 곳에 함께 쓰여 옆에 두었습니다. 화살표는 산업 구조의 연결이며 회사 사이의 거래가 아닙니다.</li>
+        <li>단계는 앞에서 만든 것을 뒤로 넘기는 큰 순서이고, 업종은 하는 일이 비슷한 회사를 묶은 것입니다. 이 구분은 눈길이 나눈 것입니다.</li>
+        <li>업종을 누르면 하는 일, 연도별 업종 영업이익률 범위, Open DART 2025 사업보고서 검증 상장사, 연결선이 이 칸에 나옵니다.</li>
+        <li>위의 '시나리오 보기'에서 정책·전력·규제·환율 변수를 고르면 모든 업종의 회사 목록이 접히고 닿는 업종과 연결선이 지도에 표시됩니다.</li>
       </ul>
-      <div class="guide-sec"><h4>2호 반도체 편 연계 안내</h4><p>상단 '해외 AI 칩 · 2호 반도체 편 ↗' 카드를 누르면 칩 설계·제조·소부장 영역을 다룬 2호 반도체 산업 지도로 바로 이동합니다.</p></div>
-      <div class="guide-sec"><h4>표본 3곳 이하 단계 안내</h4><p>4단계(IDC 3곳)·5단계(IaaS 3곳)는 통신·포털 등 타 사업 비중이 큰 복합기업을 제외해 표본이 3곳 이하이며, 중앙값을 비워 두고 범위만 표기합니다.</p></div>
+      <div class="guide-sec"><h4>2호 반도체 편 연계 안내</h4><p>왼쪽 아래 '해외 AI 칩 · 2호 ↗' 칸을 누르면 칩 설계·제조·소부장 영역을 다룬 2호 반도체 산업 지도로 바로 이동합니다.</p></div>
+      <div class="guide-sec"><h4>표본 3곳 이하 업종 안내</h4><p>④(IDC 3곳)·⑤(IaaS 3곳)는 통신·포털 등 타 사업 비중이 큰 복합기업을 제외해 표본이 3곳 이하이며, 중앙값을 비워 두고 범위만 표기합니다.</p></div>
     `;
     return;
   }
@@ -1935,7 +1933,7 @@ function renderDetail(){
       <p style="margin-top:4px;"><b>파는 것:</b> ${st.sells}</p>
     </div>
     <div class="guide-sec">
-      <h4>단계 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
+      <h4>업종 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
       <div class="yr-bar">${["2025","2024","2023"].map(y=>`<button type="button" class="yr-btn ${y===state.selectedYear?"active":""}" data-yr="${y}">${y}</button>`).join("")}</div>
       <div class="stat3">
         <div class="stat-box"><small>최소</small><strong class="${sum&&sum.min.is_negative?"neg":""}">${sum?sum.min.display:"-"}</strong></div>
@@ -1949,7 +1947,7 @@ function renderDetail(){
       <ul class="comp-ul">${comps.map(c=>`<li><div><b>${c.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${c.segment}</div></div><div class="r">${c.basis}<br>접수 ${c.rcept_no}</div></li>`).join("")}</ul>
     </div>
     <div class="guide-sec">
-      <h4>단계 연결선 (${links.length}건 · 일반화)</h4>
+      <h4>업종 연결선 (${links.length}건 · 일반화)</h4>
       <ul class="edge-ul">${links.map(l=>`<li><b>${stageTitle(l.from)} → ${stageTitle(l.to)}</b><div>${l.what}</div></li>`).join("")}</ul>
     </div>
   `;
@@ -1985,7 +1983,7 @@ function renderStatic(){
 
   const rows = state.driverArea === "전체" ? DRIVERS_DATA.drivers : DRIVERS_DATA.drivers.filter(d => d.area === state.driverArea);
   document.getElementById("driverTbl").innerHTML = `
-    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 단계</th></tr></thead>
+    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 업종</th></tr></thead>
     <tbody>${rows.map(d => {
       const ecos = d.ecos_series ? `<div class="ecos-strip">${d.ecos_series.map(p=>`<div class="ecos-item"><div>${p.date.slice(5)}</div><b>${p.display}</b></div>`).join("")}</div>` : "";
       return `<tr><td><b>${d.id}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${d.area}</div></td><td><b>${d.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);margin-top:2px;">${d.status} — ${d.summary}</div>${ecos}<div style="font-size:var(--fs-xs);color:var(--text-m);margin-top:4px;">출처: ${d.primary_source}</div></td><td style="font-size:var(--fs-xs);">${d.next_event}</td><td><div style="display:flex;flex-wrap:wrap;gap:4px;">${d.touches.map(t=>`<span class="chip">${stageTitle(t)}</span>`).join("")}</div></td></tr>`;
@@ -1996,7 +1994,7 @@ function renderStatic(){
   document.getElementById("noticeList").innerHTML = [
     BASE_DATA.criteria_line, BASE_DATA.source_line, ...defs, ...(DRIVERS_DATA.excluded_by_policy || []), ...BASE_DATA.limitations,
   ].map(x => `<li>${x.replace(/(해외 AI 칩 공급사|글로벌 하이퍼스케일러)(\([^)]*\))/g, "$1<span class=\"co-names\">$2</span>")}</li>`).join("");
-  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · AI 인프라·클라우드 산업 지도 3호(v1.1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · AI 인프라·클라우드 산업 지도 3호(v2.0) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
 }
 
 function renderAll(){
@@ -2006,14 +2004,14 @@ function renderAll(){
   document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
   const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
   document.getElementById("nowLine").innerHTML = isScen
-    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
-    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
+    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (모든 업종의 회사 목록 접힘)`
+    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 업종: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
   document.getElementById("mapNote").innerHTML = isScen
-    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 변수가 닿는 단계와 연결선을 표시합니다. 닿는 단계는 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다."
-    : "화살표는 설비·인프라·서비스가 공급되는 방향입니다. 단계를 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
+    ? "시나리오 보기에서는 모든 업종의 회사 이름 목록을 접고, 고른 변수가 닿는 업종과 연결선을 표시합니다. 닿는 업종은 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다."
+    : "화살표는 설비·인프라·서비스가 공급되는 방향입니다. 업종을 누르면 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
   document.getElementById("legendBar").innerHTML = isScen
-    ? `<span class="reach-pill">닿는 단계</span><span class="chip">— 닿는 단계로 적지 않음</span><span style="flex-basis:100%">적지 않은 단계는 닿지 않는다고 확인한 것이 아닙니다.</span>`
-    : `<span class="lg-line"><i></i>공급·연계 방향 (11개)</span><span class="lg-line dash"><i></i>외부 노드·최종 수요 연결</span><span class="lg-line accent"><i></i>선택 단계 연결선</span>`;
+    ? `<span class="reach-pill">닿는 업종</span><span class="chip">— 닿는 업종으로 적지 않음</span><span style="flex-basis:100%">적지 않은 업종은 닿지 않는다고 확인한 것이 아닙니다.</span>`
+    : `<span class="lg-line"><i></i>공급·연계 방향 (11개)</span><span class="lg-line dash"><i></i>외부 노드·최종 수요 연결</span><span class="lg-line accent"><i></i>선택 업종 연결선</span>`;
   renderScenarioPicker();
   renderSvg();
   renderDetail();
