@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <title>방산·우주항공 산업 지도: 가치사슬과 정책 변수</title>
-<meta name="description" content="방산·우주항공 7단계·52개 상장사 가치사슬과 국방중기계획·수은법 25조·KASA 1.12조·미국 ITAR·미 해군 MSRA·EU EDIS 50%·독일 BAFA·환율 변수 및 8개 시나리오 지도 (v1)">
+<meta name="description" content="방산·우주항공 네 단계, 일곱 업종·52개 상장사 가치사슬과 국방중기계획·수은법 25조·KASA 1.12조·미국 ITAR·미 해군 MSRA·EU EDIS 50%·독일 BAFA·환율 변수 및 8개 시나리오 지도 (v2)">
 <meta property="og:title" content="방산·우주항공 산업 지도: 가치사슬과 정책 변수 — BI Enterprise">
-<meta property="og:description" content="방산·우주항공 7단계·52개 상장사 가치사슬과 9대 정책·통상·환율 변수 및 8개 시나리오(16개 갈림길) 지도 (v1)">
+<meta property="og:description" content="방산·우주항공 네 단계, 일곱 업종·52개 상장사 가치사슬과 9대 정책·통상·환율 변수 및 8개 시나리오(16개 갈림길) 지도 (v2)">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -132,6 +132,9 @@ svg.ind-map{width:100%;min-width:720px;height:auto;display:block}
 .node-g.dim{opacity:.32}
 .reach-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
 .reach-list{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:6px}
+.frame-rect{fill:none;stroke:var(--border-strong);stroke-width:.8;opacity:.6}
+.zone-rect{fill:var(--bg-muted);stroke:var(--border);stroke-width:1}
+.buy-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 3}
 .out-rect{fill:var(--bg-canvas);stroke:var(--border);stroke-width:1;stroke-dasharray:4 3}
 .e-path{fill:none;stroke:var(--border-strong);stroke-width:1.25}
 .e-path.dash{stroke-dasharray:4 3;opacity:.75}
@@ -228,13 +231,13 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <button type="button" class="theme-btn" id="themeToggle">화면 테마 전환</button>
     </div>
     <h1>방산·우주항공 산업 지도: 가치사슬과 정책 변수</h1>
-    <p class="lead">특수소재·파워팩·항공전자·기체/탄약에서 지상/함정·항공/우주 체계종합과 MRO·위성활용 서비스까지 일곱 단계로 나눠 그린 지도입니다. 국방중기계획, 수출입은행법 25조 증액, 우주항공청(KASA) 1.12조 예산, 미국 ITAR·NDAA, 미 해군 함정 MRO(MSRA), EU EDIS 50%, 방산 원가보상·절충교역, 독일 BAFA, 환율 변수가 어느 단계에 닿는지를 1차 자료와 일부 언론 보도를 읽고 눈길이 판단해 표시했습니다.</p>
-    <p class="lead-sub">연계 발행된 「눈길의 질문 #5 (방산·우주항공)」 보고서(industry-05.pdf)와 동일한 7단계·52개 상장사 분류 및 8개 시나리오(16개 갈림길) 구조를 사용합니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
+    <p class="lead">특수소재·파워팩·항공전자·기체/탄약에서 지상/함정·항공/우주 체계종합과 MRO·위성활용 서비스까지 네 단계와 일곱 업종으로 나눠 그린 지도입니다. 국방중기계획, 수출입은행법 25조 증액, 우주항공청(KASA) 1.12조 예산, 미국 ITAR·NDAA, 미 해군 함정 MRO(MSRA), EU EDIS 50%, 방산 원가보상·절충교역, 독일 BAFA, 환율 변수가 어느 업종에 닿는지를 1차 자료와 일부 언론 보도를 읽고 눈길이 판단해 표시했습니다.</p>
+    <p class="lead-sub">연계 발행된 「눈길의 질문 #5 (방산·우주항공)」 보고서(industry-05.pdf)와 같은 일곱 업종·52개 상장사 분류 및 8개 시나리오(16개 갈림길) 구조를 사용합니다. 회사별 이익률·매출액·종목코드는 싣지 않았습니다.</p>
     <p class="lead2">앞날을 말하는 자료가 아닙니다.</p>
 
     <ol class="steps3">
-      <li>지도에서 단계를 누르면 하는 일, 사 오는 것·파는 것, 연도별 단계 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
-      <li>'시나리오 보기'에서 8개 정책·통상·환율 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
+      <li>지도에서 업종을 누르면 하는 일, 사 오는 것·파는 것, 연도별 업종 영업이익률 범위와 Open DART 2025 사업보고서 검증 상장사가 나옵니다.</li>
+      <li>'시나리오 보기'에서 8개 정책·통상·환율 변수를 고르면 모든 업종의 회사 목록이 접히고 닿는 업종과 연결선이 지도에 표시됩니다.</li>
       <li>후보 71개사를 직접 조회해 2025 매출 100억 원 이상·핵심 사업 충족 52개 상장사를 확정했으며, 모자회사 연결 중복 주의사항을 병기했습니다.</li>
     </ol>
 
@@ -244,7 +247,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
     </details>
 
     <div class="meta">
-      <span>기준 지도 자료 <b>2026-12-22</b> 기준 (v1)</span>
+      <span>기준 지도 자료 <b>2026-12-22</b> 기준 (v2)</span>
       <span>Open DART 2025 사업보고서 실조회 <b>52곳</b> 확정</span>
       <span>연계 보고서 <b>눈길의 질문 #5</b></span>
       <span>무료 · 광고 없음</span>
@@ -275,7 +278,7 @@ footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid
       <div class="pk-head">
         <div>
           <h3>정책금융·수출통제·우주·MRO·환율 시나리오 고르기</h3>
-          <p class="hint">변수를 고르면 닿는 단계와 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
+          <p class="hint">변수를 고르면 닿는 업종과 연결선이 지도에 표시됩니다. 갈림길을 고르면 그 조건이 설명 칸에 나옵니다.</p>
         </div>
         <button type="button" class="theme-btn" id="togglePicker" aria-expanded="true">변수 목록 접기</button>
       </div>
@@ -339,9 +342,9 @@ const BASE_DATA = {
   "industry": "defense-aerospace",
   "title": "방산·우주항공 산업 지도: 가치사슬과 정책 변수",
   "as_of": "2026-12-22",
-  "version": "v1",
-  "selection_rule": "유가증권·코스닥 후보 71개사의 Open DART 2025 사업보고서를 직접 조회해, 2025년 매출액 100억 원 이상·방산·우주항공 핵심 사업 기준을 충족한 52개 상장사(유가증권 17·코스닥 35, 연결 35·별도 17)를 확정했다. 민수 편중 복합기업·모자회사 중복 지주사·매출 100억 원 미만 초기 기업은 제외했으며, 표본이 3곳 이하인 단계는 중앙값을 비워 두고 범위만 표기한다.",
-  "consolidation_note": "한화에어로스페이스(⑤)의 2025 연결재무제표에는 종속회사 한화오션(⑤)·한화시스템(③) 실적이 들어 있어, 단계 매출을 단순히 더하면 겹칩니다.",
+  "version": "v2",
+  "selection_rule": "유가증권·코스닥 후보 71개사의 Open DART 2025 사업보고서를 직접 조회해, 2025년 매출액 100억 원 이상·방산·우주항공 핵심 사업 기준을 충족한 52개 상장사(유가증권 17·코스닥 35, 연결 35·별도 17)를 확정했다. 민수 편중 복합기업·모자회사 중복 지주사·매출 100억 원 미만 초기 기업은 제외했으며, 표본이 3곳 이하인 업종은 중앙값을 비워 두고 범위만 표기한다.",
+  "consolidation_note": "한화에어로스페이스(⑤)의 2025 연결재무제표에는 종속회사 한화오션(⑤)·한화시스템(③) 실적이 들어 있어, 업종 매출을 단순히 더하면 겹칩니다.",
   "external_nodes": [
     {
       "id": "EXT-MAT",
@@ -421,7 +424,7 @@ const BASE_DATA = {
       "name": "항공기·무인기·위성·발사체 체계종합",
       "short": "전투기·초소형위성·발사체를 조립한다",
       "role": "KF-21 전투기·FA-50 경공격기·헬기 완제기, 무인기(UAV), 지구관측·초소형 군집위성 및 우주발사체 체계종합을 담당한다.",
-      "buys": "항공 가스터빈 엔진(GE 등), 항공전자·위성탑재체, 기체구조물, 복합재",
+      "buys": "항공 가스터빈 엔진(GE 등), 항공전자·위성탑재체, 기체구조물",
       "sells": "전투기·훈련기·헬기 완제기, 무인기, 초소형·중대형 인공위성·발사체",
       "col": 1,
       "row": 2
@@ -452,6 +455,13 @@ const BASE_DATA = {
       "to": "ST4",
       "label": "복합재·방탄재",
       "desc": "탄소섬유 복합재·방탄 세라믹·군용 열전지가 기체구조물·탄약·장갑 부품으로 납품된다."
+    },
+    {
+      "id": "L-ST1-ST5",
+      "from": "ST1",
+      "to": "ST5",
+      "label": "특수강·장갑재",
+      "desc": "특수강과 장갑재가 지상·함정·유도무기 체계종합으로 바로 공급된다."
     },
     {
       "id": "L-ST2-ST5",
@@ -508,13 +518,6 @@ const BASE_DATA = {
       "to": "ST7",
       "label": "항공MRO·위성활용",
       "desc": "완제기·위성·발사체가 항공 MRO·시뮬레이터·위성지상국(GSaaS)·LEO 통신 서비스로 확장된다."
-    },
-    {
-      "id": "L-ST7-ST3",
-      "from": "ST7",
-      "to": "ST3",
-      "label": "운용·정비 환류",
-      "desc": "창정비·위성관제·훈련 현장의 운용 데이터가 항전·센서·성능개량(PIP) 수요로 환류된다."
     }
   ],
   "companies": [
@@ -1294,8 +1297,8 @@ const BASE_DATA = {
     "이 페이지는 공개된 1차 자료(Open DART 2025 사업보고서·방위사업청·방진회·우주항공청·SIPRI·법령·한국은행 ECOS)와 일부 언론 보도를 바탕으로 방산·우주항공 산업의 가치사슬과 정책·통상·환율 변수를 설명하기 위한 자료입니다.",
     "특정 금융투자상품의 매수·매도를 권유하거나 투자 판단에 관한 조언을 제공하지 않습니다. 앞날을 말하는 자료가 아닙니다.",
     "지도에 실린 52개 상장사는 2025 매출 100억 원 이상·핵심 사업 기준에 든 회사를 산업 구조의 예시로 가나다순 나열한 것이며 추천이 아닙니다. 회사별 이익률·매출액·종목코드·외부 공시 링크는 싣지 않았습니다.",
-    "모자회사 연결 중복 주의: 연결재무제표를 쓴 회사 가운데 종속회사도 이 지도에 함께 실린 곳이 있어, 단계 매출을 단순히 더하면 겹칩니다.",
-    "시나리오 보기에서는 전 단계 회사 목록을 접으며, 닿는 단계 표시는 공개 자료에 근거한 단계 단위 구조 해석이지 특정 회사의 실적이나 주가에 관한 내용이 아닙니다.",
+    "모자회사 연결 중복 주의: 연결재무제표를 쓴 회사 가운데 종속회사도 이 지도에 함께 실린 곳이 있어, 업종 매출을 단순히 더하면 겹칩니다.",
+    "시나리오 보기에서는 모든 업종의 회사 목록을 접으며, 닿는 업종 표시는 공개 자료에 근거한 업종 단위 구조 해석이지 특정 회사의 실적이나 주가에 관한 내용이 아닙니다.",
     "2026년 12월 22일 정정: ③ 2025년 중앙값 8.0%→7.9%, ⑦ 2024년 최댓값 12.4%→12.5%(반올림 잘못). 위성활용 비중 72.2%는 1차 자료에서 확인하지 못해 2022년 활동금액의 65.1%로 바꿨습니다. 2025~2029년 '방위력개선비 연평균 12.1%'는 뒷받침할 1차 자료를 찾지 못해 '국방비 연평균 약 7.3%'로 바꾸고 시나리오 조건의 '연평균 12% 이상'을 뺐습니다. 수은 한도 소진율 98.5%는 근거가 언론 기사 1건뿐이어서 뺐습니다. 2027년 우주항공청 예산은 1.65조 원(안)에서 확정액 1조 6,251억 원으로, 국방중기계획 총액은 349조 원에서 348.7조 원으로 고쳤습니다. 2026·2027년 국방예산 확정액을 더하고 독일 BAFA 간소화의 적용 범위를 밝혔습니다. 두 해 국방예산은 산정 기준이 달라, 2027년부터 병무행정을 포함한 총지출 기준이며 같은 기준의 2026년 본예산은 67조 7,040억 원입니다(+7.3%). EU EDIP 규정 (EU) 2025/2643의 시행을 반영했고, 근거를 확인하지 못한 '국내 유일' 표현과 연결 중복 안내의 회사 매출액을 뺐습니다."
   ]
 };
@@ -1520,7 +1523,7 @@ const SCENARIOS_DATA = {
         "L-ST5-ST7",
         "L-ST6-ST7"
       ],
-      "mechanism": "국방중기계획의 방위력개선비는 3축체계(킬체인·KAMD·KMPR), AI 유무인 복합체계, 위성 감시정찰 등 국내 군납 사업의 예산이다. 이 예산은 군납을 거쳐 전 단계의 판로에 닿는다.",
+      "mechanism": "국방중기계획의 방위력개선비는 3축체계(킬체인·KAMD·KMPR), AI 유무인 복합체계, 위성 감시정찰 등 국내 군납 사업의 예산이다. 이 예산은 군납을 거쳐 일곱 업종 모두의 판로에 닿는다.",
       "branches": [
         {
           "id": "SC-001-A",
@@ -1560,7 +1563,7 @@ const SCENARIOS_DATA = {
         "L-ST4-ST5",
         "L-ST4-ST6"
       ],
-      "mechanism": "조 단위 정부 간(G2G) 방산 수출은 수입국의 장기 분할 상환을 뒷받침하는 정책금융 한도가 계약 발효의 핵심 관문이다. 정책금융의 집행 일정은 체계종합의 수출 계약에 닿고, 부품·소재 단계에는 납품을 거쳐 닿는다.",
+      "mechanism": "조 단위 정부 간(G2G) 방산 수출은 수입국의 장기 분할 상환을 뒷받침하는 정책금융 한도가 계약 발효의 핵심 관문이다. 정책금융의 집행 일정은 체계종합의 수출 계약에 닿고, 부품·소재 업종에는 납품을 거쳐 닿는다.",
       "branches": [
         {
           "id": "SC-002-A",
@@ -1638,7 +1641,7 @@ const SCENARIOS_DATA = {
         "L-ST3-ST6",
         "L-ST4-ST6"
       ],
-      "mechanism": "항공기·유도무기 핵심 추진기관과 항전장비에 미국산 원천 기술이 포함되면 제3국 재수출 시 ITAR 승인이 필요하다. 이 승인 절차와 국산화 개발 일정은 1~4·6단계의 판로와 부품 조달처에 닿는다.",
+      "mechanism": "항공기·유도무기 핵심 추진기관과 항전장비에 미국산 원천 기술이 포함되면 제3국 재수출 시 ITAR 승인이 필요하다. 이 승인 절차와 국산화 개발 일정은 업종 ①~④와 ⑥의 판로와 부품 조달처에 닿는다.",
       "branches": [
         {
           "id": "SC-004-A",
@@ -1675,7 +1678,7 @@ const SCENARIOS_DATA = {
         "L-ST4-ST5",
         "L-ST5-ST7"
       ],
-      "mechanism": "미 해군은 함정 정비를 동맹국 조선소에 개방했다. 개방 범위가 군수지원함에 머무는지 전투함 정비·성능개량까지 넓어지는지는 특수선 도크와 함정 엔진·전투체계·전장품·MRO 단계의 판로에 닿는다.",
+      "mechanism": "미 해군은 함정 정비를 동맹국 조선소에 개방했다. 개방 범위가 군수지원함에 머무는지 전투함 정비·성능개량까지 넓어지는지는 특수선 도크와 함정 엔진·전투체계·전장품·MRO 업종의 판로에 닿는다.",
       "branches": [
         {
           "id": "SC-005-A",
@@ -1710,10 +1713,9 @@ const SCENARIOS_DATA = {
         "L-ST1-ST2",
         "L-ST2-ST6",
         "L-ST3-ST6",
-        "L-ST6-ST7",
-        "L-ST7-ST3"
+        "L-ST6-ST7"
       ],
-      "mechanism": "KASA의 2026년 예산은 1조 1,201억 원이다. 이 예산에서 나가는 발사체·초소형군집위성·KPS·LEO 위성통신의 민간 위탁 발주와 발사 일정은 소재·추진·항전·체계종합·위성활용 단계의 판로와 납품 일정에 닿는다. 국내 우주분야 활동금액의 65.1%(2022년 기준)는 위성활용 서비스·장비였다.",
+      "mechanism": "KASA의 2026년 예산은 1조 1,201억 원이다. 이 예산에서 나가는 발사체·초소형군집위성·KPS·LEO 위성통신의 민간 위탁 발주와 발사 일정은 소재·추진·항전·체계종합·위성활용 업종의 판로와 납품 일정에 닿는다. 국내 우주분야 활동금액의 65.1%(2022년 기준)는 위성활용 서비스·장비였다.",
       "branches": [
         {
           "id": "SC-006-A",
@@ -1830,72 +1832,70 @@ document.getElementById("themeToggle").addEventListener("click", () => {
   document.documentElement.setAttribute("data-theme", (cur ? cur === "dark" : prefersDark) ? "light" : "dark");
 });
 
+const NOTE_V2 = "이 판(v2, 2026-12-30)에서 고친 것: 처음 판은 나란한 업종까지 모두 묶어 일곱 단계라고 적었습니다. 네 단계와 일곱 업종으로 나눠 적었습니다. 틀린 선도 고쳤습니다. 보고서 본문에 근거가 없던 ⑦→③ 선을 빼고, 본문에 있는데 빠졌던 ①→⑤ 선을 그렸습니다. 근거는 보고서 15쪽의 '사 오는 것'입니다. ⑥의 '사 오는 것'에서 보고서에 없는 복합재를 뺐습니다. 바깥 조건에서 업종 하나씩만 가리키던 점선은 지도 전체에 닿게 바꿨습니다. 완성품과 서비스를 받는 '사는 쪽' 칸을 새로 넣었습니다. 회사를 묶은 방법과 숫자는 그대로입니다.";
 const CIRC = {1:"①",2:"②",3:"③",4:"④",5:"⑤",6:"⑥",7:"⑦"};
 
-// 3열 직교 흐름도: 열1(소재·엔진·항전) → 열2(기체탄약·지상함정·항공우주) → 열3(MRO·위성활용)
+// 네 단계 배치: 1단계 소재(①) → 2단계 구성품(②③④) → 3단계 체계종합(⑤⑥) → 4단계 정비·활용 서비스(⑦). 보고서 4쪽과 같다
+const STEPS = [
+  { num: 1, name: "소재", sub: ["초합금, 복합재, 방탄", "소재를 만듭니다"], x: 8, w: 150 },
+  { num: 2, name: "구성품", sub: ["엔진, 전자장비, 기체와 탄약을", "만듭니다. 세 업종은 나란합니다"], x: 190, w: 190 },
+  { num: 3, name: "체계종합", sub: ["부품을 모아 완성품으로", "만듭니다. 두 업종은 나란합니다"], x: 412, w: 180 },
+  { num: 4, name: "정비·활용 서비스", sub: ["정비, 훈련, 시험, 위성", "서비스를 맡습니다"], x: 624, w: 136 },
+];
+const TITLE2 = {
+  ST1: ["① 특수소재·초합금·", "복합재"], ST2: ["② 엔진·추진·", "동력전달(파워팩)"], ST3: ["③ 항공전자·센서·", "레이더·통신(C4ISR)"],
+  ST4: ["④ 기체구조물·", "정밀구동·탄약"], ST5: ["⑤ 지상·함정·유도무기", "체계종합"], ST6: ["⑥ 항공기·무인기·위성·", "발사체 체계종합"], ST7: ["⑦ MRO·군수지원·", "위성활용 서비스"],
+};
+const SHORT2 = {
+  ST1: ["초합금·방탄복합재·", "열전지를 만든다"], ST2: ["파워팩·변속기·로켓연소기를", "만든다"], ST3: ["AESA 레이더·IR센서·", "전술통신을 만든다"],
+  ST4: ["항공 기체부품·155mm 탄약을", "만든다"], ST5: ["전차·자주포·방공·특수선을", "총괄한다"], ST6: ["전투기·초소형위성·", "발사체를 조립한다"], ST7: ["창정비·시뮬레이터·", "위성통신을 운영한다"],
+};
 const POS_BASE = {
-  ST1: { x: 18,  y: 72,  w: 204, h: 156 },
-  ST2: { x: 18,  y: 248, w: 204, h: 156 },
-  ST3: { x: 18,  y: 424, w: 204, h: 270 },
-  ST4: { x: 282, y: 72,  w: 204, h: 222 },
-  ST5: { x: 282, y: 318, w: 204, h: 174 },
-  ST6: { x: 282, y: 516, w: 204, h: 158 },
-  ST7: { x: 546, y: 220, w: 204, h: 240 },
+  ST1: { x: 14,  y: 138, w: 138, h: 154 },
+  ST2: { x: 196, y: 138, w: 178, h: 154 },
+  ST3: { x: 196, y: 302, w: 178, h: 266 },
+  ST4: { x: 196, y: 578, w: 178, h: 218 },
+  ST5: { x: 418, y: 138, w: 168, h: 170 },
+  ST6: { x: 418, y: 320, w: 168, h: 154 },
+  ST7: { x: 630, y: 138, w: 124, h: 234 },
 };
 const POS_SCEN = {
-  ST1: { x: 18,  y: 70,  w: 204, h: 88 },
-  ST2: { x: 18,  y: 184, w: 204, h: 88 },
-  ST3: { x: 18,  y: 298, w: 204, h: 88 },
-  ST4: { x: 282, y: 70,  w: 204, h: 88 },
-  ST5: { x: 282, y: 184, w: 204, h: 88 },
-  ST6: { x: 282, y: 298, w: 204, h: 88 },
-  ST7: { x: 546, y: 184, w: 204, h: 88 },
+  ST1: { x: 14,  y: 138, w: 138, h: 104 },
+  ST2: { x: 196, y: 138, w: 178, h: 104 },
+  ST3: { x: 196, y: 250, w: 178, h: 104 },
+  ST4: { x: 196, y: 362, w: 178, h: 104 },
+  ST5: { x: 418, y: 138, w: 168, h: 104 },
+  ST6: { x: 418, y: 250, w: 168, h: 104 },
+  ST7: { x: 630, y: 138, w: 124, h: 104 },
 };
+const ZONE_TOP = 80, ROUTE_Y = 71;
 
 function stageTitle(id){
   const s = BASE_DATA.stages.find(x => x.id === id);
-  return s ? `${s.num}단계 ${s.name}` : id;
+  return s ? `${CIRC[s.num]} ${s.name}` : id;
 }
 
-const CH_OFF = {
-  "L-ST1-ST4": -14, "L-ST2-ST5": -6, "L-ST2-ST6": 8,
-  "L-ST3-ST5": -12, "L-ST3-ST6": 6,
-  "L-ST5-ST7": -8,  "L-ST6-ST7": 10,
-};
-
+// 같은 자리에서 나와 갈라지는 선은 겹쳐 그린다. 선이 지나는 자리는 칸 사이의 빈틈뿐이다
 function orthoPath(lk, P){
   const a = P[lk.from], b = P[lk.to];
-  const ar = a.x + a.w, bl = b.x;
-  const amx = a.x + a.w/2, amy = a.y + a.h/2;
-  const bmx = b.x + b.w/2, bmy = b.y + b.h/2;
-  if (lk.id === "L-ST7-ST3") {
-    const botY = Math.max(P.ST3.y + P.ST3.h, P.ST6.y + P.ST6.h) + 18;
-    return `M ${amx} ${a.y+a.h} L ${amx} ${botY} L ${bmx} ${botY} L ${bmx} ${b.y+b.h}`;
+  const ar = a.x + a.w, bl = b.x, inY = b.y + 58, outY = a.y + 58;
+  if (lk.from === "ST1" && lk.to === "ST5") {
+    const y = a.y + 30;
+    return `M ${ar} ${y} L 169 ${y} L 169 ${ROUTE_Y} L 402 ${ROUTE_Y} L 402 ${b.y + 30} L ${bl} ${b.y + 30}`;
   }
-  if (Math.abs(a.x - b.x) < 10) {
-    if (lk.id === "L-ST4-ST6") {
-      const rx = a.x + a.w + 18;
-      return `M ${ar} ${amy + 18} L ${rx} ${amy + 18} L ${rx} ${bmy - 18} L ${ar} ${bmy - 18}`;
-    }
-    return a.y < b.y ? `M ${amx} ${a.y+a.h} L ${bmx} ${b.y}` : `M ${amx} ${a.y} L ${bmx} ${b.y+b.h}`;
-  }
-  if (a.x < b.x) {
-    const midX = (ar + bl)/2 + (CH_OFF[lk.id] || 0);
-    return `M ${ar} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${bl} ${bmy}`;
-  }
-  const midX = (a.x + b.x + b.w)/2;
-  return `M ${a.x} ${amy} L ${midX} ${amy} L ${midX} ${bmy} L ${b.x+b.w} ${bmy}`;
+  const midX = lk.from === "ST1" ? 169 : (lk.to === "ST7" ? 604 : 391);
+  return `M ${ar} ${outY} L ${midX} ${outY} L ${midX} ${inY} L ${bl} ${inY}`;
 }
 
 function renderSvg(){
   const isScen = state.mode === "scenario";
   const P = isScen ? POS_SCEN : POS_BASE;
-  const vbH = isScen ? 424 : 728;
+  const vbH = isScen ? 482 : 812;
   const sc = isScen ? SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen) : null;
   const hitS = new Set(sc ? sc.reach_stages : []);
   const hitL = new Set(sc ? sc.reach_links : []);
 
-  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="방산·우주항공 7단계 가치사슬 지도">`;
+  let svg = `<svg class="ind-map" viewBox="0 0 768 ${vbH}" role="img" aria-label="방산·우주항공 산업 지도. 네 단계와 일곱 업종. 1단계 소재는 ①, 2단계 구성품은 나란한 ②③④, 3단계 체계종합은 나란한 ⑤⑥, 4단계 정비·활용 서비스는 ⑦. 연결 11개">`;
   svg += `<defs>
     <marker id="m-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--border-strong)"></path></marker>
     <marker id="m-hi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor" style="color:var(--primary)"></path></marker>
@@ -1904,22 +1904,35 @@ function renderSvg(){
   svg += `<rect class="out-rect" x="18" y="8" width="222" height="42" rx="6"></rect>
     <text x="129" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">해외 원천 엔진·특수소재 (미·독)</text>
     <text x="129" y="40" text-anchor="middle" font-size="9.1" fill="var(--text-2)">${isScen ? "항공·지상 엔진 · 티타늄·군용칩" : "GE F404/F414 · MTU · 티타늄·군용칩"}</text>
-    <path class="e-path dash" d="M 120 50 L 120 ${P.ST1.y}" marker-end="url(#m-def)"></path>`;
+    <path class="e-path dash" d="M 129 50 L 129 61" marker-end="url(#m-def)"></path>`;
 
   svg += `<rect class="out-rect" x="266" y="8" width="236" height="42" rx="6"></rect>
     <text x="384" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">국방부·방사청·KASA · 수은</text>
     <text x="384" y="40" text-anchor="middle" font-size="9.1" fill="var(--text-2)">국방중기계획 · 수은 25조 · KASA 1.12조</text>
-    <path class="e-path dash" d="M 384 50 L 384 ${P.ST4.y}" marker-end="url(#m-def)"></path>`;
+    <path class="e-path dash" d="M 384 50 L 384 61" marker-end="url(#m-def)"></path>`;
 
   svg += `<rect class="out-rect" x="528" y="8" width="222" height="42" rx="6"></rect>
     <text x="639" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--text)">글로벌 수출·동맹 조달처</text>
     <text x="639" y="40" text-anchor="middle" font-size="9.1" fill="var(--text-2)">NATO/EU EDIS · 중동 · 미 해군 MSRA</text>
-    <path class="e-path dash" d="M 648 50 L 648 ${P.ST7.y}" marker-end="url(#m-def)"></path>`;
+    <path class="e-path dash" d="M 639 50 L 639 61" marker-end="url(#m-def)"></path>`;
 
-  BASE_DATA.links.forEach(lk => {
-    const hi = isScen ? hitL.has(lk.id) : (state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
+  svg += `<rect class="frame-rect" x="2" y="62" width="764" height="${vbH - 64}" rx="10"></rect>`;
+  STEPS.forEach(z => {
+    const zh = (z.num === 4 ? P.ST7.y + P.ST7.h + 6 : vbH - 10) - ZONE_TOP;
+    svg += `<rect class="zone-rect" x="${z.x}" y="${ZONE_TOP}" width="${z.w}" height="${zh}" rx="8"></rect>
+      <text x="${z.x+8}" y="${ZONE_TOP+18}" font-size="12.4" font-weight="700" fill="var(--text)"><tspan fill="var(--primary)">${z.num}단계</tspan> ${z.name}</text>
+      ${z.sub.map((t, i) => `<text x="${z.x+8}" y="${ZONE_TOP+33+i*13}" font-size="9.6" fill="var(--text-2)">${t}</text>`).join("")}`;
+  });
+  const by = P.ST7.y + P.ST7.h + 20;
+  svg += `<rect class="buy-rect" x="624" y="${by}" width="136" height="120" rx="8"></rect>
+    <text x="632" y="${by+19}" font-size="11.6" font-weight="700" fill="var(--text)">사는 쪽 (업종 아님)</text>
+    ${["군, 정부 기관,", "수입국, 위성 서비스", "이용자", "⑤⑥의 완성품과", "⑦의 서비스를 받습니다."].map((t, i) => `<text x="632" y="${by+38+i*15+(i>2?5:0)}" font-size="10" ${i<3?'font-weight="600"':''} fill="var(--text-2)">${t}</text>`).join("")}`;
+
+  const isHi = lk => isScen ? hitL.has(lk.id) : !!(state.selectedStage && (lk.from === state.selectedStage || lk.to === state.selectedStage));
+  [...BASE_DATA.links].sort((x, y) => isHi(x) - isHi(y)).forEach(lk => { // 겹치는 자리에서는 고른 선이 위에 온다
+    const hi = isHi(lk);
     const cls = isScen ? (hi ? "e-path hi" : "e-path dim") : (hi ? "e-path hi" : "e-path");
-    svg += `<path class="${cls}" d="${orthoPath(lk, P)}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.desc}</title></path>`;
+    svg += `<path class="${cls}" data-link="${lk.id}" d="${orthoPath(lk, P)}" marker-end="${hi?"url(#m-hi)":"url(#m-def)"}"><title>${stageTitle(lk.from)} → ${stageTitle(lk.to)}: ${lk.desc}</title></path>`;
   });
 
   BASE_DATA.stages.forEach(st => {
@@ -1930,18 +1943,18 @@ function renderSvg(){
     if (isScen) cls += reached ? " hit" : " dim";
     const comps = BASE_DATA.companies.filter(c => c.stage_id === st.id);
     let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>`;
-    inner += `<text x="${p.x+10}" y="${p.y+21}" font-size="11.6" font-weight="700" fill="var(--text)">${CIRC[st.num]} ${st.name}</text>`;
-    inner += `<text x="${p.x+10}" y="${p.y+37}" font-size="9.5" fill="var(--text-2)">${st.short}</text>`;
+    TITLE2[st.id].forEach((l, i) => { inner += `<text x="${p.x+(i?22:9)}" y="${p.y+18+i*14}" font-size="11.2" font-weight="700" fill="var(--text)">${l}</text>`; });
+    SHORT2[st.id].forEach((l, i) => { inner += `<text x="${p.x+9}" y="${p.y+47+i*12}" font-size="9.4" fill="var(--text-2)">${l}</text>`; });
     if (!isScen) {
-      inner += `<line x1="${p.x+10}" y1="${p.y+46}" x2="${p.x+p.w-10}" y2="${p.y+46}" stroke="var(--border)" stroke-width="1"></line>`;
+      inner += `<line x1="${p.x+9}" y1="${p.y+66}" x2="${p.x+p.w-9}" y2="${p.y+66}" stroke="var(--border)" stroke-width="1"></line>`;
       comps.forEach((c, idx) => {
-        inner += `<text x="${p.x+10}" y="${p.y+62 + idx*16}" font-size="10.6" fill="var(--text)">${c.name}</text>`;
+        inner += `<text x="${p.x+9}" y="${p.y+81 + idx*15.5}" font-size="10.4" fill="var(--text)">${c.name}</text>`;
       });
     } else {
-      const tag = reached ? "닿는 단계" : "— 닿는 단계로 적지 않음";
-      inner += `<text x="${p.x+10}" y="${p.y+67}" font-size="11" font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}">${tag}</text>`;
+      const tag = reached ? ["닿는 업종"] : ["— 닿는 업종으로", "적지 않음"];
+      tag.forEach((l, i) => { inner += `<text x="${p.x+9}" y="${p.y+79+i*14}" font-size="10.6" font-weight="700" fill="${reached ? "var(--text)" : "var(--text-2)"}">${l}</text>`; });
     }
-    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="${st.num}단계 ${st.name}"`;
+    const a11y = isScen ? "" : ` tabindex="0" role="button" aria-label="업종 ${st.num} ${st.name}"`;
     svg += `<g class="${cls}" data-stage="${st.id}"${a11y}>${inner}</g>`;
   });
 
@@ -1971,12 +1984,12 @@ function renderDetail(){
         <p style="margin-top:4px;"><b>조건:</b> ${br.condition}</p>
       </div>
       <div class="guide-sec">
-        <h4>닿는 단계 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
+        <h4>닿는 업종 (${sc.reach_stages.length}개) <span class="lab lab-view">눈길의 해석</span></h4>
         <div class="reach-list">${sc.reach_stages.map(id => `<span class="reach-pill">${CIRC[Number(id.slice(2))]} ${BASE_DATA.stages.find(s => s.id === id).name}</span>`).join("")}</div>
-        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 단계가 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 단계는 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 단계에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
+        <p style="margin-top:var(--s2);font-size:var(--fs-xs);">'닿는다'는 변수의 내용이 그 업종이 사 오는 것, 파는 것, 지켜야 하는 절차 가운데 어느 것과 이어진다는 말입니다. 이 지도에서는 1차 자료에 적힌 곳과 눈길이 이은 곳을 나누어 표시하지 않았습니다. 닿는 업종은 변수를 기준으로 적었고 갈림길마다 따로 가리지 않았습니다. 닿는다고 해서 그 업종에 좋거나 나쁘다는 뜻은 아니며 얼마나 크게 닿는지도 적지 않았습니다.</p>
       </div>
       <div class="guide-sec"><h4>작동 경로 <span class="lab lab-view">눈길의 해석</span></h4><p style="margin-top:6px;">${sc.mechanism}</p></div>
-      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 단계를 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
+      <div class="warn-strip"><b>미확인 · 주의:</b> ${sc.unknowns.join(" ")} (닿는 업종을 적은 것이며 회사별 주가·실적 판정이 아닙니다.)</div>
       <div class="guide-sec"><h4>출처</h4><p>${sc.primary_source}</p></div>
     `;
     return;
@@ -1986,9 +1999,11 @@ function renderDetail(){
     card.innerHTML = `
       <h3>지도 읽는 법</h3>
       <ul class="guide-list">
-        <li>왼쪽 핵심 소재·파워팩·항공전자(C4ISR)가 가운데 기체/탄약·지상/함정·항공/우주 체계종합으로 모이고, 오른쪽 MRO·군수지원·위성활용 서비스로 이어지며 운용 데이터가 다시 항전·성능개량으로 환류됩니다.</li>
-        <li>단계를 누르면 하는 일, 연도별 단계 영업이익률 범위·중앙값, Open DART 2025 사업보고서 검증 상장사(52곳), 연결선이 이 칸에 나옵니다.</li>
-        <li>위의 '시나리오 보기'에서 국방중기계획·수은법 25조·EU EDIS 50%·미국 ITAR·미 해군 MSRA·KASA 1.12조·독일 BAFA·환율 8개 변수를 고르면 전 단계 회사 목록이 접히고 닿는 단계와 연결선이 지도에 표시됩니다.</li>
+        <li>큰 칸 넷이 단계이고 왼쪽에서 오른쪽으로 이어집니다. 그 안의 ①~⑦은 업종이며 번호는 앞뒤 순서가 아닙니다. ⑤⑥에서 ⑦로 가는 선은 부품이 아니라, 넘겨준 무기와 위성이 쓰이면서 생기는 정비와 활용의 일을 뜻합니다. 화살표는 산업 구조의 연결이며 회사 사이의 거래가 아닙니다.</li>
+        <li>모였다가 갈라지는 선은 ②③④가 저마다 ⑤⑥ 둘 다로 간다는 뜻입니다. 위의 점선은 바깥의 제도와 조건이며, 어느 업종에 닿는지는 '시나리오 보기'에 있습니다.</li>
+        <li>네 단계와 일곱 업종은 눈길이 나눈 것이며 공식 분류가 아닙니다.</li>
+        <li>업종을 누르면 하는 일, 연도별 업종 영업이익률 범위·중앙값, Open DART 2025 사업보고서 검증 상장사(52곳), 연결선이 이 칸에 나옵니다.</li>
+        <li>위의 '시나리오 보기'에서 국방중기계획·수은법 25조·EU EDIS 50%·미국 ITAR·미 해군 MSRA·KASA 1.12조·독일 BAFA·환율 8개 변수를 고르면 모든 업종의 회사 목록이 접히고 닿는 업종과 연결선이 지도에 표시됩니다.</li>
       </ul>
       <div class="warn-strip" style="margin-top:var(--s4);"><b>모자회사 연결 중복 주의:</b> ${BASE_DATA.consolidation_note}</div>
       <div class="guide-sec"><h4>연계 보고서 안내</h4><p>상단 버튼으로 본 지도와 짝을 이루는 「눈길의 질문 #5 (방산·우주항공)」 전문 보고서(industry-05.pdf)를 함께 열람할 수 있습니다.</p></div>
@@ -2017,14 +2032,14 @@ function renderDetail(){
       <p style="margin-top:4px;"><b>파는 것:</b> ${st.sells}</p>
     </div>
     <div class="guide-sec">
-      <h4>단계 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
+      <h4>업종 영업이익률 요약 (표본 ${sum?sum.sample_n:0}곳) <span class="lab lab-calc">자체 계산</span></h4>
       <div class="yr-bar">${["2025","2024","2023"].map(y=>`<button type="button" class="yr-btn ${y===state.selectedYear?"active":""}" data-yr="${y}">${y}</button>`).join("")}</div>
       <div class="stat3">
         <div class="stat-box"><small>최소</small><strong class="${sum&&isNeg(sum.min)?"neg":""}">${sum?sum.min_display:"-"}</strong></div>
         <div class="stat-box"><small>중앙값</small><strong class="${sum&&isNeg(sum.median)?"neg":""}">${sum?sum.median_display:"-"}</strong></div>
         <div class="stat-box"><small>최대</small><strong class="${sum&&isNeg(sum.max)?"neg":""}">${sum?sum.max_display:"-"}</strong></div>
       </div>
-      <p style="margin-top:6px;font-size:var(--fs-xs);color:var(--text-2);">단계 합산 가중평균 영업이익률: <b>${sum?sum.weighted_opm_display:"-"}</b> (개별 회사 이익률·매출액 비노출)</p>
+      <p style="margin-top:6px;font-size:var(--fs-xs);color:var(--text-2);">업종 합산 가중평균 영업이익률: <b>${sum?sum.weighted_opm_display:"-"}</b> (개별 회사 이익률·매출액 비노출)</p>
       ${extraWarn}
     </div>
     <div class="guide-sec">
@@ -2032,7 +2047,7 @@ function renderDetail(){
       <ul class="comp-ul">${comps.map(c=>`<li><div><b>${c.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${c.market} · ${c.report_nm}</div></div><div class="r">${c.fs_basis}<br>접수 ${c.rcept_no}</div></li>`).join("")}</ul>
     </div>
     <div class="guide-sec">
-      <h4>단계 연결선 (${links.length}건 · 일반화)</h4>
+      <h4>업종 연결선 (${links.length}건 · 일반화)</h4>
       <ul class="edge-ul">${links.map(l=>`<li><b>${stageTitle(l.from)} → ${stageTitle(l.to)} (${l.label})</b><div>${l.desc}</div></li>`).join("")}</ul>
     </div>
   `;
@@ -2068,7 +2083,7 @@ function renderStatic(){
 
   const rows = state.driverArea === "전체" ? DRIVERS_DATA.drivers : DRIVERS_DATA.drivers.filter(d => d.area === state.driverArea);
   document.getElementById("driverTbl").innerHTML = `
-    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 단계</th></tr></thead>
+    <thead><tr><th>번호 · 영역</th><th>변수명 · 현재 상태</th><th>다음 일정</th><th>닿는 업종</th></tr></thead>
     <tbody>${rows.map(d => {
       const ecos = d.ecos_series ? `<div class="ecos-strip">${d.ecos_series.map(p=>`<div class="ecos-item"><div>${p.date.slice(5)}</div><b>${p.display}</b></div>`).join("")}</div>` : "";
       return `<tr><td><b>${d.id}</b><div style="font-size:var(--fs-xs);color:var(--text-2);">${d.area}</div></td><td><b>${d.name}</b><div style="font-size:var(--fs-xs);color:var(--text-2);margin-top:2px;">${d.status} — ${d.summary}</div>${ecos}<div style="font-size:var(--fs-xs);color:var(--text-m);margin-top:4px;">출처: ${d.primary_source}</div></td><td style="font-size:var(--fs-xs);">${d.next_event}</td><td><div style="display:flex;flex-wrap:wrap;gap:4px;">${d.touches.map(t=>`<span class="chip">${stageTitle(t)}</span>`).join("")}</div></td></tr>`;
@@ -2076,9 +2091,9 @@ function renderStatic(){
   `;
 
   document.getElementById("noticeList").innerHTML = [
-    BASE_DATA.selection_rule, ...(DRIVERS_DATA.excluded_by_policy || []), ...BASE_DATA.notices,
+    NOTE_V2, BASE_DATA.selection_rule, ...(DRIVERS_DATA.excluded_by_policy || []), ...BASE_DATA.notices,
   ].map(x => `<li>${x}</li>`).join("");
-  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 방산·우주항공 산업 지도 5호(v1) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
+  document.getElementById("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 방산·우주항공 산업 지도 5호(v2) · 기준일 ${BASE_DATA.as_of} · 무료 공개 연구·정보 (비투자자문)`;
 }
 
 function renderAll(){
@@ -2087,14 +2102,14 @@ function renderAll(){
   document.getElementById("btnScen").setAttribute("aria-pressed", String(isScen));
   const sc = SCENARIOS_DATA.scenarios.find(x => x.id === state.selectedScen);
   document.getElementById("nowLine").innerHTML = isScen
-    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (전 단계 회사 목록 접힘)`
-    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 단계: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
+    ? `지금: <b>시나리오 보기</b> · <b>${sc.title}</b> (모든 업종의 회사 목록 접힘)`
+    : `지금: <b>기준 지도 보기</b>. ${state.selectedStage ? `고른 업종: <b>${stageTitle(state.selectedStage)}</b>` : "고른 변수가 없습니다."}`;
   document.getElementById("mapNote").innerHTML = isScen
-    ? "시나리오 보기에서는 전 단계의 회사 이름 목록을 접고, 고른 변수가 닿는 단계와 연결선을 표시합니다. 닿는 단계는 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다."
-    : "화살표는 소재·파워팩·항전이 체계종합을 거쳐 MRO·위성활용으로 이어지고 운용 데이터가 환류되는 방향입니다. 단계를 누르면 아래 또는 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
+    ? "시나리오 보기에서는 모든 업종의 회사 이름 목록을 접고, 고른 변수가 닿는 업종과 연결선을 표시합니다. 닿는 업종은 변수를 기준으로 표시해 갈림길을 바꿔도 그대로입니다. 겹친 줄기는 어느 선인지 나눠 보이지 않습니다."
+    : "화살표는 소재(①)가 구성품(②④)과 지상·함정·유도무기(⑤)로, 구성품(②③④)이 체계종합(⑤⑥)으로, 체계종합이 정비·활용 서비스(⑦)로 이어지는 방향입니다. 업종을 누르면 아래 또는 오른쪽 칸에 설명이 나옵니다.<br>상자 안의 회사는 가나다순입니다. 싣는 기준은 아래 '고지와 출처'에 있습니다.";
   document.getElementById("legendBar").innerHTML = isScen
-    ? `<span class="reach-pill">닿는 단계</span><span class="chip">— 닿는 단계로 적지 않음</span><span style="flex-basis:100%">적지 않은 단계는 닿지 않는다고 확인한 것이 아닙니다.</span>`
-    : `<span class="lg-line"><i></i>공급·환류 방향 (11개)</span><span class="lg-line dash"><i></i>외부 원천·정책·조달처</span><span class="lg-line accent"><i></i>선택 단계 연결선</span>`;
+    ? `<span class="reach-pill">닿는 업종</span><span class="chip">— 닿는 업종으로 적지 않음</span><span style="flex-basis:100%">적지 않은 업종은 닿지 않는다고 확인한 것이 아닙니다.</span>`
+    : `<span class="lg-line"><i></i>공급·서비스로 이어지는 방향 (11개)</span><span class="lg-line dash"><i></i>외부 원천·정책·조달처</span><span class="lg-line accent"><i></i>선택 업종 연결선</span>`;
   renderScenarioPicker();
   renderSvg();
   renderDetail();
