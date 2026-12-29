@@ -229,28 +229,22 @@
     $(".more button", p).textContent = `${Math.min(PAGE, rest)}편 더 보기`;
   }
 
-  /* ---------- 2. 산업 분석: 산업 하나가 카드 하나. 차트와 함께 모두 펼쳐 둔다 ---------- */
-  // 표지 차트의 값(bars)을 화면 글자와 막대로 그린다. 그림 속 글자는 휴대폰에서 읽을 수 없다
-  function barsHTML(r) {
-    const rows = r.bars.map(([name, text]) => ({ name, text, v: parseFloat(text.replace(/,/g, "")), unit: text.replace(/[-\d.,]/g, ""), year: (name.match(/\d{4}/) || [])[0] }));
-    const last = rows.map((x) => x.year).filter(Boolean).sort().pop();
-    return `<ul class="bars" role="list">${rows.map((x) => {
-      const same = rows.filter((y) => y.unit === x.unit).map((y) => y.v); // 단위가 같은 값끼리 견준다
-      const low = Math.min(0, ...same), span = Math.max(0, ...same) - low || 1;
-      const at = (n) => (((n - low) / span) * 100).toFixed(2);
-      return `<li${x.v < 0 ? ' class="minus"' : x.year && x.year !== last ? ' class="past"' : ""}><span>${esc(x.name)}</span><i aria-hidden="true"><i style="left:${at(Math.min(0, x.v))}%;width:${((Math.abs(x.v) / span) * 100).toFixed(2)}%"></i></i><b>${esc(x.text)}</b></li>`;
-    }).join("")}</ul>${r.chart_note ? `<p class="cd-src">${esc(r.chart_note)}</p>` : ""}`;
-  }
+  /* ---------- 2. 산업 분석: 산업 하나가 카드 하나. 그림과 함께 모두 펼쳐 둔다 ---------- */
+  // 산업마다 물건 하나를 그린 그림(files/industry/art/industry-NN.webp). 목록에는 통계를 두지 않고, 설명도 통계 값이 없는 deck 을 쓴다(상세 화면과 검색은 summary). 그림이 없으면 원본 표지를 쓴다
+  const artOf = (r) => {
+    const full = B.coverOf(r);
+    return full ? `<img loading="lazy" src="files/industry/art/${esc(r.week)}.webp" data-full="${esc(full)}" alt="" width="1200" height="800" decoding="async" onerror="${FALLBACK}">` : "";
+  };
   function indCard(g) {
-    const r = g.report || g.map, cover = B.coverOf(r), bars = listOf(r.bars).length > 0;
+    const r = g.report || g.map;
     return `
       <li class="cd" data-id="${esc(r.week)}">
-        <div class="cd-chart${bars ? "" : " is-img"}">${r.chart ? `<p class="cd-cap">${esc(r.chart)}</p>` : ""}${bars ? barsHTML(r) : img(cover, r.chart ? `막대 차트: ${r.chart}` : "")}</div>
+        <span class="cd-pic">${artOf(r)}</span>
         <div class="cd-body">
           <div class="cd-top">
             <p class="cd-meta"><span class="cd-kind">${esc(g.name)}</span> · <time>${esc(r.date)}</time></p>
             <h3>${line(B.headTitle(r))}</h3>
-            <p class="cd-sum">${line(r.summary)}</p>
+            <p class="cd-sum">${line(r.deck || r.summary)}</p>
             <p class="cd-safe">투자 권유나 종목 추천이 아닙니다</p>
           </div>
           <div class="cd-act">${indAct(r, "go is-main")}${g.report && g.map ? indAct(g.map, "alt") : ""}</div>

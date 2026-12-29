@@ -108,27 +108,8 @@ main .more .btn{min-width:220px}
 
 /* ===== 산업 분석 ===== */
 .ind-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
-.cd-chart{padding:18px 20px 16px;border-bottom:1px solid var(--line)}
-.cd-cap{font-size:1rem;font-weight:700;line-height:1.4;color:var(--ink);text-wrap:pretty}
-.bars{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr) fit-content(45%);gap:8px 12px;margin-top:14px}
-.bars li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:.9375rem;line-height:1.35;color:var(--muted)}
-.bars li>i{position:relative;height:16px}
-.bars li>i>i{position:absolute;top:0;bottom:0;min-width:2px;border-radius:2px;background:var(--accent)}
-.bars .past>i>i{opacity:.42}
-.bars .minus>i>i{background:var(--dim)}
-.bars b{color:var(--ink);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.cd-src{margin-top:12px;font-size:.9375rem;line-height:1.5}
-/* bars 가 없는 산업은 표지에서 자른 차트 그림을 자르지 않고 통째로 보인다. 그림 바탕이 흰색이다 */
-.cd-chart.is-img{padding:0;background:#fff}
-.is-img .cd-cap{padding:16px 20px 0;color:#0E2038}
-.is-img img{width:100%;aspect-ratio:9/4;object-fit:contain;padding:8px 6px 12px}
-.cd-chart:empty{display:none}
-@media (min-width:761px){
-  /* 나란한 두 카드의 차트 칸 높이를 맞춘다 */
-  .ind-grid{grid-auto-rows:auto;row-gap:0}
-  .ind-grid .cd{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:24px}
-}
 .ind-grid .cd h3{font-size:1.25rem}
+.ind-grid .cd-sum{-webkit-line-clamp:4}
 .cd-safe{margin-top:8px;font-size:.9375rem;line-height:1.5}
 .bs-notice{padding:14px 20px;border-radius:12px;background:var(--soft2)}
 .bs-notice>p{color:var(--ink);font-size:1rem}
@@ -259,8 +240,6 @@ mark{background:var(--chip2-bg);color:var(--chip2-ink);font-weight:800;border-ra
   .cd-top{min-width:0}
   .cd-ind b{font-size:min(1rem,5vw);letter-spacing:-.04em}
   .ind-grid .cd h3{font-size:1.125rem}
-  .cd-chart{padding:14px 16px}
-  .bars{gap:8px 10px}
   .ind-grid .cd-body{padding:14px 16px 8px}
   .bs-notice{padding:12px 16px}
   .all-topic{width:100%;white-space:nowrap}

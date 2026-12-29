@@ -17,11 +17,12 @@ with its number, or the whole value chain map, always at full width and cut only
 through blank rows. A chart cut
 short says something else, so a cover laid out differently is kept whole.
 
-When the item in js/insights-data.js has the name of its chart ("chart"), the
-page writes that name above the picture, so it is left out of the picture.
+When the item in js/insights-data.js has the name of its chart ("chart"), that
+name is left out of the picture.
 
 Also names the industry items there that have no notice (investment notice),
-and the industry reports that have no chart name.
+and the industry reports that have no drawing in files/industry/art/. The
+industry list shows that drawing, not a chart; the pic/ cut is not used there.
 
 Run it after adding or replacing a cover. Every picture is made again, so a
 replaced original never keeps its old one; unchanged covers come out the same.
@@ -279,9 +280,9 @@ def main() -> None:
     missing = [week for week, item in items.items() if not has(item, "notice")]
     if missing:
         print("투자 유의 문구(notice)가 없는 산업 분석:", ", ".join(missing))
-    missing = [week for week, item in items.items() if has(item, "pdf") and not has(item, "chart")]
+    missing = [week for week, item in items.items() if has(item, "pdf") and not (FILES / "industry" / "art" / f"{week}.webp").exists()]
     if missing:
-        print("차트 이름(chart)이 없는 산업 리포트:", ", ".join(missing))
+        print("목록 그림(files/industry/art/<호>.webp)이 없는 산업 리포트:", ", ".join(missing))
 
 
 if __name__ == "__main__":
