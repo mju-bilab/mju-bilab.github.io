@@ -68,7 +68,7 @@ html.bs-dock .bs-bar{box-shadow:0 6px 18px rgba(14,32,56,.08)}
 .chip[aria-selected="true"] .n{color:inherit}
 
 /* ===== 카드 ===== */
-.wk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.wk-grid,.ind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
 .cd{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s,box-shadow .2s}
 .cd-pic{display:block;flex:none;aspect-ratio:3/2;background:linear-gradient(150deg,var(--navy2),var(--navy));overflow:hidden}
 .cd-pic img{width:100%;height:100%;object-fit:cover}
@@ -107,9 +107,9 @@ main .more .btn{min-width:220px}
 .cd-ai{margin-top:28px;font-size:.9375rem;color:var(--muted)}
 
 /* ===== 산업 분석 ===== */
-.ind-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
-.ind-grid .cd h3{font-size:1.25rem}
-.ind-grid .cd-sum{-webkit-line-clamp:4}
+/* 카드 크기는 주간 리포트 목록(.wk-grid)과 같다. 설명에는 제목을 바로 읽는 데 필요한 조건이 있어 자르지 않는다 */
+.ind-grid{margin-top:20px}
+.ind-grid .cd-sum{display:block}
 .cd-safe{margin-top:8px;font-size:.9375rem;line-height:1.5}
 .bs-notice{padding:14px 20px;border-radius:12px;background:var(--soft2)}
 .bs-notice>p{color:var(--ink);font-size:1rem}
@@ -188,7 +188,7 @@ mark{background:var(--chip2-bg);color:var(--chip2-ink);font-weight:800;border-ra
   .bs-notice summary:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media (max-width:1100px){
-  .wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wk-grid,.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lead .cd-body{padding:28px}
   .lead h3{font-size:1.625rem}
   .lead .cd-pic{min-height:340px}
@@ -239,8 +239,14 @@ mark{background:var(--chip2-bg);color:var(--chip2-ink);font-weight:800;border-ra
   .wk-grid .cd:not(.lead) .cd-sum{display:none}
   .cd-top{min-width:0}
   .cd-ind b{font-size:min(1rem,5vw);letter-spacing:-.04em}
-  .ind-grid .cd h3{font-size:1.125rem}
-  .ind-grid .cd-body{padding:14px 16px 8px}
+  /* 산업 분석: 그림 옆에 이름과 제목, 그 아래에 설명을 카드 폭으로 둔다 */
+  .ind-grid .cd{display:grid;grid-template-columns:clamp(84px,27vw,120px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;padding:14px 14px 8px}
+  .ind-grid .cd-pic{grid-row:1/3;aspect-ratio:1;border-radius:8px;align-self:start}
+  .ind-grid .cd-body,.ind-grid .cd-top{display:contents}
+  .ind-grid .cd h3{font-size:1.0625rem;margin-top:2px}
+  .ind-grid .cd-sum,.ind-grid .cd-safe,.ind-grid .cd-act{grid-column:1/-1}
+  .ind-grid .cd-sum{margin-top:12px}
+  .ind-grid .cd-act{padding-top:8px}
   .bs-notice{padding:12px 16px}
   .all-topic{width:100%;white-space:nowrap}
   .all-topic span,.all-topic select{flex:1;min-width:0}
