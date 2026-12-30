@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{(function(k,r){var t=localStorage.getItem(k);if(t==='dark'||t==='light')r.setAttribute('data-theme',t);new MutationObserver(function(){try{localStorage.setItem(k,r.getAttribute('data-theme'))}catch(e){}}).observe(r,{attributes:true,attributeFilter:['data-theme']});})('bilab-theme',document.documentElement)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<title>패션·섬유 산업 지도: 가치사슬과 정책 변수</title>
+<meta name="description" content="2024년 천은 수출이, 섬유제품은 수입이 더 많았다. 섬유제품에는 옷과 함께 양탄자, 어망, 로프도 들어 있습니다. 패션·섬유 산업의 네 단계, 제도 14개의 부분별 상태, 조건 7개와 경우 10가지를 정리한 지도 (v1). 투자 조언이 아닙니다.">
+<meta property="og:title" content="패션·섬유 산업 지도: 가치사슬과 정책 변수 · BI Enterprise">
+<meta property="og:description" content="2024년 천은 수출이, 섬유제품은 수입이 더 많았다. 섬유제품에는 옷과 함께 양탄자, 어망, 로프도 들어 있습니다. 패션·섬유 산업의 네 단계, 제도 14개의 부분별 상태, 조건 7개와 경우 10가지를 정리한 지도 (v1). 투자 조언이 아닙니다.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg-canvas:#FFFFFF;--bg-subtle:#F8FAFC;--bg-muted:#F1F5F9;--surface:#FFFFFF;
+  --text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--link:#1D4ED8;--on-primary:#FFFFFF;
+  --border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#1E3A8A;--primary-subtle:#EFF6FF;
+  --flow:#1D4ED8;--flow-ess:#0F766E;
+  --warn-bg:#FFFBEB;--warn-border:#FCD34D;--warn-text:#92400E;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;
+  --view:#B45309;--view-txt:#92400E;
+  --shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);
+  --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  --fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-full:9999px;
+  --dur-fast:120ms;--ease:cubic-bezier(.2,0,0,1);--touch:44px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+  --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+  --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+  --flow:#93C5FD;--flow-ess:#5EEAD4;
+  --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+  --view:#FBBF24;--view-txt:#FCD34D;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;
+    --text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;
+    --border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;
+    --flow:#93C5FD;--flow-ess:#5EEAD4;
+    --warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;
+    --view:#FBBF24;--view-txt:#FCD34D;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg-canvas);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+.skip{position:absolute;left:var(--s4);top:-60px;z-index:200;padding:var(--s2) var(--s4);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md)}
+.skip:focus{top:var(--s2)}
+
+.top{padding:var(--s6) 0 var(--s3)}
+.back{margin:0 0 var(--s2);font-size:var(--fs-sm);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.back-links{flex:1 1 0;min-width:0;display:flex;gap:0 var(--s4);align-items:center;flex-wrap:wrap}
+.back-links a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.pdf-pill b{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-full);background:var(--primary-subtle);border:1px solid var(--primary);color:var(--primary);font-weight:700;font-size:var(--fs-xs)}
+.back-links .pdf-pill{text-decoration:none}
+.old{margin:0;display:contents}
+.old summary::after{content:"";width:7px;height:7px;margin:-4px 0 0 8px;border:solid var(--link);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.old[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.old>div{display:flex;flex-wrap:wrap;gap:0 var(--s4)}
+@media (min-width:768px){.old summary{display:none}}
+@media (max-width:767px){.old{display:block;flex-basis:100%}}
+h1{font-size:var(--fs-4xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.lead{margin-top:var(--s2);max-width:860px;color:var(--text-2);font-size:var(--fs-lg);line-height:1.5}
+.meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-xs);color:var(--text-2)}
+.meta b{font-weight:600;color:var(--text)}
+.pagenav{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:var(--fs-sm)}
+.pagenav a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.btn{flex:none;min-height:var(--touch);padding:0 var(--s3);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xs);font-weight:600;color:var(--text-2);cursor:pointer}
+
+.viewbar{position:sticky;top:0;z-index:100;background:var(--bg-canvas);border-bottom:1px solid var(--border)}
+.viewbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding-top:var(--s2);padding-bottom:var(--s2)}
+.seg{display:inline-flex;gap:var(--s1);padding:var(--s1);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--bg-muted)}
+.seg button{min-height:var(--touch);padding:0 var(--s4);border:0;border-radius:var(--r-md);background:transparent;font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);border-radius:var(--r-full);background:var(--primary);vertical-align:1px}
+.now{flex:1 1 260px;min-width:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text-2)}
+.now b{color:var(--text);font-weight:600}
+
+.lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
+.lab-pub{background:var(--info-bg);border:2px solid var(--pub-border);padding:0 6px}
+.lab-calc{background:var(--bg-muted)}
+.lab-view{background:var(--warn-bg);border-color:var(--view);color:var(--view-txt)}
+.chip{display:inline-block;max-width:100%;padding:2px 9px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--surface);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text-2)}
+a.chip{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.warn-strip{padding:var(--s2) var(--s3);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.55;color:var(--text)}
+
+.picker{margin:0 0 var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.picker h3{font-size:var(--fs-md);font-weight:700}
+.picker .hint{margin-top:2px;font-size:var(--fs-xs);color:var(--text-2)}
+.picker fieldset{margin:var(--s3) 0 0;padding:0;border:0;min-width:0}
+.picker legend{padding:0;font-size:var(--fs-xs);font-weight:700;color:var(--text-2)}
+.pk-grid{margin-top:var(--s2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.opt{position:relative;display:flex;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:block;width:100%;min-height:var(--touch);padding:var(--s2) var(--s3) var(--s2) 38px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg-canvas);font-size:var(--fs-sm);line-height:1.4}
+.opt .box::before{content:"";position:absolute;left:13px;top:12px;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:var(--r-full);background:var(--surface)}
+.opt input:checked+.box{border-color:var(--primary);background:var(--primary-subtle);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:checked+.box::before{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 4px,var(--surface) 5px)}
+.opt input:focus-visible+.box{outline:2px solid var(--focus);outline-offset:2px}
+.opt .t{display:block;font-weight:600;color:var(--text)}
+.opt .m{display:block;color:var(--text-2);font-size:var(--fs-xs)}
+
+main section{padding:var(--s10) 0 0}
+#map-sec{padding-top:var(--s5)}
+h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.sec-lead{margin-top:var(--s2);max-width:760px;color:var(--text-2);font-size:var(--fs-sm)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+.map-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg-subtle);padding:var(--s4)}
+.map-note{font-size:var(--fs-xs);color:var(--text-2);line-height:1.55;margin-bottom:var(--s3)}
+.map-card>.warn-strip{margin-bottom:var(--s3)}
+.legend-bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--s3);align-items:center}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line i{display:inline-block;width:26px;height:0;border-top:2px solid var(--flow)}
+.lg-line.ext i{width:22px;height:12px;border:1px dashed var(--border-strong);border-radius:3px}
+svg.ind-map{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g.static{cursor:default}
+.node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
+.node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.5}
+.node-g.reach .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.node-g.none .box-rect{fill:var(--bg-subtle);stroke:var(--border)}
+.node-g.none text{fill:var(--text-2)}
+.node-g:focus-visible{outline:none}
+.node-g:focus-visible .box-rect{stroke:var(--focus)!important;stroke-width:3.5!important}
+.out-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 3}
+.e-path{fill:none;stroke:var(--flow);stroke-width:1.8}
+.e-path.order{stroke:var(--view);stroke-dasharray:6 4}
+
+.reach-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
+.reach-list{margin-top:var(--s2);display:flex;flex-direction:column;gap:6px}
+.reach-row{padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--bg-canvas);font-size:var(--fs-xs);line-height:1.5}
+.reach-row p{margin-top:4px;color:var(--text-2)}
+
+.detail-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5);position:sticky;top:76px;max-height:max(420px,calc(100vh - 230px));overflow-y:auto}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2)}
+.detail-head .acts{display:flex;gap:var(--s1);flex:none}
+.more{position:sticky;bottom:calc(var(--s5) * -1);height:0;pointer-events:none}
+.more[hidden]{display:none}
+.more span{position:absolute;bottom:0;left:calc(var(--s5) * -1);right:calc(var(--s5) * -1);padding:10px 0;text-align:center;font-size:var(--fs-xs);font-weight:700;color:var(--link);background:var(--surface);border-top:1px solid var(--border)}
+.detail-card:focus-visible{outline-offset:-2px;border-radius:var(--r-lg)}
+.detail-card h3{font-size:var(--fs-xl);font-weight:700;line-height:1.3}
+.detail-sub{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--text-2)}
+.guide-list{margin-top:var(--s3);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm)}
+.guide-sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+.guide-sec h4{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.guide-sec p{font-size:var(--fs-sm);color:var(--text-2)}
+.guide-sec p+p{margin-top:var(--s1)}
+.fine{font-size:var(--fs-xs)!important}
+.only-narrow{display:none}
+
+.mini{width:100%;margin-top:var(--s2);border-collapse:collapse;font-size:var(--fs-xs)}
+.mini th,.mini td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:right}
+.mini th:first-child{text-align:left}
+.mini th{color:var(--text-2);font-weight:600}
+
+.edge-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.edge-ul li{padding:var(--s2) var(--s3);background:var(--bg-muted);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.5}
+.edge-ul b{display:block}
+
+.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.tbl-hint{display:none;margin:0 0 var(--s2);font-size:var(--fs-xs);color:var(--text-2)}
+.tbl-scroll{margin-top:var(--s3);padding:0;overflow-x:auto;overscroll-behavior-x:contain}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);line-height:1.55}
+table.tbl th,table.tbl td{padding:var(--s3);border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th{font-size:var(--fs-xs);color:var(--text-2);font-weight:700;background:var(--bg-muted)}
+.sub{font-size:var(--fs-xs);color:var(--text-2);margin-top:4px}
+.nw{white-space:nowrap}
+#ruleTbl th:nth-child(1){width:104px}
+#ruleTbl th:nth-child(3){width:220px}
+#ruleTbl th:nth-child(4){width:230px}
+#sourceTbl th:nth-child(2){width:220px}
+#sourceTbl th:nth-child(3){width:200px}
+#sourceTbl th:nth-child(4){width:120px}
+.url{overflow-wrap:anywhere;word-break:break-all;font-size:var(--fs-xs)}
+.fbar{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.fchip{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:var(--r-full);min-height:var(--touch);padding:0 var(--s4);font-size:var(--fs-xs);font-weight:600;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.read-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.read-grid h3{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-md);font-weight:700}
+.read-grid p{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.gloss-item{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4)}
+.gloss-item dt{font-weight:700;font-size:var(--fs-sm)}
+.gloss-item dd{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--text-2)}
+.notice-ul{padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.sub-h{margin-top:var(--s6);font-size:var(--fs-lg);font-weight:700}
+footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
+
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{border-color:var(--primary);color:var(--text)}
+  .fchip:hover,.opt:hover .box{border-color:var(--primary)}
+  .node-g:not(.static):not(.selected):hover .box-rect,.rule-g:hover .out-rect{stroke:var(--primary);stroke-width:2.25}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.fchip{transition:transform var(--dur-fast) var(--ease)}
+  .btn:active,.fchip:active{transform:scale(.96)}
+}
+@media (max-width:1024px){
+  .map-grid{grid-template-columns:minmax(0,1fr)}
+  .detail-card{position:static;max-height:none;overflow-y:visible}
+  .only-narrow{display:inline-flex;align-items:center}
+  a.chip{min-height:var(--touch)}
+}
+@media (min-width:768px) and (max-width:860px){.map-card{padding:var(--s4) var(--s1)}}
+@media (max-width:1023px){
+  #ruleTbl{--c2:clamp(200px,calc(100vw - 134px),400px);width:calc(494px + var(--c2));min-width:100%}
+  #ruleTbl th:nth-child(1){width:92px}
+  #ruleTbl th:nth-child(2){width:var(--c2)}
+  #ruleTbl th:nth-child(3){width:190px}
+  #ruleTbl th:nth-child(4){width:212px}
+  #sourceTbl{min-width:760px}
+  #sourceTbl th:nth-child(2){width:170px}
+  #sourceTbl th:nth-child(3){width:150px}
+  #sourceTbl th:nth-child(4){width:110px}
+  .tbl-hint{display:block}
+}
+@media (max-width:767px){
+  .wrap{padding:0 var(--s4)}
+  .top{padding:var(--s3) 0 var(--s2)}
+  h1{font-size:var(--fs-2xl)}
+  .lead{font-size:var(--fs-sm)}
+  .seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}
+  .now{flex-basis:100%}
+  .map-card{padding:var(--s3)}
+  .picker,.detail-card,.card{padding:var(--s4)}
+  .card.tbl-scroll{padding:0}
+  .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opt .box{padding:var(--s2) var(--s2) var(--s2) 32px}
+  .opt .box::before{left:9px}
+  .read-grid{grid-template-columns:minmax(0,1fr)}
+  html{scroll-padding-top:128px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top-notice{margin-top:var(--s3);max-width:860px;font-size:var(--fs-sm)}
+.picker>.warn-strip{margin-bottom:var(--s3)}
+.picker>.btn{margin-top:var(--s3)}
+.br-list{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.lg-none{display:inline-flex;align-items:center;gap:6px}
+.lg-none i{width:22px;height:12px;border:1px solid var(--border);border-radius:3px;background:var(--bg-subtle)}
+.st{display:inline-block;padding:1px 8px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:700;line-height:1.5;white-space:nowrap;color:var(--text);background:var(--bg-canvas)}
+.st-on{border-color:var(--primary);background:var(--primary-subtle)}
+.st-due{border-style:dashed;border-color:var(--primary)}
+.st-if{border-color:var(--border-strong);background:var(--bg-muted)}
+.st-row{margin-bottom:var(--s1);line-height:1.6}
+.st-t{font-size:var(--fs-xs);font-weight:400;color:var(--text-2)}
+.date-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.5}
+.date-ul li{padding-left:var(--s2);border-left:2px solid var(--border)}
+.date-ul b{display:block}
+details{margin-top:var(--s1)}
+summary{display:inline-flex;align-items:center;min-height:var(--touch);cursor:pointer;color:var(--link);font-size:var(--fs-sm);font-weight:600}
+details p+p{margin-top:var(--s2)}
+.guide-sec .hidden-box{margin-top:var(--s2);padding:var(--s3);border:1px dashed var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted);font-size:var(--fs-sm)}
+.name-ul{margin-top:var(--s2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s3);border-top:1px solid var(--border)}
+.name-ul li{padding:6px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.stat-chart{margin-top:var(--s3)}
+.stat-chart h3{font-size:var(--fs-md);font-weight:700}
+.val{margin-top:2px;font-size:var(--fs-md);font-weight:700;line-height:1.5}
+@media (min-width:1024px){
+  #ruleTbl th:nth-child(1){width:92px}
+  #ruleTbl th:nth-child(3){width:270px}
+  #ruleTbl th:nth-child(4){width:250px}
+}
+@media (max-width:767px){.br-list{grid-template-columns:minmax(0,1fr)}}
+#sourceTbl th:nth-child(4){width:210px}
+@media (max-width:1023px){#sourceTbl{min-width:860px}}
+/* 지도 상자와 목록 */
+.out-rect.on{stroke:var(--primary);stroke-width:1.25;stroke-dasharray:none}
+.rule-g{cursor:pointer}
+.rule-g:focus-visible{outline:none}
+.rule-g:focus-visible .out-rect{stroke:var(--focus)!important;stroke-width:3!important;stroke-dasharray:none!important}
+#ruleTbl tr:focus{outline:none}
+#ruleTbl tr.from>*{background:var(--primary-subtle)}
+#ruleTbl tr:focus-visible>*{box-shadow:inset 0 2px 0 var(--focus),inset 0 -2px 0 var(--focus)}
+.to-box{margin-top:var(--s2);padding:0 var(--s2)}
+.rule-g.hot .out-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.e-lab{fill:var(--text-2)!important}
+.e-g.hi .e-path{stroke-width:3}
+.e-dim{opacity:.35}
+.lg-line.ext.on i{border-style:solid;border-color:var(--primary)}
+.list-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5)}
+.list-card>h3{font-size:var(--fs-lg);font-weight:700;line-height:1.35}
+.list-note{margin-top:var(--s1);color:var(--text-2);line-height:1.6}
+.list-note b{color:var(--text)}
+.co-group{margin-top:var(--s3);padding:var(--s2) var(--s3) var(--s3);border-radius:var(--r-md)}
+.co-group.sel{background:var(--primary-subtle)}
+.co-group h4{font-size:var(--fs-sm);font-weight:700}
+.co-group h4 span{font-weight:400;font-size:var(--fs-xs);color:var(--text-2)}
+.co-group .name-ul{margin-top:var(--s1);grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));border-top:0}
+.co-group .name-ul li{padding:3px 0;border-bottom:0}
+.tbl-scroll{position:relative}
+.list-card .tbl-scroll{margin-top:var(--s3)}
+.mtx{width:100%;min-width:246px;border-collapse:collapse;font-size:var(--fs-sm)}
+.mtx th,.mtx td{border-bottom:1px solid var(--border);text-align:center;font-weight:400}
+.mtx thead th{padding:var(--s2) 0;font-size:var(--fs-md);font-weight:700;background:var(--bg-muted)}
+.mtx thead th:first-child{padding-left:var(--s2);text-align:left;font-size:var(--fs-xs)}
+.mtx td{position:relative;width:25px;color:var(--text-m)}
+.mtx td.y{color:var(--primary);font-size:var(--fs-md)}
+.mtx tr.sel>*{background:var(--primary-subtle)}
+.mtx button{display:block;width:100%;min-height:var(--touch);padding:var(--s2);border:0;background:transparent;text-align:left;line-height:1.4;cursor:pointer}
+.mtx button span{display:block;font-size:var(--fs-xs);color:var(--text-2)}
+.mtx button:focus-visible{outline-offset:-2px}
+.reach-row .lim{color:var(--text)}
+.st{white-space:normal}
+.stat-tbl th:nth-child(1){width:190px}
+.stat-tbl th:nth-child(3){width:340px}
+.stat-tbl th:nth-child(4){width:260px}
+.read-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1025px){
+  .map-grid{grid-template-rows:auto 1fr}
+  .detail-card{grid-column:2;grid-row:1 / span 2}
+  .list-card{grid-column:1;grid-row:2}
+}
+@media (min-width:560px){.mtx td{width:44px}}
+@media (hover:hover) and (pointer:fine){.mtx button:hover{color:var(--link)}}
+@media (max-width:1023px){
+  .stat-tbl{min-width:820px}
+  .stat-tbl th:nth-child(1){width:170px}
+  .stat-tbl th:nth-child(3){width:260px}
+  .stat-tbl th:nth-child(4){width:180px}
+  .read-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){.back-links{flex-basis:100%}.read-grid{grid-template-columns:minmax(0,1fr)}.list-card{padding:var(--s4)}}
+/* 상태를 부분마다 적는 상자, 이익률과 회사 목록 보기 */
+.st-prop{border-style:dotted;border-width:2px}
+.st-open{border-style:dotted;border-color:var(--border-strong);background:var(--bg-muted)}
+.user-box{fill:var(--bg-muted);stroke:var(--border-strong);stroke-width:1.25}
+.lg-line.order i{border-top:2px dashed var(--view)}
+.hb-grid{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.hb-grid .stat-chart{margin-top:0}
+.hb{margin:var(--s3) 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px var(--s2);align-items:center;font-size:var(--fs-sm)}
+.hb .k{color:var(--text-2)}
+.hb.two{grid-template-columns:auto auto minmax(0,1fr);gap:3px var(--s2)}
+.hb.two .k{color:var(--text);font-weight:600;grid-row:span 2;align-self:center;max-width:132px}
+.hb.two .k small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--text-2)}
+.hb.two b{white-space:nowrap}
+.hb.two .v i{flex:none}
+@media (max-width:480px){.hb.two .k{max-width:104px}}
+.hb.two .io{font-size:var(--fs-xs);color:var(--text-2)}
+.hb.two .gap{grid-column:1/-1;height:0;border-top:1px solid var(--border);margin:3px 0}
+.hb .v i.in{box-shadow:inset 0 0 0 1.5px var(--view);background:repeating-linear-gradient(135deg,var(--view) 0 2px,transparent 2px 6px)}
+.hb .v{display:flex;align-items:center;gap:var(--s2);min-width:0}
+.hb .v i{flex:none;height:16px;background:var(--flow);border-radius:0 3px 3px 0}
+.hb .v b{font-weight:600}
+.first-ul{margin-top:var(--s1);display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm)}
+.first-ul li{padding-left:var(--s2);border-left:2px solid var(--border)}
+.first-ul span{display:block;font-size:var(--fs-xs);color:var(--text-2)}
+.block-h{margin-top:var(--s3)}
+.why{margin-top:var(--s3);padding:var(--s3);border:1px dashed var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted);color:var(--text)!important}
+.three{margin-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.three li{padding:var(--s2) var(--s3);border:1px solid var(--border);border-radius:var(--r-md);font-size:var(--fs-sm)}
+.three b{font-size:var(--fs-lg)}
+.three span{display:block;color:var(--text-2);font-size:var(--fs-xs)}
+@media (max-width:767px){.hb-grid{grid-template-columns:minmax(0,1fr)}}
+.must{color:var(--text)!important;font-weight:500}
+.val span{display:block}
+@media (max-width:767px){.stat-tbl{min-width:0;width:calc(100vw - 34px + 420px)}.stat-tbl th:nth-child(1){width:116px}.stat-tbl td:first-child{padding-right:4px}.stat-tbl td:first-child b{font-size:var(--fs-xs);letter-spacing:-.02em}.stat-tbl th:nth-child(2){width:calc(100vw - 34px - 116px)}.stat-tbl th:nth-child(3){width:240px}.stat-tbl th:nth-child(4){width:180px}.stat-tbl .val{font-size:var(--fs-sm)}#sourceTbl{min-width:0;width:calc(100vw - 34px + 470px)}#sourceTbl th:nth-child(1){width:calc(100vw - 34px)}#sourceTbl th:nth-child(2){width:170px}#sourceTbl th:nth-child(3){width:150px}#sourceTbl th:nth-child(4){width:150px}}
+.rule-ul .must,.guide-sec p.must{margin-top:4px;padding-left:var(--s2);border-left:2px solid var(--border-strong)}
+.rule-ul .must{font-size:var(--fs-xs)}
+.stage-notice p+p{margin-top:var(--s1)}
+.plan-card{margin-top:var(--s3)}
+.plan-ul{display:grid;gap:0 var(--s6);grid-template-columns:repeat(2,minmax(0,1fr));font-size:var(--fs-sm)}
+.plan-ul li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s2) 0;border-bottom:1px solid var(--border)}
+.plan-ul .st{justify-self:end}
+.mg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s8);margin-top:var(--s2)}
+.mg-grid h4{font-size:var(--fs-md);font-weight:700}
+.mg-grid p{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.mg-grid .mini{font-size:var(--fs-sm)}
+.mg-grid .mini th[scope="row"]{white-space:nowrap}
+@media (max-width:360px){.mg-grid .mini{font-size:var(--fs-xs);letter-spacing:-.02em}.mg-grid .mini th,.mg-grid .mini td{padding-left:2px;padding-right:2px}.mg-grid .mini td{padding-left:8px}}
+#medianNote{margin-top:var(--s2)}
+.br-list.one{grid-template-columns:minmax(0,1fr)}
+.out-rect.mix{stroke:var(--primary);stroke-width:1.25;stroke-dasharray:12 3}
+.lg-line.ext.mix i{border-width:0 1.5px;border-style:solid;border-color:var(--primary);border-radius:0;background:repeating-linear-gradient(90deg,var(--primary) 0 7px,transparent 7px 10px) top/100% 1.5px no-repeat,repeating-linear-gradient(90deg,var(--primary) 0 7px,transparent 7px 10px) bottom/100% 1.5px no-repeat}
+.part-ul{display:flex;flex-direction:column;gap:var(--s2)}
+.part-ul li{font-size:var(--fs-xs);line-height:1.55}
+.part-ul b{display:block}
+.st.mini-st{padding:0 6px;border-width:1px}
+.rule-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.55}
+.rule-ul li{padding:8px 10px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg-canvas)}
+.rule-ul .ps{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.kv{margin-top:var(--s2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px var(--s3);font-size:var(--fs-xs)}
+.kv dt{color:var(--text-2)}
+.kv dd{text-align:right;font-weight:600}
+.stage-notice{margin-top:var(--s3)}
+.co-ul{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:0 var(--s5)}
+.co-ul li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--s2);padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);line-height:1.5}
+.co-ul .no{font-size:var(--fs-xs);color:var(--text-2);line-height:1.75}
+.touch-li{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-xs);line-height:1.5}
+.touch-li li{padding:6px 8px;border:1px solid var(--border);border-radius:var(--r-md)}
+@media (max-width:480px){
+  .seg button{flex:1 1 auto;padding:0 2px;font-size:var(--fs-xs)}
+  .seg button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary)}
+  .seg button[aria-pressed="true"]::before{display:none}
+}
+@media (max-width:900px){.plan-ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){
+  .plan-ul li{grid-template-columns:minmax(0,1fr) auto}
+  .plan-ul li>span:nth-child(2){grid-column:1/-1;grid-row:2}
+  .mg-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:1025px){.map-grid.wide{grid-template-columns:minmax(0,1fr)}.map-grid.wide .list-card{grid-row:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#map-sec">지도로 바로 가기</a>
+<header class="top">
+  <div class="wrap">
+    <div class="back">
+      <div class="back-links">
+        <a href="../bluespot.html#industry">← BI Enterprise 산업 분석 목록</a>
+        <a class="pdf-pill" href="https://mju-bilab.github.io/files/industry/industry-12.pdf" target="_blank" rel="noopener"><b>12호 패션·섬유 보고서 (PDF) ↗</b></a>
+        <details class="old" id="oldIssues"><summary>지난 호 지도 11개</summary><div>
+        <a href="./game-k-content.html">11호 게임·K-콘텐츠 편 ↗</a>
+        <a href="./shipbuilding-shipping.html">10호 조선·해운 편 ↗</a>
+        <a href="./k-food.html">9호 식품·K-푸드 편 ↗</a>
+        <a href="./pharma-bio.html">8호 제약·바이오 편 ↗</a>
+        <a href="./k-beauty.html">7호 화장품·K-뷰티 편 ↗</a>
+        <a href="./battery-ess.html">6호 2차전지·ESS 편 ↗</a>
+        <a href="./defense-aerospace.html">5호 방산·우주항공 편 ↗</a>
+        <a href="./humanoid-robot.html">4호 휴머노이드 편 ↗</a>
+        <a href="./ai-infra.html">3호 AI 인프라 편 ↗</a>
+        <a href="./semiconductor.html">2호 반도체 편 ↗</a>
+        <a href="./automotive.html">1호 자동차 편 ↗</a>
+        </div></details>
+      </div>
+      <button type="button" class="btn" id="themeToggle">화면 테마 전환</button>
+    </div>
+    <h1>패션·섬유 산업 지도: 가치사슬과 정책 변수</h1>
+    <p class="lead"><b>2024년 천은 수출이, 섬유제품은 수입이 더 많았다.</b> 섬유제품에는 옷과 함께 양탄자, 어망, 로프도 들어 있습니다. 옷 한 벌이 오기까지 회사들이 하는 일을 네 단계로 나눈 지도입니다. 단계마다 하는 일, 돈이 들어오는 방식, 공시에서 먼저 볼 곳과 알 수 없는 것을 보여 줍니다.</p>
+    <p class="warn-strip top-notice" id="topNotice">산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사나 상표를 추천하거나 평가하지 않습니다.</p>
+    <div class="meta">
+      <span>통계·제도 기준일 <b>2026년 12월 28일</b></span>
+      <span>공시 확인일 <b>2026년 12월 28일</b></span>
+      <span>근거 보고서 <b>BIE-RPT-2026-045</b></span>
+      <span>무료 · 광고 없음</span>
+    </div>
+    <nav class="pagenav" aria-label="페이지 안 이동">
+      <a href="#map-sec">산업 지도</a>
+      <a href="#stats">통계</a>
+      <a href="#schedule">제도 표</a>
+      <a href="#reading">공시 읽기 주의</a>
+      <a href="#glossary">용어 풀이</a>
+      <a href="#notice">고지와 한계</a>
+      <a href="#sources">출처</a>
+    </nav>
+  </div>
+</header>
+
+<div class="viewbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="보기 전환">
+      <button type="button" id="btnBase" aria-pressed="true">기준 지도</button>
+      <button type="button" id="btnScen" aria-pressed="false">조건 보기</button>
+      <button type="button" id="btnProfit" aria-pressed="false">이익률</button>
+      <button type="button" id="btnList" aria-pressed="false">회사 목록</button>
+    </div>
+    <div class="now" id="nowLine" role="status"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map-sec">
+    <h2 class="sr">산업 지도</h2>
+    <div class="picker" id="scenPicker" hidden>
+      <p class="warn-strip" id="scenNotice">산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사나 상표를 추천하거나 평가하지 않습니다.</p>
+      <h3>조건 고르기</h3>
+      <p class="hint">조건과 경우를 고르면 닿는 단계가 지도에 나타나고, 설명 칸에 근거와 적용 범위가 나옵니다. 이 보기에는 회사 이름과 이익률이 없습니다. 제도의 상태는 2026년 12월 28일 기준입니다. '가정'은 법령이나 제안이 아니라 눈길이 놓아 본 조건이라는 뜻입니다. 앞으로 어느 쪽으로 갈지는 말하지 않습니다.</p>
+      <fieldset><legend>조건 7개</legend><div class="pk-grid" id="scenOptions"></div></fieldset>
+      <fieldset><legend id="branchLegend"></legend><div class="br-list" id="branchOptions"></div></fieldset>
+      <button type="button" class="btn only-narrow" id="toDetail">설명 보기 ↓</button>
+    </div>
+
+    <div class="map-grid" id="mapGrid">
+      <div class="map-card" id="mapCard">
+        <div class="map-note" id="mapNote"></div>
+        <div class="warn-strip" id="judgeNote" hidden></div>
+        <div class="legend-bar" id="legendBar"></div>
+        <div id="svgMount"></div>
+      </div>
+      <aside class="detail-card" id="detailCard" aria-label="고른 단계 또는 조건 설명"></aside>
+      <div class="list-card" id="listCard"></div>
+    </div>
+    <p class="fine" id="awayNote" style="margin-top:var(--s3)" hidden>통계, 제도 표, 용어 풀이, 출처는 이 보기에 싣지 않았습니다. 위의 '기준 지도'를 누르면 나옵니다.</p>
+  </section>
+
+  <section id="stats" data-away>
+    <h2>2024년 천은 수출이, 섬유제품은 수입이 더 많았다</h2>
+    <p class="sec-lead">품목마다 달랐습니다. 섬유원료와 천은 수출이, 실과 섬유제품은 수입이 더 많았습니다. 섬유제품에는 옷과 함께 양탄자, 어망, 로프도 들어 있습니다. 숫자마다 기관, 기간, 단위와 출처 주소를 적었습니다.</p>
+    <div class="hb-grid"><div class="card stat-chart" id="itemChart"></div><div class="card stat-chart" id="seriesChart"></div></div>
+    <h3 class="sub-h">수출입, 온라인 거래액, 물가, 사업체의 값</h3>
+    <p class="sec-lead">줄마다 조사한 기관, 기간, 무엇을 셌는지가 다릅니다. 서로 더하거나 견주지 않습니다.</p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="통계 표, 좌우로 스크롤"><table class="tbl stat-tbl" id="statTbl"></table></div>
+  </section>
+
+  <section id="schedule" data-away>
+    <h2>제도 14개, 부분별 상태</h2>
+    <p class="sec-lead">제도의 상태는 2026년 12월 28일 기준입니다. 제도 14개 가운데 모든 부분이 시행 중인 것은 7개입니다(4번, 5번, 8번, 9번, 12번, 13번, 14번). <span id="touchNote"></span> 이익이 늘거나 준다는 뜻이 아닙니다.</p>
+    <h3 class="sub-h">날짜순 일정</h3>
+    <p class="sec-lead">상태는 제도 전체가 아니라 그 일의 상태입니다. 번호는 제도 표의 번호입니다. 적힌 날짜가 지난 뒤에 읽는다면 상태가 바뀌었는지 먼저 확인해 주세요. 날짜는 바뀔 수 있으며 2026년 12월 28일에 확인한 것입니다. 외국 문서는 눈길이 요약하고 번역했습니다.</p>
+    <div class="card plan-card"><ul class="plan-ul" id="planList"></ul></div>
+    <h3 class="sub-h">제도 표</h3>
+    <p class="sec-lead">'현행 규정에서 확인'은 2026년 12월 28일에 현행 규정을 열어 보았다는 뜻입니다. 의무가 시작된 날은 적지 않았습니다.</p>
+    <div class="fbar" id="ruleFilters" role="group" aria-label="나라로 거르기"></div>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="제도 표, 좌우로 스크롤"><table class="tbl" id="ruleTbl"></table></div>
+  </section>
+
+  <section id="reading" data-away>
+    <h2>공시 읽기 주의</h2>
+    <p class="sec-lead">통관 통계, 온라인 거래액, 회사의 매출은 서로 다른 숫자입니다. 무엇을 센 숫자인지 먼저 봅니다.</p>
+    <div class="read-grid" id="readGrid"></div>
+  </section>
+
+  <section id="glossary" data-away>
+    <h2>용어 풀이</h2>
+    <p class="sec-lead">공시와 제도에 나오는 말을 쉬운 말로 풀었습니다.</p>
+    <dl class="gloss-grid">
+      <div class="gloss-item"><dt>가치사슬</dt><dd>재료를 만드는 일부터 소비자에게 파는 일까지, 여러 회사가 하는 일을 이어서 본 것입니다.</dd></div>
+      <div class="gloss-item"><dt>통관</dt><dd>물건이 세관의 확인을 받고 나라를 드나드는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>위탁 생산</dt><dd>다른 회사의 상표를 붙일 물건을 주문받아 만드는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>짠 천과 뜬 천</dt><dd>짠 천은 실을 가로세로로 엮고, 뜬 천은 고리를 이어 만든 것입니다.</dd></div>
+      <div class="gloss-item"><dt>부자재</dt><dd>단추와 지퍼처럼 천 말고 옷에 들어가는 재료입니다.</dd></div>
+      <div class="gloss-item"><dt>충전재</dt><dd>옷 속을 채우는 솜과 털입니다.</dd></div>
+      <div class="gloss-item"><dt>상표 이용 허락</dt><dd>다른 회사나 단체의 상표를 돈을 내고 쓰는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>수주</dt><dd>주문을 받는 것입니다.</dd></div>
+      <div class="gloss-item"><dt>외주가공비, 외주비 등</dt><dd>만드는 일을 맡기고 낸 돈입니다.</dd></div>
+      <div class="gloss-item"><dt>판매수수료</dt><dd>물건을 팔아 준 곳에 낸 돈입니다.</dd></div>
+      <div class="gloss-item"><dt>재고자산</dt><dd>아직 팔지 않은 옷과 만들 재료입니다. 재료, 만드는 중인 옷, 다 만든 옷이 모두 들어 있습니다.</dd></div>
+      <div class="gloss-item"><dt>매출원가</dt><dd>판 물건을 만들거나 사 오는 데 든 돈입니다.</dd></div>
+      <div class="gloss-item"><dt>재고 평가손실</dt><dd>가진 옷의 값이 떨어졌다고 보고 줄여 적은 금액입니다.</dd></div>
+      <div class="gloss-item"><dt>환입</dt><dd>줄여 적었던 금액을 되돌려 적는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>파생상품</dt><dd>환율 등을 미리 정해 두는 계약입니다.</dd></div>
+      <div class="gloss-item"><dt>기본 관세</dt><dd>원래 매기던 관세입니다.</dd></div>
+      <div class="gloss-item"><dt>할당 제도</dt><dd>정한 양까지만 혜택을 주는 제도입니다.</dd></div>
+      <div class="gloss-item"><dt>연방관보</dt><dd>미국 정부의 공식 소식지입니다.</dd></div>
+      <div class="gloss-item"><dt>지침</dt><dd>회원국이 자기 나라 법으로 옮겨야 하는 규칙입니다.</dd></div>
+      <div class="gloss-item"><dt>에코디자인</dt><dd>이 자료에서는 제품을 설계할 때 지킬 기준을 만드는 제도의 이름입니다.</dd></div>
+      <div class="gloss-item"><dt>순환경제</dt><dd>물건을 버리지 않고 다시 쓰는 경제입니다.</dd></div>
+      <div class="gloss-item"><dt>잠정값</dt><dd>나중에 고쳐질 수 있는 값입니다.</dd></div>
+      <div class="gloss-item"><dt>시행 중</dt><dd>지금 적용되거나 진행되는 것입니다.</dd></div>
+      <div class="gloss-item"><dt>시행 예정</dt><dd>날짜가 정해진 것입니다.</dd></div>
+      <div class="gloss-item"><dt>제안·검토</dt><dd>아직 정해지지 않은 것입니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="notice">
+    <h2>고지와 한계</h2>
+    <h3 class="sub-h" style="margin-top:var(--s3)">알려 드립니다</h3>
+    <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="noticeList"></ul></div>
+    <div data-away>
+      <h3 class="sub-h">읽은 범위와 한계</h3>
+      <div class="card" style="margin-top:var(--s2)"><ul class="notice-ul" id="limitList"></ul></div>
+    </div>
+  </section>
+
+  <section id="sources" data-away>
+    <h2>출처</h2>
+    <p class="sec-lead">통계와 제도의 자료는 2026년 12월 28일에, 공시는 2026년 12월 28일에 확인했습니다. 표와 그림은 눈길이 새로 만들었습니다. 공시 주소에는 링크를 걸지 않았습니다. 전체 출처는 보고서(BIE-RPT-2026-045) 29쪽과 30쪽에 있습니다.</p>
+    <p class="tbl-hint">표를 옆으로 밀면 더 보입니다.</p>
+    <div class="card tbl-scroll" tabindex="0" role="region" aria-label="출처 표, 좌우로 스크롤"><table class="tbl" id="sourceTbl"></table></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footerLine"></div>
+</footer>
+
+<script>
+const BASE = {"industry":"fashion-textile","issue":12,"title":"패션·섬유 산업 지도: 가치사슬과 정책 변수","version":"v1.0.0","as_of":"2026-12-28","dart_as_of":"2026-12-28","report_no":"BIE-RPT-2026-045","doc_no":"없음","publish_label":"발행 2026.12","report_pdf":"https://mju-bilab.github.io/files/industry/industry-12.pdf","stages":[{"id":"s1","num":1,"name":"소재·원단","role":"섬유와 실을 만들고, 천을 짜고 염색합니다. 가죽, 단추, 지퍼, 충전재도 여기에 있습니다.","way":"실과 천을 판 값, 남의 천을 가공해 준 값","pages":[10,11,15],"buys":"목화, 양털, 화학 원료, 염료, 전기와 열","sells":"실, 천, 가죽, 단추와 지퍼, 염색해 주는 값","earn":"실이나 천을 옷 만드는 회사에 팔거나, 남의 천을 가공해 주고 값을 받습니다.","moves":"원료 값, 환율, 옷 회사의 주문","unknown":"산업 전체로 볼 때 실 값에서 원료가 차지하는 비율은 공식 자료에서 찾지 못했습니다.","trade":{"whom":"천이나 옷을 만드는 회사, 도매상, 외국의 수입 회사","when":"물건을 넘긴 뒤. 월말에 정산해 현금이나 어음(정한 날에 돈을 주겠다는 증서)으로 받음. 수출은 은행이 지급을 약속하는 신용장이나 송금으로 받음","left":"넘긴 뒤의 물건은 산 회사의 것. 넘기기 전에 남은 물건은 확인하지 못했습니다"},"first":[["원재료의 이름과 값의 움직임","재료 값이 바뀔 때 비용이 어떻게 달라졌는지"],["직접 만든 천과 가공해 준 매출의 구분","자기 물건을 파는지, 남의 천을 가공해 주는지"],["옷감이 아닌 용도의 매출","자동차나 산업용으로 나간 몫이 있는지"],["수출과 국내 매출의 구분","회사가 '수출'로 적은 매출과 국내 매출의 크기"]],"how":{"title":"두 가지로 돈을 법니다","view":false,"text":"자기 물건을 팔 때: 실을 사서 천을 짜고, 그 천을 옷 만드는 회사에 팝니다. 천 값 전부가 매출입니다. 남의 천을 가공해 줄 때: 맡긴 천을 염색해 돌려주고 가공한 값만 받습니다. 천은 맡긴 회사의 것이므로 천 값은 매출이 아닙니다."},"ask":"이 회사는 실, 천, 주문받은 옷, 자기 상표, 다른 회사 상표 가운데 무엇을 가장 많이 파나요?"},{"id":"s2","num":2,"name":"위탁 생산","role":"다른 회사 상표의 옷, 신발, 가방을 주문받아 만듭니다.","way":"주문받은 물건 한 벌마다 정한 값","pages":[12,15],"buys":"천, 단추와 지퍼, 바느질 품삯(인건비), 운송","sells":"주문받은 옷, 신발, 가방","earn":"주문한 회사가 정한 디자인과 수량에 맞춰 만들고 한 벌마다 정한 값을 받습니다. 만드는 회사가 디자인을 먼저 내놓는 경우도 있습니다.","moves":"주문량, 환율, 만드는 나라의 관세(수입품에 매기는 세금)","unknown":"해외 공장에서 다른 나라로 바로 보낸 옷의 금액은 이 자료의 통계로 알 수 없습니다.","trade":{"whom":"상표를 가진 회사","when":"배에 실어 보낸 뒤. 정한 기간이 지나면 송금이나 신용장으로 받음","left":"넘긴 뒤의 옷은 주문한 회사의 것. 넘기기 전에 남은 물건은 확인하지 못했습니다"},"first":[["매출표의 '수출'과 해외 법인(그 나라에 세운 회사)의 매출","'수출'에 다른 나라 공장이나 법인이 바로 판 매출이 들어 있는지"],["외주가공비, 외주비 등(만드는 일을 맡기고 낸 돈)","만드는 일을 다른 회사에 얼마나 맡기는지"],["받을 돈의 통화","환율이 바뀔 때 받을 돈이 달라지는지"],["주문을 받고 물건을 보낼 때까지의 기간","주문을 받고 물건을 보낼 때까지 얼마나 걸리는지"]],"how":{"title":"한 벌을 만드는 차례","view":false,"text":"상표를 가진 회사가 디자인과 수량, 넘길 날을 정해 주문합니다. 주문받은 회사가 천과 단추를 사고, 자기 공장이나 다른 공장에서 만듭니다. 만든 옷을 넘기고 정한 값을 받습니다. 공장이 다른 나라에 있으면 그 나라에서 바로 보내기도 합니다."},"ask":"옷을 직접 만드나요, 맡기나요?"},{"id":"s3","num":3,"name":"브랜드","role":"자기 상표나 이용 허락을 받은 상표로 옷, 신발, 가방을 기획해 팝니다.","way":"매장과 온라인에서 판 값, 상표 이용료","pages":[13,15],"buys":"다른 회사에 주문한 옷, 매장 자리, 광고, 상표를 쓸 권리","sells":"옷, 신발, 가방, 패션 잡화, 상표 이용료","earn":"계절이 오기 전에 만들 양을 정하고, 매장과 온라인에서 팝니다. 남은 옷은 할인해 팔거나 다음 해에 팝니다.","moves":"팔린 양, 할인, 남은 옷, 매장 비용","unknown":"옷 한 벌 값에서 단계마다 얼마를 가져가는지는 공식 자료에서 찾지 못했습니다.","trade":{"whom":"백화점, 대리점, 자기 매장, 온라인을 거쳐 소비자","when":"맡겨서 판 옷은 팔린 뒤. 백화점과 온라인몰은 수수료를 빼고 다음 달이나 그다음 달에 보내 줌. 대리점은 더 빠른 곳도 있음","left":"맡겨서 판 옷은 브랜드 회사의 것. 철이 지난 옷은 할인 매장이나 행사에서 팖"},"first":[["재고자산과 재고자산 평가손실","아직 팔지 않은 옷의 금액과 값을 줄여 적은 금액"],["판매수수료, 임차료, 광고선전비","파는 데 드는 돈이 어디로 나가는지"],["자기 매장과 백화점, 온라인의 구분","어디에서 팔리는지"],["상표 이용료를 받는지 내는지","상표를 빌려주는지(받음), 빌려 쓰는지(냄)"]],"how":{"title":"상표 이용 허락","view":false,"text":"다른 회사나 단체의 상표를 돈을 내고 쓰는 일입니다. 옷을 기획하고 만들게 하는 일은 상표를 빌린 회사가 하고, 상표를 가진 쪽은 이용료를 받습니다. 그래서 자기 상표가 없는 회사도 이 단계에 있을 수 있습니다."},"ask":"상표 이용료를 내나요, 받나요?"},{"id":"s4","num":4,"name":"패션 유통","role":"다른 회사 상표의 옷, 신발, 가방을 들여오거나 모아서 팝니다.","way":"사 온 물건을 판 값, 또는 팔아 주고 받은 수수료","pages":[14,15],"buys":"다른 회사 상표의 다 만든 옷, 신발, 가방, 매장 자리, 배송","sells":"다른 회사 상표의 옷, 신발, 가방","earn":"물건을 사 와서 팔거나, 다른 회사의 물건을 대신 팔아 주고 수수료를 받습니다. 어느 쪽이냐에 따라 매출을 적는 방법이 다릅니다.","moves":"환율, 소비자의 선택, 계약이 끝나는 때","unknown":"패션 전문 온라인몰의 거래액은 쓸 수 있는 자료가 없습니다.","trade":{"whom":"백화점과 할인 매장, 온라인을 거쳐 소비자","when":"확인하지 못했습니다","left":"사 온 옷은 유통 회사의 것. 철이 지난 옷은 할인해 팖"},"first":[["매출을 전체 금액으로 적는지 수수료만 적는지","소비자가 낸 돈 전부인지, 회사의 몫만인지"],["외국 상표를 파는 계약의 기간","그 상표를 언제까지 팔 수 있는지"],["재고를 누가 갖는지","안 팔린 물건이 누구에게 남는지"],["환율과 수입 대금","사 오는 값이 환율에 따라 달라지는지"]],"how":{"title":"두 가지 매출","view":true,"text":"물건을 사 와서 파는지, 맡아서 팔아 주는지에 따라 매출을 적는 방법이 다릅니다. 수수료만 적는 회사의 매출은 그 회사에서 팔린 옷의 값보다 작습니다."},"ask":"매출을 전체 금액으로 적었나요, 수수료만 적었나요?"}],"nodes":[{"id":"n1","stage":"s1","title":"① 소재·원단","short":"섬유, 실, 천과 부자재를 만듦"},{"id":"n2","stage":"s2","title":"② 위탁 생산","short":"주문받은 옷, 신발, 가방을 만듦"},{"id":"n3","stage":"s3","title":"③ 브랜드","short":"자기 상표나 빌린 상표로 기획해 팖"},{"id":"n4","stage":"s4","title":"④ 패션 유통","short":"다른 회사 상표 옷을 모아 팖"}],"links":[{"id":"L1","kind":"goods","from":"n1","to":"n2","head":"① → ②","desc":"①이 만든 천과 부자재가 옷을 만드는 회사로 갑니다."},{"id":"L2","kind":"order","from":"n2","to":"n1","head":"② → ①","desc":"옷을 만드는 회사가 천을 주문합니다."},{"id":"L3","kind":"goods","from":"n2","to":"n3","head":"② → ③","desc":"주문받아 만든 옷, 신발, 가방이 상표를 가진 회사로 갑니다."},{"id":"L4","kind":"order","from":"n3","to":"n2","head":"③ → ②","desc":"상표를 가진 회사가 디자인과 수량, 넘길 날을 정해 주문하고, 정한 값을 냅니다."},{"id":"L5","kind":"goods","from":"n3","to":"n4","head":"③ → ④","desc":"③이 기획한 옷, 신발, 가방이 ④로 갑니다."},{"id":"L6","kind":"order","from":"n4","to":"n3","head":"④ → ③","desc":"④를 거쳐 파는 옷의 주문과 돈이 ③으로 갑니다."},{"id":"L7","kind":"goods","from":"n3","to":"user","head":"③ → 입는 사람(소비자)","desc":"③이 자기 매장이나 온라인몰에서 바로 판 옷이 입는 사람(소비자)에게 갑니다."},{"id":"L8","kind":"order","from":"user","to":"n3","head":"입는 사람(소비자) → ③","desc":"바로 팔 때는 소비자가 낸 돈이 ③으로 갑니다."},{"id":"L9","kind":"goods","from":"n4","to":"user","head":"④ → 입는 사람(소비자)","desc":"④가 들여오거나 모아서 파는 옷, 신발, 가방이 입는 사람(소비자)에게 갑니다."},{"id":"L10","kind":"order","from":"user","to":"n4","head":"입는 사람(소비자) → ④","desc":"④에서 살 때는 소비자가 낸 돈이 ④로 갑니다."}],"user":"입는 사람","direct":"바로 팔기도 함","fig_lines":["왼쪽이 만드는 쪽, 오른쪽이 입는 사람(소비자)입니다.","물건은 왼쪽에서 오른쪽으로 갑니다. 천이 옷이 되고, 옷이 매장을 거쳐 입는 사람(소비자)에게 갑니다.","주문과 돈은 오른쪽에서 왼쪽으로 갑니다. 상표를 가진 회사가 옷을 주문하고, 옷을 만드는 회사가 천을 주문합니다.","③은 자기 매장이나 온라인몰에서 바로 팔기도 하고 ④를 거치기도 합니다.","한 회사가 여러 단계의 일을 함께 하기도 합니다."],"fig_lines_tall":["위쪽이 만드는 쪽, 아래쪽이 입는 사람(소비자)입니다.","물건은 위에서 아래로 갑니다. 천이 옷이 되고, 옷이 매장을 거쳐 입는 사람(소비자)에게 갑니다.","주문과 돈은 아래에서 위로 갑니다. 상표를 가진 회사가 옷을 주문하고, 옷을 만드는 회사가 천을 주문합니다.","③은 자기 매장이나 온라인몰에서 바로 팔기도 하고 ④를 거치기도 합니다.","한 회사가 여러 단계의 일을 함께 하기도 합니다."],"box_note":"제도 1번의 대기업과 중간 규모 기업은 유럽연합 기준이며, 중간 규모 기업은 우리나라의 중견기업과 다릅니다.","line_note":"닿는 단계끼리 잇는 선만 진하게 보입니다. 선의 굵기는 영향의 크기가 아니며, 영향이 옮겨 가는 차례를 뜻하지도 않습니다.","fig_note":"그림은 특정 상표나 제품을 나타내지 않습니다.","trade_note":"일부 회사의 사업보고서에서 확인한 방식이며 계약마다 다릅니다.","margin":{"sales":[["2023","약 21.5조 원"],["2024","약 22.2조 원"],["2025","약 23.2조 원"]],"margin":[["2023","5%"],["2024","3%"],["2025","2%"]],"count":55,"total_note":["55곳의 회사 전체 매출입니다. 패션이 아닌 사업의 매출도 들어 있고, 다른 회사를 사들여 늘어난 매출도 있습니다. 산업 전체의 매출이 아닙니다. 2023년보다 2025년 매출이 늘어난 곳은 55곳 가운데 25곳입니다."],"total_margin_note":["55곳을 줄 세웠을 때 가운데 값이며, 회사마다 값이 다릅니다. 2023년보다 2025년이 낮은 곳은 55곳 가운데 41곳입니다. 까닭은 이 값으로 알 수 없습니다.","자기 상표와 들여온 상표의 매출을 나누어 공시하지 않은 회사는 단계를 정하지 않고 55곳 전체 값에만 넣었습니다."],"apart":"두 표는 따로 읽습니다. 매출은 더한 값이라 매출이 큰 회사의 영향을 많이 받고, 이익률은 가운데 회사의 값이라 그렇지 않습니다.","how":["매출은 물건이나 서비스를 팔아 회사가 자기 몫으로 적은 돈입니다.","영업이익률은 매출에서 본업에 든 비용을 뺀 돈이 매출의 몇 %인지입니다. 비용이 더 크면 0보다 작습니다.","중앙값은 작은 값부터 줄을 세웠을 때 가운데 값입니다. 회사 수가 짝수이면 가운데 두 값의 평균입니다.","단계의 매출과 이익률은 가운데 값인 중앙값만 싣고, 단계끼리 순위를 매기지 않습니다.","그래서 단계의 값은 그 일을 하는 회사 전체의 모습이 아닙니다. 상장사 가운데 기준에 맞는 회사가 어떤 모습인지를 보여 줍니다."],"three":[["'수출'로 적은 매출의 비중","55%","사업보고서에서 매출을 '수출'과 '내수'로 나눠 적은 회사 23곳에서는 '수출'로 적은 매출이 매출 합계의 55%였습니다. 이 '수출'에는 해외 공장이나 해외 법인이 바로 판 매출도 들어 있을 수 있습니다.",20],["해외 고객에게 판 매출의 비중","68%","물건을 산 고객이 있는 나라로 나눈 회사 10곳에서는 해외 매출이 매출 합계의 68%였습니다. 앞의 값과 회사도 정의도 다르므로 두 값의 차이를 계산하지 않습니다.",20],["재고 평가손실을 적은 회사","26곳","사업보고서에서 확인한 것만 세면 2025년에 26곳이 재고 평가손실을 적었습니다. 줄여 적었던 금액을 되돌려 적은 회사도 있습니다. 회사 전체의 재고 기준입니다. 패션과 섬유가 아닌 사업의 재고도 들어 있을 수 있습니다. 평가손실을 적었다는 것만으로 회사가 좋거나 나쁘다고 말할 수 없습니다.",19]],"three_notes":["전체 표본의 값이며 한 단계의 값이 아닙니다. 통관 통계의 수출과 다른 숫자입니다.","해외 매출의 정의를 확인하지 못한 회사와, 해외 매출이 다른 사업에서 나왔을 수 있어 확인하지 못한 회사는 넣지 않았습니다. 해외 매출이 0인 회사도 들어 있습니다.","해외 매출의 비율은 확인한 회사의 해외 매출을 더해 그 회사들의 매출 합으로 나눠 눈길이 계산했습니다."],"stages":{"s1":{"count":7,"page":11,"head":"줄을 세웠을 때 가운데 값이며, 회사마다 값이 다릅니다. 단계끼리 순위를 매긴 것이 아닙니다.","sales":"약 1,080억 원","margin":[["2023","0% 안팎"],["2024","2%"],["2025","0% 안팎"]],"notes":["까닭은 이 값으로 알 수 없습니다. 매출은 10억 원 단위로 반올림했습니다. 회사 전체의 매출과 이익률이라 패션·섬유가 아닌 사업도 들어 있습니다. 중앙값은 눈길이 계산했습니다."],"extra":[],"extra_note":[]},"s2":{"count":12,"page":12,"head":"줄을 세웠을 때 가운데 값이며, 회사마다 값이 다릅니다. 단계끼리 순위를 매긴 것이 아닙니다.","sales":"약 8,160억 원","margin":[["2023","4%"],["2024","5%"],["2025","3%"]],"notes":["까닭은 이 값으로 알 수 없습니다. 매출은 10억 원 단위로 반올림했습니다. 회사 전체의 매출과 이익률이라 패션·섬유가 아닌 사업도 들어 있습니다. 중앙값은 눈길이 계산했습니다."],"extra":[["외주가공비, 외주비 등의 비율","8%","8곳 이상에서 확인한 중앙값입니다.",12]],"extra_note":["비율은 2025년 매출을 100으로 보았을 때 그 비용의 크기입니다. 옷 한 벌의 원가가 아닙니다."]},"s3":{"count":31,"page":13,"head":"줄을 세웠을 때 가운데 값이며, 회사마다 값이 다릅니다. 단계끼리 순위를 매긴 것이 아닙니다.","sales":"약 1,320억 원","margin":[["2023","7%"],["2024","4%"],["2025","2%"]],"notes":["까닭은 이 값으로 알 수 없습니다. 매출은 10억 원 단위로 반올림했습니다. 회사 전체의 매출과 이익률이라 패션·섬유가 아닌 사업도 들어 있습니다. 중앙값은 눈길이 계산했습니다."],"extra":[["판매수수료의 비율","27%","판매수수료는 물건을 팔아 준 곳에 낸 돈입니다. 18곳에서 확인한 중앙값입니다.",13],["광고선전비의 비율","3%","광고선전비는 상표와 물건을 알리는 데 쓴 돈입니다. 24곳에서 확인한 중앙값입니다.",13],["2025년 재고 회전의 중앙값","약 1.1회","10곳의 값입니다. 다른 사업의 재고가 섞이지 않은 회사만 골라 계산한 값이며 단계 전체를 대표하지 않습니다. 사업 방식이 다르므로 어느 회사가 낫다고 읽지 않습니다. 연말에 갖고 있던 재고의 금액으로 계산했습니다. 많고 적음은 좋고 나쁨을 뜻하지 않습니다.",18]],"extra_note":["비율은 2025년 매출을 100으로 보았을 때 그 비용의 크기입니다. 옷 한 벌의 원가가 아닙니다.","지급수수료는 여러 가지 일을 맡기고 낸 수수료이며 판매수수료와 다른 항목입니다.","재고 회전은 그해 매출원가를 그해 말 재고로 나눈 값입니다."]},"s4":{"count":3,"page":14,"hidden":"매출과 이익률은 기준에 맞지 않아 싣지 않았습니다. 하는 일과 돈이 들어오는 방식만 설명합니다."}}},"companies":[{"stage":"s3","name":"BYC","receipt":"20260319001175","fix":""},{"stage":"s3","name":"F&F","receipt":"20260318001512","fix":""},{"stage":"s3","name":"SG세계물산","receipt":"20260320000337","fix":""},{"stage":"s2","name":"TP","receipt":"20260318001472","fix":""},{"stage":"s3","name":"감성코퍼레이션","receipt":"20260318001572","fix":""},{"stage":"s1","name":"경방","receipt":"20260318000486","fix":""},{"stage":"s3","name":"그리티","receipt":"20260319000906","fix":""},{"stage":"s3","name":"나인앤컴퍼니","receipt":"20260323001324","fix":""},{"stage":"s2","name":"노브랜드","receipt":"20260323001509","fix":""},{"stage":"s3","name":"뉴키즈온","receipt":"20260319000611","fix":""},{"stage":"s1","name":"대한방직","receipt":"20260319001239","fix":""},{"stage":"s1","name":"대한화섬","receipt":"20260318001465","fix":""},{"stage":"s3","name":"대현","receipt":"20260319001075","fix":""},{"stage":"s3","name":"더네이쳐홀딩스","receipt":"20260317000817","fix":""},{"stage":"s2","name":"동인기연","receipt":"20260319001347","fix":""},{"stage":"","name":"메타랩스","receipt":"20260319000871","fix":""},{"stage":"s3","name":"블랙야크아이앤씨","receipt":"20260324000048","fix":""},{"stage":"s3","name":"비비안","receipt":"20260323001209","fix":""},{"stage":"","name":"신세계인터내셔날","receipt":"20260316001380","fix":""},{"stage":"s3","name":"신영와코루","receipt":"20260312001122","fix":""},{"stage":"s2","name":"신원","receipt":"20260814002718","fix":"정"},{"stage":"s2","name":"씨싸이트","receipt":"20260318000471","fix":""},{"stage":"s3","name":"아가방컴퍼니","receipt":"20260814000097","fix":"정"},{"stage":"s1","name":"아즈텍WB","receipt":"20260323001517","fix":""},{"stage":"s3","name":"에스제이그룹","receipt":"20260318000906","fix":""},{"stage":"s3","name":"에스티오","receipt":"20260319000928","fix":""},{"stage":"s3","name":"에이유브랜즈","receipt":"20260323001409","fix":""},{"stage":"s2","name":"영원무역","receipt":"20260319001279","fix":""},{"stage":"s2","name":"온타이드","receipt":"20260319001171","fix":""},{"stage":"s1","name":"우성머티리얼스","receipt":"20260318000501","fix":""},{"stage":"s2","name":"윌비스","receipt":"20260702000587","fix":"정"},{"stage":"s3","name":"윙스풋","receipt":"20260318001575","fix":""},{"stage":"s3","name":"인디에프","receipt":"20260319000445","fix":""},{"stage":"s1","name":"일신방직","receipt":"20260318001204","fix":""},{"stage":"s1","name":"전방","receipt":"20260319000974","fix":""},{"stage":"s2","name":"제이에스코퍼레이션","receipt":"20260318001652","fix":""},{"stage":"s3","name":"젝시믹스","receipt":"20260331004947","fix":"정"},{"stage":"s3","name":"좋은사람들","receipt":"20260320000913","fix":""},{"stage":"s3","name":"지엔코","receipt":"20260319000772","fix":"정"},{"stage":"s3","name":"진도","receipt":"20260323000280","fix":""},{"stage":"s3","name":"코데즈컴바인","receipt":"20260318001354","fix":""},{"stage":"s3","name":"크리스에프앤씨","receipt":"20260331003421","fix":"정"},{"stage":"s4","name":"토박스코리아","receipt":"20260323000608","fix":""},{"stage":"s3","name":"티비에이치글로벌","receipt":"20260323000437","fix":""},{"stage":"s3","name":"패션플랫폼","receipt":"20260320000970","fix":""},{"stage":"s4","name":"포니링크","receipt":"20260318000966","fix":""},{"stage":"","name":"폰드그룹","receipt":"20260325000974","fix":"정"},{"stage":"s4","name":"폴라리스AI","receipt":"20260316001624","fix":""},{"stage":"s3","name":"피스피스스튜디오","receipt":"20260331001663","fix":""},{"stage":"s3","name":"한섬","receipt":"20260313001074","fix":""},{"stage":"s2","name":"한세실업","receipt":"20260318001459","fix":""},{"stage":"s3","name":"한세엠케이","receipt":"20260318001269","fix":""},{"stage":"s3","name":"형지I&C","receipt":"20260319000879","fix":""},{"stage":"s3","name":"형지글로벌","receipt":"20260323001332","fix":""},{"stage":"s2","name":"호전실업","receipt":"20260330001610","fix":"정"},{"stage":"s2","name":"화승엔터프라이즈","receipt":"20260312000443","fix":""}],"list_note":"공시에서 가장 큰 사업에 따라 한 단계에만 넣었습니다. 다른 일도 함께 하는 회사가 있습니다.","list_note2":"회사 이름은 산업 구조를 설명하는 예시로 적었고, 추천이나 평가가 아닙니다.","no_stage":"자기 상표와 들여온 상표의 매출을 나누어 공시하지 않은 회사는 단계를 정하지 않고 55곳 전체 값에만 넣었습니다.","no_value":"회사 목록은 56곳이고, 값을 계산한 곳은 55곳입니다. 2023년 말에 새로 생긴 회사는 값의 계산에서 뺐습니다.","stats":{"head":"2024년 천은 수출이, 섬유제품은 수입이 더 많았다","items":{"title":"섬유 품목 네 가지의 수출과 수입 (억 달러, 2024년)","bars":[["섬유원료","10.5","1.9"],["실(섬유사)","10.1","17.7"],["천(섬유직물)","50.9","20.6"],["섬유제품","33.2","152.5"]],"sources":["trade_year"],"page":4,"subs":["실을 만들기 전의 재료","면사 등","화학섬유로 짠 직물, 뜬 천인 편직물 등","옷과 함께 양탄자, 어망, 로프 등"],"note":"통관 통계, 2024년, 한국 세관을 지난 물건. 옛 품목 기준(정부가 수출입 품목을 나누는 번호인 MTI의 옛 4류). 섬유원료는 눈길이 전체에서 다른 세 품목을 뺀 값입니다. 목화와 양털 같은 천연섬유 원료는 들어 있지 않습니다. 막대 여덟 개는 같은 눈금으로 그렸고, 눈금은 0에서 시작합니다. 섬유제품에는 옷과 함께 양탄자, 어망, 로프도 들어 있습니다. 이 가운데 옷이 얼마인지는 확인하지 못했습니다. 한국에서 통관해 내보낸 금액입니다. 해외 공장에서 다른 나라로 바로 보낸 옷은 들어 있지 않을 수 있습니다."},"series":{"title":"섬유 전체의 수출과 수입, 고른 해 여덟 개 (억 달러)","bars":[["1980년","51.0","4.5"],["1990년","147.7","23.2"],["2000년","187.8","47.9"],["2010년","139.8","97.4"],["2015년","144.9","142.9"],["2016년","138.1","144.9"],["2020년","112.4","162.0"],["2024년","104.6","192.6"]],"sources":["trade_long"],"page":5,"subs":["","","","","","","",""],"note":"섬유원료, 실, 천, 섬유제품을 모두 더한 값입니다. 해와 해 사이의 간격은 같지 않습니다. 1980년부터 2015년까지는 수출이, 2016년부터 2024년까지는 수입이 더 많았습니다. 수출이 줄고 수입이 늘어난 까닭은 이 통계로 알 수 없습니다. 옛 품목 기준입니다. 2026년 6월에 품목 기준이 바뀌었으므로 새 기준의 값과 이어 그리지 않습니다."},"lead":"품목마다 달랐습니다. 섬유원료와 천은 수출이, 실과 섬유제품은 수입이 더 많았습니다. 섬유제품에는 옷과 함께 양탄자, 어망, 로프도 들어 있습니다.","rows":[{"name":"섬유 전체의 수출과 수입","value":"수출 104.6억 달러 / 수입 192.6억 달러","org":"산업통상부","period":"2024년, 2026년 1월 1일 발표","note":"네 품목을 더한 값입니다. 반올림한 값을 더하면 0.1억 달러 다를 수 있습니다. 한국에서 통관해 내보낸 금액입니다. 해외 공장에서 다른 나라로 바로 보낸 옷은 들어 있지 않을 수 있습니다.","page":4,"sources":["trade_year"]},{"name":"2025년 섬유 수출","value":"약 96.8억 달러(잠정)","org":"산업통상부","period":"2025년, 2026년 1월 1일 발표","note":"2024년보다 7.5% 줄었습니다. 잠정값은 나중에 고쳐질 수 있는 값입니다. 2025년 수입의 한 해 값은 확인하지 못했습니다.","page":5,"sources":["trade_year"]},{"name":"온라인쇼핑 거래액, 상품군별","value":"의복: 2024년 22.0조 원, 2025년 22.3조 원(잠정) / 신발: 2024년 3.8조 원, 2025년 3.6조 원(잠정) / 가방: 2024년 2.7조 원, 2025년 2.4조 원(잠정) / 패션용품·액세서리: 2024년 4.0조 원, 2025년 4.3조 원(잠정)","org":"국가데이터처","period":"2024·2025년, 2026년 2월 2일 발표","note":"온라인몰에서 팔린 물건값이며 온라인몰 회사의 매출이 아닙니다. 2025년은 2026년 2월에 처음 발표한 잠정값이며 그 뒤에 고쳐졌습니다. 여기에는 처음 발표한 값을 실었습니다. 네 상품군을 더하지 않습니다.","page":21,"sources":["online"]},{"name":"의류·패션 상품을 외국 온라인몰에서 직접 산 금액","value":"2023년 3.2조 원 / 2024년 3.6조 원 / 2025년 3.7조 원(잠정)","org":"국가데이터처","period":"2023~2025년, 2026년 2월 2일 발표","note":"신발, 가방, 모자, 시계, 액세서리도 들어 있습니다. 2025년은 2026년 2월에 처음 발표한 잠정값이며 그 뒤에 고쳐졌습니다.","page":21,"sources":["online"]},{"name":"의류·신발 물가가 전년보다 오른 비율","value":"2021년 0.6% / 2022년 3.1% / 2023년 6.7% / 2024년 3.3% / 2025년 2.0%","org":"국가데이터처","period":"2021~2025년, 2025년 12월 31일 발표","note":"2020년 물가를 100으로 놓은 지수에서 계산한 값입니다. 옷값이 얼마인지가 아니라 한 해 동안 오른 비율입니다. 위의 거래액과는 재는 것이 달라 이어 읽지 않습니다.","page":21,"sources":["price"]},{"name":"한국의 섬유·의복 제조 사업체와 일하는 사람","value":"사업체 53,537개 / 일하는 사람 240,091명","org":"산업통상부","period":"2023년 말, 전국사업체조사","note":"한 사람 이상 일하는 사업체를 모두 센 업종 통계이며 가죽과 신발은 들어 있지 않습니다. 상장사의 수와 견주지 않습니다.","page":16,"sources":["worker"]}]},"reading_notes":[{"title":"수출이라는 말은 두 가지입니다","text":"산업통상부의 통관 통계는 한국 세관을 지난 물건의 금액입니다. 사업보고서의 '수출'은 회사가 그렇게 적은 매출입니다. 이 '수출'에는 해외 공장이나 해외 법인이 바로 판 매출도 들어 있을 수 있습니다. 세는 대상이 달라 나누거나 빼서 견줄 수 없습니다.","where":"해외 매출에 해외 공장이나 해외 법인이 바로 판 매출이 들어 있나요? (8쪽, 20쪽)"},{"title":"섬유제품은 옷만이 아닙니다","text":"통관 통계의 '섬유제품'에는 옷과 함께 양탄자, 어망, 로프도 들어 있고 신발은 없습니다. 해외 직접 구매 통계의 '의류·패션 상품'에는 신발과 가방도 들어 있습니다.","where":"옷만 센 값인가요, 신발이나 양탄자도 들어 있나요? (6쪽, 27쪽)"},{"title":"사 와서 팔 때와 맡아서 팔아 줄 때","text":"사 와서 팔면 소비자가 낸 돈 전부를 매출로 적고, 맡아서 팔아 주면 수수료만 적습니다. 같은 옷을 같은 값에 팔아도 매출은 다르게 적힙니다. 두 회사의 매출만 보고는 어느 쪽이 옷을 더 많이 팔았는지 알 수 없습니다.","where":"재무제표 주석의 '수익 인식' (17쪽)"},{"title":"거래액은 온라인몰 회사의 매출이 아닙니다","text":"거래액은 온라인몰에서 팔린 물건값입니다. 온라인몰 회사의 매출과 다르고, 이 자료의 패션 유통 단계의 매출도 아닙니다. 온라인몰이 수수료만 매출로 적으면 거래액이 매출보다 큽니다.","where":"온라인에서 팔린 물건인가, 회사가 판 물건인가? (21쪽, 27쪽)"},{"title":"돈을 받는 때","text":"주문받아 만드는 회사는 옷을 넘긴 뒤에 돈을 받습니다. 자기 상표로 파는 회사가 백화점 등에 맡겨서 판 옷은 팔린 뒤에 돈이 들어옵니다. 재고에 담긴 것도 두 회사가 다를 수 있습니다.","where":"매출 및 수주상황의 판매방법 및 조건 (15쪽, 20쪽)"},{"title":"재고 평가손실","text":"평가손실을 적을 때 새로 돈이 나가는 것은 아닙니다. 장부에 적힌 재고의 금액을 낮춘 것입니다. 회사마다 값을 줄여 적는 기준이 다를 수 있습니다. 평가손실을 적었다는 것만으로 옷이 얼마나 남았는지 알 수 없습니다.","where":"재무제표 주석의 '재고자산' (18쪽, 19쪽)"}],"notices":["산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사나 상표를 추천하거나 평가하지 않습니다.","투자 조언이 아닙니다. 이 자료는 공개된 자료로 패션과 섬유 산업의 구조를 설명하는 공부용 자료입니다. 특정 금융투자상품을 사거나 팔라고 권하지 않으며 투자 판단에 관한 조언을 하지 않습니다. 회사 이름은 산업 구조를 설명하는 예시로 가나다순으로 적었고, 추천이나 평가가 아닙니다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있으며 원금 손실이 생길 수 있습니다.","수치는 적힌 기준일과 출처의 값이며 나중에 달라질 수 있습니다. 기관마다 섬유에 넣는 품목과 조사 방법이 달라 서로 더하거나 이어 붙이지 않았습니다. 수출과 회사의 해외 매출은 뜻이 다릅니다. 공시 수치는 공시를 제출한 회사가 작성했고, 중앙값과 비율 같은 계산값은 눈길이 계산했습니다. 재고가 많거나 적다는 것만으로 회사가 좋거나 나쁘다고 말할 수 없습니다. 정부와 공공기관 자료는 자료마다 정해진 이용 조건에 따라 썼으며, 출처와 조건은 출처 표에 적었습니다. 외국어 자료는 눈길이 요약하고 번역했습니다. 표와 그림은 눈길이 새로 만들었습니다. 정부 기관과 회사는 이 자료의 작성이나 검토에 참여하지 않았습니다.","상표의 이름과 로고, 제품 사진을 싣지 않았습니다. 회사 이름에 상표가 들어 있으면 회사 이름으로만 적었습니다. 그림은 특정 상표나 제품을 나타내지 않습니다.","소재와 환경에 관한 내용은 법과 공식 자료에 나온 것만 적었으며 특정 소재나 제품이 더 낫다고 권하지 않습니다. 위조품은 제도로만 다루고, 어느 회사가 해당하는지 다루지 않습니다.","이 자료는 무료이고 광고와 후원을 받지 않습니다.","사실 정정 문의: 홈페이지 Contact의 연구실 전자우편으로 알려 주세요."],"limits":["천은 수출이, 섬유제품은 수입이 더 많은 까닭은 이 통계로 알 수 없습니다.","산업통상부 자료 하나로 확인한 값입니다. 품목별로 확인한 해는 2024년뿐입니다.","물건을 만드는 차례와 수출입의 많고 적음을 이어서 읽지 않습니다.","표본에 넣은 회사는 유가증권시장이나 코스닥시장에 상장하고 12월에 결산(한 해 장부를 마감하는 일)을 하는 회사로, 2025년 사업보고서를 낸 곳입니다. 2025년 매출이 100억 원 이상이고, 패션과 섬유에서 나온 매출이 절반을 넘는 곳입니다.","회사마다 2025년 매출에서 가장 큰 일의 단계 한 곳에만 넣었습니다. 자기 상표와 들여온 상표의 매출을 나누어 공시하지 않은 회사는 단계를 정하지 않고 55곳 전체 값에만 넣었습니다.","회사 목록은 56곳이고, 값을 계산한 곳은 55곳입니다. 2023년 말에 새로 생긴 회사는 값의 계산에서 뺐습니다.","다른 표본 회사와 매출이 겹치는 모회사와 자회사(지배하는 회사와 지배받는 회사)는 한쪽만 넣었습니다.","큰 회사 몇 곳은 사업이 섞여 패션과 섬유의 몫을 확인하지 못해 표본에 넣지 않았습니다.","결산하는 달이 12월이 아닌 회사와 상장하지 않은 회사는 표본에 없습니다.","백화점, 대형마트, 여러 물건을 함께 파는 온라인몰은 표본에 없습니다.","산업용 실과 타이어에 넣는 천처럼 옷감이 아닌 용도의 매출은 패션과 섬유의 몫으로 세지 않았습니다."],"sources":[{"id":"dart","name":"금융감독원 Open DART","url":"","used":"표본 회사 56곳의 사업보고서. 공시를 제출한 회사가 작성한 값","published":"조회 2026년 12월 28일","type":"공시"},{"id":"trade_year","name":"산업통상부 「2025년 연간 및 12월 수출입 동향」","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737804","used":"2024년 품목별 수출과 수입, 2025년 수출. 옛 MTI 4류","published":"발표 2026년 1월 1일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"trade_long","name":"산업통상부 「섬유산업 수출입 현황」(2024년 12월 31일 기준 파일)","url":"https://www.data.go.kr/data/15051124/fileData.do","used":"1980~2024년 섬유 전체의 수출과 수입. 한국무역협회 원자료, 옛 MTI 4류, 천연섬유 원료 제외","published":"조회 2026년 12월 28일","type":"이용허락범위 제한 없음"},{"id":"worker","name":"산업통상부 「섬유산업 종사자 현황」(2023년 12월 31일 기준 파일)","url":"https://www.data.go.kr/data/15051122/fileData.do","used":"사업체와 일하는 사람. 전국사업체조사 원자료","published":"조회 2026년 12월 28일","type":"이용허락범위 제한 없음"},{"id":"online","name":"국가데이터처 「2025년 12월 온라인쇼핑동향 및 4/4분기 온라인 해외 직접 판매 및 구매 동향」","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156742557","used":"온라인쇼핑 거래액, 해외 직접 구매","published":"발표 2026년 2월 2일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"price","name":"국가데이터처 「2025년 12월 및 연간 소비자물가동향」","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737587","used":"의류·신발 물가","published":"발표 2025년 12월 31일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"e1","name":"European Commission, New EU rules to stop the destruction of unsold clothes and shoes","url":"https://environment.ec.europa.eu/news/new-eu-rules-stop-destruction-unsold-clothes-and-shoes-2026-02-09_en","used":"제도 1번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"CC BY 4.0"},{"id":"e2","name":"European Commission, Ban on destruction of unsold clothes and shoes enters into application","url":"https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en","used":"제도 1번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"CC BY 4.0"},{"id":"e3","name":"EUR-Lex, Regulation (EU) 2024/1781","url":"https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng","used":"제도 1번. 폐기 금지의 근거","published":"조회 2026년 12월 28일","type":"번호와 요약만 씀"},{"id":"e4","name":"BOE, Reglamento Delegado (UE) 2026/296(스페인 관보)","url":"https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-80591","used":"제도 1번. 폐기 금지의 근거","published":"조회 2026년 12월 28일","type":"번호와 요약만 씀"},{"id":"e5","name":"European Parliament, 유럽의회 문서 요약","url":"https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1845495","used":"제도 2번. 회수 책임 지침","published":"조회 2026년 12월 28일","type":"번호와 요약만 씀"},{"id":"e6","name":"European Commission, Waste Framework Directive","url":"https://environment.ec.europa.eu/topics/waste-and-recycling/waste-framework-directive_en","used":"제도 2번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"CC BY 4.0"},{"id":"e7","name":"European Commission, Textile apparel(Digital product passport)","url":"https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/textile-apparel_en","used":"제도 3번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"CC BY 4.0"},{"id":"e8","name":"European Commission, Commission seeks input to build more circular textile sector","url":"https://environment.ec.europa.eu/news/commission-seeks-input-build-more-circular-textile-sector-2026-12-15_en","used":"제도 3번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"CC BY 4.0"},{"id":"e9","name":"European Commission, Ecodesign requirements for sustainable and circular apparel textiles(Have your say)","url":"https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16116-Ecodesign-requirements-for-sustainable-and-circular-apparel-textiles_en","used":"제도 3번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"CC BY 4.0"},{"id":"e10","name":"European Commission, EUR 3 customs duty on low-value parcels","url":"https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en","used":"제도 4번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"CC BY 4.0"},{"id":"u1","name":"U.S. Government Publishing Office, Federal Register 2026-15181","url":"https://www.govinfo.gov/content/pkg/FR-2026-07-28/html/2026-15181.htm","used":"제도 5번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"미국 정부 저작물"},{"id":"u2","name":"U.S. Government Publishing Office, Federal Register 2026-24555","url":"https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24555.htm","used":"제도 6번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"미국 정부 저작물"},{"id":"u3","name":"U.S. Government Publishing Office, Federal Register 2026-12670","url":"https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm","used":"제도 7번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"미국 정부 저작물"},{"id":"u4","name":"U.S. Government Publishing Office, Federal Register 2026-12669","url":"https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12669.htm","used":"제도 7번. 눈길이 요약·번역","published":"조회 2026년 12월 28일","type":"미국 정부 저작물"},{"id":"u5","name":"U.S. Customs and Border Protection, CBP E-Commerce","url":"https://www.cbp.gov/trade/basic-import-export/e-commerce","used":"제도 7번. 우편물의 새 신고 절차","published":"조회 2026년 12월 28일","type":"미국 세관(출처 표시)"},{"id":"u6","name":"U.S. Customs and Border Protection, Section 301 Forced Labor HTS List(2026년 7월 23일판)","url":"https://content.govdelivery.com/attachments/USDHSCBP/2026/07/23/file_attachments/3723786/Forced%20Labor%20HTS%20LIST.pdf","used":"제도 5번. 빠지는 품목의 목록. 눈길이 요약","published":"조회 2026년 12월 29일","type":"미국 세관(출처 표시)"},{"id":"u7","name":"U.S. Government Publishing Office, Federal Register 2026-24555 부속서(PDF)","url":"https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24555.pdf","used":"제도 6번. 빠지는 품목의 목록, 78880~78881쪽. 눈길이 요약·번역","published":"조회 2026년 12월 29일","type":"미국 정부 저작물"},{"id":"k1","name":"관세법 시행규칙","url":"https://www.law.go.kr/법령/관세법시행규칙","used":"제도 8번. 소액 면세의 기준","published":"조회 2026년 12월 28일","type":"법령"},{"id":"k2","name":"전기용품 및 생활용품 안전관리법","url":"https://www.law.go.kr/법령/전기용품및생활용품안전관리법","used":"제도 9번. 표시 의무","published":"조회 2026년 12월 28일","type":"법령"},{"id":"k3","name":"안전기준준수대상생활용품의 안전기준, 부속서 1 가정용 섬유제품(국가기술표준원고시 제2026-55호)","url":"https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000276248","used":"제도 9번. 표시할 내용","published":"조회 2026년 12월 28일","type":"법령"},{"id":"k4","name":"기후에너지환경부 「무채굴·순환으로 새로운 녹색문명 설계, 대한민국 순환경제 10년 대계 가동」","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792994","used":"제도 10, 11번. 순환경제 기본계획","published":"발표 2026년 12월 9일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"k5","name":"자원의 절약과 재활용촉진에 관한 법률 시행령","url":"https://www.law.go.kr/법령/자원의절약과재활용촉진에관한법률시행령","used":"제도 11번. 옷 포장재의 의무","published":"조회 2026년 12월 28일","type":"법령"},{"id":"k6","name":"기후에너지환경부 「버려지던 의류와 타이어, 유용자원 원료로 다시 돌아온다」","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769290","used":"제도 12번. 재활용 기술 개발","published":"발표 2026년 7월 2일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"k7","name":"기후에너지환경부 「경찰제복 순환이용 시범사업 추진」","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156780872","used":"제도 12번. 업무협약","published":"발표 2026년 9월 9일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"k8","name":"산업통상부 「K-섬유패션 글로벌 시장 진출 확대 위해 230억원 지원한다」","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156742754","used":"제도 13번. 2026년 지원 사업","published":"발표 2026년 2월 3일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"k9","name":"산업통상부 「국내 섬유패션산업 글로벌 점유율 높인다」","url":"https://www.korea.kr/news/policyNewsView.do?newsId=148932599","used":"제도 13번. 지원 사업의 배경","published":"발표 2024년 8월 13일, 조회 2026년 12월 28일","type":"공공누리 제1유형"},{"id":"k10","name":"관세법","url":"https://www.law.go.kr/법령/관세법","used":"제도 14번. 제235조","published":"조회 2026년 12월 28일","type":"법령"},{"id":"k11","name":"관세법 시행령","url":"https://www.law.go.kr/법령/관세법시행령","used":"제도 14번. 제243조","published":"조회 2026년 12월 30일","type":"법령"},{"id":"k12","name":"관세청 「지식재산권 침해물품 적발건수」(2022년 12월 31일 기준 파일)","url":"https://www.data.go.kr/data/15126889/fileData.do","used":"제도 14번. 적발한 건수를 공개한다는 근거. 건수는 싣지 않음","published":"조회 2026년 12월 30일","type":"이용허락범위 제한 없음"}]};
+const RUL = {"as_of":"2026-12-28","report_as_of":"2026-12-28","count_note":"제도 14개 가운데 모든 부분이 시행 중인 것은 7개입니다(4번, 5번, 8번, 9번, 12번, 13번, 14번).","touch_note":"'닿는 단계'는 그 제도나 조건이 관계되는 단계라는 뜻입니다. 단계를 나눈 것은 눈길의 정리이며, 적지 않은 단계에 닿지 않는다는 뜻이 아닙니다.","confirm_note":"'현행 규정에서 확인'은 2026년 12월 28일에 현행 규정을 열어 보았다는 뜻입니다. 의무가 시작된 날은 적지 않았습니다.","open_notes":["날짜는 바뀔 수 있으며 2026년 12월 28일에 확인한 것입니다. 외국 문서는 눈길이 요약하고 번역했습니다."],"plan":[{"date":"2027-01-05","label":"2027년 1월 5일","country":"미국","event":"한국산에 대한 두 번째 추가 관세 제안의 의견 마감","state":"제안·검토","rules":[6],"past":false},{"date":"2027-01-20","label":"2027년 1월 20일","country":"미국","event":"우편물의 새 신고 절차를 모두 지켜야 하는 날. 세관이 한 번 미뤘음","state":"시행 예정","rules":[7],"past":false},{"date":"2027-01-25","label":"2027년 1월 25일","country":"미국","event":"한국산에 대한 두 번째 추가 관세 제안의 공청회","state":"제안·검토","rules":[6],"past":false},{"date":"2027-02","label":"2027년 2월","country":"유럽연합","event":"버린 물건을 알리는 공통 양식 적용","state":"시행 예정","rules":[1],"past":false},{"date":"2027-03-09","label":"2027년 3월 9일","country":"유럽연합","event":"옷의 설계 기준 의견 수렴 끝","state":"제안·검토","rules":[3],"past":false},{"date":"2027-06-17","label":"2027년 6월 17일","country":"유럽연합","event":"섬유 회수 책임을 나라별 법에 옮기는 기한","state":"시행 예정","rules":[2],"past":false},{"date":"2027-07-01","label":"2027년 7월 1일","country":"미국","event":"소액 면세를 법으로 없앰","state":"시행 예정","rules":[7],"past":false},{"date":"2027","label":"2027년 안","country":"유럽연합","event":"옷의 설계 기준 채택 계획. 바뀔 수 있음","state":"제안·검토","rules":[3],"past":false},{"date":"2028-04-17","label":"2028년 4월 17일","country":"유럽연합","event":"나라별 회수 제도를 만드는 기한","state":"시행 예정","rules":[2],"past":false},{"date":"2030-07-19","label":"2030년 7월 19일","country":"유럽연합","event":"폐기 금지를 중간 규모 기업까지 넓힘","state":"시행 예정","rules":[1],"past":false}],"rules":[{"id":"rule-1","num":1,"area":"유럽연합","outside":true,"name":"안 팔린 옷과 신발의 폐기 금지","box":"안 팔린 옷의 폐기 금지","pages":[23,24],"law":"Regulation (EU) 2024/1781, (EU) 2026/296","paras":["유럽연합은 2026년 7월 19일부터 대기업(유럽연합 기준)이 팔리지 않은 옷, 옷에 곁들이는 소품, 신발을 버려서 없애는 것을 금지합니다. 중간 규모 기업(유럽연합 기준. 우리나라의 중견기업과 다름)은 2030년 7월 19일부터입니다. 작은 기업은 대상이 아닙니다. 안전하지 않거나 손상된 물건처럼 정해진 경우에는 예외가 있고, 회사는 그 근거를 남겨야 합니다.","정해진 예외가 아니면 버릴 수 없으므로 다시 팔거나 기부하거나 재활용하는 방법을 찾아야 합니다."],"note":"한국 회사 몇 곳이 대상인지는 알 수 없습니다.","parts":[{"short":"대기업","name":"대기업(유럽연합 기준)","status":"시행 중","when":"2026년 7월 19일부터"},{"short":"중간 규모 기업","name":"중간 규모 기업(유럽연합 기준. 우리나라의 중견기업과 다름)","status":"시행 예정","when":"2030년 7월 19일"}],"touch":[{"stage":"s3","paras":[0,1]},{"stage":"s4","paras":[0,1]}],"sources":["e1","e2","e3","e4"]},{"id":"rule-2","num":2,"area":"유럽연합","outside":true,"name":"섬유 제품의 회수와 재활용 책임","box":"섬유 제품 회수 책임","pages":[23,24],"law":"","paras":["유럽연합 회원국은 옷, 신발, 모자, 담요, 침구, 커튼 같은 제품을 시장에 처음 내놓은 회사가 모으고 분류하고 재활용하는 비용을 내게 하는 제도를 2028년 4월 17일까지 만들어야 합니다. 지침(회원국이 자기 나라 법으로 옮겨야 하는 규칙)을 옮기는 기한은 2027년 6월 17일입니다. 아주 작은 기업은 1년을 더 받습니다.","유럽연합에 옷을 들여와 처음 파는 회사도 대상이 될 수 있습니다. 시작하는 날과 요금은 나라마다 다릅니다."],"note":"","parts":[{"short":"나라별 법 반영","name":"나라별 법 반영","status":"시행 예정","when":"2027년 6월 17일"},{"short":"나라별 제도 마련","name":"나라별 제도 마련","status":"시행 예정","when":"2028년 4월 17일"}],"touch":[{"stage":"s3","paras":[0,1]},{"stage":"s4","paras":[0,1]}],"sources":["e5","e6"]},{"id":"rule-3","num":3,"area":"유럽연합","outside":true,"name":"옷의 설계 기준","box":"옷의 설계 기준","pages":[23,24],"law":"","paras":["유럽연합은 옷을 오래 쓰고 다시 쓰기 쉽게 만들도록 하는 세부 기준을 준비하고 있습니다. 2026년 12월 15일부터 2027년 3월 9일까지 의견을 받습니다. 집행위원회(유럽연합의 행정부)는 2027년에 채택할 계획이라고 밝혔습니다. 정확한 때는 집행위원회 웹페이지마다 다르게 적혀 있고, 일정은 바뀔 수 있습니다. 내용은 아직 정해지지 않았습니다."],"note":"","parts":[{"short":"","name":"","status":"제안·검토","when":"2027년에 채택할 계획, 바뀔 수 있음"}],"touch":[{"stage":"s1","paras":[0]},{"stage":"s3","paras":[0]}],"sources":["e7","e8","e9"]},{"id":"rule-4","num":4,"area":"유럽연합","outside":true,"name":"작은 소포의 관세 3유로","box":"작은 소포 관세 3유로","pages":[23,25],"law":"","paras":["유럽연합은 2026년 7월 1일부터 유럽연합 밖에서 들어오는 150유로 이하 물건이 든 소포에 관세 3유로를 매깁니다. 물건 수가 아니라 품목 종류마다 매깁니다. 같은 종류의 티셔츠 다섯 장이면 3유로입니다. 한동안만 쓰는 조치라고 합니다.","유럽연합 소비자에게 작은 소포로 옷을 직접 보내는 판매에 닿습니다. 자기 온라인몰에서 보내는 옷도 같습니다."],"note":"","parts":[{"short":"","name":"","status":"시행 중","when":"2026년 7월 1일부터"}],"touch":[{"stage":"s3","paras":[0,1]},{"stage":"s4","paras":[0,1]}],"sources":["e10"]},{"id":"rule-5","num":5,"area":"미국","outside":true,"name":"여러 나라 물건에 대한 추가 관세","box":"여러 나라에 추가 관세","pages":[23,25],"law":"연방관보 2026-15181","paras":["미국은 2026년 7월 24일부터 여러 나라에서 오는 물건에 추가 관세를 매깁니다. 한국산은 기본 관세와 합쳐 12.5%가 되도록 정했고, 기본 관세가 이미 12.5% 이상이면 더 매기지 않습니다. 나라의 수입 제도를 이유로 든 조치이며, 어느 회사가 잘못했다는 뜻이 아닙니다(연방관보 2026-15181).","세율은 회사의 나라가 아니라 물건을 만든 나라에 따라 정해집니다. 한국 회사가 다른 나라에서 만든 옷에는 그 나라의 세율이 적용됩니다.","방글라데시, 캄보디아, 인도네시아, 말레이시아에서 만든 정해진 옷은 앞으로 생길 할당 제도(정한 양까지만 혜택을 주는 제도)에서 정한 양까지 추가 관세를 내지 않을 수 있습니다. 그 전까지는 10%가 붙습니다. 할당 제도가 시작하는 날과 품목, 양은 정해지지 않았습니다."],"note":"한국산이 제도 5번과 6번의 추가 관세에서 빠지는 품목의 목록에는 섬유와 의류 가운데 입던 옷만 있고 새 옷과 천은 없습니다(2026년 12월 29일 확인). 빠지는 품목은 나라마다 다릅니다. 관세를 누가 내는지는 계약에 따릅니다.","parts":[{"short":"","name":"","status":"시행 중","when":"2026년 7월 24일부터"}],"touch":[{"stage":"s1","paras":[0,1]},{"stage":"s2","paras":[0,1,2]},{"stage":"s3","paras":[0,1,2]}],"sources":["u1","u6"]},{"id":"rule-6","num":6,"area":"미국","outside":true,"name":"한국산에 대한 두 번째 추가 관세","box":"한국산에 두 번째 관세","pages":[23,25],"law":"연방관보 2026-24555","paras":["미국은 2026년 12월 3일에 한국의 모든 물건에 추가 관세를 더 매기는 안을 내놓았습니다. 세율은 기본 관세와 이미 매긴 추가 관세를 합쳐 최고 15%가 되게 하는 안입니다. 두 나라의 협의가 만족스럽지 않으면 최고 25%까지 매기는 방법도 검토한다고 적었습니다. 빠지는 품목이 있습니다. 아직 정해지지 않았습니다(연방관보 2026-24555)."],"note":"한국산이 제도 5번과 6번의 추가 관세에서 빠지는 품목의 목록에는 섬유와 의류 가운데 입던 옷만 있고 새 옷과 천은 없습니다(2026년 12월 29일 확인). 빠지는 품목은 나라마다 다릅니다. 관세를 누가 내는지는 계약에 따릅니다. 다른 나라에서 만든 옷은 이 제안의 대상이 아니지만, 그 나라에 대한 제안이 따로 있을 수 있습니다.","parts":[{"short":"","name":"","status":"제안·검토","when":"2026년 12월 3일 제안"}],"touch":[{"stage":"s1","paras":[0]},{"stage":"s2","paras":[0]},{"stage":"s3","paras":[0]}],"sources":["u2","u7"]},{"id":"rule-7","num":7,"area":"미국","outside":true,"name":"800달러 이하 소포의 면세 중단","box":"소액 소포 면세 중단","pages":[23,25],"law":"연방관보 2026-12670, 2026-12669","paras":["미국은 800달러 이하 물건에 관세를 매기지 않던 제도를 멈췄습니다. 2025년에 대통령 행정명령으로 멈췄고, 2026년 6월 24일부터는 세관 규칙에 넣어 기한 없이 멈췄습니다. 우편과 그 밖의 운송이 모두 해당합니다. 2027년 7월 1일에는 법에 따라 이 제도가 없어집니다.","자기 온라인몰에서 미국 소비자에게 직접 보내는 옷과, 여러 상표의 옷을 모아 직접 보내는 판매도 관세 대상입니다. 선물과 개인 물품의 예외는 따로 있습니다."],"note":"","parts":[{"short":"면세 중단","name":"면세 중단","status":"시행 중","when":"2025년 행정명령, 2026년 6월 24일 세관 규칙"},{"short":"법으로 폐지","name":"법으로 폐지","status":"시행 예정","when":"2027년 7월 1일"}],"touch":[{"stage":"s3","paras":[0,1]},{"stage":"s4","paras":[0,1]}],"sources":["u3","u4","u5"]},{"id":"rule-8","num":8,"area":"한국","outside":false,"name":"해외 직구 150달러 이하 관세 면제","box":"해외 직구 관세 면제","pages":[21,23],"law":"관세법 시행규칙 제45조","paras":["우리나라에서는 자기가 쓰려고 외국에서 산 물건의 값이 150달러 이하이면 관세를 매기지 않습니다. 여러 번 나눠 들여오는 경우처럼 관세청장이 정한 기준에 걸리면 면제하지 않습니다. 외국에서 직접 산 옷과 국내 유통 회사가 들여온 옷은 세금을 내는 방식이 다를 수 있습니다. 이 기준을 바꾼다는 공식 계획은 확인하지 못했습니다."],"note":"","parts":[{"short":"","name":"","status":"시행 중","when":"현행 규정에서 확인"}],"touch":[{"stage":"s4","paras":[0]}],"sources":["k1"]},{"id":"rule-9","num":9,"area":"한국","outside":false,"name":"섬유의 종류와 비율 표시","box":"섬유 종류와 비율 표시","pages":[22,23],"law":"전기용품 및 생활용품 안전관리법 제29조, 「안전기준준수대상생활용품의 안전기준」 부속서 1(국가기술표준원고시 제2026-55호)","paras":["우리나라에서 파는 만 14세 이상의 옷에는 쓰인 섬유의 종류와 비율, 만든 나라, 만든 회사나 들여온 회사, 다루는 방법 등을 한글로 표시해야 합니다. 만든 때를 알 수 있는 정보와 연락처도 적습니다. 겉감과 안감, 충전재를 나눠 적습니다. 맞춤복은 빠지고, 어린이 옷은 다른 기준을 따릅니다.","주문받아 만든 옷에도 표시가 붙습니다. 누가 표시할지는 계약과 법에 따라 정해집니다. 들여온 옷에는 들여온 회사의 이름을 표시합니다."],"note":"","parts":[{"short":"","name":"","status":"시행 중","when":"현행 규정에서 확인"}],"touch":[{"stage":"s2","paras":[0,1]},{"stage":"s3","paras":[0,1]},{"stage":"s4","paras":[0,1]}],"sources":["k2","k3"]},{"id":"rule-10","num":10,"area":"한국","outside":false,"name":"한국형 에코디자인 제도","box":"한국형 에코디자인","pages":[23,24],"law":"","paras":["정부는 2026년 12월에 제1차 순환경제 기본계획(2027~2036년)을 내놓았습니다. 제품을 설계할 때 지킬 기준을 만들겠다고 했고, 먼저 정할 다섯 품목에 섬유·의류를 넣었습니다. 법을 고쳐야 하며 시작하는 날은 정해지지 않았습니다. 순환경제는 물건을 버리지 않고 다시 쓰는 경제입니다. 기준이 생기면 실과 천, 단추와 지퍼에도 닿을 수 있습니다."],"note":"","parts":[{"short":"","name":"","status":"제안·검토","when":"날짜 미정"}],"touch":[{"stage":"s1","paras":[0]},{"stage":"s3","paras":[0]}],"sources":["k4"]},{"id":"rule-11","num":11,"area":"한국","outside":false,"name":"헌 옷의 회수와 재활용 책임","box":"헌 옷 회수 책임","pages":[23,24],"law":"자원의 절약과 재활용촉진에 관한 법률 시행령","paras":["우리나라에서는 옷을 만든 회사가 헌 옷을 거둬 재활용할 의무가 아직 없습니다. 옷과 관련해서는 지금 옷을 싸는 포장재에 이런 의무가 있습니다. 정부는 2026년 12월 계획에서 옷까지 의무를 넓히는 방안을 찾겠다고 했습니다."],"note":"","parts":[{"short":"옷 자체","name":"옷 자체","status":"제안·검토","when":"날짜 미정"},{"short":"옷 포장재","name":"옷 포장재","status":"시행 중","when":"현행 규정에서 확인"}],"touch":[{"stage":"s3","paras":[0]},{"stage":"s4","paras":[0]}],"sources":["k4","k5"]},{"id":"rule-12","num":12,"area":"한국","outside":false,"name":"헌 옷 재활용 기술 개발과 시범사업","box":"헌 옷 재활용 기술","pages":[23],"law":"","paras":["기후에너지환경부는 2026년부터 2030년까지 250억 원(민간 75억 원 포함)을 들여 헌 옷을 섬유 종류별로 나누고 다시 원료로 만드는 기술을 개발합니다. 2026년 9월에는 디자인이 바뀌어 버려질 경찰 제복을 다시 쓰는 시범사업을 위한 업무협약을 맺었습니다."],"note":"","parts":[{"short":"","name":"","status":"시행 중","when":"2026~2030년"}],"touch":[{"stage":"s1","paras":[0]}],"sources":["k6","k7"]},{"id":"rule-13","num":13,"area":"한국","outside":false,"name":"섬유패션 지원 사업","box":"섬유패션 지원 사업","pages":[23],"law":"","paras":["산업통상부는 2026년에 섬유패션 과제 열다섯 개에 약 230억 원을 쓰기로 했습니다. 섬유 소재의 시제품 제작과 수출, 옷을 만드는 공정의 자동화, 상표 육성, 인공지능으로 수요를 예측하는 서비스가 들어 있습니다."],"note":"","parts":[{"short":"","name":"","status":"시행 중","when":"2026년 2월 2일 공고"}],"touch":[{"stage":"s1","paras":[0]},{"stage":"s2","paras":[0]},{"stage":"s3","paras":[0]}],"sources":["k8","k9"]},{"id":"rule-14","num":14,"area":"한국","outside":false,"name":"상표권을 침해한 물건의 통관 금지","box":"상표권 침해품 통관 금지","pages":[23],"law":"관세법 제235조, 관세법 시행령 제243조","paras":["상표권을 침해한 물건은 수출하거나 수입할 수 없습니다(관세법 제235조). 여행자가 자기가 쓰려고 들고 다니는 적은 양에는 이 조항을 적용하지 않습니다(같은 법 시행령 제243조). 관세청은 적발한 건수를 공개합니다."],"note":"위조품은 제도로만 다루고, 어느 회사가 해당하는지 다루지 않습니다.","parts":[{"short":"","name":"","status":"시행 중","when":"현행 규정에서 확인"}],"touch":[{"stage":"s3","paras":[0]},{"stage":"s4","paras":[0]}],"sources":["k10","k11","k12"]}]};
+const SCN = {"as_of":"2026-12-28","dot_note":"●는 조건이 닿는 단계입니다. 좋거나 나쁘다는 뜻이 아니며 회사의 실적이나 주가를 말하지 않습니다. 전망이나 투자 의견이 아닙니다.","blank_note":"가운뎃점(·)은 근거를 확인하지 못했다는 뜻이며 닿지 않는다는 뜻이 아닙니다.","closing":"앞으로 어느 쪽으로 갈지는 말하지 않습니다.","not_covered":["앞으로 어느 쪽으로 갈지는 말하지 않습니다.","천은 수출이, 섬유제품은 수입이 더 많은 까닭은 이 통계로 알 수 없습니다.","옷 한 벌 값에서 단계마다 가져가는 몫. 쓸 수 있는 공식 자료를 찾지 못했습니다.","회사 하나하나의 실적과 앞으로의 전망. 싣지 않습니다."],"scenarios":[{"id":"1","title":"원/달러 환율","pages":[26,16],"sources":["trade_year"],"path":"수출입 금액은 달러로 적습니다. 같은 달러 금액도 원화로 바꾼 금액은 환율에 따라 달라집니다.","check":"외화 매출과 외화 비용, 파생상품 계약.","branches":[{"id":"1a","mark":"가","label":"원/달러 환율이 내릴 때(1달러를 바꿔 받는 원화가 줄 때)","parts":[{"rule":0,"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rules":[],"rows":[{"stage":"s1","basis":"달러로 받는 천 수출 대금을 원화로 바꾼 금액이 작아집니다."},{"stage":"s4","basis":"달러로 내는 섬유제품(옷과 함께 양탄자, 어망, 로프도 들어 있음) 수입 대금을 원화로 바꾼 금액이 작아집니다."}],"limit":"원화로 바꾼 금액만 말함. 실제 매출과 비용은 계약 통화와 환율을 미리 정한 계약에 따라 다름. 들여오는 회사가 모두 패션 유통은 아님.","reach":["s1","s4"],"must":["환율을 내다보지 않습니다."]},{"id":"1b","mark":"나","label":"원/달러 환율이 오를 때(1달러를 바꿔 받는 원화가 늘 때)","parts":[{"rule":0,"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"}],"rules":[],"rows":[{"stage":"s1","basis":"달러로 받는 천 수출 대금을 원화로 바꾼 금액이 커집니다."},{"stage":"s4","basis":"달러로 내는 섬유제품(옷과 함께 양탄자, 어망, 로프도 들어 있음) 수입 대금을 원화로 바꾼 금액이 커집니다."}],"limit":"원화로 바꾼 금액만 말함. 실제 매출과 비용은 계약 통화와 환율을 미리 정한 계약에 따라 다름. 들여오는 회사가 모두 패션 유통은 아님.","reach":["s1","s4"],"must":["환율을 내다보지 않습니다."]}]},{"id":"2","title":"미국의 추가 관세","pages":[26,25],"sources":[],"path":"세율은 회사의 나라가 아니라 물건을 만든 나라에 따라 정해집니다.","check":"만든 나라, 관세를 누가 내는지 정한 계약 조건.","branches":[{"id":"2a","mark":"가","label":"한국산에 정한 12.5%가 바뀔 때","parts":[{"rule":0,"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"},{"rule":5,"name":"","status":"시행 중","when":"2026년 7월 24일부터"}],"rules":[5],"rows":[{"stage":"s1","basis":"미국에 들어가는 한국산 천의 세율이 달라질 수 있습니다."},{"stage":"s2","basis":"한국에서 만들어 미국에 보내는 옷의 세율이 달라질 수 있습니다. 다른 나라에서 만든 옷은 그 나라에 정한 세율을 따릅니다."},{"stage":"s3","basis":"한국에서 만들어 미국에 파는 옷의 세율이 달라질 수 있습니다."}],"limit":"한국산의 제외 품목 목록에 새 옷과 천은 없음. 관세를 누가 내는지는 계약에 따름.","reach":["s1","s2","s3"],"must":["미국은 2026년 7월 24일부터 여러 나라에서 오는 물건에 추가 관세를 매깁니다. 한국산은 기본 관세와 합쳐 12.5%가 되도록 정했고, 기본 관세가 이미 12.5% 이상이면 더 매기지 않습니다. 나라의 수입 제도를 이유로 든 조치이며, 어느 회사가 잘못했다는 뜻이 아닙니다(연방관보 2026-15181).","한국 회사가 다른 나라에서 만든 옷에는 그 나라의 세율이 적용됩니다.","읽을 때 조심할 점: 한국산이 제도 5번과 6번의 추가 관세에서 빠지는 품목의 목록에는 섬유와 의류 가운데 입던 옷만 있고 새 옷과 천은 없습니다(2026년 12월 29일 확인). 빠지는 품목은 나라마다 다릅니다. 관세를 누가 내는지는 계약에 따릅니다."]},{"id":"2b","mark":"나","label":"제안된 두 번째 추가 관세가 정해질 때","parts":[{"rule":6,"name":"","status":"제안·검토","when":"2026년 12월 3일 제안"}],"rules":[6],"rows":[{"stage":"s1","basis":"미국에 들어가는 한국산 천의 세율이 더 높아질 수 있습니다."},{"stage":"s2","basis":"한국에서 만들어 미국에 보내는 옷의 세율이 더 높아질 수 있습니다. 다른 나라에서 만든 옷은 이 제안의 대상이 아니지만, 그 나라에 대한 제안이 따로 있을 수 있습니다."},{"stage":"s3","basis":"한국에서 만들어 미국에 파는 옷의 세율이 더 높아질 수 있습니다."}],"limit":"제안 단계임. 한국산의 제외 품목 목록에 새 옷과 천은 없음.","reach":["s1","s2","s3"],"must":["미국은 2026년 12월 3일에 한국의 모든 물건에 추가 관세를 더 매기는 안을 내놓았습니다. 세율은 기본 관세와 이미 매긴 추가 관세를 합쳐 최고 15%가 되게 하는 안입니다. 두 나라의 협의가 만족스럽지 않으면 최고 25%까지 매기는 방법도 검토한다고 적었습니다. 빠지는 품목이 있습니다. 아직 정해지지 않았습니다(연방관보 2026-24555).","읽을 때 조심할 점: 한국산이 제도 5번과 6번의 추가 관세에서 빠지는 품목의 목록에는 섬유와 의류 가운데 입던 옷만 있고 새 옷과 천은 없습니다(2026년 12월 29일 확인). 빠지는 품목은 나라마다 다릅니다. 관세를 누가 내는지는 계약에 따릅니다. 다른 나라에서 만든 옷은 이 제안의 대상이 아니지만, 그 나라에 대한 제안이 따로 있을 수 있습니다."]},{"id":"2c","mark":"다","label":"섬유 할당 제도가 시작될 때","parts":[{"rule":5,"name":"","status":"시행 중","when":"2026년 7월 24일부터"},{"rule":5,"name":"섬유 할당 제도","status":"","when":"미국이 만들기로 한 제도입니다. 눈길이 놓아 본 가정이 아닙니다. 만들기로는 했지만 시작하는 날과 품목, 양이 정해지지 않아 '시행 예정'이나 '제안·검토'로 적지 않았습니다."}],"rules":[5],"rows":[{"stage":"s2","basis":"방글라데시, 캄보디아, 인도네시아, 말레이시아에서 만든 정해진 옷은 정한 양까지 추가 관세를 내지 않을 수 있습니다. 그 전까지는 10%가 붙습니다."}],"limit":"시작하는 날과 품목, 양이 정해지지 않음.","reach":["s2"],"must":["미국은 2026년 7월 24일부터 여러 나라에서 오는 물건에 추가 관세를 매깁니다. 한국산은 기본 관세와 합쳐 12.5%가 되도록 정했고, 기본 관세가 이미 12.5% 이상이면 더 매기지 않습니다. 나라의 수입 제도를 이유로 든 조치이며, 어느 회사가 잘못했다는 뜻이 아닙니다(연방관보 2026-15181).","방글라데시, 캄보디아, 인도네시아, 말레이시아에서 만든 정해진 옷은 앞으로 생길 할당 제도(정한 양까지만 혜택을 주는 제도)에서 정한 양까지 추가 관세를 내지 않을 수 있습니다. 그 전까지는 10%가 붙습니다. 할당 제도가 시작하는 날과 품목, 양은 정해지지 않았습니다.","읽을 때 조심할 점: 한국산이 제도 5번과 6번의 추가 관세에서 빠지는 품목의 목록에는 섬유와 의류 가운데 입던 옷만 있고 새 옷과 천은 없습니다(2026년 12월 29일 확인). 빠지는 품목은 나라마다 다릅니다. 관세를 누가 내는지는 계약에 따릅니다."]}]},{"id":"3","title":"미국의 소액 면세","pages":[26,25],"sources":[],"path":"800달러 이하 소포도 관세를 냅니다.","check":"미국으로 직접 보내는 판매의 비중.","branches":[{"id":"3a","mark":"가","label":"면세 중단이 이어질 때","parts":[{"rule":7,"name":"면세 중단","status":"시행 중","when":"2025년 행정명령, 2026년 6월 24일 세관 규칙"},{"rule":7,"name":"법으로 폐지","status":"시행 예정","when":"2027년 7월 1일"}],"rules":[7],"rows":[{"stage":"s3","basis":"자기 온라인몰에서 미국 소비자에게 보내는 옷도 관세 대상입니다."},{"stage":"s4","basis":"여러 상표의 옷을 미국 소비자에게 보내는 판매도 관세 대상입니다."}],"limit":"미국 직접 판매의 크기는 통계로 확인하지 못함.","reach":["s3","s4"],"must":["미국은 800달러 이하 물건에 관세를 매기지 않던 제도를 멈췄습니다. 2025년에 대통령 행정명령으로 멈췄고, 2026년 6월 24일부터는 세관 규칙에 넣어 기한 없이 멈췄습니다. 우편과 그 밖의 운송이 모두 해당합니다. 2027년 7월 1일에는 법에 따라 이 제도가 없어집니다.","자기 온라인몰에서 미국 소비자에게 직접 보내는 옷과, 여러 상표의 옷을 모아 직접 보내는 판매도 관세 대상입니다. 선물과 개인 물품의 예외는 따로 있습니다."]}]},{"id":"4","title":"유럽연합의 폐기 금지 대상","pages":[26,24],"sources":[],"path":"지금은 대기업이 대상입니다. 정해진 예외가 아니면 팔리지 않은 옷을 버릴 수 없으므로 다시 팔거나 기부하거나 재활용하는 방법을 찾아야 합니다.","check":"유럽연합 판매 법인의 크기, 재고를 처리하는 방법.","branches":[{"id":"4a","mark":"가","label":"2030년에 중간 규모 기업까지 넓어질 때","parts":[{"rule":1,"name":"대기업(유럽연합 기준)","status":"시행 중","when":"2026년 7월 19일부터"},{"rule":1,"name":"중간 규모 기업(유럽연합 기준. 우리나라의 중견기업과 다름)","status":"시행 예정","when":"2030년 7월 19일"}],"rules":[1],"rows":[{"stage":"s3","basis":"유럽연합에서 옷을 파는 중간 규모 기업도 정해진 예외가 아니면 팔리지 않은 옷을 버릴 수 없습니다."},{"stage":"s4","basis":"유럽연합에서 옷을 모아 파는 중간 규모 기업도 정해진 예외가 아니면 팔리지 않은 옷을 버릴 수 없습니다."}],"limit":"정해진 예외가 있음. 한국 회사 몇 곳이 해당하는지 알 수 없음.","reach":["s3","s4"],"must":["유럽연합은 2026년 7월 19일부터 대기업(유럽연합 기준)이 팔리지 않은 옷, 옷에 곁들이는 소품, 신발을 버려서 없애는 것을 금지합니다. 중간 규모 기업(유럽연합 기준. 우리나라의 중견기업과 다름)은 2030년 7월 19일부터입니다. 작은 기업은 대상이 아닙니다. 안전하지 않거나 손상된 물건처럼 정해진 경우에는 예외가 있고, 회사는 그 근거를 남겨야 합니다.","읽을 때 조심할 점: 한국 회사 몇 곳이 대상인지는 알 수 없습니다."]}]},{"id":"5","title":"유럽연합의 섬유 회수 책임","pages":[26,24],"sources":[],"path":"나라별 제도가 시작되면 회사가 모으고 분류하고 재활용하는 비용을 냅니다. 아직 시행 예정입니다.","check":"유럽연합 나라별 제도의 시작일과 요금.","branches":[{"id":"5a","mark":"가","label":"나라별 제도가 시작될 때","parts":[{"rule":2,"name":"나라별 법 반영","status":"시행 예정","when":"2027년 6월 17일"},{"rule":2,"name":"나라별 제도 마련","status":"시행 예정","when":"2028년 4월 17일"}],"rules":[2],"rows":[{"stage":"s3","basis":"유럽연합에 옷을 처음 내놓는 회사가 회수와 재활용 비용을 냅니다."},{"stage":"s4","basis":"유럽연합에 옷을 들여와 처음 파는 회사도 비용을 낼 수 있습니다."}],"limit":"나라마다 시작일과 요금이 다름.","reach":["s3","s4"],"must":["유럽연합 회원국은 옷, 신발, 모자, 담요, 침구, 커튼 같은 제품을 시장에 처음 내놓은 회사가 모으고 분류하고 재활용하는 비용을 내게 하는 제도를 2028년 4월 17일까지 만들어야 합니다. 지침(회원국이 자기 나라 법으로 옮겨야 하는 규칙)을 옮기는 기한은 2027년 6월 17일입니다. 아주 작은 기업은 1년을 더 받습니다.","유럽연합에 옷을 들여와 처음 파는 회사도 대상이 될 수 있습니다. 시작하는 날과 요금은 나라마다 다릅니다."]}]},{"id":"6","title":"우리나라의 옷 설계 기준과 회수 책임","pages":[26,24],"sources":[],"path":"계획이 법으로 정해지면 옷을 설계하고 거둬들이는 방법이 달라질 수 있습니다.","check":"법 개정안과 시행령.","branches":[{"id":"6a","mark":"가","label":"계획대로 법이 고쳐질 때","parts":[{"rule":10,"name":"","status":"제안·검토","when":"날짜 미정"},{"rule":11,"name":"옷 자체","status":"제안·검토","when":"날짜 미정"},{"rule":11,"name":"옷 포장재","status":"시행 중","when":"현행 규정에서 확인"}],"rules":[10,11],"rows":[{"stage":"s1","basis":"정한 기준이 실과 천, 부자재에 닿을 수 있습니다."},{"stage":"s3","basis":"옷을 기획하는 회사가 설계 기준과 회수 책임의 대상이 될 수 있습니다."},{"stage":"s4","basis":"옷을 들여와 파는 회사도 회수 책임의 대상이 될 수 있습니다."}],"limit":"아직 계획이며 내용과 날짜가 정해지지 않음.","reach":["s1","s3","s4"],"must":["한국형 에코디자인 제도: 정부는 2026년 12월에 제1차 순환경제 기본계획(2027~2036년)을 내놓았습니다. 제품을 설계할 때 지킬 기준을 만들겠다고 했고, 먼저 정할 다섯 품목에 섬유·의류를 넣었습니다. 법을 고쳐야 하며 시작하는 날은 정해지지 않았습니다. 순환경제는 물건을 버리지 않고 다시 쓰는 경제입니다. 기준이 생기면 실과 천, 단추와 지퍼에도 닿을 수 있습니다.","헌 옷의 회수와 재활용 책임: 우리나라에서는 옷을 만든 회사가 헌 옷을 거둬 재활용할 의무가 아직 없습니다. 옷과 관련해서는 지금 옷을 싸는 포장재에 이런 의무가 있습니다. 정부는 2026년 12월 계획에서 옷까지 의무를 넓히는 방안을 찾겠다고 했습니다."]}]},{"id":"7","title":"해외 직구의 면세 기준","pages":[26,21],"sources":[],"path":"면세 기준이 바뀌면 소비자가 외국에서 산 옷에 내는 세금이 달라집니다.","check":"관세법 시행규칙 제45조.","branches":[{"id":"7a","mark":"가","label":"150달러 기준이 바뀔 때","parts":[{"rule":0,"name":"","status":"가정","when":"법령이나 제안이 아니라 눈길이 놓아 본 조건"},{"rule":8,"name":"","status":"시행 중","when":"현행 규정에서 확인"}],"rules":[8],"rows":[{"stage":"s4","basis":"외국에서 직접 산 옷과 국내 유통 회사가 들여온 옷의 세금 차이가 달라질 수 있습니다."}],"limit":"바꾼다는 공식 계획은 확인하지 못함.","reach":["s4"],"must":["우리나라에서는 자기가 쓰려고 외국에서 산 물건의 값이 150달러 이하이면 관세를 매기지 않습니다. 여러 번 나눠 들여오는 경우처럼 관세청장이 정한 기준에 걸리면 면제하지 않습니다. 외국에서 직접 산 옷과 국내 유통 회사가 들여온 옷은 세금을 내는 방식이 다를 수 있습니다. 이 기준을 바꾼다는 공식 계획은 확인하지 못했습니다."]}]}]};
+
+const $ = id => document.getElementById(id);
+const state = { mode: "base", stage: null, node: null, scen: SCN.scenarios[0].id, branch: 0, area: "전체", pick: "전체", profit: "전체" };
+const CIRC = ["", "①", "②", "③", "④"];
+const stageOf = id => BASE.stages.find(s => s.id === id);
+const mark = id => stageOf(id) ? CIRC[stageOf(id).num] : "";
+const tag = id => `${mark(id)} ${stageOf(id).name}`;
+const compsOf = id => BASE.companies.filter(c => c.stage === id);
+const some = t => glue(t || "적은 내용이 없습니다.");
+/* 좁은 칸에서 줄이 가운뎃점으로 시작하지 않게, 점 뒤에서만 끊는다 */
+const dot = t => t.replace(/·/g, "\u2060·\u200B");
+const days = t => t.replace(/\d{4}년 \d+월 \d+일/g, '<span class="nw">$&</span>');
+/* 문장 안의 날짜는 '2026년 12월 26일'처럼 쓴다 */
+const kday = d => d.replace(/(\d{4})-(\d{2})-(\d{2})/, (m, a, b, c) => `${a}년 ${+b}월 ${+c}일`);
+/* 퍼센트 기호나 닫는 괄호와 뒤에 붙는 한글이 줄에서 갈라지지 않게 한다 */
+const glue = t => t.replace(/([%)])(?=[가-힣])/g, "$1\u2060");
+const srcLink = id => { const s = BASE.sources.find(x => x.id === id); return s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${dot(s.name)}</a>` : dot(s.name); };
+const narrow = () => window.matchMedia("(max-width:1024px)").matches;
+const scenNow = () => SCN.scenarios.find(x => x.id === state.scen);
+const branchNow = () => scenNow().branches[state.branch];
+const srcLinks = ids => ids.map(srcLink).join(", ");
+const ruleTag = r => `제도 ${r.num} ${r.name}`;
+const ruleOf = n => RUL.rules.find(r => r.num === n);
+const pageLinks = l => l.map(p => `<a href="${BASE.report_pdf}#page=${p}" target="_blank" rel="noopener">${p}쪽</a>`).join(", ");
+const stageNodes = id => BASE.nodes.filter(n => n.stage === id);
+/* 상태는 제도마다가 아니라 부분마다 붙인다 */
+const ST = { "시행 중": "on", "시행 예정": "due", "제안·검토": "prop", "확인하지 못함": "open", "가정": "if" };
+const status = (w, t = "", c = "") => !w ? `<span class="st-t">${t}</span>` : `<span class="st st-${ST[w]}${c}">${w}</span>${t ? ` <span class="st-t">${t}</span>` : ""}`;
+const partList = ps => `<ul class="part-ul">${ps.map(p => `<li>${p.name ? `<b>${dot(p.name)}</b>` : ""}${status(p.status, p.when)}</li>`).join("")}</ul>`;
+/* 지도 상자의 글: 같은 상태인 부분을 한 줄에 모은다. 짧은 이름이 없는 부분은 제도 표에만 적는다 */
+const boxLines = r => [...new Set(r.parts.map(p => p.status))].flatMap(s => { const l = r.parts.filter(p => p.status === s), t = l.map(p => p.short.replace(/ /g, "\u00A0")).filter(Boolean); return r.parts.length > 1 ? (t.length ? [`${s}: ${t.join(", ")}`] : []) : [s, l[0].when.replace(/(년|월) (?=\d)/g, "$1\u00A0")].filter(Boolean); });
+const lineKind = r => { const n = r.parts.filter(p => p.status === "시행 중").length; return n === r.parts.length ? " on" : n ? " mix" : ""; };
+const motion = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+
+$("themeToggle").onclick = () => {
+  const root = document.documentElement, cur = root.getAttribute("data-theme");
+  const dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme:dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+};
+
+/* 지난 호 링크: 폰에서는 접어 두고, 넓은 화면에서는 펼쳐 둔다 */
+const phone = window.matchMedia("(max-width:767px)"), foldOld = () => { $("oldIssues").open = !phone.matches; };
+phone.addEventListener("change", foldOld); foldOld();
+
+/* 화면은 숫자를 같은 너비로 그려서, 숫자를 모두 0으로 바꾸고 조금 넉넉하게 잰다 */
+/* 글자 너비를 재서 상자 안에서 줄을 바꾼다. 낱말 사이에서만 끊고, 정한 줄 수를 넘으면 줄인다 */
+const pen = document.createElement("canvas").getContext("2d");
+const wide = (t, size, bold) => { pen.font = `${bold ? 700 : 400} ${size}px ${getComputedStyle(document.body).fontFamily}`; return pen.measureText(t.replace(/\d/g, "0")).width * 1.03; };
+function wrapText(t, size, w, max = 9, bold = false){
+  const out = [""], cut = x => { while (x && wide(x + "…", size, bold) > w) x = x.slice(0, -1); return x + "…"; };
+  for (const word of t.split(" ")) {
+    const next = out[out.length - 1] ? out[out.length - 1] + " " + word : word;
+    if (wide(next, size, bold) <= w || !out[out.length - 1]) out[out.length - 1] = next; else out.push(word);
+  }
+  return out.slice(0, max).map((x, i) => wide(x, size, bold) > w || i === max - 1 && out.length > max ? cut(x) : x);
+}
+const txt = (x, y, size, body, extra = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="var(--text)" ${extra}>${body}</text>`;
+const SUB = 'style="fill:var(--text-2)"';
+
+/* 지도 배치. 보고서 7쪽 그림 3과 같다. 넓은 화면: 왼쪽부터 ①②③과 입는 사람, ④는 오른쪽 위. 좁은 화면: 위에서 아래로 쌓는다. 그 아래에 제도 14개를 둔다 */
+const mapWidth = () => { const w = $("svgMount").clientWidth; return w >= 690 ? 810 : Math.max(240, Math.round(w)); };
+const ruleLines = (r, w) => boxLines(r).flatMap(t => wrapText(t, 11.5, w - 20, 3)).slice(0, 6);
+const ruleHead = (r, w) => wrapText(`${r.num} ${r.box}`, 12, w - 20, 2, true);
+const ruleHeight = (r, w) => 11 + 15.5 * (ruleHead(r, w).length + ruleLines(r, w).length) + 6;
+function ruleRows(list, x, y, W, cols, gap){
+  const out = [], w = (W - gap * (cols - 1)) / cols;
+  for (let i = 0; i < list.length; i += cols) {
+    const row = list.slice(i, i + cols), h = Math.max(...row.map(r => ruleHeight(r, w)));
+    row.forEach((r, k) => out.push({ r, x: x + k * (w + gap), y, w, h }));
+    y += h + gap;
+  }
+  return [out, y - gap];
+}
+const sellLines = (n, w) => wrapText(stageOf(n.stage).sells || "적은 내용 없음", 11.5, w - 24, 4);
+/* 두 줄이면 뒷줄에 한 글자만 남지 않게 줄 길이를 고른다 */
+const shortLines = (n, w) => { let k = w - 24, l = wrapText(n.short, 11.5, k, 2); while (l.length === 2 && k > 60) { const t = wrapText(n.short, 11.5, k -= 4, 3); if (t.length > 2) break; l = t; } return l; };
+const nodeHeight = (n, w) => 58 + 15.5 * (shortLines(n, w).length + sellLines(n, w).length);
+function layout(W){
+  const N = Object.fromEntries(BASE.nodes.map(n => [n.id, n])), P = {}, heads = [], mid = b => b.y + b.h / 2, right = b => b.x + b.w;
+  const inn = RUL.rules.filter(r => !r.outside), out = RUL.rules.filter(r => r.outside);
+  let y, lines, label, cols;
+  if (W === 810) {
+    const bw = 170, up = 178, h4 = nodeHeight(N.n4, up), h = Math.max(...["n1", "n2", "n3"].map(id => nodeHeight(N[id], bw))), top = 10 + h4 + 22;
+    P.n4 = { x: 506, y: 10, w: up, h: h4 };
+    ["n1", "n2", "n3"].forEach((id, i) => { P[id] = { x: 4 + i * 212, y: top, w: bw, h }; });
+    P.user = { x: 706, y: top + h / 2 - 44, w: 98, h: 88 };
+    /* 물건이 가는 길은 위쪽, 주문과 돈이 가는 길은 아래쪽에 나란히 둔다 */
+    const g = top + h / 2 - 10, o = top + h / 2 + 14, side = (a, b) => [`M${right(a)} ${g}H${b.x - 2}`, `M${b.x} ${o}H${right(a) + 2}`], c = mid(P.n4), u = P.user.x + 49;
+    const [L1, L2] = side(P.n1, P.n2), [L3, L4] = side(P.n2, P.n3), [L7, L8] = side(P.n3, P.user);
+    lines = { L1, L2, L3, L4, L7, L8, L5: `M456 ${top}V${c - 10}H504`, L6: `M506 ${c + 14}H480V${top - 2}`, L9: `M${right(P.n4)} ${c - 10}H${u + 14}V${P.user.y - 2}`, L10: `M${u - 10} ${P.user.y}V${c + 14}H${right(P.n4) + 2}` };
+    label = [(right(P.n3) + P.user.x) / 2, g - 8, "middle"];
+    y = top + h + 26; cols = [4, 4];
+  } else {
+    /* 좁은 화면: 이웃한 상자는 사이의 두 선으로, ③과 입는 사람은 오른쪽 바깥 길로 잇는다 */
+    const w = W - 42, x = 4, r = x + w; y = 4;
+    for (const id of ["n1", "n2", "n3", "n4"]) { const h = nodeHeight(N[id], w); P[id] = { x, y, w, h }; y += h + 38; }
+    P.user = { x: W / 2 - 74, y, w: 126, h: 48 }; y += 48 + 28;
+    const a = P.user.x + 45, b = P.user.x + 81, pair = (p, q) => [`M${a} ${p.y + p.h}V${q.y - 2}`, `M${b} ${q.y}V${p.y + p.h + 2}`], c = mid(P.n3), d = mid(P.user), T = r + 14, S = r + 28;
+    const [L1, L2] = pair(P.n1, P.n2), [L3, L4] = pair(P.n2, P.n3), [L5, L6] = pair(P.n3, P.n4), [L9, L10] = pair(P.n4, P.user);
+    lines = { L1, L2, L3, L4, L5, L6, L9, L10, L7: `M${r} ${c + 10}H${T}V${d - 10}H${right(P.user) + 2}`, L8: `M${right(P.user)} ${d + 12}H${S}V${c - 12}H${r + 2}` };
+    label = [r + 8, P.n4.y + P.n4.h + 24, "end"];
+    cols = W >= 520 ? [2, 2] : [1, 1];
+  }
+  heads.push(["한국의 제도", 4, y]);
+  const [r1, y1] = ruleRows(inn, 4, y + 10, W - 8, cols[0], 8);
+  heads.push(["다른 나라의 제도", 4, y1 + 24]);
+  const [r2, end] = ruleRows(out, 4, y1 + 34, W - 8, cols[1], 8);
+  return { P, lines, label, rules: [...r1, ...r2], heads, H: end + 6 };
+}
+
+let drawn = 0;
+function renderSvg(){
+  const scen = state.mode === "scenario", W = drawn = mapWidth(), G = layout(W);
+  const reach = new Set(scen ? branchNow().reach : []), hot = scen ? branchNow().rules : [], sOf = id => (BASE.nodes.find(n => n.id === id) || {}).stage || id;
+  let s = `<svg class="ind-map" viewBox="0 0 ${W} ${Math.ceil(G.H)}" data-w="${W}" role="group" aria-label="패션·섬유 산업 네 단계 지도"><defs><marker id="m-goods" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" style="fill:var(--flow)"></path></marker><marker id="m-order" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" style="fill:var(--view)"></path></marker></defs>`;
+  s += G.heads.map(([t, x, y]) => txt(x, y, 12, t, 'class="head" font-weight="700" ' + SUB)).join("");
+  /* 흐린 선은 한 묶음으로 옅게 한다. 선마다 옅게 하면 겹친 곳이 진해진다 */
+  const lay = ["", ""];
+  BASE.links.forEach(l => {
+    const from = sOf(l.from), to = sOf(l.to), on = scen ? reach.has(from) && reach.has(to) : from === state.stage || to === state.stage, cls = on ? " hi" : (scen || state.stage) ? " dim" : "";
+    lay[cls === " dim" ? 0 : 1] += `<g class="e-g${cls}"><title>${l.head}. ${l.desc}</title><path class="e-path ${l.kind}" data-link="${l.id}" data-ends="${l.from} ${l.to}" d="${G.lines[l.id]}" marker-end="url(#m-${l.kind})"></path></g>`;
+  });
+  s += `<g class="e-dim">${lay[0]}</g>${lay[1]}` + txt(G.label[0], G.label[1], 11.5, G.label[2] === "end" && W >= 300 ? `③에서 ${BASE.direct}` : BASE.direct, `class="e-lab" text-anchor="${G.label[2]}" font-weight="600"`);
+  const u = G.P.user;
+  s += `<g class="user-g"><rect class="user-box" x="${u.x}" y="${u.y}" width="${u.w}" height="${u.h}" rx="12"></rect>${txt(u.x + u.w / 2, u.y + u.h / 2 - 3, 13, BASE.user, 'text-anchor="middle" font-weight="700"')}${txt(u.x + u.w / 2, u.y + u.h / 2 + 14, 11.5, "(소비자)", 'text-anchor="middle" ' + SUB)}</g>`;
+  BASE.nodes.forEach(n => {
+    const p = G.P[n.id], tx = p.x + 12, inW = p.w - 24, r = reach.has(n.stage), on = state.stage === n.stage;
+    const sh = shortLines(n, p.w), q = p.y + 32 + 15.5 * sh.length;
+    let inner = `<rect class="box-rect" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"></rect>` + txt(tx, p.y + 22, 13, wrapText(n.title, 13, inW, 1, true)[0], 'font-weight="700"') + sh.map((t, i) => txt(tx, p.y + 39 + i * 15.5, 11.5, t, SUB)).join("") + `<line x1="${tx}" y1="${q}" x2="${p.x + p.w - 12}" y2="${q}" stroke="var(--border)"></line>`;
+    if (scen) inner += txt(tx, q + 23, r ? 13 : 11.5, r ? "● 닿는 단계" : "· 근거 확인 못함", `class="sign"${r ? ' font-weight="700"' : ""}`);
+    else inner += txt(tx, q + 16, 11.5, "파는 것", 'font-weight="700"') + sellLines(n, p.w).map((t, i) => txt(tx, q + 32 + i * 15.5, 11.5, t, SUB)).join("");
+    s += scen ? `<g class="node-g static ${r ? "reach" : "none"}" data-node="${n.id}" data-stage="${n.stage}">${inner}</g>` : `<g class="node-g${on ? " selected" : ""}" data-node="${n.id}" data-stage="${n.stage}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${n.title}. 단계 설명 열기">${inner}</g>`;
+  });
+  /* 제도 상자는 제도 표의 그 줄로 가는 링크다. 단계 상자 뒤에 두어 Tab 차례가 단계, 제도가 되게 한다 */
+  G.rules.forEach(({ r, x, y, w, h }) => {
+    s += `<a class="rule-g${hot.includes(r.num) ? " hot" : ""}" href="#${r.id}" data-rule="${r.num}" aria-label="${ruleTag(r)}. 제도 표에서 보기"><title>${ruleTag(r)}. ${r.parts.map(p => `${p.name ? p.name + ": " : ""}${p.status}`).join(". ")}</title><rect class="out-rect${lineKind(r)}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"></rect>${ruleHead(r, w).map((t, k) => txt(x + 10, y + 18 + k * 15.5, 12, t, 'font-weight="700"')).join("")}${ruleLines(r, w).map((t, k) => txt(x + 10, y + 19.5 + (ruleHead(r, w).length + k) * 15.5, 11.5, t, 'class="r-line" ' + SUB)).join("")}</a>`;
+  });
+  const m = $("svgMount");
+  m.innerHTML = s + "</svg>";
+  m.querySelectorAll(".rule-g").forEach(g => { g.onclick = e => { e.preventDefault(); goRule(Number(g.dataset.rule)); }; });
+  if (!scen) m.querySelectorAll(".node-g").forEach(g => {
+    g.onclick = () => pickStage(g.dataset.stage, true, g.dataset.node);
+    g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickStage(g.dataset.stage, false, g.dataset.node); } };
+  });
+}
+/* 고른 상자로 초점을 돌려준다 */
+const focusNode = id => { const g = document.querySelector(`.node-g[data-node="${id}"]`); if (g) g.focus({ preventScroll: true }); };
+window.addEventListener("resize", () => {
+  if ($("mapCard").hidden || mapWidth() === drawn) return;
+  const id = document.activeElement && document.activeElement.closest("svg") ? document.activeElement.dataset : {}, node = id.node, rule = id.rule;
+  const turned = (drawn === 810) !== (mapWidth() === 810);
+  renderSvg();
+  if (turned && state.mode === "base" && !state.stage) renderDetail(); /* 읽는 법의 방향을 지도와 맞춘다 */
+  if (node) focusNode(node); else if (rule) focusBox(rule);
+});
+/* 글꼴이 늦게 준비되면 줄바꿈을 다시 잰다 */
+if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (!$("mapCard").hidden) { renderSvg(); moreHint(); } });
+
+/* 제도 상자에서 제도 표로 갔다가 돌아오는 길. 떠난 상자를 주소 기록에 남겨, 뒤로 가거나 '지도로'를 누르면 그 상자로 초점이 돌아온다 */
+const focusBox = (n, scroll) => { const g = document.querySelector(`.rule-g[data-rule="${n}"]`); if (!g) return; g.focus({ preventScroll: true }); if (scroll) g.scrollIntoView({ block: "center" }); };
+function showRule(n){
+  state.area = "전체"; state.from = n; renderRules();
+  const row = $("rule-" + n); row.scrollIntoView(); row.focus({ preventScroll: true });
+}
+function goRule(n){
+  history.replaceState({ view: viewHash(), box: n }, "", viewHash());
+  history.pushState({ rule: n }, "", "#rule-" + n);
+  showRule(n);
+}
+const leaveRule = () => { if (state.from) { state.from = null; renderRules(); } };
+
+/* 브라우저 뒤로가기: 보기 상태를 주소 끝(#view=...)에 남긴다 */
+const viewHash = () => "#view=" + (state.mode === "scenario" ? branchNow().id : state.mode === "list" ? "companies" : state.mode === "profit" ? "margin" : state.stage || "map");
+const remember = push => history[push ? "pushState" : "replaceState"]({ view: viewHash() }, "", viewHash());
+function applyView(h){
+  const v = (h || "").replace("#view=", ""), sc = SCN.scenarios.find(s => s.id === v.slice(0, -1)), i = sc ? sc.branches.findIndex(b => b.id === v) : -1;
+  if (i >= 0) { state.mode = "scenario"; state.scen = sc.id; state.branch = i; }
+  else if (v === "companies") state.mode = "list";
+  else if (v === "margin") state.mode = "profit";
+  else { state.mode = "base"; state.stage = stageOf(v) ? v : null; }
+  renderAll();
+}
+window.addEventListener("popstate", e => {
+  if (e.state && e.state.rule) return showRule(e.state.rule);
+  leaveRule();
+  if (e.state && e.state.view) { applyView(e.state.view); if (e.state.box) focusBox(e.state.box, true); }
+  else if (location.hash.startsWith("#view=")) applyView(location.hash);
+  else showTarget();
+});
+/* 회사 목록과 이익률 보기에서는 통계, 제도, 용어, 출처가 숨는다. 그 자리로 가는 링크를 누르면 기준 지도로 바꾼 뒤 옮긴다 */
+function showTarget(){
+  const t = location.hash.length > 1 && !location.hash.startsWith("#view=") && $(location.hash.slice(1));
+  if (!t || !(state.mode === "list" || state.mode === "profit") || !t.closest("[data-away]")) return;
+  state.mode = "base"; renderAll(); t.scrollIntoView();
+}
+
+function pickStage(id, pointer, node){
+  state.node = node;
+  if (state.stage !== id) { state.stage = id; remember(true); }
+  renderAll();
+  focusNode(node);
+  if (pointer && narrow()) return showDetail();
+  /* 넓은 화면에서 지도 아래쪽을 눌러 설명 제목이 가려졌을 때만 보이는 만큼 올린다 */
+  const gap = $("detailCard").getBoundingClientRect().top - document.querySelector(".viewbar").getBoundingClientRect().bottom - 12;
+  if (pointer && gap < 0) window.scrollBy({ top: gap, behavior: motion() });
+}
+const showDetail = () => $("detailCard").scrollIntoView({ block: "start", behavior: motion() });
+
+/* 막대 길이는 화면에 적은 값에 비례하고 0에서 시작한다. 한 그림 안에서는 수출과 수입이 같은 눈금이다. 수입은 빗금 무늬로도 가른다 */
+function pairBars(o){
+  const max = Math.max(...o.bars.flatMap(b => [parseFloat(b[1]), parseFloat(b[2])])), bar = (v, c, t) => `<span class="io">${t}</span><span class="v"><i${c} style="width:calc((100% - 56px) * ${(parseFloat(v) / max).toFixed(4)})"></i><b>${v}</b></span>`;
+  return `<h3>${o.title}</h3><div class="hb two" role="img" aria-label="${o.title}: ${o.bars.map(b => `${b[0]} 수출 ${b[1]}, 수입 ${b[2]}`).join(". ")}">${o.bars.map((b, i) => `${i ? '<span class="gap"></span>' : ""}<span class="k">${b[0]}${o.subs[i] ? `<small>${o.subs[i]}</small>` : ""}</span>${bar(b[1], "", "수출")}${bar(b[2], ' class="in"', "수입")}`).join("")}</div><p class="fine">${o.note} 자료: ${srcLinks(o.sources)}. 보고서 ${pageLinks([o.page])}</p>`;
+}
+
+function guideHtml(){
+  return `<h3 id="detailTitle">지도 읽는 법</h3>
+    <ul class="guide-list">
+      <li>네 단계는 회사가 하는 일을 나눈 것입니다. 번호는 순서나 순위가 아닙니다.</li>
+      ${(mapWidth() === 810 ? BASE.fig_lines : BASE.fig_lines_tall).map(x => `<li>${x}</li>`).join("")}
+      <li>단계를 누르면 하는 일, 돈이 들어오는 방식, 공시에서 먼저 볼 곳, 닿는 제도가 나옵니다.</li>
+      <li>선은 산업 구조의 연결이며 회사 사이의 거래를 확인한 것이 아닙니다. 칸의 크기와 자리는 매출의 크기나 좋고 나쁨을 뜻하지 않습니다.</li>
+      <li>'한국의 제도', '다른 나라의 제도' 아래의 상자는 <a href="#schedule">제도</a>이며, 누르면 제도 표의 그 줄로 갑니다. 한 제도 안에서도 부분마다 상태가 달라 나눠 적었습니다.</li>
+      <li>'조건 보기'에서는 조건 7개와 경우 10가지를 골라 닿는 단계를 볼 수 있습니다.</li>
+      <li>표본 회사의 매출 합계와 영업이익률 중앙값은 '이익률' 보기에, 회사 이름은 '회사 목록' 보기에 따로 있습니다.</li>
+    </ul>`;
+}
+
+const line = (k, v) => v ? `<p><b>${k}:</b> ${v}</p>` : "";
+function stageHtml(){
+  const st = stageOf(state.stage), ids = stageNodes(st.id).map(n => n.id), links = BASE.links.filter(l => ids.includes(l.from) || ids.includes(l.to));
+  const near = RUL.rules.map(r => [r, r.touch.find(t => t.stage === st.id)]).filter(x => x[1]);
+  return `<div class="detail-head"><h3 id="detailTitle">${dot(tag(st.id))}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button><button type="button" class="btn" id="resetStage">지도 읽는 법</button></div></div>
+    <p class="detail-sub">${some(st.role)}</p>
+    <div class="guide-sec"><p><b>돈이 들어오는 방식:</b> ${some(st.way)}</p></div>
+    <div class="guide-sec stage-block"><h4>사고파는 것</h4>${line("사는 것", some(st.buys))}${line("파는 것", some(st.sells))}${line("계약과 돈", some(st.earn))}${line("값에 영향을 주는 것", some(st.moves))}${line("알 수 없는 것", some(st.unknown))}</div>
+    <div class="guide-sec"><h4>돈을 받는 때 <span class="lab lab-pub">공시</span></h4>${line("누구에게 파나", some(st.trade.whom))}${line("언제 돈을 받나", some(st.trade.when))}${line("안 팔린 물건은 누가 갖나", some(st.trade.left))}<p class="fine">${BASE.trade_note}</p></div>
+    <div class="guide-sec"><h4>공시에서 먼저 볼 곳</h4><ul class="first-ul">${st.first.map(x => `<li>${x[0]}<span>${x[1]}</span></li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>${st.how.title}${st.how.view ? ' <span class="lab lab-view">눈길의 해석</span>' : ""}</h4><p>${some(st.how.text)}</p><p><b>찾아볼 질문:</b> ${some(st.ask)}</p></div>
+    <div class="guide-sec"><h4>이 단계에 닿는 제도 ${near.length}개</h4>${near.length ? `<p class="fine">상태는 <span class="nw">${kday(RUL.as_of)}</span> 기준입니다. ${RUL.touch_note}</p><ul class="rule-ul">${near.map(([r, t]) => `<li><a href="#${r.id}">${dot(ruleTag(r))}</a>${partList(r.parts)}${t.paras.map(i => `<div class="must">${glue(dot(r.paras[i]))}</div>`).join("")}${r.note ? `<div class="must"><b>읽을 때 조심할 점:</b> ${glue(dot(r.note))}</div>` : ""}</li>`).join("")}</ul>` : ""}</div>
+    <div class="guide-sec"><h4>이 단계의 연결선 ${links.length}개</h4><ul class="edge-ul">${links.map(l => `<li><b>${l.kind === "goods" ? "물건" : "주문과 돈"}: ${l.head}</b>${l.desc}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><p class="fine">자세한 설명은 보고서 ${pageLinks(st.pages)}에 있습니다.</p></div>`;
+}
+
+function scenHtml(){
+  const sc = scenNow(), b = branchNow(), off = BASE.stages.filter(s => !b.reach.includes(s.id)), rules = RUL.rules.filter(r => b.rules.includes(r.num));
+  const twin = sc.branches.filter(x => String(x.reach) === String(b.reach)).length > 1;
+  const parts = b.parts.map(p => ({ ...p, name: p.rule ? `제도 ${p.rule}. ${p.name || ruleOf(p.rule).name}` : p.name }));
+  return `<div class="detail-head"><h3 id="detailTitle">조건 ${sc.id}. ${dot(sc.title)}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button></div></div>
+    <p class="detail-sub">경우 ${b.mark}. ${b.label}</p>
+    <div class="guide-sec" id="branchState"><h4>상태</h4>${partList(parts)}<p class="fine" style="margin-top:6px"><span class="nw">${kday(SCN.as_of)}</span> 기준입니다.</p></div>
+    <div class="guide-sec"><h4>닿는 길</h4><p>${some(sc.path)}</p>${b.must.map(x => `<p class="must">${glue(dot(x))}</p>`).join("")}</div>
+    <div class="guide-sec"><h4>닿는 단계 ${b.reach.length}개 <span class="lab lab-view">눈길의 해석</span></h4>
+      <div class="reach-list">${b.rows.map(r => `<div class="reach-row"><b>${dot(tag(r.stage))}</b><p>${glue(r.basis)}</p></div>`).join("")}<div class="reach-row"><p class="lim" style="margin-top:0"><b>적용 범위:</b> ${glue(b.limit)}</p></div></div>
+      ${off.length ? `<p class="fine" style="margin-top:var(--s2)"><b>근거 확인 못함:</b> ${off.map(s => dot(tag(s.id))).join(", ")}. 근거를 확인하지 못했다는 뜻이며 닿지 않는다는 뜻이 아닙니다.</p>` : ""}
+      ${twin ? `<p class="fine">이 조건 안에 닿는 단계가 같은 다른 경우가 있습니다. 닿는 정도까지 같다는 뜻은 아닙니다.</p>` : ""}
+      ${rules.length ? `<p class="fine">근거 문장이 있는 단계만 적어, 제도 표의 닿는 단계와 다를 수 있습니다.</p>` : ""}</div>
+    <div class="guide-sec"><h4>공시와 법령에서 볼 곳</h4><p>${some(sc.check)}</p></div>
+    <div class="guide-sec"><h4>근거</h4><p class="fine">보고서 ${pageLinks(sc.pages)}${sc.sources.length ? ". 자료: " + srcLinks(sc.sources) : ""}</p>${rules.length ? `<div class="chips" style="margin-top:var(--s2)">${rules.map(r => `<a class="chip" href="#${r.id}">${dot(ruleTag(r))}</a>`).join("")}</div>` : ""}</div>
+    <div class="guide-sec"><h4>이 지도가 말하지 못하는 것</h4><ul class="guide-list" style="margin-top:4px">${SCN.not_covered.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+
+/* 넓은 화면의 설명 칸은 안에서 스크롤된다. 아래에 글이 더 있으면 알리고, 키보드로 칸에 들어가 화살표로 내릴 수 있게 한다 */
+function moreHint(){
+  const c = $("detailCard"), over = getComputedStyle(c).overflowY === "auto" && c.scrollHeight > c.clientHeight + 2;
+  if (over) c.tabIndex = 0; else c.removeAttribute("tabindex");
+  const m = c.querySelector(".more"); if (m) m.hidden = !over || c.scrollTop + c.clientHeight >= c.scrollHeight - 8;
+}
+$("detailCard").addEventListener("scroll", moreHint, { passive: true });
+window.addEventListener("resize", moreHint);
+
+function renderDetail(){
+  const card = $("detailCard");
+  card.innerHTML = state.mode === "scenario" ? scenHtml() : state.stage ? stageHtml() : guideHtml();
+  card.insertAdjacentHTML("beforeend", '<div class="more" aria-hidden="true" hidden><span>아래에 더 있습니다 ↓</span></div>');
+  card.scrollTop = 0; moreHint();
+  const reset = $("resetStage"), up = $("toMap");
+  if (reset) reset.onclick = () => { const id = state.node || stageNodes(state.stage)[0].id; state.stage = null; remember(true); renderAll(); focusNode(id); };
+  if (up) up.onclick = () => $("mapCard").scrollIntoView({ block: "start" });
+  card.querySelectorAll('a[href^="#rule-"]').forEach(a => a.addEventListener("click", () => { state.area = "전체"; renderRules(); }));
+}
+
+const chipRow = (id, all, now, n) => `<div class="fbar" id="${id}" role="group" aria-label="단계로 거르기"><button type="button" class="fchip" data-s="전체" aria-pressed="${now === "전체"}">${all}</button>${BASE.stages.map(s => `<button type="button" class="fchip" data-s="${s.id}" aria-pressed="${now === s.id}">${dot(tag(s.id))}${n ? ` ${compsOf(s.id).length}곳` : ""}</button>`).join("")}${n ? `<button type="button" class="fchip" data-s="" aria-pressed="${now === ""}">단계를 정하지 않음 ${compsOf("").length}곳</button>` : ""}</div>`;
+function listHtml(){
+  const all = BASE.companies.filter(c => state.pick === "전체" || c.stage === state.pick);
+  return `<h3 id="listTitle">표본 상장사 ${BASE.companies.length}곳 <span class="lab lab-pub">공시</span></h3>
+    <p class="list-note"><b>${BASE.list_note}</b> ${BASE.list_note2}</p>
+    <p class="fine list-note">가나다순이며 영문 이름을 먼저 적었습니다. 동그라미 숫자는 단계이고 순서나 순위가 아닙니다. 동그라미 숫자가 없는 회사는 단계를 정하지 않은 곳입니다. ${BASE.no_stage} ${BASE.no_value} 긴 숫자는 금융감독원 전자공시시스템의 접수번호이며 '기재정정'은 고쳐 다시 낸 사업보고서입니다. 2025년 사업보고서, <span class="nw">${kday(BASE.dart_as_of)}</span> 확인.</p>
+    ${chipRow("coFilters", `전체 ${BASE.companies.length}곳`, state.pick, true)}
+    ${all.length ? `<ul class="co-ul">${all.map(c => `<li><span class="co-n">${c.name}${c.stage ? " " + mark(c.stage) : ""}</span><span class="no">${c.receipt}${c.fix ? " 기재정정" : ""}</span></li>`).join("")}</ul>` : `<p class="fine">적은 회사가 없습니다.</p>`}`;
+}
+/* 이익률 보기: 표본 전체나 한 단계만 보인다. 단계를 나란히 놓지 않는다. 공개 기준에 맞지 않은 단계는 까닭만 적는다 */
+function profitHtml(){
+  const M = BASE.margin, one = state.profit === "전체" ? null : M.stages[state.profit];
+  const grid = (heads, rows) => `<table class="mini"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map(c => `<td${c.length < 15 ? ' class="nw"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const years = l => l.map(([y, v]) => [y + "년", v]), src = p => `<p class="fine">출처: 금융감독원 Open DART, 2025년 사업보고서, <span class="nw">${kday(BASE.dart_as_of)}</span> 확인. 보고서 ${pageLinks([p])}</p>`;
+  const vals = l => `<ul class="three">${l.map(x => `<li>${x[0]} <b class="nw">${x[1]}</b><span>${x[2]} 보고서 ${pageLinks([x[3]])}</span></li>`).join("")}</ul>`, notes = l => l.map(x => `<p>${glue(x)}</p>`).join("");
+  const body = !one ? `<h4>표본 전체 ${M.count}곳</h4><p id="whyCount">${BASE.no_value}</p>${grid(["연도", "매출 합계"], years(M.sales))}${notes(M.total_note)}${grid(["연도", "영업이익률 중앙값"], years(M.margin))}${notes(M.total_margin_note)}<p>${M.apart}</p>${src(8)}
+      <h4 style="margin-top:var(--s5)">표본 전체에서 본 세 값 (2025년)</h4>${vals(M.three)}${M.three_notes.map(x => `<p class="fine">${x}</p>`).join("")}`
+    : `<h4>${dot(tag(state.profit))} ${one.count}곳</h4>` + (one.margin ? `${grid(["연도", "매출 중앙값"], [["2025년", one.sales]])}${grid(["연도", "영업이익률 중앙값"], years(one.margin))}${notes(one.notes)}${src(one.page)}${one.extra.length ? `<h4 style="margin-top:var(--s5)">이 단계에서 확인한 다른 값</h4>${vals(one.extra)}${one.extra_note.map(x => `<p class="fine">${x}</p>`).join("")}` : ""}` : `<p class="why" id="hiddenWhy">${one.hidden}</p>${src(one.page)}`);
+  return `<h3 id="profitTitle">표본 회사의 매출과 영업이익률 <span class="lab lab-pub">공시</span> <span class="lab lab-calc">눈길이 계산</span></h3>
+    ${one && one.head ? `<p class="warn-strip" id="medianNote">${one.head}</p>` : ""}
+    ${chipRow("mgFilters", `표본 전체 ${M.count}곳`, state.profit, false)}
+    <div class="mg-grid"><div id="mgBlock">${body}</div>
+    <div><h4>숫자를 읽는 법</h4><ul class="guide-list">${M.how.map(x => `<li>${x}</li>`).join("")}</ul></div></div>`;
+}
+/* 지도 아래 칸: 조건 보기의 경우 표, 이익률 보기, 회사 목록 보기 */
+function renderList(){
+  const card = $("listCard");
+  card.hidden = state.mode === "base";
+  if (state.mode === "base") { card.innerHTML = ""; return; }
+  if (state.mode === "list" || state.mode === "profit") {
+    const key = state.mode === "list" ? "pick" : "profit";
+    card.innerHTML = state.mode === "list" ? listHtml() : profitHtml();
+    card.querySelectorAll("[data-s]").forEach(b => { b.onclick = () => { state[key] = b.dataset.s; renderList(); card.querySelector(`[data-s="${state[key]}"]`).focus({ preventScroll: true }); }; });
+    return;
+  }
+  const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.go : null;
+  card.innerHTML = `<h3>경우 10가지와 닿는 단계 <span class="lab lab-view">눈길의 해석</span></h3>
+    <p class="fine list-note">${SCN.dot_note} ${SCN.blank_note} 줄을 누르면 그 경우가 열립니다.</p>
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="조건 표, 좌우로 스크롤"><table class="mtx"><thead><tr><th scope="col">조건과 경우</th>${BASE.stages.map(s => `<th scope="col" title="${s.name}">${CIRC[s.num]}<span class="sr"> ${s.name}</span></th>`).join("")}</tr></thead><tbody>${SCN.scenarios.map(sc => sc.branches.map((b, i) => {
+      const on = sc.id === state.scen && i === state.branch;
+      return `<tr${on ? ' class="sel"' : ""}><th scope="row"><button type="button" data-go="${b.id}"${on ? ' aria-current="true"' : ""}><b>${sc.id} ${b.mark}</b> ${sc.title}<span>${b.label}</span></button></th>${BASE.stages.map(s => b.reach.includes(s.id) ? `<td class="y"><span aria-hidden="true">●</span><span class="sr">닿는 단계</span></td>` : `<td><span aria-hidden="true">·</span><span class="sr">근거 확인 못함</span></td>`).join("")}</tr>`; }).join("")).join("")}</tbody></table></div>`;
+  card.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { state.scen = b.dataset.go.slice(0, -1); state.branch = scenNow().branches.findIndex(x => x.id === b.dataset.go); remember(false); renderAll(); if (narrow()) showDetail(); }; });
+  if (had) { const b = card.querySelector(`[data-go="${had}"]`); if (b) b.focus({ preventScroll: true }); }
+}
+
+function renderPicker(){
+  if (state.mode !== "scenario") return;
+  const radio = (name, value, t, m) => `<label class="opt"><input type="radio" name="${name}" value="${value}"><span class="box"><span class="m">${m}</span><span class="t">${t}</span></span></label>`;
+  const so = $("scenOptions"), bo = $("branchOptions");
+  if (!so.childElementCount) {
+    so.innerHTML = SCN.scenarios.map(s => radio("scen", s.id, s.title, `조건 ${s.id}`)).join("");
+    so.onchange = e => { state.scen = e.target.value; state.branch = 0; remember(false); renderAll(); };
+    bo.onchange = e => { state.branch = Number(e.target.value); remember(false); renderAll(); };
+  }
+  so.querySelector(`input[value="${state.scen}"]`).checked = true;
+  $("branchLegend").textContent = `조건 ${state.scen}의 경우 ${scenNow().branches.length}개`;
+  if (bo.dataset.scen !== state.scen) {
+    bo.dataset.scen = state.scen;
+    bo.innerHTML = scenNow().branches.map((b, i) => radio("branch", i, b.label, `경우 ${b.mark}`)).join("");
+    bo.classList.toggle("one", scenNow().branches.length === 1);
+  }
+  bo.querySelector(`input[value="${state.branch}"]`).checked = true;
+}
+
+function renderRules(){
+  const areas = ["전체", ...new Set(RUL.rules.map(d => d.area))], fb = $("ruleFilters");
+  if (!fb.childElementCount) fb.innerHTML = areas.map(a => `<button type="button" class="fchip" data-a="${a}">${a}</button>`).join("");
+  fb.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.a === state.area)); b.onclick = () => { state.area = b.dataset.a; renderRules(); }; });
+  const rows = RUL.rules.filter(d => state.area === "전체" || d.area === state.area);
+  $("ruleTbl").innerHTML = `<thead><tr><th scope="col">번호 · 나라</th><th scope="col">제도와 핵심 내용</th><th scope="col">부분별 상태와 날짜</th><th scope="col">닿는 단계</th></tr></thead><tbody>${rows.map(d => `<tr id="${d.id}" tabindex="-1"${state.from === d.num ? ' class="from"' : ""}>
+    <td><b class="nw">${d.num}번</b><div class="sub">${d.area}</div>${state.from === d.num ? `<button type="button" class="btn to-box">지도로 ↑</button>` : ""}</td>
+    <td><b>${dot(d.name)}</b>${d.paras.map(x => `<div style="margin-top:2px">${glue(dot(x))}</div>`).join("")}${d.note ? `<div class="sub"><b>읽을 때 조심할 점:</b> ${glue(dot(d.note))}</div>` : ""}${d.law ? `<div class="sub">근거: ${dot(d.law)}</div>` : ""}<div class="sub">출처: ${srcLinks(d.sources)}. 보고서 ${pageLinks(d.pages)}</div></td>
+    <td>${partList(d.parts)}</td>
+    <td><ul class="touch-li">${d.touch.map(t => `<li><b>${dot(tag(t.stage))}</b></li>`).join("")}</ul></td></tr>`).join("")}</tbody>`;
+  const back = document.querySelector(".to-box");
+  if (back) back.onclick = () => history.back();
+}
+
+function renderStatic(){
+  renderRules();
+  $("touchNote").textContent = RUL.touch_note;
+  const S = BASE.stats;
+  $("planList").innerHTML = RUL.plan.map(d => `<li><b class="nw">${d.label}</b><span>${d.country}. ${dot(d.event)}${d.past ? " (지난 날짜)" : ""} ${d.rules.map(n => `<a href="#rule-${n}">제도 ${n}</a>`).join(", ")}</span>${status(d.state, "", " mini-st")}</li>`).join("");
+  /* 거르기에서 숨은 제도로도 갈 수 있게 전체로 되돌린 뒤 옮긴다 */
+  $("planList").onclick = e => { if (e.target.closest('a[href^="#rule-"]')) { state.area = "전체"; renderRules(); } };
+  $("itemChart").innerHTML = pairBars(S.items); $("seriesChart").innerHTML = pairBars(S.series);
+  $("statTbl").innerHTML = `<thead><tr><th scope="col">기관 · 기간</th><th scope="col">항목과 값</th><th scope="col">읽을 때 주의</th><th scope="col">출처</th></tr></thead><tbody>${S.rows.map(r => `<tr><td><b>${r.org}</b><div class="sub">${days(r.period)}</div></td><td>${r.name}<div class="val">${r.value.split(" / ").map(v => `<span>${v}</span>`).join("")}</div></td><td>${glue(r.note)}</td><td>${srcLinks(r.sources)}. 보고서 ${pageLinks([r.page])}</td></tr>`).join("")}</tbody>`;
+  $("readGrid").innerHTML = BASE.reading_notes.map(r => `<div class="card"><h3>${r.title}</h3><p>${r.text}</p><p><b>확인할 곳:</b> ${r.where}</p></div>`).join("");
+  $("noticeList").innerHTML = BASE.notices.map(x => `<li>${x}</li>`).join("");
+  $("limitList").innerHTML = BASE.limits.map(x => `<li>${x}</li>`).join("");
+  $("sourceTbl").innerHTML = `<thead><tr><th scope="col">기관·자료와 주소</th><th scope="col">쓴 것</th><th scope="col">발표일과 조회일</th><th scope="col">구분</th></tr></thead><tbody>${BASE.sources.map(s => `<tr><td><b>${dot(s.name)}</b>${s.url ? `<br><a class="url" href="${s.url}" target="_blank" rel="noopener">${s.url}</a>` : ""}</td><td>${s.used}</td><td>${days(s.published.replace(", ", "<br>"))}</td><td>${s.type === "CC BY 4.0" ? `<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">${s.type}</a>` : s.type}</td></tr>`).join("")}</tbody>`;
+  $("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 패션·섬유 산업 지도 12호(${BASE.version}) · 출처: 눈길의 질문 #12(${BASE.report_no}) · 통계 기준일 ${kday(BASE.as_of)}, 공시 확인일 ${kday(BASE.dart_as_of)}${RUL.as_of === BASE.as_of ? "" : `, 제도 기준일 ${kday(RUL.as_of)}`} · 무료 공개 연구·정보 · 투자 조언이 아닙니다`;
+}
+
+function renderAll(){
+  const m = state.mode, scen = m === "scenario", only = m === "list" || m === "profit";
+  [["btnBase", "base"], ["btnScen", "scenario"], ["btnProfit", "profit"], ["btnList", "list"]].forEach(([id, k]) => $(id).setAttribute("aria-pressed", String(m === k)));
+  $("nowLine").innerHTML = m === "list" ? "회사 이름, 단계, 접수번호만 있는 목록입니다." : m === "profit" ? "표본 회사의 매출과 영업이익률이 있는 보기입니다." : scen ? `지금: <b>조건 ${scenNow().id} ${branchNow().mark}</b> ${branchNow().label}` : state.stage ? `고른 단계: <b>${dot(tag(state.stage))}</b>` : "지도에서 단계를 누르면 설명이 나옵니다.";
+  $("mapGrid").classList.toggle("wide", only);
+  $("mapCard").hidden = $("detailCard").hidden = only;
+  $("scenPicker").hidden = !scen;
+  document.querySelectorAll("[data-away]").forEach(e => { e.hidden = only; });
+  $("awayNote").hidden = !only;
+  if (only) return renderList();
+  $("mapNote").innerHTML = (scen ? BASE.line_note + " 진하게 보이는 제도 상자는 고른 조건의 제도입니다."
+    : `상태는 ${kday(RUL.as_of)} 기준입니다. 단계 상자에는 파는 것을 적었습니다. ${BASE.fig_note}`) + ` ${BASE.box_note} 제도 상자를 누르면 제도 표의 그 줄로 갑니다.`;
+  $("judgeNote").hidden = !scen;
+  $("judgeNote").textContent = SCN.dot_note;
+  $("legendBar").innerHTML = (scen ? `<span class="reach-pill">● 닿는 단계</span><span class="lg-none"><i></i>· 근거 확인 못함</span>` : "") +
+    `<span class="lg-line"><i></i>물건이 가는 길</span><span class="lg-line order"><i></i>주문과 돈이 가는 길</span><span class="lg-line ext on"><i></i>모든 부분이 시행 중인 제도</span><span class="lg-line ext mix"><i></i>일부만 시행 중인 제도</span><span class="lg-line ext"><i></i>시행 중인 부분이 없는 제도</span>`;
+  renderPicker(); renderSvg(); renderDetail(); renderList();
+}
+
+const setMode = m => { if (state.mode !== m) { state.mode = m; remember(true); } renderAll(); };
+$("btnBase").onclick = () => setMode("base");
+$("btnScen").onclick = () => setMode("scenario");
+$("btnProfit").onclick = () => setMode("profit");
+$("btnList").onclick = () => setMode("list");
+$("toDetail").onclick = showDetail;
+renderStatic();
+if (location.hash.startsWith("#view=")) applyView(location.hash); else renderAll();
+if (!location.hash || location.hash.startsWith("#view=")) remember(false);
+</script>
+</body>
+</html>
