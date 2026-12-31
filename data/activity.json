@@ -19,6 +19,21 @@
   ],
   "items": [
     {
+      "id": "20270105-mybsnr7x",
+      "kind": "conference",
+      "start": "2027-01-05",
+      "end": "2027-01-08",
+      "title": "The 60th Hawaii International Conference on System Sciences (HICSS)",
+      "people": [
+        "한민탁"
+      ],
+      "photos": [
+        "images/activity/20270105-mybsnr7x/mybsnr7x-1-1064x1070.jpg",
+        "images/activity/20270105-mybsnr7x/mybsnr7x-2-2400x1304.jpg",
+        "images/activity/20270105-mybsnr7x/mybsnr7x-3-710x612.jpg"
+      ]
+    },
+    {
       "id": "20261203",
       "kind": "conference",
       "start": "2026-12-03",
@@ -200,5 +215,5 @@
       ]
     }
   ],
-  "cover": "images/activity/20220602/my316uvw-2-1914x963.jpg"
+  "cover": "images/activity/20270105-mybsnr7x/mybsnr7x-1-1064x1070.jpg"
 }
