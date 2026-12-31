@@ -1090,7 +1090,7 @@ const INDUSTRY_DATA = [
     ],
     "author": "한민탁",
     "page": "industry/pharma-bio.html",
-    "as_of": "2026.12.24",
+    "as_of": "공시·통계 2026.12.24, 제도 상태 2026.12.31",
     "pair": "industry-08",
     "pair_label": "제약·바이오 산업 리포트",
     "cover": "files/industry/map-pharma-bio.jpg",
