@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>try{(function(k,r){var t=localStorage.getItem(k);if(t==='dark'||t==='light')r.setAttribute('data-theme',t);new MutationObserver(function(){try{localStorage.setItem(k,r.getAttribute('data-theme'))}catch(e){}}).observe(r,{attributes:true,attributeFilter:['data-theme']});})('bilab-theme',document.documentElement)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<title>철강·비철금속 산업 지도: 가치사슬과 정책 변수</title>
+<meta name="description" content="2025년 철강 물가는 내리고 비철금속 물가는 올랐다. 비철금속에는 금·은괴가 들어 있습니다. 철강·비철금속 산업의 세 단계와 일곱 업종, 제도 여섯 가지의 상태와 닿는 업종을 정리한 지도입니다. 투자 조언이 아닙니다.">
+<meta property="og:title" content="철강·비철금속 산업 지도: 가치사슬과 정책 변수 · BI Enterprise">
+<meta property="og:description" content="2025년 철강 물가는 내리고 비철금속 물가는 올랐다. 비철금속에는 금·은괴가 들어 있습니다. 철강·비철금속 산업의 세 단계와 일곱 업종, 제도 여섯 가지의 상태와 닿는 업종을 정리한 지도입니다. 투자 조언이 아닙니다.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg-canvas:#FFFFFF;--bg-subtle:#F8FAFC;--bg-muted:#F1F5F9;--surface:#FFFFFF;--text:#0F172A;--text-2:#475569;--text-m:#5B6B82;--link:#1D4ED8;--on-primary:#FFFFFF;--border:#E2E8F0;--border-strong:#64748B;--focus:#2563EB;--primary:#1E3A8A;--primary-subtle:#EFF6FF;--flow:#1D4ED8;--flow-ess:#0F766E;--warn-bg:#FFFBEB;--warn-border:#FCD34D;--warn-text:#92400E;--info-bg:#F0F9FF;--pub-border:#1E3A8A;--neg:#B91C1C;--view:#B45309;--view-txt:#92400E;--shadow-sm:0 1px 2px 0 rgba(15,23,42,.06);--font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;--fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.5rem;--fs-4xl:2rem;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--r-sm:4px;--r-md:8px;--r-lg:12px;--r-full:9999px;--dur-fast:120ms;--ease:cubic-bezier(.2,0,0,1);--touch:44px;color-scheme:light;}
+:root[data-theme="dark"]{--bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;--text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;--border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;--flow:#93C5FD;--flow-ess:#5EEAD4;--warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;--view:#FBBF24;--view-txt:#FCD34D;--shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);color-scheme:dark;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg-canvas:#0F172A;--bg-subtle:#020617;--bg-muted:#1E293B;--surface:#1E293B;--text:#F8FAFC;--text-2:#CBD5E1;--text-m:#A8B5C8;--link:#93C5FD;--on-primary:#020617;--border:#334155;--border-strong:#94A3B8;--focus:#60A5FA;--primary:#60A5FA;--primary-subtle:#172554;--flow:#93C5FD;--flow-ess:#5EEAD4;--warn-bg:#451A03;--warn-border:#92400E;--warn-text:#FCD34D;--info-bg:#082F49;--pub-border:#93C5FD;--neg:#FCA5A5;--view:#FBBF24;--view-txt:#FCD34D;--shadow-sm:0 1px 2px 0 rgba(0,0,0,.40);color-scheme:dark;}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg-canvas);color:var(--text);font-family:var(--font);font-size:var(--fs-md);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s6)}
+.skip{position:absolute;left:var(--s4);top:-60px;z-index:200;padding:var(--s2) var(--s4);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md)}
+.skip:focus{top:var(--s2)}
+.top{padding:var(--s6) 0 var(--s3)}
+.back{margin:0 0 var(--s2);font-size:var(--fs-sm);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.back-links{flex:1 1 0;min-width:0;display:flex;gap:0 var(--s4);align-items:center;flex-wrap:wrap}
+.back-links a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.pdf-pill b{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-full);background:var(--primary-subtle);border:1px solid var(--primary);color:var(--primary);font-weight:700;font-size:var(--fs-xs)}
+.back-links .pdf-pill{text-decoration:none}
+.old{margin:0;display:contents}
+.old summary::after{content:"";width:7px;height:7px;margin:-4px 0 0 8px;border:solid var(--link);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.old[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.old>div{display:flex;flex-wrap:wrap;gap:0 var(--s4)}
+@media (min-width:768px){.old summary{display:none}}
+@media (max-width:767px){.old{display:block;flex-basis:100%}}
+h1{font-size:var(--fs-4xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.lead{margin-top:var(--s2);max-width:860px;color:var(--text-2);font-size:var(--fs-lg);line-height:1.5}
+.meta{margin-top:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-xs);color:var(--text-2)}
+.meta b{font-weight:600;color:var(--text)}
+.pagenav{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:var(--fs-sm)}
+.pagenav a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.btn{flex:none;min-height:var(--touch);padding:0 var(--s3);border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xs);font-weight:600;color:var(--text-2);cursor:pointer}
+.viewbar{position:sticky;top:0;z-index:100;background:var(--bg-canvas);border-bottom:1px solid var(--border)}
+.viewbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding-top:var(--s2);padding-bottom:var(--s2)}
+.seg{display:inline-flex;gap:var(--s1);padding:var(--s1);border:1px solid var(--border-strong);border-radius:var(--r-lg);background:var(--bg-muted)}
+.seg button{min-height:var(--touch);padding:0 var(--s4);border:0;border-radius:var(--r-md);background:transparent;font-size:var(--fs-sm);font-weight:600;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg button[aria-pressed="true"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--s2);border-radius:var(--r-full);background:var(--primary);vertical-align:1px}
+.now{flex:1 1 260px;min-width:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text-2)}
+.now b{color:var(--text);font-weight:600}
+.lab{display:inline-block;padding:1px 7px;border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:600;line-height:1.5;color:var(--text);border:1px solid var(--border-strong);white-space:nowrap}
+.lab-pub{background:var(--info-bg);border:2px solid var(--pub-border);padding:0 6px}
+.lab-view{background:var(--warn-bg);border-color:var(--view);color:var(--view-txt)}
+.warn-strip{padding:var(--s2) var(--s3);background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.55;color:var(--text)}
+.picker{margin:0 0 var(--s4);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.picker h3{font-size:var(--fs-md);font-weight:700}
+.picker .hint{margin-top:2px;font-size:var(--fs-xs);color:var(--text-2)}
+.picker fieldset{margin:var(--s3) 0 0;padding:0;border:0;min-width:0}
+.picker legend{padding:0;font-size:var(--fs-xs);font-weight:700;color:var(--text-2)}
+.pk-grid{margin-top:var(--s2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.opt{position:relative;display:flex;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:block;width:100%;min-height:var(--touch);padding:var(--s2) var(--s3) var(--s2) 38px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg-canvas);font-size:var(--fs-sm);line-height:1.4}
+.opt .box::before{content:"";position:absolute;left:13px;top:12px;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:var(--r-full);background:var(--surface)}
+.opt input:checked+.box{border-color:var(--primary);background:var(--primary-subtle);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt input:checked+.box::before{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 4px,var(--surface) 5px)}
+.opt input:focus-visible+.box{outline:2px solid var(--focus);outline-offset:2px}
+.opt .t{display:block;font-weight:600;color:var(--text)}
+.opt .m{display:block;color:var(--text-2);font-size:var(--fs-xs)}
+main section{padding:var(--s10) 0 0}
+#map-sec{padding-top:var(--s5)}
+h2{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.sec-lead{margin-top:var(--s2);max-width:760px;color:var(--text-2);font-size:var(--fs-sm)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+.map-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg-subtle);padding:var(--s4)}
+.map-note{font-size:var(--fs-xs);color:var(--text-2);line-height:1.55;margin-bottom:var(--s3)}
+.map-card>.warn-strip{margin-bottom:var(--s3)}
+.legend-bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--s3);align-items:center}
+.lg-line{display:inline-flex;align-items:center;gap:6px}
+.lg-line i{display:inline-block;width:26px;height:0;border-top:2px solid var(--flow)}
+svg.ind-map{width:100%;height:auto;display:block}
+.node-g{cursor:pointer}
+.node-g.static{cursor:default}
+.node-g .box-rect{fill:var(--bg-canvas);stroke:var(--border-strong);stroke-width:1.25}
+.node-g.selected .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.5}
+.node-g.reach .box-rect{fill:var(--primary-subtle);stroke:var(--primary);stroke-width:2.25}
+.node-g.none .box-rect{fill:var(--bg-subtle);stroke:var(--border)}
+.node-g.none text{fill:var(--text-2)}
+.node-g:focus-visible{outline:none}
+.node-g:focus-visible .box-rect{stroke:var(--focus)!important;stroke-width:3.5!important}
+.e-path{fill:none;stroke:var(--flow);stroke-width:1.8}
+.reach-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;border:1.5px solid var(--primary);background:var(--primary-subtle);color:var(--text)}
+.detail-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5);position:sticky;top:76px;max-height:max(420px,calc(100vh - 230px));overflow-y:auto}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2)}
+.detail-head .acts{display:flex;gap:var(--s1);flex:none}
+.more{position:sticky;bottom:calc(var(--s5) * -1);height:0;pointer-events:none}
+.more[hidden]{display:none}
+.more span{position:absolute;bottom:0;left:calc(var(--s5) * -1);right:calc(var(--s5) * -1);padding:10px 0;text-align:center;font-size:var(--fs-xs);font-weight:700;color:var(--link);background:var(--surface);border-top:1px solid var(--border)}
+.detail-card:focus-visible{outline-offset:-2px;border-radius:var(--r-lg)}
+.detail-card h3{font-size:var(--fs-xl);font-weight:700;line-height:1.3}
+.detail-sub{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--text-2)}
+.guide-list{margin-top:var(--s3);padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm)}
+.guide-sec{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+.guide-sec h4{font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.guide-sec p{font-size:var(--fs-sm);color:var(--text-2)}
+.guide-sec p+p{margin-top:var(--s1)}
+.fine{font-size:var(--fs-xs)!important}
+.only-narrow{display:none}
+.mini{width:100%;margin-top:var(--s2);border-collapse:collapse;font-size:var(--fs-xs)}
+.mini th,.mini td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:right}
+.mini th:first-child{text-align:left}
+.mini th{color:var(--text-2);font-weight:600}
+.edge-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.edge-ul li{padding:var(--s2) var(--s3);background:var(--bg-muted);border-radius:var(--r-md);font-size:var(--fs-xs);line-height:1.5}
+.edge-ul b{display:block}
+.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s4) var(--s5)}
+.tbl-scroll{margin-top:var(--s3);padding:0;overflow-x:auto;overscroll-behavior-x:contain}
+.sub{font-size:var(--fs-xs);color:var(--text-2);margin-top:4px}
+.nw{white-space:nowrap}
+.url{overflow-wrap:anywhere;word-break:break-all;font-size:var(--fs-xs)}
+.read-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.read-grid h3{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-md);font-weight:700}
+.read-grid p{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s3);margin-top:var(--s3)}
+.gloss-item{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4)}
+.gloss-item dt{font-weight:700;font-size:var(--fs-sm)}
+.gloss-item dd{margin-top:var(--s1);font-size:var(--fs-xs);color:var(--text-2)}
+.notice-ul{padding-left:var(--s4);list-style:disc;display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-2)}
+.sub-h{margin-top:var(--s6);font-size:var(--fs-lg);font-weight:700}
+footer{margin-top:var(--s10);padding:var(--s6) 0 var(--s12);border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-2)}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--primary);color:var(--text)}.opt:hover .box{border-color:var(--primary)}.node-g:not(.static):not(.selected):hover .box-rect{stroke:var(--primary);stroke-width:2.25}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform var(--dur-fast) var(--ease)}.btn:active{transform:scale(.96)}}
+@media (max-width:1024px){.map-grid{grid-template-columns:minmax(0,1fr)}.detail-card{position:static;max-height:none;overflow-y:visible}.only-narrow{display:inline-flex;align-items:center}}
+@media (min-width:768px) and (max-width:860px){.map-card{padding:var(--s4) var(--s1)}}
+@media (max-width:767px){.wrap{padding:0 var(--s4)}.top{padding:var(--s3) 0 var(--s2)}h1{font-size:var(--fs-2xl)}.lead{font-size:var(--fs-sm)}.seg{width:100%}.seg button{flex:1 1 50%;padding:0 var(--s2)}.now{flex-basis:100%}.map-card{padding:var(--s3)}.picker,.detail-card,.card{padding:var(--s4)}.card.tbl-scroll{padding:0}.pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.opt .box{padding:var(--s2) var(--s2) var(--s2) 32px}.opt .box::before{left:9px}.read-grid{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:128px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top-notice{margin-top:var(--s3);max-width:860px;font-size:var(--fs-sm)}
+.picker>.warn-strip{margin-bottom:var(--s3)}
+.picker>.btn{margin-top:var(--s3)}
+.st{display:inline-block;padding:1px 8px;border:1.5px solid var(--border-strong);border-radius:var(--r-sm);font-size:var(--fs-xs);font-weight:700;line-height:1.5;white-space:nowrap;color:var(--text);background:var(--bg-canvas)}
+.st-on{border-color:var(--primary);background:var(--primary-subtle)}
+.st-due{border-style:dashed;border-color:var(--primary)}
+.st-if{border-color:var(--border-strong);background:var(--bg-muted)}
+.st-t{font-size:var(--fs-xs);font-weight:400;color:var(--text-2)}
+details{margin-top:var(--s1)}
+summary{display:inline-flex;align-items:center;min-height:var(--touch);cursor:pointer;color:var(--link);font-size:var(--fs-sm);font-weight:600}
+details p+p{margin-top:var(--s2)}
+.stat-chart{margin-top:var(--s3)}
+.stat-chart h3{font-size:var(--fs-md);font-weight:700}
+.e-lab{fill:var(--text-2)!important}
+.e-dim{opacity:.35}
+.list-card{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:var(--s5)}
+.list-card>h3{font-size:var(--fs-lg);font-weight:700;line-height:1.35}
+.list-note{margin-top:var(--s1);color:var(--text-2);line-height:1.6}
+.list-note b{color:var(--text)}
+.tbl-scroll{position:relative}
+.list-card .tbl-scroll{margin-top:var(--s3)}
+.mtx{width:100%;min-width:246px;border-collapse:collapse;font-size:var(--fs-sm)}
+.mtx th,.mtx td{border-bottom:1px solid var(--border);text-align:center;font-weight:400}
+.mtx thead th{padding:var(--s2) 0;font-size:var(--fs-md);font-weight:700;background:var(--bg-muted)}
+.mtx thead th:first-child{padding-left:var(--s2);text-align:left;font-size:var(--fs-xs)}
+.mtx td{position:relative;width:25px;color:var(--text-m)}
+.mtx td.y{color:var(--primary);font-size:var(--fs-md)}
+.mtx tr.sel>*{background:var(--primary-subtle)}
+.mtx button{display:block;width:100%;min-height:var(--touch);padding:var(--s2);border:0;background:transparent;text-align:left;line-height:1.4;cursor:pointer}
+.mtx button span{display:block;font-size:var(--fs-xs);color:var(--text-2)}
+.mtx button:focus-visible{outline-offset:-2px}
+.st{white-space:normal}
+.read-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1025px){.map-grid{grid-template-rows:auto 1fr}.detail-card{grid-column:2;grid-row:1 / span 2}.list-card{grid-column:1;grid-row:2}}
+@media (min-width:560px){.mtx td{width:44px}}
+@media (hover:hover) and (pointer:fine){.mtx button:hover{color:var(--link)}}
+@media (max-width:1023px){.read-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.back-links{flex-basis:100%}.read-grid{grid-template-columns:minmax(0,1fr)}.list-card{padding:var(--s4)}}
+.st-prop{border-style:dotted;border-width:2px}
+.user-box{fill:var(--bg-muted);stroke:var(--border-strong);stroke-width:1.25}
+.hb-grid{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.hb-grid .stat-chart{margin-top:0}
+.why{margin-top:var(--s3);padding:var(--s3);border:1px dashed var(--border-strong);border-radius:var(--r-md);background:var(--bg-muted);color:var(--text)!important}
+@media (max-width:767px){.hb-grid{grid-template-columns:minmax(0,1fr)}}
+.must{color:var(--text)!important;font-weight:500}
+.rule-ul .must,.guide-sec p.must{margin-top:4px;padding-left:var(--s2);border-left:2px solid var(--border-strong)}
+.rule-ul .must{font-size:var(--fs-xs)}
+.plan-card{margin-top:var(--s3)}
+.plan-ul{display:grid;gap:0 var(--s6);grid-template-columns:repeat(2,minmax(0,1fr));font-size:var(--fs-sm)}
+.plan-ul li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s2) 0;border-bottom:1px solid var(--border)}
+.plan-ul .st{justify-self:end}
+.part-ul{display:flex;flex-direction:column;gap:var(--s2)}
+.part-ul li{font-size:var(--fs-xs);line-height:1.55}
+.part-ul b{display:block}
+.rule-ul{margin-top:var(--s2);display:flex;flex-direction:column;gap:var(--s2);font-size:var(--fs-xs);line-height:1.55}
+.rule-ul li{padding:8px 10px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg-canvas)}
+.rule-ul .ps{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.kv{margin-top:var(--s2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px var(--s3);font-size:var(--fs-xs)}
+.kv dt{color:var(--text-2)}
+.kv dd{text-align:right;font-weight:600}
+.co-ul{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:0 var(--s5)}
+.co-ul li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--s2);padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);line-height:1.5}
+.co-ul .no{font-size:var(--fs-xs);color:var(--text-2);line-height:1.75}
+.touch-li{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-xs);line-height:1.5}
+.touch-li li{padding:6px 8px;border:1px solid var(--border);border-radius:var(--r-md)}
+@media (max-width:480px){.seg button{flex:1 1 auto;padding:0 2px;font-size:var(--fs-xs)}.seg button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--primary)}.seg button[aria-pressed="true"]::before{display:none}}
+@media (max-width:900px){.plan-ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.plan-ul li{grid-template-columns:minmax(0,1fr) auto}.plan-ul li>span:nth-child(2){grid-column:1/-1;grid-row:2}}
+@media (min-width:1025px){.map-grid.wide{grid-template-columns:minmax(0,1fr)}.map-grid.wide .list-card{grid-row:1}}
+.pk-grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.frame{fill:none;stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.group3{fill:var(--surface);stroke:var(--primary);stroke-width:1.25}
+.node-g .box-rect{stroke:var(--primary)}
+.node-g.nonfe .box-rect{stroke:var(--flow-ess);stroke-width:1.75}
+.node-g.side .box-rect{stroke:var(--border-strong);stroke-dasharray:4 3}
+.node-g.none .box-rect{stroke:var(--border-strong);stroke-width:1}
+.node-g.reach .box-rect,.node-g.selected .box-rect{stroke-dasharray:none}
+.e-path{stroke-width:1.8}
+.e-dim{opacity:.35}
+.lg-box{display:inline-flex;align-items:center;gap:6px}
+.lg-box i{width:22px;height:12px;border:1.5px solid var(--primary);border-radius:3px}
+.lg-box.nonfe i{border-color:var(--flow-ess)}
+#ruleJump{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
+#ruleJump h3{font-size:var(--fs-md);font-weight:700}
+.rj{margin-top:var(--s2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.rj-btn{min-height:var(--touch);padding:var(--s2) var(--s3);border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);text-align:left;font-size:var(--fs-sm);line-height:1.4;cursor:pointer}
+.rj-btn b{display:block;font-weight:600}
+.rj-btn span{font-size:var(--fs-xs);color:var(--text-2)}
+.row-dl{display:grid;gap:var(--s2);font-size:var(--fs-sm)}
+.row-dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:var(--s2)}
+.row-dl dt{color:var(--text-2)}
+.row-dl dd{font-weight:600}
+.link-btn{display:inline-flex;align-items:center;min-height:var(--touch);padding:0;border:0;background:none;color:var(--link);font-size:var(--fs-sm);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.src-mini{display:flex;flex-direction:column;gap:var(--s1);font-size:var(--fs-sm)}
+.src-mini+p{margin-top:var(--s2)}
+.fine+.fine{margin-top:var(--s1)}
+.guide-sec p.fine{margin-top:var(--s2)}
+.guide-sec p.fine:first-child{margin-top:0}
+.touch-li{margin-top:var(--s1);font-size:var(--fs-sm)}
+.touch-li li{border-color:var(--primary);background:var(--primary-subtle)}
+.law{margin-top:var(--s2);font-size:var(--fs-sm)}
+.mtx-notes{margin-top:var(--s3);display:grid;gap:var(--s2);font-size:var(--fs-sm);line-height:1.6}
+.mtx-notes+p{margin-top:var(--s3)}
+.mtx td.prop{width:auto;font-size:var(--fs-xs);color:var(--text-2)}
+.mtx td+td,.mtx thead th+th{border-left:1px solid var(--border)}
+.stat-chart h4{margin-top:var(--s4);font-size:var(--fs-sm);font-weight:700}
+.stat-chart .fine{margin-top:var(--s2);color:var(--text-2)}
+.stat-chart .mini{font-size:var(--fs-sm)}
+.nov{margin-top:var(--s2);padding:var(--s3);border-radius:var(--r-md);background:var(--bg-muted);font-size:var(--fs-sm)}
+#exportTable{margin-top:var(--s3)}
+.lg2{margin-top:var(--s2);display:flex;gap:var(--s4);font-size:var(--fs-sm)}
+.lg2 span{display:inline-flex;align-items:center;gap:6px}
+#indexSvg{margin-top:var(--s2);min-width:0;overflow:hidden}
+#indexSvg svg{display:block;max-width:100%}
+.ln{fill:none;stroke:var(--flow);stroke-width:2.25}
+.ln.dash{stroke-dasharray:6 4}
+.pt{fill:var(--flow);stroke:var(--flow);stroke-width:1.75}
+.pt.open{fill:var(--surface)}
+.state-ul{display:grid;gap:var(--s2);font-size:var(--fs-sm)}
+.state-ul li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--s3);align-items:start}
+.state-ul .st{justify-self:start}
+.src-ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s8);font-size:var(--fs-sm)}
+.src-ul li{min-width:0;padding:var(--s3) 0;border-bottom:1px solid var(--border)}
+.src-ul .url{display:block;margin-top:2px}
+.foot-note,#awayNote{margin-top:var(--s3);color:var(--text-2)}
+.sub-h.first{margin-top:var(--s3)}
+.st-prop{border-style:dotted;border-width:2px;border-color:var(--view)}
+.st-if{border-color:var(--border-strong)}
+.plan-ul li{grid-template-columns:128px minmax(0,1fr) auto}
+@media (hover:hover) and (pointer:fine){.rj-btn:hover{border-color:var(--primary)}}
+@media (prefers-reduced-motion:no-preference){.rj-btn{transition:transform var(--dur-fast) var(--ease)}.rj-btn:active{transform:scale(.98)}}
+@media (max-width:900px){.src-ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.pk-grid.cols3,.rj{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-ul li{grid-template-columns:minmax(0,1fr) auto}.state-ul li{grid-template-columns:100px minmax(0,1fr)}}
+@media (max-width:767px){.mtx tbody th b{font-size:12px}}
+@media (max-width:360px){.rj,.pk-grid.cols3{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:901px){.plan-ul{grid-template-rows:repeat(11,auto);grid-auto-flow:column}}
+</style>
+</head>
+<body>
+<a class="skip" href="#map-sec">지도로 바로 가기</a>
+<header class="top">
+  <div class="wrap">
+    <div class="back">
+      <div class="back-links">
+        <a href="../bluespot.html#industry">← BI Enterprise 산업 분석 목록</a>
+        <a class="pdf-pill" href="https://mju-bilab.github.io/files/industry/industry-13.pdf" target="_blank" rel="noopener"><b>13호 철강·비철금속 보고서 (PDF) ↗</b></a>
+        <details class="old" id="oldIssues"><summary>지난 호 지도 12개</summary><div>
+        <a href="./fashion-textile.html">12호 패션·섬유 편 ↗</a>
+        <a href="./game-k-content.html">11호 게임·K-콘텐츠 편 ↗</a>
+        <a href="./shipbuilding-shipping.html">10호 조선·해운 편 ↗</a>
+        <a href="./k-food.html">9호 식품·K-푸드 편 ↗</a>
+        <a href="./pharma-bio.html">8호 제약·바이오 편 ↗</a>
+        <a href="./k-beauty.html">7호 화장품·K-뷰티 편 ↗</a>
+        <a href="./battery-ess.html">6호 2차전지·ESS 편 ↗</a>
+        <a href="./defense-aerospace.html">5호 방산·우주항공 편 ↗</a>
+        <a href="./humanoid-robot.html">4호 휴머노이드 편 ↗</a>
+        <a href="./ai-infra.html">3호 AI 인프라 편 ↗</a>
+        <a href="./semiconductor.html">2호 반도체 편 ↗</a>
+        <a href="./automotive.html">1호 자동차 편 ↗</a>
+        </div></details>
+      </div>
+      <button type="button" class="btn" id="themeToggle">화면 테마 전환</button>
+    </div>
+    <h1>철강·비철금속 산업 지도: 가치사슬과 정책 변수</h1>
+    <p class="lead"><b>2025년 철강 물가는 내리고 비철금속 물가는 올랐다.</b> 비철금속에는 금·은괴가 들어 있습니다. 2026년 11월(잠정)⁠에는 둘 다 한 해 전보다 올랐습니다. 물가지수이며 회사의 이익을 뜻하지 않습니다.</p>
+    <p class="warn-strip top-notice" id="topNotice">산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사를 추천하거나 평가하지 않습니다.</p>
+    <div class="meta">
+      <span>통계·제도 확인일 <b>2027년 1월 1일</b></span>
+      <span>공시 확인일 <b>2026년 12월 30일</b></span>
+      <span>근거 보고서 <b>BIE-RPT-2026-053</b></span>
+      <span>발행 2027.01</span>
+      <span>무료 · 광고 없음</span>
+    </div>
+    <nav class="pagenav" aria-label="페이지 안 이동">
+      <a href="#map-sec">산업 지도</a>
+      <a href="#stats">물가와 수출</a>
+      <a href="#schedule">제도 일정</a>
+      <a href="#reading">읽을 때 주의</a>
+      <a href="#glossary">용어 풀이</a>
+      <a href="#notice">고지와 한계</a>
+      <a href="#sources">출처</a>
+    </nav>
+  </div>
+</header>
+
+<div class="viewbar">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="보기 전환">
+      <button type="button" id="btnBase" aria-pressed="true">기준 지도</button>
+      <button type="button" id="btnRule" aria-pressed="false">제도와 조건</button>
+      <button type="button" id="btnList" aria-pressed="false">회사 목록</button>
+    </div>
+    <div class="now" id="nowLine" role="status"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="map-sec">
+    <h2 class="sr">산업 지도</h2>
+    <div class="picker" id="rulePicker" hidden>
+      <h3>제도 고르기</h3>
+      <p class="hint">제도 여섯 가지 가운데 하나를 고르면 조건이 닿는 업종이 지도에 나타납니다. 상태는 2027년 1월 1일에 확인한 것입니다. 앞으로 어느 쪽으로 갈지는 말하지 않습니다.</p>
+      <fieldset><legend class="sr">제도 여섯 가지</legend><div class="pk-grid cols3" id="ruleOptions"></div></fieldset>
+      <button type="button" class="btn only-narrow" id="toDetail">설명 보기 ↓</button>
+    </div>
+
+    <div class="map-grid" id="mapGrid">
+      <div class="map-card" id="mapCard">
+        <div class="map-note" id="mapNote"></div>
+        <div class="legend-bar" id="legendBar"></div>
+        <div id="svgMount"></div>
+        <div id="ruleJump"></div>
+      </div>
+      <aside class="detail-card" id="detailCard" aria-label="고른 업종 또는 제도 설명"></aside>
+      <div class="list-card" id="listCard" hidden></div>
+    </div>
+    <p class="fine" id="awayNote" hidden>물가, 제도, 용어 풀이, 출처는 이 보기에 싣지 않았습니다. 위의 '기준 지도'를 누르면 나옵니다.</p>
+  </section>
+
+  <section id="stats" data-away>
+    <h2>2025년 철강 물가는 내리고 비철금속 물가는 올랐다</h2>
+    <p class="sec-lead">비철금속에는 금·은괴가 들어 있습니다. 물가지수이며 회사의 이익을 뜻하지 않습니다.</p>
+    <div class="hb-grid"><div class="card stat-chart" id="indexChart"></div><div class="card stat-chart" id="itemTable"></div></div>
+    <div class="card stat-chart" id="exportTable"></div>
+  </section>
+
+  <section id="schedule" data-away>
+    <h2>제도의 상태와 날짜</h2>
+    <p class="sec-lead">제도를 날짜순으로 한 줄씩 놓았습니다. 상태는 2027년 1월 1일에 확인한 것입니다. 적힌 날짜가 지난 뒤에 읽는다면 상태가 바뀌었는지 먼저 확인해 주세요.</p>
+    <div class="card plan-card"><ul class="plan-ul" id="planList"></ul></div>
+    <h3 class="sub-h">상태 네 가지</h3>
+    <div class="card plan-card"><ul class="state-ul" id="stateList"></ul></div>
+    <p class="fine foot-note">2027년 1월 1일에 확인한 내용이며 그 뒤에 바뀔 수 있습니다. 실제 세율과 의무는 품목과 거래에 따라 다릅니다.</p>
+  </section>
+
+  <section id="reading" data-away>
+    <h2>읽을 때 주의</h2>
+    <p class="sec-lead">무엇을 센 숫자인지 먼저 봅니다.</p>
+    <div class="read-grid" id="readGrid"></div>
+  </section>
+
+  <section id="glossary" data-away>
+    <h2>용어 풀이</h2>
+    <dl class="gloss-grid">
+      <div class="gloss-item"><dt>가치사슬</dt><dd>재료를 만드는 일부터 쓰는 회사에 파는 일까지, 여러 회사가 하는 일을 이어서 본 것입니다.</dd></div>
+      <div class="gloss-item"><dt>제련</dt><dd>광석 같은 원료에서 금속을 뽑아내는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>압연</dt><dd>금속을 둥근 롤 사이에 넣고 눌러 두께를 줄이거나 단면의 모양을 만드는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>압출</dt><dd>금속 덩어리를 틀의 구멍으로 밀어내 단면이 같은 긴 모양을 만드는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>인발</dt><dd>금속을 구멍으로 잡아당겨 가늘게 뽑는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>괴</dt><dd>녹인 금속을 틀에 부어 굳힌 덩어리입니다. 잉곳이라고도 합니다.</dd></div>
+      <div class="gloss-item"><dt>슬래브</dt><dd>쇳물을 굳힌 넓고 납작한 판 모양의 반제품입니다. 눌러서 강판을 만듭니다.</dd></div>
+      <div class="gloss-item"><dt>빌릿</dt><dd>쇳물을 굳힌 긴 막대 모양의 반제품입니다. 눌러서 철근, 봉강, 선재를 만듭니다.</dd></div>
+      <div class="gloss-item"><dt>후판</dt><dd>두꺼운 금속판입니다. 슬래브를 뜨거울 때 눌러 만듭니다.</dd></div>
+      <div class="gloss-item"><dt>형강</dt><dd>자른 면이 일정한 모양이 되도록 롤로 눌러 만든 강철재입니다. H형강이 한 예입니다.</dd></div>
+      <div class="gloss-item"><dt>황동</dt><dd>구리에 아연을 넣어 만든 합금입니다. 놋쇠라고도 합니다.</dd></div>
+      <div class="gloss-item"><dt>정광</dt><dd>광석에서 쓸모 있는 부분을 모은 원료입니다.</dd></div>
+      <div class="gloss-item"><dt>박</dt><dd>아주 얇게 누른 금속 막입니다.</dd></div>
+      <div class="gloss-item"><dt>코크스</dt><dd>석탄을 공기가 닿지 않게 높은 온도로 구워 만든 덩어리입니다. 열을 내고, 철광석에서 산소를 떼어 내는 데 씁니다.</dd></div>
+      <div class="gloss-item"><dt>반제품</dt><dd>더 가공해야 쓸 수 있는 중간 물건입니다.</dd></div>
+      <div class="gloss-item"><dt>합금철</dt><dd>철에 망간, 규소, 크롬 같은 원소를 섞은 금속입니다. 쇳물의 성분을 맞추려고 넣습니다.</dd></div>
+      <div class="gloss-item"><dt>탈산제</dt><dd>쇳물 속의 산소를 없애려고 넣는 금속입니다.</dd></div>
+      <div class="gloss-item"><dt>지수</dt><dd>기준 연도의 값을 100으로 놓고 다른 해의 값을 견준 숫자입니다.</dd></div>
+      <div class="gloss-item"><dt>잠정</dt><dd>아직 확정되지 않아 다음 발표에서 고쳐질 수 있는 값입니다.</dd></div>
+      <div class="gloss-item"><dt>통관</dt><dd>물건이 세관의 확인을 받고 나라를 드나드는 일입니다.</dd></div>
+      <div class="gloss-item"><dt>포고문과 연방관보</dt><dd>포고문은 미국 대통령이 내는 공식 명령 문서이고, 연방관보는 미국 정부가 법령과 공고를 싣는 관보입니다.</dd></div>
+      <div class="gloss-item"><dt>사업보고서</dt><dd>상장사가 한 해의 사업과 장부를 적어 해마다 내는 문서입니다. 금융감독원 전자공시시스템에서 누구나 볼 수 있습니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="notice">
+    <h2>고지와 한계</h2>
+    <h3 class="sub-h first">알려 드립니다</h3>
+    <div class="card plan-card"><ul class="notice-ul" id="noticeList"></ul></div>
+    <div data-away>
+      <h3 class="sub-h">이 지도가 말하지 못하는 것</h3>
+      <div class="card plan-card"><ul class="notice-ul" id="limitList"></ul></div>
+    </div>
+  </section>
+
+  <section id="sources" data-away>
+    <h2>출처</h2>
+    <p class="sec-lead">통계와 제도는 2027년 1월 1일에 확인했습니다. 다만 2026년 1월 1일에 발표된 수출입 동향, 규정 (EU) 2023/956의 부속서 1, CBAM Questions and Answers는 2026년 12월 30일에 확인했습니다. 공시도 2026년 12월 30일에 확인했습니다. 전체 출처와 이용 조건은 보고서(BIE-RPT-2026-053) 30쪽에 있습니다.</p>
+    <div class="card plan-card"><ul class="src-ul" id="sourceList"></ul></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footerLine"></div>
+</footer>
+
+<script>
+const BASE = {"title":"철강·비철금속 산업 지도: 가치사슬과 정책 변수","version":"v1.0.0","as_of":"2027-01-01","dart_as_of":"2026-12-30","source_days":"통계와 제도는 2027년 1월 1일에 확인했습니다. 다만 2026년 1월 1일에 발표된 수출입 동향, 규정 (EU) 2023/956의 부속서 1, CBAM Questions and Answers는 2026년 12월 30일에 확인했습니다. 공시도 2026년 12월 30일에 확인했습니다.","report_no":"BIE-RPT-2026-053","doc_no":"없음","publish_label":"발행 2027.01","report_pdf":"https://mju-bilab.github.io/files/industry/industry-13.pdf","stages":[{"id":"s1","label":"1단계","name":"쇳물·제련","does":"광석이나 고철을 녹여 강판, 봉강, 반제품과 비철금속 덩어리(괴)를 만듭니다."},{"id":"s2","label":"2단계","name":"압연·가공","does":"사 온 금속을 누르고 늘이고 뽑아 강판, 관, 봉, 선, 압출재를 만듭니다."},{"id":"s3","label":"3단계","name":"유통·가공","does":"사 온 금속 재료를 자르거나 그대로 나눠, 물건을 만들고 짓는 회사에 팝니다."},{"id":"side","label":"옆","name":"제강 원료","does":"고철, 합금철, 탈산제처럼 쇳물에 들어가는 금속을 1단계에 댑니다."}],"inds":[{"id":"n1","no":"①","name":"제철·제강","stage":"s1","metal":"철강","short":"쇳물을 만듦","page":9,"role":"스스로 만든 쇳물로 강판, 후판, 철근, 형강, 봉강, 선재, 반제품을 만들어 파는 회사입니다.","row":["고철(철스크랩), 탈산제","쇳물을 만들어 굳히고 누릅니다","열연 코일, 빌릿, 선재, 철판","2단계(③, ④, ⑤), 3단계(⑦), 쓰는 회사"],"seen":["고철(철스크랩)을 모으는 회사에서 고철을 삽니다. 쇳물 속 산소를 없애는 탈산제도 쇳물을 만드는 회사에 팔립니다.","열연 코일, 빌릿, 선재를 2단계 회사(③, ④, ⑤)에 팝니다. 코일과 철판을 3단계 회사(⑦)에 팝니다. 산 회사가 적은 문구로 확인했습니다. 쓰는 회사에 바로 파는 길도 있습니다."],"view":["쇳물을 만드는 방법은 크게 둘입니다. 용광로(고로)는 석탄으로 만든 코크스를 넣어 철광석에서 산소를 떼어 냅니다. 전기로는 주로 고철을 전기의 열로 녹입니다. 두 방법은 쓰는 원료와 에너지가 다릅니다. 어느 쪽이 낫다는 뜻이 아닙니다. 이 자료는 두 방법을 업종으로 가르지 않고 한 업종 안의 두 방법으로 봤습니다.","철광석과 석탄은 사 오는 원료로만 보고 단계로 세지 않았습니다."]},{"id":"n2","no":"②","name":"비철 제련·합금","stage":"s1","metal":"비철금속","short":"괴를 만듦","page":10,"role":"아연, 납, 구리, 알루미늄, 니켈, 티타늄 같은 금속을 제련하거나 합금해 괴, 분말, 빌릿 같은 중간재로 파는 회사입니다. 스크랩을 녹여 합금괴를 만드는 회사도 여기에 넣었습니다.","row":["확인한 문구 없음","금속을 뽑거나 녹여 덩어리로 굳힙니다","전기동, 아연","2단계(⑥)"],"seen":["이 자료가 읽은 사업보고서에서 확인한 문구가 없습니다.","전기동(전기로 순도를 높인 구리)과 아연을 2단계 회사(⑥)에 팝니다."],"view":["비철금속 중간재를 만드는 길은 크게 둘입니다. 하나는 광석에서 쓸모 있는 부분을 모은 원료(정광이나 알루미나)를 녹이거나 전기를 써서 금속을 뽑아내고(제련), 순도를 더 높이는(정련) 길입니다. 다른 하나는 쓰고 남은 금속인 스크랩을 녹여 성분을 맞춘 뒤 다시 굳히는 길입니다.","비철금속은 파는 물건의 모양으로 단계를 갈랐습니다. 괴, 음극판, 분말, 빌릿처럼 더 녹이거나 누르거나 뽑아야 하는 모양이면 1단계(②), 판, 박, 봉, 관, 선, 압출재면 2단계(⑥)입니다."]},{"id":"n3","no":"③","name":"강판","stage":"s2","metal":"철강","short":"","page":11,"role":"사 온 열연강판이나 슬래브로 냉연강판, 도금강판, 컬러강판, 석도강판, 스테인리스 강판, 후판을 만듭니다.","row":["열연 코일","다시 누르고 다른 금속이나 색을 입힙니다","강판","유통업체(⑦), 쓰는 회사"],"seen":["열연 코일(뜨거울 때 눌러 둥글게 감은 강판)을 1단계 회사에서 삽니다.","유통업체(도매상, 대리점)에 팔기도 하고, 쓰는 회사에 바로 팔기도 합니다."],"view":["같은 강판이라도 쇳물부터 스스로 만든 회사의 강판은 ①로, 재료를 밖에서 사 와서 만든 강판은 ③으로 셌습니다.","냉연강판은 열연강판을 식힌 채로 다시 얇게 누른 강판입니다. 도금강판은 녹이 잘 슬지 않게 아연 같은 다른 금속을 입힌 강판이고, 석도강판은 주석을 입힌 강판입니다."]},{"id":"n4","no":"④","name":"강관","stage":"s2","metal":"철강","short":"","page":11,"role":"사 온 강판이나 강재로 강관과 스테인리스관을 만듭니다.","row":["강관을 만드는 재료","말아서 용접해 관을 만듭니다","강관","대리점과 판매점(⑦), 쓰는 회사"],"seen":["강관을 만드는 재료를 1단계 회사에서 삽니다.","대리점과 판매점을 거쳐 팔거나, 쓰는 회사에 바로 팝니다."],"view":["말아서 용접하는 것 말고도 관을 만드는 방법이 있습니다.","엘보, 플랜지, 밸브 같은 관 이음쇠는 재료가 아니라 부품이어서 이 자료에 넣지 않았습니다."]},{"id":"n5","no":"⑤","name":"봉강·선재","stage":"s2","metal":"철강","short":"","page":12,"role":"사 온 빌릿, 봉강, 선재로 형강, 마봉강, 철선, 강선, 와이어로프를 만듭니다.","row":["빌릿, 선재","누르거나 당겨 뽑고 다듬습니다","봉강, 선재 가공품","유통대리점(⑦)을 거쳐 쓰는 회사"],"seen":["빌릿과 선재를 1단계 회사에서 삽니다.","유통대리점(도매상)을 거쳐 자동차 부품이나 기계 부품을 만드는 회사 등에 판다는 문구를 확인했습니다."],"view":["선재는 굵은 철사 모양으로 감아 놓은 강재이고, 마봉강은 겉을 매끈하게 다듬은 봉강입니다. 볼트, 너트, 못, 스프링은 부품이라 넣지 않았습니다."]},{"id":"n6","no":"⑥","name":"비철 압연·압출","stage":"s2","metal":"비철금속","short":"판, 관, 선, 압출재","page":12,"role":"알루미늄, 구리, 황동 같은 비철금속으로 판, 박, 봉, 관, 선, 로드, 압출재를 만듭니다.","row":["전기동, 아연, 구리와 황동 스크랩","누르고 밀어내고 뽑습니다","판, 봉, 관, 선, 압출재","도매상과 대리점(⑦), 쓰는 회사"],"seen":["전기동과 아연을 제련 회사 등에서 삽니다. 구리와 황동 스크랩도 삽니다.","도매상과 대리점에 팔기도 하고, 쓰는 회사에 바로 팔기도 합니다."],"view":["⑥에서 사는 것으로 확인한 문구는 구리와 황동을 다루는 회사의 것입니다. 알루미늄을 누르는 회사가 무엇을 어디서 사는지는 이 자료가 읽은 문구로 확인하지 못했습니다.","로드는 가는 선으로 뽑기 전의 굵은 선입니다. 주로 구리로 만듭니다. 피복하기 전의 구리 선까지 넣었고, 절연하거나 피복한 전선은 넣지 않았습니다."]},{"id":"n7","no":"⑦","name":"금속 유통·가공센터","stage":"s3","metal":"철강과 비철금속","short":"자르거나 나눠 팖","page":13,"role":"남이 만든 철강·비철금속 재료를 사서 그대로 팔거나 자르고 구부려 파는 회사입니다.","row":["코일, 철판, 강판","그대로 나누거나 자릅니다","주문한 크기로 자른 강판","물건을 만드는 회사"],"seen":["1단계 회사에서 냉연·열연 코일과 철판을 바로 사는 예를 여러 곳에서 확인했습니다. 2단계 회사가 만든 강판을 받아 가공하는 예도 있습니다.","물건을 만드는 회사에, 주문한 규격으로 잘라서 팝니다."],"view":["두께나 단면, 표면을 바꾸면 2단계, 길이와 폭만 자르거나 구부리면 3단계로 봤습니다. 회사가 자기 제품을 자기 대리점이나 판매 자회사로 파는 것은 만든 단계에 남겼습니다.","3단계 회사가 1단계 회사에서 바로 사는 길도 있어, 모든 재료가 2단계를 거쳐 3단계로 오는 것은 아닙니다."]},{"id":"n8","no":"⑧","name":"제강 원료","stage":"side","metal":"철강","short":"고철, 합금철 등","page":14,"role":"고철(철스크랩)을 모아 파는 회사, 합금철과 탈산제를 만드는 회사가 여기에 있습니다.","row":["확인한 문구 없음","","철스크랩, 탈산제","1단계(①)"],"seen":["이 자료가 읽은 사업보고서에서 확인한 문구가 없습니다.","철스크랩을 쇳물을 만드는 회사에 팝니다. 쇳물 속 산소를 없애는 탈산제도 쇳물을 만드는 회사에 팝니다."],"view":["이 자료가 확인한 문구에서 이 업종은 1단계에 팝니다. 철광석이나 석탄처럼 1단계가 사 오는 원료 쪽에 있어서, 단계로 세지 않고 옆에 두었습니다.","⑧의 합금철은 업종을 나눈 기준이며, 사고파는 문구는 고철과 탈산제에서 확인했습니다."]}],"buyer":{"name":"사는 쪽","what":"자동차, 조선, 건설, 가전, 기계","note":"자동차, 조선, 건설, 가전, 기계처럼 금속 재료를 사는 쪽은 단계로 세지 않았습니다."},"none_note":"'확인한 문구 없음'은 그런 거래가 없다는 뜻이 아니라 문구를 확인하지 못했다는 뜻입니다.","links":[{"id":"L1","from":"n8","to":"n1","head":"⑧에서 ①로","desc":"철스크랩과 탈산제를 1단계의 ①에 팝니다."},{"id":"L2","from":"n1","to":"steel3","head":"①에서 ③, ④, ⑤로","desc":"열연 코일, 빌릿, 선재를 2단계 회사(③, ④, ⑤)에 팝니다."},{"id":"L3","from":"n1","to":"n7","head":"①에서 ⑦로","desc":"①의 코일과 철판을 ⑦이 바로 삽니다. 2단계를 거치지 않습니다."},{"id":"L4","from":"n1","to":"buyer","head":"①에서 사는 쪽으로","desc":"쓰는 회사에 바로 파는 길도 있습니다."},{"id":"L5","from":"n2","to":"n6","head":"②에서 ⑥으로","desc":"전기동(전기로 순도를 높인 구리)과 아연을 2단계 회사(⑥)에 팝니다."},{"id":"L6","from":"steel3","to":"n7","head":"③, ④, ⑤에서 ⑦로","desc":"③, ④, ⑤는 모두 ⑦에 팝니다."},{"id":"L7","from":"n3","to":"buyer","head":"③에서 사는 쪽으로","desc":"③과 ④는 사는 쪽에 바로 팔기도 합니다."},{"id":"L8","from":"n4","to":"buyer","head":"④에서 사는 쪽으로","desc":"③과 ④는 사는 쪽에 바로 팔기도 합니다."},{"id":"L9","from":"n6","to":"n7","head":"⑥에서 ⑦로","desc":"도매상과 대리점에 팔기도 합니다."},{"id":"L10","from":"n6","to":"buyer","head":"⑥에서 사는 쪽으로","desc":"쓰는 회사에 바로 팔기도 합니다."},{"id":"L11","from":"n7","to":"buyer","head":"⑦에서 사는 쪽으로","desc":"물건을 만드는 회사에, 주문한 규격으로 잘라서 팝니다."}],"lab_skip":"2단계를 거치지 않음","lab_all":"③④⑤ 모두","line_note":"선은 사업보고서에서 사고판다는 문구를 확인한 길만 그었고, 모두 같은 굵기입니다. 굵기와 길이는 금액이나 물량을 뜻하지 않습니다.","fig_note":"그림은 특정 회사나 제철소를 나타내지 않습니다.","guide":["회사가 하는 일을 세 단계와 일곱 업종으로 나누고, 제강 원료(⑧)는 옆에 두었습니다. 번호 ①~⑧은 순서나 순위가 아닙니다.","모든 재료가 세 단계를 다 거치지는 않습니다. 1단계 회사가 3단계 회사나 사는 쪽에 바로 파는 길도 있습니다.","자동차, 조선, 건설, 가전, 기계처럼 금속 재료를 사는 쪽은 단계로 세지 않았습니다.","선은 사업보고서에서 사고판다는 문구를 확인한 길만 그었고, 모두 같은 굵기입니다. 굵기와 길이는 금액이나 물량을 뜻하지 않습니다.","청록색 테두리의 ②와 ⑥은 비철금속 업종입니다. 이름에도 '비철'이 들어 있습니다.","눈길이 사업보고서의 매출 내용을 보고 나눴으며 표준산업분류와 다릅니다."],"stats":{"index":{"steel":["100.00","128.27","151.14","142.97","133.96","131.15"],"nonfe":["100.00","123.49","141.44","135.43","145.79","163.39"],"steel_yoy":"−2.1%","nonfe_yoy":"+12.1%","years":["2020년","2021년","2022년","2023년","2024년","2025년"],"page":6,"note":"자료: ECOS(한국은행, 생산자물가지수(기본분류), 2020=100), 2027.01.01. 조회. 증감률은 눈길이 계산.","names":"철강은 '철강1차제품', 비철금속은 '비철금속괴 및 1차제품' 지수입니다.","axis":"세로축은 80에서 시작합니다. 두 선의 높이로 어느 금속이 더 비싼지 알 수 없습니다."},"nov":{"text":"2026년 11월(잠정)에는 철강 143.30, 비철금속 191.81로, 한 해 전 같은 달보다 철강 9.8%, 비철금속 9.4% 높았습니다. 이때는 둘 다 올랐습니다.","page":6},"items":{"page":7,"rows":[["금은괴","157.30","234.72","+49.2%"],["동(구리)","172.20","195.26","+13.4%"],["알루미늄","150.17","167.19","+11.3%"],["연(납) 및 아연","136.35","142.54","+4.5%"],["비철금속 1차제품","139.11","149.65","+7.6%"],["열연강판","126.56","129.44","+2.3%"],["철근 및 봉강","142.49","139.52","−2.1%"],["철강관","134.94","132.37","−1.9%"],["냉간압연강재","141.77","139.60","−1.5%"]],"split":5,"notes":["철강이 모두 내린 것은 아닙니다. 열연강판 지수는 2.3% 올랐습니다.","한국은행의 품목 묶음은 이 자료의 업종과 다릅니다.","가장 잘게 나눈 품목의 지수에는 한국은행이 '통계적 유의성이 떨어질 수 있음'이라고 적었습니다."]},"export":{"page":8,"rows":[["철강, 20대 주요 품목 기준","248.0억 달러","2024년보다 −7.6%","exp2"],["비철금속, 20대 주요 품목 기준","147.1억 달러","2024년보다 +9.2%","exp2"],["철강, 15대 주요 품목 기준","303.0억 달러","2024년보다 −9.0%","exp1"]],"notes":["같은 2025년의 철강 수출이 두 발표에서 다릅니다. 옛 범위의 설명에는 이 자료가 다루지 않는 철구조물(교량, 철탑 등)이 들어 있습니다. 두 값의 차이가 모두 이것 때문인지는 확인하지 못했습니다.","이름이 같아도 범위가 다른 값은 잇거나 나누지 않습니다.","수출이 늘거나 준 까닭은 이 자료로 알 수 없습니다."],"src":"공공누리 제1유형, 통관 잠정치."},"read":["2020년을 100으로 놓은 지수입니다. 톤당 가격이 아닙니다.","물가지수가 오르내린 것은 회사의 이익을 뜻하지 않습니다.","오르내린 까닭은 이 자료로 알 수 없습니다.","출처는 한국은행 통계 하나입니다. 다른 기관의 자료로 한 번 더 확인하지 못했습니다."]},"reading":[{"title":"같은 금속이 여러 번 팔립니다","text":"1단계가 판 코일을 2단계가 사서 강판으로 팔고, 3단계가 그 강판을 사서 잘라 팝니다. 그래서 여러 단계의 매출을 더하면 같은 금속이 여러 번 세어집니다.","page":15},{"title":"맡아서 잘라 주면 매출이 작게 적힙니다","text":"임가공은 남의 금속을 맡아 자기 설비로 가공해 주고 가공비만 받는 일입니다. 금속은 맡긴 쪽의 것이어서 금속 값이 가공한 회사의 매출에 들어가지 않습니다.","page":16},{"title":"'수출'이라는 말은 두 가지입니다","text":"회사가 적은 '수출' 매출에는 해외 법인이 바로 판 매출이 들어 있을 수 있습니다. 통관 수출은 한국 세관을 지나 나라 밖으로 나간 물건의 금액입니다. 두 숫자는 단위도, 세는 대상도 다릅니다.","page":21},{"title":"표본은 산업 전체가 아닙니다","text":"기준에 따라 큰 제철 회사 여러 곳이 표본에 없습니다. 표본에 없다는 것이 철강이나 비철금속 회사가 아니라는 뜻은 아닙니다. 회사마다의 까닭은 적지 않았습니다.","page":19},{"title":"관세와 수출을 바로 잇지 않습니다","text":"관세가 생긴 때와 수출이 늘거나 준 때가 겹치더라도, 원인은 이 자료로 알 수 없습니다. 같은 업종 안에서도 회사마다 물건을 보내는 나라가 달라, 제도가 닿는지는 회사마다 다릅니다.","page":26},{"title":"지수와 매출은 다른 숫자입니다","text":"물가지수, 수출 금액, 회사의 매출은 세는 대상이 다릅니다. 서로 나누거나 빼지 않습니다.","page":2}],"notices":["산업을 공부하기 위한 자료입니다. 투자 조언이 아니며 회사를 추천하거나 평가하지 않습니다.","투자 조언이 아닙니다. 이 자료는 공개된 자료로 철강과 비철금속 산업의 구조를 설명하는 공부용 자료입니다. 특정 금융투자상품을 사거나 팔라고 권하지 않으며 투자 판단에 관한 조언을 하지 않습니다. 회사 이름은 산업 구조를 설명하는 예시로 가나다순으로 적었고, 추천이나 평가가 아닙니다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있으며 원금 손실이 생길 수 있습니다.","수치는 적힌 기준일과 출처의 값이며 나중에 달라질 수 있습니다. 기관마다 철강에 넣는 품목과 조사 방법이 달라 서로 더하거나 이어 붙이지 않았습니다. 물가지수는 값의 움직임을 나타내며 실제 거래 가격이 아닙니다. 수출과 회사의 해외 매출은 뜻이 다릅니다. 공시는 제출한 회사가 작성했고, 사고파는 문구는 눈길이 읽고 요약했습니다. 물가지수의 증감률은 눈길이 계산했고, 수출의 증감률은 산업통상부가 발표한 값입니다.","정부와 공공기관 자료는 자료마다 정해진 이용 조건에 따라 썼으며, 출처와 조건은 출처 표에 적었습니다. 외국어 자료는 눈길이 요약하고 번역했습니다. 표와 그림은 눈길이 새로 만들었습니다. 정부 기관과 회사는 이 자료의 작성이나 검토에 참여하지 않았습니다.","회사의 로고와 제품 사진, 강재의 상표 이름을 싣지 않았습니다. 그림은 특정 회사나 제철소를 나타내지 않습니다.","탄소 배출과 환경에 관한 내용은 법과 공식 자료에 나온 것만 적었으며 특정 제품이나 공정이 더 낫다고 권하지 않습니다. 덤핑 조사와 생산량을 함께 줄이는 특례는 제도로만 다루고, 어느 회사가 해당하는지 다루지 않습니다.","제도는 적힌 날짜에 확인한 내용이며 자주 바뀝니다. 실제 세율과 의무는 품목과 거래에 따라 다르므로 관세청과 해당 나라의 공식 자료를 확인하십시오.","이 자료는 무료이고 광고와 후원을 받지 않습니다.","사실 정정 문의: 홈페이지 Contact의 연구실 전자우편으로 알려 주세요."],"limits":["철강 물가가 내리고 비철금속 물가가 오른 까닭. 이 자료로는 알 수 없습니다.","기준에 따라 큰 제철 회사 여러 곳이 표본에 없습니다. 표본에 없다는 것이 철강이나 비철금속 회사가 아니라는 뜻은 아닙니다. 회사마다의 까닭은 적지 않았습니다.","상장사만 봤습니다. 비상장사와 해외에만 상장한 회사는 없습니다. 12월에 결산하지 않는 회사와 2025년 매출이 100억 원에 못 미치는 회사도 없습니다.","업종 코드와 낱말로 찾지 못한 회사가 있을 수 있습니다. 재료로 확인되지 않은 매출은 세지 않았습니다.","표본 회사의 매출과 이익률, 단계별 재료비는 이 지도에 싣지 않았습니다. 보고서 17쪽과 20쪽에서 다룹니다.","유럽연합의 수입 물량과 세율, 미국 301조 제안의 세율, 미국 정련 구리 관세의 세율은 이 지도에 싣지 않았습니다. 보고서 23쪽과 24쪽에 있습니다.","확인하지 못한 것: 미국 232조 관세의 품목별 세율(정련 구리와 구리 합금 덩어리는 확인함)과 2026년 4월, 6월 포고문의 품목 목록, 2026년 12월 30일 포고문의 번호, 미국 301조 제안에서 정련 구리가 빠지는지, 탄소국경조정제도 대상 품목의 최신 합본, 저탄소철강 인증 기준 고시, 이 자료가 적지 않은 다른 품목의 덤핑방지관세 규칙.","조강(쇳물을 굳힌 상태의 강철) 생산량과 세계 순위: 이용 조건을 확인한 공공 출처를 찾지 못했습니다.","2026년 11월의 물가지수와 2025년 수출은 잠정값입니다. 뒤에 고쳐질 수 있습니다."],"sources":[{"id":"ppi","name":"한국은행 ECOS 4.1.1.1 생산자물가지수(기본분류)","url":"https://ecos.bok.or.kr/#/SearchStat","used":"큰 제목과 물가지수","type":"출처를 적으면 사용, 가공, 재배포 가능"},{"id":"exp2","name":"산업통상부 「2026년 12월 및 연간 수출입 동향」(2027-01-01)","url":"https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view","used":"2025년 수출, 20대 주요 품목 기준","type":"공공누리 제1유형"},{"id":"exp1","name":"산업통상부 「2025년 연간 및 12월 수출입 동향」(2026-01-01)","url":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737804","used":"2025년 수출, 15대 주요 품목 기준","type":"공공누리 제1유형"},{"id":"law1","name":"산업통상부. 철강산업법: 법 제정과 시행","url":"https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171907/view","used":"철강산업법","type":"공공누리 제1유형"},{"id":"law2","name":"국가법령정보센터. 철강산업법: 현행 화면의 본문","url":"https://www.law.go.kr/법령/철강산업경쟁력강화및탄소중립전환을위한특별법","used":"철강산업법","type":"조건 없이 씀"},{"id":"law3","name":"산업통상부. 철강산업법 첫 기본계획의 발표 계획(2026년 12월 30일)","url":"https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172599/view","used":"철강산업법","type":"공공누리 제1유형"},{"id":"us232","name":"U.S. Government Publishing Office, Federal Register. 포고문 11021","url":"https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06960.htm","used":"미국 232조 관세","type":"조건 없이 씀"},{"id":"us232b","name":"The White House. 2026년 6월 개정","url":"https://www.whitehouse.gov/presidential-actions/2026/06/further-adjusting-the-tariff-regimes-for-imports-of-aluminum-steel-and-copper/","used":"미국 232조 관세","type":"조건 없이 씀"},{"id":"us232c","name":"The White House. 정련 구리 추가 관세: 2026년 12월 30일 포고문","url":"https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/","used":"미국 232조 관세, 정련 구리","type":"조건 없이 씀"},{"id":"us232d","name":"The White House. 정련 구리 추가 관세: 같은 포고문의 부속서","url":"https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf","used":"미국 232조 관세, 정련 구리의 대상 품목","type":"조건 없이 씀"},{"id":"uscu","name":"The White House. 구리 관세 안내(2025년 7월)","url":"https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-takes-action-to-address-the-threat-to-national-security-from-imports-of-copper/","used":"미국 232조 관세, 구리의 범위를 본 2025년 문서","type":"조건 없이 씀"},{"id":"us301","name":"U.S. Government Publishing Office, Federal Register. 301조 결정 공고와 의견 요청","url":"https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24555.htm","used":"미국 301조 한국산 추가 관세","type":"조건 없이 씀"},{"id":"eu1384","name":"EUR-Lex. 규정 (EU) 2026/1384","url":"https://eur-lex.europa.eu/eli/reg/2026/1384/oj/eng","used":"유럽연합 철강 수입 제도","type":"번호, 날짜, 대상 품목의 사실만 씀"},{"id":"eusteel","name":"European Commission. 철강 수입 제도: 철강 규정","url":"https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2852","used":"유럽연합 철강 수입 제도","type":"CC BY 4.0"},{"id":"eumotir","name":"산업통상부. 철강 수입 제도: 한국 몫 발표(2026년 6월 30일)","url":"https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171982/view","used":"유럽연합 철강 수입 제도, 2026년 12월 31일에 끝난 배분","type":"공공누리 제1유형"},{"id":"eu2819","name":"EUR-Lex. 시행규정 (EU) 2026/2819","url":"https://eur-lex.europa.eu/eli/reg_impl/2026/2819/oj/eng","used":"유럽연합 철강 수입 제도","type":"번호, 날짜, 대상 품목의 사실만 씀"},{"id":"cbam","name":"European Commission. 탄소국경조정제도: 본제도","url":"https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en","used":"유럽연합 탄소국경조정제도","type":"CC BY 4.0"},{"id":"cbam2","name":"EUR-Lex. 규정 (EU) 2025/2083","url":"https://eur-lex.europa.eu/eli/reg/2025/2083/oj/eng","used":"유럽연합 탄소국경조정제도, 인증서 판매와 제출","type":"번호, 날짜, 대상 품목의 사실만 씀"},{"id":"cbam3","name":"European Commission. 탄소국경조정제도: 품목 확대","url":"https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2634","used":"유럽연합 탄소국경조정제도","type":"CC BY 4.0"},{"id":"cbam4","name":"EUR-Lex. 규정 (EU) 2023/956","url":"https://eur-lex.europa.eu/eli/reg/2023/956/oj/eng","used":"유럽연합 탄소국경조정제도, 부속서 1의 대상 품목","type":"번호, 날짜, 대상 품목의 사실만 씀"},{"id":"cbam5","name":"European Commission. CBAM Questions and Answers(2026-10-15)","url":"https://taxation-customs.ec.europa.eu/document/download/013fa763-5dce-4726-a204-69fec04d5ce2_en","used":"유럽연합 탄소국경조정제도, 인증서 판매와 제출 날짜, 품목 번호의 뜻","type":"CC BY 4.0"},{"id":"ad1","name":"국가법령정보센터. 일본·중국산 열연제품, 재정경제부령 제35호","url":"https://www.law.go.kr/법령/일본및중국산탄소강및그밖의합금강열간압연제품에대한덤핑방지관세부과에관한규칙","used":"한국 덤핑방지관세","type":"조건 없이 씀"},{"id":"ad2","name":"국가법령정보센터. 중국산 H형강, 재정경제부령 제56호","url":"https://www.law.go.kr/법령/중국산에이치(H)형강에대한덤핑방지관세의부과에관한규칙","used":"한국 덤핑방지관세","type":"조건 없이 씀"},{"id":"ad3","name":"국가법령정보센터. 중국산 봉강(잠정), 재정경제부고시 제2026-118호","url":"https://www.law.go.kr/행정규칙/중국산봉강에대한잠정덤핑방지관세부과","used":"한국 덤핑방지관세","type":"조건 없이 씀"},{"id":"dart","name":"금융감독원 Open DART. 표본 회사 56곳의 2025 사업연도 사업보고서","url":"","used":"사는 것과 파는 것의 문구, 회사 목록","type":"회사 이름과 접수번호를 적고, 사고파는 문구는 회사 이름 없이 요약함"}],"companies":[{"name":"DSR제강","receipt":"20260318001149","fix":false},{"name":"KBI메탈","receipt":"20260319000983","fix":false},{"name":"KG스틸","receipt":"20260316001588","fix":false},{"name":"SHD","receipt":"20260318000401","fix":false},{"name":"TCC스틸","receipt":"20260318000366","fix":false},{"name":"경남스틸","receipt":"20260309001568","fix":false},{"name":"고려아연","receipt":"20260813001726","fix":true},{"name":"고려제강","receipt":"20260319001226","fix":false},{"name":"광진실업","receipt":"20260313000859","fix":false},{"name":"국일신동","receipt":"20260316000972","fix":false},{"name":"금강철강","receipt":"20260319000015","fix":false},{"name":"넥스틸","receipt":"20260414002511","fix":true},{"name":"대동스틸","receipt":"20260318000232","fix":false},{"name":"대양금속","receipt":"20260319001294","fix":false},{"name":"대창","receipt":"20260318000499","fix":false},{"name":"대창스틸","receipt":"20260323000588","fix":false},{"name":"대한제강","receipt":"20260318000780","fix":false},{"name":"대호에이엘","receipt":"20260324000005","fix":false},{"name":"더라미","receipt":"20260320001093","fix":false},{"name":"동국산업","receipt":"20260318001458","fix":false},{"name":"동국씨엠","receipt":"20260317000766","fix":true},{"name":"동국제강","receipt":"20260313000519","fix":false},{"name":"동일산업","receipt":"20260326000328","fix":true},{"name":"동일스틸럭스","receipt":"20260323000861","fix":false},{"name":"동일제강","receipt":"20260323000811","fix":false},{"name":"디씨엠","receipt":"20260724000315","fix":true},{"name":"문배철강","receipt":"20260319000530","fix":true},{"name":"부국철강","receipt":"20260318000484","fix":false},{"name":"삼아알미늄","receipt":"20260318000860","fix":false},{"name":"삼원강재","receipt":"20260316001210","fix":false},{"name":"세아제강","receipt":"20260312000989","fix":false},{"name":"신스틸","receipt":"20260318000805","fix":false},{"name":"쎄니트","receipt":"20260318000700","fix":false},{"name":"에이치브이엠","receipt":"20260320001188","fix":false},{"name":"영흥","receipt":"20260323000923","fix":false},{"name":"원일특강","receipt":"20260316000744","fix":false},{"name":"율촌","receipt":"20260323000842","fix":false},{"name":"이구산업","receipt":"20260316001242","fix":true},{"name":"이렘","receipt":"20260318001654","fix":false},{"name":"제이스코홀딩스","receipt":"20260324000008","fix":false},{"name":"조일알미늄","receipt":"20260312000761","fix":false},{"name":"케이피티유","receipt":"20260319001253","fix":false},{"name":"키스트론","receipt":"20260319000531","fix":false},{"name":"킵스파마","receipt":"20260323000346","fix":false},{"name":"포스코스틸리온","receipt":"20260317000684","fix":false},{"name":"풍산","receipt":"20260312001327","fix":false},{"name":"피제이메탈","receipt":"20260318001703","fix":false},{"name":"하이스틸","receipt":"20260310002913","fix":false},{"name":"한국선재","receipt":"20260319001245","fix":false},{"name":"한국철강","receipt":"20260319001021","fix":false},{"name":"한국특강","receipt":"20260323000279","fix":false},{"name":"한일철강","receipt":"20260806000290","fix":true},{"name":"현대비앤지스틸","receipt":"20260316001374","fix":false},{"name":"화인베스틸","receipt":"20260323001157","fix":false},{"name":"황금에스티","receipt":"20260323000918","fix":false},{"name":"휴스틸","receipt":"20260602000398","fix":true}],"list_note":"회사 이름은 산업 구조를 설명하는 예시로 적었고, 추천이나 평가가 아닙니다. 단계와 업종은 표시하지 않았습니다.","sample":"기준에 따라 큰 제철 회사 여러 곳이 표본에 없습니다. 표본에 없다는 것이 철강이나 비철금속 회사가 아니라는 뜻은 아닙니다. 회사마다의 까닭은 적지 않았습니다."};
+const RUL = {"as_of":"2027-01-01","foot":"2027년 1월 1일에 확인한 내용이며 그 뒤에 바뀔 수 있습니다. 실제 세율과 의무는 품목과 거래에 따라 다릅니다.","dot_note":"●는 조건이 닿는 업종입니다. 좋거나 나쁘다는 뜻이 아니며 실적이나 주가를 말하지 않습니다.","blank_note":"표시가 없는 칸은 닿지 않는다고 확인했다는 뜻이 아닙니다.","how":"제도의 문서가 적은 대상 품목을 만드는 업종에 표시했습니다.","states":[["시행 중","적용이 시작됐고 원문이나 정부 화면에서 날짜를 확인했습니다."],["시행 예정","법이나 규정이 확정됐고 적용일이 앞으로 옵니다."],["합의, 채택 전","기관 사이의 합의가 있으나 정식 채택이 남았습니다."],["제안","정부 기관이 안을 내고 의견을 받는 중입니다. 정해지지 않았습니다."]],"plan":[{"day":"2026년 1월 1일","rule":"유럽연합 탄소국경조정제도 본제도","event":"적용 시작","status":"시행 중"},{"day":"2026년 4월 6일","rule":"미국 232조 관세","event":"적용 시작","status":"시행 중"},{"day":"2026년 6월 8일","rule":"미국 232조 관세의 6월 개정","event":"적용 시작","status":"시행 중"},{"day":"2026년 6월 17일","rule":"철강산업법","event":"시행","status":"시행 중"},{"day":"2026년 6월 23일","rule":"한국 덤핑방지관세(일본·중국산 열연제품)","event":"매기기 시작","status":"시행 중"},{"day":"2026년 7월 1일","rule":"유럽연합 철강 수입 제도","event":"적용 시작","status":"시행 중"},{"day":"2026년 11월 30일","rule":"한국 덤핑방지관세(중국산 H형강)","event":"새 규칙 시행","status":"시행 중"},{"day":"2026년 12월 1일","rule":"유럽연합 탄소국경조정제도 품목 확대","event":"합의 발표. 정식 채택 전","status":"합의, 채택 전"},{"day":"2026년 12월 1일","rule":"한국 덤핑방지관세(중국산 봉강)","event":"잠정 관세를 매기기 시작","status":"시행 중"},{"day":"2026년 12월 3일","rule":"미국 301조 한국산 추가 관세","event":"제안 게시","status":"제안"},{"day":"2027년 1월 1일","rule":"유럽연합 철강 수입 제도의 새 나라별 배분","event":"적용 시작","status":"시행 중"},{"day":"2027년 1월 1일","rule":"미국 232조 정련 구리 추가 관세","event":"적용 시작","status":"시행 중"},{"day":"2027년 1월 5일","rule":"미국 301조 한국산 추가 관세","event":"의견 마감","status":"제안"},{"day":"2027년 1월 25일","rule":"미국 301조 한국산 추가 관세","event":"공청회 시작","status":"제안"},{"day":"2027년 2월 1일","rule":"유럽연합 탄소국경조정제도 인증서","event":"판매 시작 예정","status":"시행 예정"},{"day":"2027년 3월 31일","rule":"한국 덤핑방지관세(중국산 봉강)","event":"잠정 관세의 예정된 끝","status":"시행 중"},{"day":"2027년 9월 30일","rule":"유럽연합 탄소국경조정제도 인증서","event":"2026년 수입분의 첫 제출 기한","status":"시행 예정"},{"day":"2027년 12월 31일","rule":"미국 232조 관세의 6월 개정","event":"정해진 기한","status":"시행 중"},{"day":"2028년 1월 1일","rule":"유럽연합 탄소국경조정제도 품목 확대","event":"합의안에 적힌 적용일","status":"합의, 채택 전"},{"day":"2028년 1월 1일","rule":"미국 232조 정련 구리 추가 관세","event":"다음 세율 적용 예정","status":"시행 예정"},{"day":"2028년 12월 31일","rule":"철강산업법의 특례","event":"정해진 기한. 3년 안에서 늘릴 수 있음","status":"시행 중"}],"rules":[{"id":"r1","num":1,"area":"한국","name":"철강산업법","law":"정식 이름은 「철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법」입니다.","full":"철강산업법","body":"정부가 철강 산업의 사업재편과 탄소 감축 기술을 돕는 근거를 둔 법입니다. 2026년 6월 17일부터 시행됐습니다. 법은 인증을 받은 철강만 저탄소철강이라고 부르며, 인증 제도를 두었습니다. 정부 승인을 받은 사업재편 계획에 따라 생산량이나 설비를 함께 줄이는 일은, 공정거래위원회의 동의를 거쳐 장관의 승인을 받으면 할 수 있습니다(제38조). 이 특례는 2028년 12월 31일까지이고 필요하면 3년 안에서 늘릴 수 있습니다.","parts":[{"name":"법의 제정과 시행","status":"시행 중","when":"2025년 12월 16일 제정, 2026년 6월 17일 시행","doc":"법률 제21202호"},{"name":"지금 화면의 본문","status":"시행 중","when":"다른 법이 바뀌면서 인용한 법 이름만 고친 개정","doc":"법률 제21467호"},{"name":"기업결합 심사와 공동행위 특례","status":"시행 중","when":"2028년 12월 31일까지. 필요하면 3년 안에서 늘릴 수 있음","doc":"제37조, 제38조, 부칙 제2조"},{"name":"저탄소철강 인증","status":"시행 중","when":"근거 조문 시행 중","doc":"제2조 3호, 제17조"}],"touch":[{"no":"①","only":""},{"no":"③","only":""},{"no":"④","only":""},{"no":"⑤","only":""},{"no":"⑧","only":""}],"note":"","care":["법은 온실가스를 줄이는 기술로 만들고 인증을 받은 철강만 저탄소철강이라고 부릅니다(제2조 3호, 제17조).","인증받은 제품이 있는지, 특구가 지정됐는지는 확인하지 못했습니다. 인증 기준 고시는 이름에 '저탄소철강'이 든 현행 행정규칙 가운데서 찾지 못했습니다. 첫 기본계획은 산업통상부가 2027년 1분기에 발표할 계획이라고 밝혔습니다(2026년 12월 30일).","생산량이나 설비를 함께 줄이는 일은 정부 승인을 받은 사업재편 계획에 따른 것이어야 하고, 공정거래위원회의 동의와 장관의 승인이 있어야 합니다."],"page":22,"sources":["law1","law2","law3"]},{"id":"r2","num":2,"area":"미국","name":"미국 232조 관세(철강·알루미늄·구리)","law":"근거 법은 무역확장법 232조입니다.","full":"철강·알루미늄·구리 관세(무역확장법 232조)","body":"미국은 2026년 4월 6일부터 철강, 알루미늄, 구리 제품에 물건값 전체를 기준으로 추가 관세를 매깁니다. 세율은 품목마다 다릅니다(연방관보 2026-06960). 6월 1일에 서명한 포고문으로 6월 8일부터 2027년 말까지 일부 제품의 세율을 다시 정했습니다. 12월 30일에 서명한 포고문으로 2027년 1월 1일부터는 정련 구리와 황동 같은 구리 합금 덩어리에도 추가 관세를 매깁니다. 정련 구리는 불순물을 줄여 순도를 높인 구리이며 음극판이 한 예입니다. 이 세율은 2028년 1월 1일부터 달라지도록 정해져 있습니다. 세율은 이 지도에 싣지 않았고 보고서 23쪽에 있습니다.","parts":[{"name":"철강·알루미늄·구리 관세","status":"시행 중","when":"2026년 4월 6일부터(미국 동부 시각)","doc":"포고문 11021, 연방관보 2026-06960"},{"name":"같은 관세의 6월 개정","status":"시행 중","when":"2026년 6월 1일 서명, 6월 8일부터 2027년 12월 31일까지","doc":"포고문 11032"},{"name":"정련 구리 추가 관세","status":"시행 중","when":"2026년 12월 30일 서명, 2027년 1월 1일부터(미국 동부 시각)","doc":"2026년 12월 30일 포고문과 부속서(번호 미확인)"},{"name":"정련 구리 추가 관세의 2028년 세율","status":"시행 예정","when":"2028년 1월 1일부터(미국 동부 시각)","doc":"2026년 12월 30일 포고문과 부속서(번호 미확인)"}],"touch":[{"no":"①","only":""},{"no":"②","only":"알루미늄, 구리"},{"no":"③","only":""},{"no":"④","only":""},{"no":"⑤","only":""},{"no":"⑥","only":""}],"note":"②는 알루미늄과 구리에 해당합니다. 음극판 같은 정련 구리와 구리 합금 덩어리는 2027년 1월 1일부터 대상입니다(2026년 12월 30일 포고문의 부속서). 2025년의 안내는 판, 봉, 선, 관 같은 구리 반제품을 대상으로 적고 음극판은 뺐습니다. 2026년 4월과 6월 포고문의 품목 목록은 읽지 못했습니다.","care":["4월 포고문의 품목 목록(부속서)은 그림으로 되어 있고 6월 포고문의 목록도 읽지 못했습니다. 그래서 그 품목별 세율을 싣지 않았습니다."],"page":23,"sources":["us232","us232b","us232c","us232d","uscu"]},{"id":"r3","num":3,"area":"미국","name":"미국 301조 한국산 추가 관세","law":"근거 법은 무역법 301조입니다. 미국 232조 관세와 근거 법이 다릅니다.","full":"한국산 추가 관세(무역법 301조, 제조업 설비 과잉 조사)","body":"미국 무역대표부는 2026년 12월 3일에 한국산 물건에 추가 관세를 매기는 안을 제안했습니다(무역법 301조, 제조업 설비 과잉 조사). 제안에는 두 가지 안이 있으며 정해지지 않았습니다. 제안된 세율은 이 지도에 싣지 않았고 보고서 23쪽에 있습니다. 이 공고는 이미 232조 관세를 내고 있는 철강, 알루미늄, 구리 제품은 대상에서 빼는 것으로 적었습니다. 그 뒤에 232조 대상이 된 정련 구리도 빠지는지는 확인하지 못했습니다. 이것은 미국 정부의 판단이며 눈길의 판단이 아닙니다. 의견은 2027년 1월 5일까지 받고, 공청회는 1월 25일부터 엽니다.","parts":[{"name":"한국산 추가 관세","status":"제안","when":"2026년 12월 3일 게시. 의견 마감 2027년 1월 5일, 공청회 2027년 1월 25일부터","doc":"연방관보 2026-24555"}],"touch":[],"note":"","care":["미국 301조 한국산 추가 관세는 아직 제안이어서 표시하지 않았습니다."],"page":23,"sources":["us301"]},{"id":"r4","num":4,"area":"유럽연합","name":"유럽연합 철강 수입 제도","law":"","full":"철강 수입 제도(관세 없는 물량과 초과 관세)","body":"유럽연합은 2026년 7월 1일부터 밖에서 들어오는 철강 품목군 26개에 정해진 물량까지 관세를 매기지 않고, 넘는 물량에는 관세를 매깁니다(규정 (EU) 2026/1384). 이 물량을 나라별로 나누는 기준은 2027년 1월 1일부터 시행규정 (EU) 2026/2819를 따릅니다. 이 규정은 2026년 12월 31일에 끝난 6개월짜리 배분을 대신하며, 끝나는 날을 정해 두지 않았습니다. 새 배분에도 한국 몫으로 따로 적힌 물량이 있습니다. 물량과 세율은 이 지도에 싣지 않았고 보고서 24쪽에 있습니다.","parts":[{"name":"철강 수입 제도","status":"시행 중","when":"2026년 7월 1일부터","doc":"규정 (EU) 2026/1384"},{"name":"새 나라별 배분","status":"시행 중","when":"2027년 1월 1일부터","doc":"시행규정 (EU) 2026/2819"}],"touch":[{"no":"①","only":""},{"no":"③","only":""},{"no":"④","only":""},{"no":"⑤","only":""}],"note":"","care":["철강 수입 제도에서 물량의 한 해는 7월 1일부터 다음 해 6월 30일까지입니다. 달력의 한 해가 아닙니다."],"page":24,"sources":["eu1384","eusteel","eumotir","eu2819"]},{"id":"r5","num":5,"area":"유럽연합","name":"유럽연합 탄소국경조정제도","law":"","full":"탄소국경조정제도","body":"탄소국경조정제도는 유럽연합에 들여오는 물건을 만들 때 나온 온실가스에 비용을 매기는 제도입니다. 유럽연합은 2026년 1월 1일부터 이 제도의 본제도(정식 제도)를 적용합니다. 철강과 알루미늄이 들어 있습니다. 인증서는 2027년 2월 1일부터 팔 예정이고, 2026년에 수입한 물건의 신고와 인증서 제출은 2027년 9월 30일까지입니다(규정 (EU) 2025/2083). 신고와 비용 부담은 유럽연합의 수입자 몫입니다. 철강과 알루미늄을 많이 쓴 제품 417개로 넓히는 안은 유럽의회와 이사회가 합의했다고 2026년 12월 1일에 발표했고 정식 채택이 남았습니다.","parts":[{"name":"본제도(정식 제도)","status":"시행 중","when":"2026년 1월 1일부터","doc":"규정 (EU) 2023/956"},{"name":"인증서 판매와 제출","status":"시행 예정","when":"판매 2027년 2월 1일부터, 첫 제출 2027년 9월 30일까지","doc":"규정 (EU) 2025/2083"},{"name":"품목 확대(제품 417개)","status":"합의, 채택 전","when":"2026년 12월 1일 합의 발표. 2028년 1월 1일부터 적용하는 안","doc":"집행위원회 보도자료 IP/26/2634"}],"touch":[{"no":"①","only":""},{"no":"②","only":"알루미늄"},{"no":"③","only":""},{"no":"④","only":""},{"no":"⑤","only":""},{"no":"⑥","only":"알루미늄"},{"no":"⑧","only":"일부 합금철"}],"note":"②와 ⑥은 알루미늄에만, ⑧은 망간철, 크롬철, 니켈철 같은 일부 합금철에만 해당합니다. 고철은 대상이 아닙니다.","care":["탄소국경조정제도에서 신고하고 비용을 내는 쪽은 유럽연합의 수입자입니다.","품목 확대의 2028년 1월 1일은 합의안에 적힌 날짜입니다. 정식 채택이 남아 있습니다."],"page":24,"sources":["cbam","cbam2","cbam3","cbam4","cbam5"]},{"id":"r6","num":6,"area":"한국","name":"한국 덤핑방지관세(확인한 세 품목)","law":"","full":"덤핑방지관세(확인한 세 품목)","body":"덤핑방지관세는 외국 물건이 정상가격보다 싸게 들어와 국내 산업이 손해를 본다고 판정했을 때 더 매기는 관세입니다. 일본산과 중국산 열연제품에는 2026년 6월 23일부터 매기고(재정경제부령 제35호), 중국산 H형강에는 2026년 11월 30일부터 새 규칙으로 매깁니다(재정경제부령 제56호). 가격을 고치기로 약속해 받아들여진 회사의 물건은 빠집니다. 중국산 봉강에는 2026년 12월 1일부터 잠정덤핑방지관세를 매기며, 2027년 3월 31일까지로 예정되어 있습니다(재정경제부고시 제2026-118호). 철근과 형강은 여기에 들지 않습니다. 이 자료가 확인한 세 품목만 적었으며 다른 철강 품목에도 덤핑방지관세가 있습니다.","parts":[{"name":"일본·중국산 열연제품","status":"시행 중","when":"2026년 6월 23일부터","doc":"재정경제부령 제35호"},{"name":"중국산 H형강","status":"시행 중","when":"2026년 11월 30일부터 새 규칙","doc":"재정경제부령 제56호"},{"name":"중국산 봉강(잠정)","status":"시행 중","when":"2026년 12월 1일부터 2027년 3월 31일까지 예정","doc":"재정경제부고시 제2026-118호"}],"touch":[{"no":"①","only":""},{"no":"⑤","only":""}],"note":"이 자료가 확인한 세 품목(열연제품, H형강, 봉강)을 만드는 업종에만 표시했습니다. 다른 철강 품목에도 덤핑방지관세가 있습니다.","care":["덤핑방지관세를 신청한 회사와 조사받은 회사의 이름은 싣지 않았습니다."],"page":22,"sources":["ad1","ad2","ad3"]}]};
+
+const $ = id => document.getElementById(id);
+const state = { mode: "base", ind: null, rule: 1 };
+const indOf = id => BASE.inds.find(n => n.id === id);
+const byNo = no => BASE.inds.find(n => n.no === no);
+const stageOf = id => BASE.stages.find(s => s.id === id);
+const ruleNow = () => RUL.rules.find(r => r.num === state.rule);
+const tag = n => `${n.no} ${n.name}`;
+const some = t => glue(t || "적은 내용이 없습니다.");
+/* 좁은 칸에서 줄이 가운뎃점으로 시작하지 않게, 점 뒤에서만 끊는다 */
+const dot = t => t.replace(/·/g, "\u2060·\u200B");
+/* 퍼센트 기호나 닫는 괄호와 뒤에 붙는 한글이 줄에서 갈라지지 않게 한다 */
+const glue = t => dot(t).replace(/([%)])(?=[가-힣])/g, "$1\u2060");
+const kday = d => d.replace(/(\d{4})-(\d{2})-(\d{2})/, (m, a, b, c) => `${a}년 ${+b}월 ${+c}일`);
+const narrow = () => window.matchMedia("(max-width:1024px)").matches;
+const motion = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+const pageLink = p => `<a href="${BASE.report_pdf}#page=${p}" target="_blank" rel="noopener">보고서 ${p}쪽</a>`;
+const srcLink = id => { const s = BASE.sources.find(x => x.id === id); return `<a href="${s.url}" target="_blank" rel="noopener">${dot(s.name)}</a>`; };
+const ST = { "시행 중": "on", "시행 예정": "due", "합의, 채택 전": "if", "제안": "prop" };
+const status = w => `<span class="st st-${ST[w]}">${w}</span>`;
+const kinds = r => [...new Set(r.parts.map(p => p.status))];
+const touchOf = (r, no) => r.touch.find(t => t.no === no);
+
+$("themeToggle").onclick = () => {
+  const root = document.documentElement, cur = root.getAttribute("data-theme");
+  const dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme:dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+};
+/* 지난 호 링크: 폰에서는 접어 두고, 넓은 화면에서는 펼쳐 둔다 */
+const phone = window.matchMedia("(max-width:767px)"), foldOld = () => { $("oldIssues").open = !phone.matches; };
+phone.addEventListener("change", foldOld); foldOld();
+
+/* 글자 너비를 재서 상자 안에서 줄을 바꾼다. 낱말 사이와 가운뎃점 뒤에서만 끊는다 */
+const pen = document.createElement("canvas").getContext("2d");
+const wide = (t, size, bold) => { pen.font = `${bold ? 700 : 400} ${size}px ${getComputedStyle(document.body).fontFamily}`; return pen.measureText(t).width * 1.03; };
+function wrapText(t, size, w, bold){
+  const out = [""];
+  for (const word of t.split(/(?<= )|(?<=·)/)) { const cur = out[out.length - 1]; if (!cur || wide((cur + word).trimEnd(), size, bold) <= w) out[out.length - 1] = cur + word; else out.push(word); }
+  return out.map(x => x.trim());
+}
+const txt = (x, y, size, body, extra = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="var(--text)" ${extra}>${body}</text>`;
+const SUB = 'style="fill:var(--text-2)"', MID = 'text-anchor="middle"';
+
+/* 지도 배치. 보고서 5쪽 그림 3과 같다. 넓은 화면은 왼쪽에서 오른쪽으로, 좁은 화면은 그 그림을 돌려 위에서 아래로 놓는다 */
+const mapWidth = () => { const w = $("svgMount").clientWidth; return w >= 700 ? 840 : Math.max(240, Math.round(w)); };
+function layout(W){
+  if (W === 840) return {
+    wide: true, H: 408,
+    P: { n8: [4, 90, 104, 64], n1: [140, 90, 140, 64], n2: [140, 300, 140, 64], n3: [342, 54, 128, 52], n4: [342, 111, 128, 52], n5: [342, 168, 128, 52], n6: [336, 300, 140, 64], n7: [548, 212, 134, 84], steel3: [334, 46, 144, 182], buyer: [734, 36, 102, 340] },
+    frames: [[132, 34, 156, 344], [328, 34, 156, 344], [540, 34, 150, 344]],
+    heads: [["옆", 56, 396, "middle"], ["1단계 쇳물·제련", 210, 396, "middle"], ["2단계 압연·가공", 406, 396, "middle"], ["3단계 유통·가공", 615, 396, "middle"], ["단계 아님", 785, 396, "middle"]],
+    lines: { L1: "M108 122H138", L2: "M280 122H332", L3: "M190 154V252H546", L4: "M210 90V14H785V34", L5: "M280 332H334", L6: "M478 197H615V210", L7: "M470 80H732", L8: "M470 137H732", L9: "M476 318H512V276H546", L10: "M476 346H732", L11: "M682 254H732" },
+    labels: [[BASE.lab_skip, 406, 245, "middle"], [BASE.lab_all, 492, 190, "start"]]
+  };
+  const k = W / 317, x = v => Math.round(v * k * 10) / 10, b = (a, y, z, h) => [x(a), y, x(z) - x(a), h];
+  return {
+    wide: false, H: 642,
+    P: { n8: b(24, 6, 188, 50), n1: b(24, 114, 188, 68), n2: b(212, 114, 305, 68), n3: b(18, 256, 72, 66), n4: b(76, 256, 130, 66), n5: b(134, 256, 188, 66), n6: b(212, 248, 305, 82), n7: b(122, 408, 268, 62), steel3: b(13, 248, 193, 82), buyer: b(13, 548, 309, 62) },
+    frames: [[x(13) - 6, 88, x(309) - x(13) + 12, 98], [x(13) - 6, 218, x(309) - x(13) + 12, 122], [x(114), 396, x(276) - x(114), 104]],
+    heads: [["옆 (단계 아님)", x(196), 36, "start"], ["1단계 쇳물·제련", x(18), 106, "start"], ["2단계 압연·가공", x(18), 236, "start"], ["3단계 유통·가공", x(122), 490, "start"], ["단계 아님", W / 2, 630, "middle"]],
+    lines: { L1: `M${x(150)} 56V112`, L2: `M${x(132)} 182V246`, L3: `M${x(188)} 158H${x(203)}V406`, L4: `M${x(24)} 147H${x(3)}V${579}H${x(13) - 2}`, L5: `M${x(262)} 182V246`, L6: `M${x(160)} 330V406`, L7: `M${x(45)} 322V546`, L8: `M${x(103)} 322V546`, L9: `M${x(235)} 330V406`, L10: `M${x(290)} 330V546`, L11: `M${x(252)} 470V546` },
+    labels: [["2단계를", x(198), 198, "end"], ["거치지 않음", x(198), 212, "end"], ["③④⑤", x(155), 360, "end"], ["모두", x(155), 374, "end"]]
+  };
+}
+
+let drawn = 0;
+const endsOf = id => id === "steel3" ? ["n3", "n4", "n5"] : [id];
+function renderSvg(){
+  const rule = state.mode === "rule" ? ruleNow() : null, W = drawn = mapWidth(), G = layout(W);
+  let s = `<svg class="ind-map" viewBox="0 0 ${W} ${G.H}" data-w="${W}" role="group" aria-label="철강·비철금속 산업의 세 단계, 일곱 업종, 옆 하나 지도"><defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" style="fill:var(--flow)"></path></marker></defs>`;
+  s += G.frames.map(f => `<rect class="frame" x="${f[0]}" y="${f[1]}" width="${f[2]}" height="${f[3]}" rx="10"></rect>`).join("");
+  s += G.heads.map(h => txt(h[1], h[2], G.wide ? 12.75 : 12, h[0], `class="head" font-weight="700" text-anchor="${h[3]}" ` + SUB)).join("");
+  const g3 = G.P.steel3;
+  s += `<rect class="group3" x="${g3[0]}" y="${g3[1]}" width="${g3[2]}" height="${g3[3]}" rx="10"></rect>`;
+  const on = l => state.mode === "base" && state.ind && [...endsOf(l.from), ...endsOf(l.to)].includes(state.ind), some1 = state.mode === "base" && state.ind;
+  /* 흐린 선은 한 묶음으로 옅게 한다. 굵기는 고르지 않았을 때와 같다 */
+  const Z = G.wide ? .75 : 0;
+  const draw = l => `<g class="e-g${on(l) ? " hi" : ""}"><title>${l.head}. ${l.desc}</title><path class="e-path" data-link="${l.id}" data-ends="${l.from} ${l.to}" d="${G.lines[l.id]}" marker-end="url(#tip)"></path></g>`;
+  s += `<g${some1 ? ' class="e-dim"' : ""}>${BASE.links.filter(l => !on(l)).map(draw).join("")}</g>${BASE.links.filter(on).map(draw).join("")}`;
+  s += G.labels.map(l => txt(l[1], l[2], 11.5 + Z * 1.6, l[0], `class="e-lab" text-anchor="${l[3]}" font-weight="600"`)).join("");
+  const u = G.P.buyer, ux = u[0] + u[2] / 2, what = wrapText(BASE.buyer.what, 12 + Z, u[2] - 8), uh = 18 + what.length * 17, uy = u[1] + (u[3] - uh) / 2 + 13;
+  s += `<g class="user-g"><rect class="user-box" x="${u[0]}" y="${u[1]}" width="${u[2]}" height="${u[3]}" rx="12"></rect>${txt(ux, uy, 13, BASE.buyer.name, MID + ' font-weight="700"')}${what.map((t, i) => txt(ux, uy + 19 + i * 17, 12 + Z, t, MID + " " + SUB)).join("")}</g>`;
+  BASE.inds.forEach(n => {
+    const [x, y, w, h] = G.P[n.id], t = rule && touchOf(rule, n.no), sel = !rule && state.ind === n.id, cx = x + w / 2;
+    /* 좁은 화면의 ③④⑤는 번호와 이름을 줄을 나눠 적는다 */
+    let head = w < 90 ? [n.no, ...wrapText(n.name, 12, w - 8, true)] : wrapText(tag(n), 12.5 + Z, w - 10, true);
+    let low = n.short && !rule ? wrapText(n.short, 12 + Z, w - 10) : [];
+    if (t) low = w < 90 && !t.only ? ["●"] : [`● ${t.only || (w >= 90 ? "닿는 업종" : "")}`.trim()];
+    /* 금속 이름이 둘이라 한 줄에 들어가지 않으면 줄을 나누고, 좁은 상자에서는 번호를 이름 앞에 붙여 줄 수를 맞춘다 */
+    if (t && t.only.includes(", ") && wide(low[0], 12 + Z, true) > w - 6) { low = wrapText(low[0], 12 + Z, w - 6, true); if (w < 90) head = wrapText(tag(n), 12, w - 8, true); }
+    const total = head.length * 16 + low.length * 16, y0 = y + (h - total) / 2 + 12.5;
+    const inner = `<rect class="box-rect" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"></rect>${head.map((v, i) => txt(cx, y0 + i * 16, w < 90 ? 12 : 12.5 + Z, v, MID + ' font-weight="700"')).join("")}${low.map((v, i) => txt(cx, y0 + (head.length + i) * 16, 12 + Z, v, MID + (t ? ' class="sign" font-weight="700"' : " " + SUB))).join("")}`;
+    const cls = `node-g${n.metal === "비철금속" ? " nonfe" : ""}${n.stage === "side" ? " side" : ""}${t ? " reach" : rule && rule.touch.length ? " none" : ""}${sel ? " selected" : ""}`;
+    s += rule ? `<g class="${cls} static" data-node="${n.id}">${inner}</g>` : `<g class="${cls}" data-node="${n.id}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="${tag(n)}, ${stageOf(n.stage).label} ${stageOf(n.stage).name}">${inner}</g>`;
+  });
+  const m = $("svgMount");
+  m.innerHTML = s + "</svg>";
+  if (!rule) m.querySelectorAll(".node-g").forEach(g => {
+    g.onclick = () => pick(g.dataset.node, true);
+    g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g.dataset.node, false); } };
+  });
+}
+const focusNode = id => { const g = document.querySelector(`.node-g[data-node="${id}"]`); if (g) g.focus({ preventScroll: true }); };
+window.addEventListener("resize", () => {
+  if ($("mapCard").hidden || mapWidth() === drawn) return moreHint();
+  const a = document.activeElement && document.activeElement.closest("svg") ? document.activeElement.dataset.node : null;
+  renderSvg(); moreHint();
+  if (a) focusNode(a);
+});
+/* 글꼴이 늦게 준비되면 줄바꿈을 다시 잰다 */
+if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (!$("mapCard").hidden) { renderSvg(); moreHint(); } });
+
+/* 브라우저 뒤로가기: 보기 상태를 주소 끝(#view=...)에 남긴다 */
+const viewHash = () => "#view=" + (state.mode === "rule" ? "r" + state.rule : state.mode === "list" ? "companies" : state.ind || "map");
+const remember = push => history[push ? "pushState" : "replaceState"]({ view: viewHash() }, "", viewHash());
+function applyView(h){
+  const v = (h || "").replace("#view=", "");
+  if (RUL.rules.some(r => r.id === v)) { state.mode = "rule"; state.rule = +v.slice(1); }
+  else if (v === "companies") state.mode = "list";
+  else { state.mode = "base"; state.ind = indOf(v) ? v : null; }
+  renderAll();
+}
+window.addEventListener("popstate", e => {
+  if (e.state && e.state.view) applyView(e.state.view);
+  else if (location.hash.startsWith("#view=")) applyView(location.hash);
+  else showTarget();
+});
+/* 회사 목록에서는 다른 절이 숨는다. 그 자리로 가는 링크를 누르면 기준 지도로 바꾼 뒤 옮긴다 */
+function showTarget(){
+  const t = location.hash.length > 1 && $(location.hash.slice(1));
+  if (!t || state.mode !== "list" || !t.closest("[data-away]")) return;
+  state.mode = "base"; renderAll(); t.scrollIntoView();
+}
+const showDetail = () => $("detailCard").scrollIntoView({ block: "start", behavior: motion() });
+function pick(id, pointer){
+  if (state.ind !== id) { state.ind = id; remember(true); }
+  renderAll(); focusNode(id);
+  if (pointer && narrow()) return showDetail();
+  const gap = $("detailCard").getBoundingClientRect().top - document.querySelector(".viewbar").getBoundingClientRect().bottom - 12;
+  if (pointer && gap < 0) window.scrollBy({ top: gap, behavior: motion() });
+}
+function goRule(n){ state.mode = "rule"; state.rule = n; remember(true); renderAll(); $("map-sec").scrollIntoView(); const i = $("ruleOptions").querySelector(`input[value="${n}"]`); i.focus({ preventScroll: true }); }
+
+const guideHtml = () => `<h3 id="detailTitle">지도 읽는 법</h3>
+    <ul class="guide-list">${BASE.guide.map(x => `<li>${glue(x)}</li>`).join("")}</ul>
+    <div class="guide-sec"><h4>단계마다 하는 일 <span class="lab lab-view">눈길의 해석</span></h4><ul class="edge-ul">${BASE.stages.map(s => `<li><b>${s.label} ${dot(s.name)}</b>${glue(s.does)}<div class="sub">${BASE.inds.filter(n => n.stage === s.id).map(n => dot(tag(n))).join(", ")}</div></li>`).join("")}</ul></div>
+    <div class="guide-sec"><p class="fine">업종을 누르면 사는 것과 파는 것, 연결선, 닿는 제도가 나옵니다. ${pageLink(5)}</p></div>`;
+const kv = (k, v) => `<div><dt>${k}</dt><dd>${glue(v)}</dd></div>`;
+function indHtml(){
+  const n = indOf(state.ind), st = stageOf(n.stage), links = BASE.links.filter(l => [...endsOf(l.from), ...endsOf(l.to)].includes(n.id)), near = RUL.rules.filter(r => touchOf(r, n.no)), [buy, does, sell, who] = n.row;
+  return `<div class="detail-head"><h3 id="detailTitle">${dot(tag(n))}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button><button type="button" class="btn" id="resetInd">지도 읽는 법</button></div></div>
+    <p class="detail-sub"><b>${st.label} ${dot(st.name)}</b>. ${glue(n.role)}</p>
+    <div class="guide-sec"><dl class="row-dl">${kv("사는 것", buy)}${does ? kv("하는 일", does) : ""}${kv("파는 것", sell)}${kv("주로 사는 쪽", who)}</dl></div>
+    <div class="guide-sec"><h4>사업보고서에서 확인한 문구 <span class="lab lab-pub">공시</span></h4><p><b>사는 것:</b> ${glue(n.seen[0])}</p><p><b>파는 것:</b> ${glue(n.seen[1])}</p><p class="fine">회사 이름과 비율은 싣지 않았습니다.${[buy, n.seen[0]].join().includes("확인한 문구") ? " " + BASE.none_note : ""}</p></div>
+    <div class="guide-sec"><h4>업종을 이렇게 나눴습니다 <span class="lab lab-view">눈길의 해석</span></h4>${n.view.map(x => `<p>${glue(x)}</p>`).join("")}</div>
+    <div class="guide-sec"><h4>이 업종의 연결선 ${links.length}개</h4><ul class="edge-ul">${links.map(l => `<li><b>${l.head}</b>${glue(l.desc)}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>조건이 닿는 제도</h4>${near.length ? `<ul class="rule-ul">${near.map(r => `<li><button type="button" class="link-btn" data-rule="${r.num}">${dot(r.name)}</button><div class="ps">${kinds(r).map(status).join("")}${touchOf(r, n.no).only ? `<span class="st-t">${touchOf(r, n.no).only}에 해당</span>` : ""}</div></li>`).join("")}</ul><p class="fine">${RUL.dot_note.replace("●는 ", "")}</p>` : ""}<p class="fine">${near.length ? "" : "표시한 제도가 없습니다. "}${RUL.blank_note}</p></div>
+    <div class="guide-sec"><p class="fine">자세한 설명은 ${pageLink(n.page)}에 있습니다.</p></div>`;
+}
+function ruleHtml(){
+  const r = ruleNow();
+  return `<div class="detail-head"><h3 id="detailTitle">${dot(r.name)}</h3><div class="acts"><button type="button" class="btn only-narrow" id="toMap">지도로 ↑</button></div></div>
+    <p class="detail-sub">${kinds(r).map(status).join(" ")}</p>${r.law ? `<p class="law">${glue(r.law)}</p>` : ""}
+    <div class="guide-sec"><h4>제도의 내용</h4><p>${glue(r.body)}</p></div>
+    <div class="guide-sec"><h4>나눠 보면</h4><ul class="part-ul">${r.parts.map(p => `<li><b>${dot(p.name)}</b>${status(p.status)} <span class="st-t">${p.when}</span><div class="sub">${p.doc}</div></li>`).join("")}</ul></div>
+    <div class="guide-sec" id="touchBox"><h4>닿는 업종 <span class="lab lab-view">눈길의 해석</span></h4>${r.touch.length ? `<ul class="touch-li">${r.touch.map(t => `<li>● ${dot(tag(byNo(t.no)))}${t.only ? ` (${t.only})` : ""}</li>`).join("")}</ul>` : `<p class="why">제안이라 표시하지 않았습니다.</p>`}${r.note ? `<p class="must">${glue(r.note)}</p>` : ""}${r.touch.length ? `<p class="fine">${RUL.how} ${RUL.blank_note}</p>` : ""}</div>
+    <div class="guide-sec"><h4>읽을 때 조심할 것</h4><ul class="guide-list">${r.care.map(x => `<li>${glue(x)}</li>`).join("")}</ul></div>
+    <div class="guide-sec"><h4>출처</h4><ul class="src-mini">${r.sources.map(s => `<li>${srcLink(s)}</li>`).join("")}</ul><p class="fine">${RUL.foot} ${pageLink(r.page)}</p></div>`;
+}
+/* 넓은 화면의 설명 칸은 안에서 스크롤된다. 아래에 글이 더 있으면 알리고, 키보드로 칸에 들어가 화살표로 내릴 수 있게 한다 */
+function moreHint(){
+  const c = $("detailCard"), over = getComputedStyle(c).overflowY === "auto" && c.scrollHeight > c.clientHeight + 2;
+  if (over) c.tabIndex = 0; else c.removeAttribute("tabindex");
+  const m = c.querySelector(".more"); if (m) m.hidden = !over || c.scrollTop + c.clientHeight >= c.scrollHeight - 8;
+}
+$("detailCard").addEventListener("scroll", moreHint, { passive: true });
+function renderDetail(){
+  const card = $("detailCard");
+  card.innerHTML = (state.mode === "rule" ? ruleHtml() : state.ind ? indHtml() : guideHtml()) + '<div class="more" aria-hidden="true" hidden><span>아래에 더 있습니다 ↓</span></div>';
+  card.scrollTop = 0; moreHint();
+  const reset = $("resetInd"), up = $("toMap");
+  if (reset) reset.onclick = () => { const id = state.ind; state.ind = null; remember(true); renderAll(); focusNode(id); };
+  if (up) up.onclick = () => { $("mapCard").scrollIntoView({ block: "start" }); if (state.ind && state.mode === "base") focusNode(state.ind); };
+  card.querySelectorAll("[data-rule]").forEach(b => { b.onclick = () => goRule(+b.dataset.rule); });
+}
+const listHtml = () => `<h3 id="listTitle">표본 상장사 ${BASE.companies.length}곳 <span class="lab lab-pub">공시</span></h3>
+    <p class="list-note"><b>${BASE.list_note}</b></p>
+    <p class="fine list-note">${BASE.sample} 가나다순이며 영문 이름을 먼저 적었습니다. 긴 숫자는 금융감독원 전자공시시스템에 낸 2025 사업연도 사업보고서의 접수번호이고, '기재정정'은 고쳐 다시 낸 사업보고서입니다. 전자공시시스템에서 회사 이름을 찾아 접수번호가 같은 문서를 열면 원문을 볼 수 있습니다. <span class="nw">${kday(BASE.as_of)}</span> 확인. ${pageLink(29)}</p>
+    <ul class="co-ul">${BASE.companies.map(c => `<li><span class="co-n">${c.name}</span><span class="no">${c.receipt}${c.fix ? " 기재정정" : ""}</span></li>`).join("")}</ul>`;
+/* 보고서 26쪽의 표 */
+const matrixHtml = () => `<h3>같은 제도도 닿는 업종이 다르다 <span class="lab lab-view">눈길의 해석</span></h3>
+    <p class="fine list-note">${RUL.dot_note} ${RUL.blank_note} 줄을 누르면 그 제도가 열립니다. ${pageLink(26)}</p>
+    <div class="tbl-scroll"><table class="mtx"><thead><tr><th scope="col">제도</th>${BASE.inds.map(n => `<th scope="col">${n.no}<span class="sr"> ${n.name}</span></th>`).join("")}</tr></thead><tbody>${RUL.rules.map(r => `<tr${r.num === state.rule ? ' class="sel"' : ""}><th scope="row"><button type="button" data-go="${r.num}"${r.num === state.rule ? ' aria-current="true"' : ""}><b>${dot(r.name)}</b><span>${kinds(r).join(" / ")}</span></button></th>${r.touch.length ? BASE.inds.map(n => touchOf(r, n.no) ? `<td class="y"><span aria-hidden="true">●</span><span class="sr">닿는 업종${touchOf(r, n.no).only ? ", " + touchOf(r, n.no).only : ""}</span></td>` : `<td><span class="sr">표시 없음</span></td>`).join("") : `<td colspan="8" class="prop">제안이라 표시하지 않음</td>`}</tr>`).join("")}</tbody></table></div><ul class="mtx-notes">${[5, 2, 6].map(k => RUL.rules.find(r => r.num === k)).map(r => `<li><b>${dot(r.name)}</b>: ${glue(r.note)}</li>`).join("")}</ul>
+    <p class="fine list-note">${BASE.inds.map(n => dot(tag(n))).join(", ")}.</p>`;
+function renderList(){
+  const card = $("listCard");
+  card.hidden = state.mode === "base";
+  if (state.mode === "base") { card.innerHTML = ""; return; }
+  const had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.go : null;
+  card.innerHTML = state.mode === "list" ? listHtml() : matrixHtml();
+  card.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { state.rule = +b.dataset.go; remember(true); renderAll(); if (narrow()) showDetail(); }; });
+  if (had) { const b = card.querySelector(`[data-go="${had}"]`); if (b) b.focus({ preventScroll: true }); }
+}
+function renderPicker(){
+  if (state.mode !== "rule") return;
+  const o = $("ruleOptions");
+  if (!o.childElementCount) {
+    o.innerHTML = RUL.rules.map(r => `<label class="opt"><input type="radio" name="rule" value="${r.num}"><span class="box"><span class="t">${dot(r.name)}</span><span class="m">${kinds(r).join(" / ")}</span></span></label>`).join("");
+    o.onchange = e => { state.rule = +e.target.value; remember(false); renderAll(); };
+  }
+  o.querySelector(`input[value="${state.rule}"]`).checked = true;
+}
+
+/* 두 지수의 선은 같은 색이다. 실선과 점선, 끝의 글자로 가른다 */
+function drawIndex(){
+  const S = BASE.stats.index, box = $("indexSvg"), W = Math.max(250, Math.round(box.clientWidth)); if (+box.dataset.w === W) return; box.dataset.w = W;
+  const H = 250, L = 34, R = 96, x = i => L + 8 + (W - L - 8 - R) * i / 5, y = v => 14 + (H - 42) * (180 - v) / 100;
+  const path = a => a.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(+v).toFixed(1)}`).join(""), end = (a, n, d, dy) => txt(x(5) + 10, y(+a[5]) + dy, 12, n, 'font-weight="700"') + txt(x(5) + 10, y(+a[5]) + dy + 16, 12, a[5], "") + txt(x(5) + 10, y(+a[5]) + dy + 32, 12, d, SUB);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="철강과 비철금속의 생산자물가지수, 2020년부터 2025년까지. 값은 아래 표에 있습니다">${[80, 100, 120, 140, 160, 180].map(v => `<line x1="${L}" x2="${x(5)}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)"></line>` + txt(L - 6, y(v) + 4, 11, v, 'text-anchor="end" ' + SUB)).join("")}${S.years.map((t, i) => txt(x(i), H - 8, 11, W < 340 ? "’" + t.slice(2, 4) : t.slice(0, 4), MID + " " + SUB)).join("")}
+    <path d="${path(S.steel)}" class="ln"></path><path d="${path(S.nonfe)}" class="ln dash"></path>${S.steel.map((v, i) => `<circle class="pt" data-v="${v}" cx="${x(i)}" cy="${y(+v)}" r="3.5"></circle>`).join("")}${S.nonfe.map((v, i) => `<rect class="pt open" data-v="${v}" x="${x(i) - 3.5}" y="${y(+v) - 3.5}" width="7" height="7"></rect>`).join("")}${end(S.steel, "철강", S.steel_yoy, -4)}${end(S.nonfe, "비철금속", S.nonfe_yoy, -8)}</svg>`;
+}
+window.addEventListener("resize", drawIndex);
+const mini = (heads, rows, cls = "") => `<table class="mini ${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${dot(r[0])}</th>${r.slice(1).map(c => `<td class="nw">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+function renderStatic(){
+  const S = BASE.stats, I = S.index, T = S.items, X = S.export;
+  $("indexChart").innerHTML = `<h3>철강과 비철금속의 생산자물가지수 <span class="lab lab-pub">통계</span></h3><p class="fine">2020년을 100으로 놓은 지수. 끝의 비율은 2025년이 2024년보다 움직인 비율입니다.</p>
+    <div class="lg2"><span><svg width="30" height="10" aria-hidden="true"><line class="ln" x1="0" x2="30" y1="5" y2="5"></line><circle class="pt" cx="15" cy="5" r="3.5"></circle></svg>철강</span><span><svg width="30" height="10" aria-hidden="true"><line class="ln dash" x1="0" x2="30" y1="5" y2="5"></line><rect class="pt open" x="11.5" y="1.5" width="7" height="7"></rect></svg>비철금속</span></div><div id="indexSvg"></div>
+    <p class="nov">${S.nov.text} 물가지수이며 회사의 이익을 뜻하지 않습니다.</p>
+    ${mini(["연도", "철강", "비철금속"], I.years.map((y, i) => [y, I.steel[i], I.nonfe[i]]))}<p class="fine">${I.names} ${I.axis}</p><p class="fine">${I.note} ${pageLink(I.page)}</p>`;
+  $("itemTable").innerHTML = `<h3>금속과 제품마다 움직임이 달랐다 <span class="lab lab-pub">통계</span></h3><p class="fine">2020년을 100으로 놓은 지수. 비율은 2025년이 2024년보다 움직인 비율입니다.</p>
+    <h4>비철금속</h4>${mini(["품목", "2024년", "2025년", "비율"], T.rows.slice(0, T.split))}<h4>철강</h4>${mini(["품목", "2024년", "2025년", "비율"], T.rows.slice(T.split))}
+    <ul class="guide-list">${[...T.notes, ...S.read].map(x => `<li>${glue(x)}</li>`).join("")}</ul><p class="fine">${I.note} ${pageLink(T.page)}</p>`;
+  $("exportTable").innerHTML = `<h3>2025년 수출: 같은 '철강'도 발표마다 범위가 다르다 <span class="lab lab-pub">통계</span></h3>${mini(["품목과 범위", "2025년 수출", "움직인 비율"], X.rows.map(r => r.slice(0, 3)))}
+    <ul class="guide-list">${X.notes.map(x => `<li>${glue(x)}</li>`).join("")}</ul><p class="fine">자료: ${["exp2", "exp1"].map(srcLink).join(", ")}. ${X.src} ${pageLink(X.page)}</p>`;
+  $("planList").innerHTML = RUL.plan.map(d => `<li><b class="nw">${d.day}</b><span>${dot(d.rule)}. ${d.event}</span>${status(d.status)}</li>`).join("");
+  $("stateList").innerHTML = RUL.states.map(s => `<li>${status(s[0])}<span>${s[1]}</span></li>`).join("");
+  $("readGrid").innerHTML = BASE.reading.map(r => `<div class="card"><h3>${r.title}</h3><p>${glue(r.text)}</p><p class="fine">${pageLink(r.page)}</p></div>`).join("");
+  $("noticeList").innerHTML = BASE.notices.map(x => `<li>${glue(x)}</li>`).join("");
+  $("limitList").innerHTML = BASE.limits.map(x => `<li>${glue(x)}</li>`).join("");
+  $("sourceList").innerHTML = BASE.sources.map(s => `<li><b>${dot(s.name)}</b>${s.url ? `<a class="url" href="${s.url}" target="_blank" rel="noopener">${s.url}</a>` : ""}<div class="sub">쓴 곳: ${s.used}. 이용 조건: ${s.type === "CC BY 4.0" ? '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, 눈길이 요약·번역해 원문과 표현이 다릅니다' : s.type}</div></li>`).join("");
+  $("ruleJump").innerHTML = `<h3>제도 여섯 가지</h3><p class="fine">누르면 조건이 닿는 업종이 지도에 나타납니다.</p><div class="rj">${RUL.rules.map(r => `<button type="button" class="rj-btn" data-rule="${r.num}"><b>${dot(r.name)}</b><span>${kinds(r).join(" / ")}</span></button>`).join("")}</div>`;
+  $("ruleJump").querySelectorAll("button").forEach(b => { b.onclick = () => goRule(+b.dataset.rule); });
+  $("footerLine").textContent = `BI Enterprise 눈길 산업 분석 시리즈 · 철강·비철금속 산업 지도 13호(${BASE.version}) · 출처: 눈길의 질문 #13(${BASE.report_no}) · 통계·제도 확인일 2027년 1월 1일, 공시 확인일 2026년 12월 30일 · ${BASE.publish_label} · 투자 조언이 아닙니다`;
+}
+
+function renderAll(){
+  const m = state.mode, rule = m === "rule", list = m === "list";
+  [["btnBase", "base"], ["btnRule", "rule"], ["btnList", "list"]].forEach(([id, k]) => $(id).setAttribute("aria-pressed", String(m === k)));
+  $("nowLine").innerHTML = list ? "회사 이름과 접수번호만 있는 목록입니다." : rule ? `고른 제도: <b>${dot(ruleNow().name)}</b>` : state.ind ? `고른 업종: <b>${dot(tag(indOf(state.ind)))}</b>` : "지도에서 업종을 누르면 설명이 나옵니다.";
+  $("mapGrid").classList.toggle("wide", list);
+  $("mapCard").hidden = $("detailCard").hidden = list;
+  $("rulePicker").hidden = !rule;
+  document.querySelectorAll("[data-away]").forEach(e => { e.hidden = list; });
+  $("awayNote").hidden = !list;
+  if (list) return renderList();
+  $("mapNote").innerHTML = rule ? (ruleNow().touch.length ? `${RUL.dot_note} ${RUL.blank_note}` : `<b>제안이라 닿는 업종을 표시하지 않았습니다.</b>`) : `번호 ①~⑧은 순서나 순위가 아닙니다. ${BASE.line_note} ${BASE.fig_note}`;
+  $("legendBar").innerHTML = (rule && ruleNow().touch.length ? `<span class="reach-pill">● 닿는 업종</span>` : "") + `<span class="lg-line"><i></i>사고파는 문구를 확인한 길</span><span class="lg-box"><i></i>철강</span><span class="lg-box nonfe"><i></i>비철금속(②, ⑥)</span>`;
+  $("ruleJump").hidden = rule;
+  renderPicker(); renderSvg(); renderDetail(); renderList(); drawIndex();
+}
+const setMode = m => { if (state.mode !== m) { state.mode = m; remember(true); } renderAll(); };
+$("btnBase").onclick = () => setMode("base");
+$("btnRule").onclick = () => setMode("rule");
+$("btnList").onclick = () => setMode("list");
+$("toDetail").onclick = showDetail;
+renderStatic();
+if (location.hash.startsWith("#view=")) applyView(location.hash); else renderAll();
+if (!location.hash || location.hash.startsWith("#view=")) remember(false);
+</script>
+</body>
+</html>
